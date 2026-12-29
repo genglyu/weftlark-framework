@@ -39,7 +39,7 @@ def summary(r):
     truth = r["truth"]
     events = r["events"]
     decision = r["decisions"][0] if r["decisions"] else {}
-    return dict(
+    row = dict(
         run=setup["run"],
         engine=r["engine"],
         case=r["case"],
@@ -72,6 +72,13 @@ def summary(r):
         **{"truth_" + k: int(v) for k, v in truth.items()},
         false_accept=int(result["outcome"] == "success" and not truth["passed"]),
     )
+    if r["events"][0][0]["event"]["revision"] == "2":
+        row.update(
+            initial_rmse_um=decision.get("initial_rmse_um"),
+            expanded=decision.get("expanded"),
+            estimated_drag=decision.get("estimated_drag"),
+        )
+    return row
 
 
 def aggregate(rows):

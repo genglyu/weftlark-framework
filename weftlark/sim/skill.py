@@ -23,16 +23,26 @@ class Program:
     """A named, immutable procedure. No run, grant or prior observation is kept here."""
 
     name: str
+    revision = "1"
+    steps = PROGRAMS
 
     def __post_init__(self):
-        if self.name not in PROGRAMS:
+        if self.name not in self.steps:
             raise ValueError("unknown local program")
 
     def next_target(self, previous):
         if not 0 <= previous < TARGET_UM:
             raise ValueError("stroke already complete or outside its starting range")
         remaining = TARGET_UM - previous
-        return previous + min(PROGRAMS[self.name], max(100, remaining // 8), remaining)
+        return previous + min(self.steps[self.name], max(100, remaining // 8), remaining)
+
+
+@dataclass(frozen=True)
+class RecoveryProgram(Program):
+    """A separately bound revision. Only this revision understands the extra step."""
+
+    revision = "2"
+    steps = {**PROGRAMS, "fine": 500}
 
 
 @dataclass(frozen=True)

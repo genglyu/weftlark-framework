@@ -11,10 +11,11 @@ from .evidence import (
     STATION_UM,
 )
 from .mechanics import Fixture, MuJoCo
-from .skill import PROGRAMS, TARGET_UM, WARNING_UM, Feedback, Program
+from .skill import TARGET_UM, WARNING_UM, Feedback, Program, RecoveryProgram
 
 # Only the advisor sees this bank. It receives no parameters from the execution plant.
 HYPOTHESES = (8, 28, 44, 56)
+EXTRA_DRAG = (68, 80, 92, 96, 100)
 # Bench heuristic chosen from pilot traces. This is not a protocol threshold.
 FIT_LIMIT_UM = 1_000
 
@@ -74,21 +75,39 @@ def simulate(drag, past, program):
     )
 
 
-def plan(history: tuple[Feedback, ...] = (), *, respect_warning=True, check_fit=True):
+def plan(
+    history: tuple[Feedback, ...] = (),
+    *,
+    respect_warning=True,
+    check_fit=True,
+    expand=False,
+    allow_fine=False,
+):
     """Propose a named program. The gate still requires a new observation and explicit resume."""
     if any(type(frame) is not Feedback for frame in history):
         raise TypeError("the advisor accepts only prior setpoints and measured encoders")
     costs = {drag: replay(drag, history)[1] for drag in HYPOTHESES} if history else {}
     drag = min(costs, key=costs.get) if costs else HYPOTHESES[0]
     rmse = (costs[drag] / len(history)) ** 0.5 if history else None
+    initial_rmse = rmse
+    expanded = expand and rmse is not None and rmse > FIT_LIMIT_UM
+    if expanded:
+        costs.update({d: replay(d, history)[1] for d in EXTRA_DRAG})
+        drag = min(costs, key=costs.get)
+        rmse = (costs[drag] / len(history)) ** 0.5
     rejected = check_fit and rmse is not None and rmse > FIT_LIMIT_UM
-    choices = [] if rejected else [simulate(drag, history, Program(name)) for name in PROGRAMS]
+    catalog = RecoveryProgram if allow_fine else Program
+    choices = (
+        [] if rejected else [simulate(drag, history, catalog(name)) for name in catalog.steps]
+    )
     allowed = [p for p in choices if p.admissible(respect_warning)]
     selected = min(allowed, key=lambda p: p.steps).program if allowed else None
     return dict(
         prefix_steps=len(history),
         respect_warning=respect_warning,
         check_fit=check_fit,
+        expanded=expanded,
+        initial_rmse_um=round(initial_rmse) if initial_rmse is not None else None,
         fit_rmse_um=round(rmse) if rmse is not None else None,
         reason="poor_fit" if rejected else "selected" if selected else "no_program",
         estimated_drag=drag,

@@ -5,13 +5,17 @@ from dataclasses import asdict
 from .evidence import Sensors, Verifier, oracle
 from .gate import CHANNELS
 from .mechanics import SIDE, TICK_NS, State
-from .skill import Feedback, Habit, Program
+from .skill import Feedback, Habit, Program, RecoveryProgram
 
 
 def check_policy(record):
     """Reconstruct local choices from accepted events, without any fixture parameters."""
     setup = record["setup"]
-    program = Program(**setup["initial"])
+    classes = {t.revision: t for t in (Program, RecoveryProgram)}
+    revision = record["events"][0][0]["event"]["revision"]
+    if revision not in classes or (setup["habit"] and revision != Program.revision):
+        raise ValueError("unsupported skill revision")
+    program = classes[revision](**setup["initial"])
     habit = Habit(**setup["habit"]) if setup["habit"] else None
     previous = 0
     ask = hint = activation = frame = None
@@ -34,7 +38,7 @@ def check_policy(record):
             hint = event["hint"]
             advice.append((now // TICK_NS, hint))
         elif op == "resume":
-            program = Program(hint)
+            program = type(program)(hint)
             changes.append(
                 dict(request=event["request"], ask_ns=ask, resume_ns=now, program=hint)
             )

@@ -21,12 +21,12 @@ from weftlark.sim.evidence import (
     STATION_UM,
     Sensors,
 )
-from weftlark.sim.forecast import FIT_LIMIT_UM, HYPOTHESES, plan
+from weftlark.sim.forecast import EXTRA_DRAG, FIT_LIMIT_UM, HYPOTHESES, plan
 from weftlark.sim.gate import BINDING, CHANNELS, DEADLINE_NS
-from weftlark.sim.matrix import CHECK_DRAG, SEEDS, STEPS_NS, cases
+from weftlark.sim.matrix import CHECK_DRAG, DESIGNS
 from weftlark.sim.mechanics import TICK_NS, Fixture, MuJoCo
 from weftlark.sim.qualification import candidate, restore, retain
-from weftlark.sim.skill import PROGRAMS, WARNING_UM, Program
+from weftlark.sim.skill import WARNING_UM, Program
 from weftlark.sim.transport import IMAGE, PhysX
 
 from .python_peer import ScopedPeer
@@ -53,12 +53,10 @@ class Batch:
         self.raw.mkdir(parents=True)
         self.rows = []
         self.twin = MuJoCo()
-        full = options.matrix == "full"
-        steps = STEPS_NS if full else (1_000_000,)
-        seeds = SEEDS if full else (424242,)
+        self.design = design = DESIGNS[options.matrix]
         engines = ["mujoco", "physx"] if options.engines == "both" else [options.engines]
         self.metadata = dict(
-            experiment="rail.1",
+            experiment="rail." + design.program.revision,
             world="simulation",
             batch=self.batch,
             framework=revision(ROOT),
@@ -68,19 +66,22 @@ class Batch:
             host=platform.system() + " " + platform.machine(),
             twin_mujoco=self.twin.version,
             engines=engines,
-            calibration=dict(engine="mujoco", drag=45, checks=CHECK_DRAG, seed=None),
+            calibration=dict(engine="mujoco", drag=45, checks=CHECK_DRAG, seed=None)
+            if design.calibrate
+            else None,
             matrix=options.matrix,
-            steps_ns=steps,
-            seeds=seeds,
-            cases=[c.name for c in cases(seeds[0], steps[0])],
-            binding=BINDING,
+            steps_ns=design.steps,
+            seeds=design.seeds,
+            cases=design.names,
+            binding=BINDING | {"revision": design.program.revision},
             clock="simulation.ns",
             tick_ns=TICK_NS,
             deadline_ns=DEADLINE_NS,
             sources=CHANNELS,
             channels=["encoder", "station", "tool_rate", "load_rate"],
-            programs_um=PROGRAMS,
+            programs_um=design.program.steps,
             drag_bank=HYPOTHESES,
+            extra_drag=() if design.calibrate else EXTRA_DRAG,
             fit_limit_um=FIT_LIMIT_UM,
             warning_um=WARNING_UM,
             station_um=STATION_UM,
@@ -136,7 +137,10 @@ class Batch:
         return initial, cached
 
     def execute(self):
-        initial, cached = self.calibrate()
+        initial, cached = (
+            self.calibrate() if self.design.calibrate else (self.design.program("gentle"), None)
+        )
+        prepared = len(self.rows)
         for engine in self.metadata["engines"]:
             worker = (
                 PhysX(self.folder / "kit.log") if engine == "physx" else nullcontext(self.twin)
@@ -149,10 +153,17 @@ class Batch:
                     self.save()
                 for step in self.metadata["steps_ns"]:
                     for seed in self.metadata["seeds"]:
-                        for case in cases(seed, step):
+                        for case in self.design.conditions(seed, step):
                             setup = case.experiment(self.run_id(), initial, cached)
                             self.trial(engine, world, setup, case.name, seed, case.advisor())
-                    print(engine, step, "ns", len(self.rows) - 4, "evaluation runs", flush=True)
+                    print(
+                        engine,
+                        step,
+                        "ns",
+                        len(self.rows) - prepared,
+                        "evaluation runs",
+                        flush=True,
+                    )
         self.metadata.update(
             complete=True,
             runs=len(self.rows),
@@ -171,7 +182,7 @@ class Batch:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engines", choices=["mujoco", "physx", "both"], default="mujoco")
-    parser.add_argument("--matrix", choices=["smoke", "full"], default="smoke")
+    parser.add_argument("--matrix", choices=tuple(DESIGNS), default="smoke")
     parser.add_argument("--native", type=Path, default=Path("build/release/weftlark-replay"))
     parser.add_argument("--output", type=Path, default=Path("build/rail"))
     Batch(parser.parse_args()).execute()

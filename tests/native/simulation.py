@@ -10,10 +10,10 @@ from weftlark.sim.audit import audit
 from weftlark.sim.episode import Experiment, run
 from weftlark.sim.evidence import DWELL, Reading, Sensors, Verifier, grade
 from weftlark.sim.forecast import plan
-from weftlark.sim.matrix import CHECK_DRAG, cases
+from weftlark.sim.matrix import CHECK_DRAG, DESIGNS, cases, recovery_cases
 from weftlark.sim.mechanics import TICK_NS, Fixture, MuJoCo, State
 from weftlark.sim.qualification import candidate, restore, retain
-from weftlark.sim.skill import Program
+from weftlark.sim.skill import Program, RecoveryProgram
 
 NATIVE = None
 
@@ -212,6 +212,42 @@ class ClosedLoop(unittest.TestCase):
                 r["events"] = [(p, q) for p, q in r["events"] if p["event"]["op"] != "ack"]
             with self.subTest(kind=kind), self.assertRaises(ValueError):
                 audit(r)
+
+    def test_recovery_revision(self):
+        with self.assertRaises(ValueError):
+            Program("fine")
+        with self.assertRaises(ValueError):
+            Experiment(
+                "incompatible",
+                Fixture(),
+                Sensors(0, 0),
+                RecoveryProgram("normal"),
+                habit=self.habit,
+            )
+        self.assertTrue(set(DESIGNS["recovery"].seeds).isdisjoint(DESIGNS["full"].seeds))
+
+    def test_recovery_controls(self):
+        controls = {}
+        for i, case in enumerate(recovery_cases(424242, 1_000_000)):
+            setup = case.experiment(f"recovery.{i}", RecoveryProgram("gentle"), None)
+            r = execute(setup, case.advisor())
+            controls[case.name] = r
+            self.assertEqual(r["events"][0][0]["event"]["revision"], "2")
+        for name, reason in [
+            ("base", "poor_fit"),
+            ("model", "no_program"),
+            ("step", "poor_fit"),
+        ]:
+            self.assertEqual(controls[name]["decisions"][0]["reason"], reason)
+            self.assertEqual(controls[name]["result"]["outcome"], "unknown")
+        both = controls["both"]
+        self.assertEqual(both["requests"], 1)
+        self.assertEqual(both["final_program"], "fine")
+        self.assertEqual(both["result"]["outcome"], "success")
+        self.assertGreater(controls["unchecked"]["requests"], both["requests"])
+        self.assertLess(both["duration_ns"], controls["fixed"]["duration_ns"])
+        self.assertTrue(controls["no_gauge"]["truth"]["passed"])
+        self.assertEqual(controls["no_gauge"]["result"]["outcome"], "unknown")
 
     def test_step_sensitivity(self):
         for step in (500_000, 1_000_000, 2_000_000):

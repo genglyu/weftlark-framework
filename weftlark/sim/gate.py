@@ -38,7 +38,7 @@ DEADLINE_NS = 3_200_000_000
 
 
 class Gate:
-    def __init__(self, io, run, peer):
+    def __init__(self, io, run, peer, revision):
         self.io = io
         self.scope = dict(scope="1", world="simulation", run=run)
         self.peer = peer
@@ -46,9 +46,10 @@ class Gate:
         self.now = 0
         self.proof = 0
         self.state = None
+        binding = BINDING | {"revision": revision}
         self.send(
             "configure",
-            **BINDING,
+            **binding,
             frame="rail",
             clock=CLOCK,
             floor=0,
@@ -58,7 +59,7 @@ class Gate:
         )
         self.send(
             "delegate",
-            **BINDING,
+            **binding,
             goal=GOAL,
             lower=[0],
             upper=[120_000],

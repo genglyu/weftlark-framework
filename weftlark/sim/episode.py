@@ -23,7 +23,11 @@ class Experiment:
     def __post_init__(self):
         if self.fault not in {"none", "veto", "silent", "late", "cancel", "missing_exit"}:
             raise ValueError("unknown intervention")
-        if self.habit and (self.habit.initial != self.initial.name or not self.monitor):
+        if self.habit and (
+            type(self.initial) is not Program
+            or self.habit.initial != self.initial.name
+            or not self.monitor
+        ):
             raise ValueError("local retention requires a matching, monitored program")
 
 
@@ -140,7 +144,7 @@ def operate(gate, platform, initial, monitor=True, fault="none", advisor=plan, h
                 decision = advisor(tuple(platform.feedback))
                 decisions.append(decision)
                 if decision["selected"] is not None:
-                    suggestion = Program(decision["selected"])
+                    suggestion = type(initial)(decision["selected"])
                     gate.send(
                         "advise",
                         request=request,
@@ -211,7 +215,7 @@ def operate(gate, platform, initial, monitor=True, fault="none", advisor=plan, h
 
 def run(native, world, setup, *, peer=None, advisor=plan):
     with Lines([str(native), "--scope", setup.run]) as io:
-        gate = Gate(io, setup.run, peer)
+        gate = Gate(io, setup.run, peer, setup.initial.revision)
         platform = Platform(world, setup)
         decisions = operate(
             gate, platform, setup.initial, setup.monitor, setup.fault, advisor, setup.habit
