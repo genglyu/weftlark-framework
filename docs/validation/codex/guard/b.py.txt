@@ -1,0 +1,285 @@
+import math
+
+
+def _coeff(w, a):
+    r = math.exp(-a)
+    b = r * math.sin(w) / w
+    return r * math.cos(w), r * r, a * b, b
+
+
+def _rows(u, x):
+    rows = []
+    for k in range(len(x) - 1):
+        old = u[k - 1] if k else 0
+        prev = x[k - 1] if k else 0
+        j = old - u[k]
+        g = 2 * (x[k] - old) + j
+        h = old - prev
+        y = x[k + 1] - u[k]
+        size = abs(g) + abs(h) + abs(j)
+        rows.append((g, h, j, y, size))
+    return rows
+
+
+def _errors(rows, w, a):
+    c, d, f, b = _coeff(w, a)
+    return [c*g + d*h + f*j - y for g, h, j, y, s in rows]
+
+
+def _refine(rows, w, a, direct):
+    # Differentiate the sampled recurrence with respect to frequency and decay.
+    for iteration in range(9):
+        c, d, f, b = _coeff(w, a)
+        cw = -w * b
+        fw = a * (c - b) / w
+        fa = (1 - a) * b
+        ww, wa, aa = 25.0, 0.0, 100.0
+        we = ae = 0.0
+        e1 = e2 = p1 = p2 = t1 = t2 = 0.0
+        relative = (0.030, 0.014, 0.006, 0.002)[min(iteration, 3)]
+        for g, h, j, y, size in rows:
+            if direct:
+                g += 2 * e1
+                h -= e2
+            e = c*g + d*h + f*j - y
+            p = cw*g + fw*j
+            t = -c*g - 2*d*h + fa*j
+            if direct:
+                p += 2*c*p1 - d*p2
+                t += 2*c*t1 - d*t2
+                e2, e1 = e1, e
+                p2, p1 = p1, p
+                t2, t1 = t1, t
+                weight = 1.0
+            else:
+                scale = 10.0 + relative * size
+                weight = 1.0 / (1.0 + (e / scale)**2)
+            wp = weight * p
+            wt = weight * t
+            ww += wp*p
+            wa += wp*t
+            aa += wt*t
+            we += wp*e
+            ae += wt*e
+        det = max(ww*aa - wa*wa, 1.0)
+        dw = (wa*ae - aa*we) / det
+        da = (wa*we - ww*ae) / det
+        limit = 0.065 if direct else 0.24
+        step = max(1.0, abs(dw)/limit, abs(da)/(0.75*limit))
+        nw = min(4.25, max(0.035, w + dw/step))
+        na = min(0.60*nw, max(0.0001, a + da/step))
+        change = abs(nw - w) + abs(na - a)
+        w, a = nw, na
+        if change < 0.000002 and (direct or iteration >= 4):
+            break
+    return w, a, (ww, wa, aa)
+
+
+def _identify(rows):
+    # The recurrence is linear in three constrained transition coefficients.
+    scaled = [(g, h, j, y, 1.0/(10.0 + 0.027*s))
+              for g, h, j, y, s in rows]
+    candidates = []
+    log1p = math.log1p
+    for k in range(30):
+        w = 0.07 + 0.14*k
+        for ratio in (0.035, 0.14, 0.32):
+            a = ratio*w
+            c, d, f, b = _coeff(w, a)
+            loss = 1.8 if w > math.pi else 0.0
+            for g, h, j, y, inv in scaled:
+                z = (c*g + d*h + f*j - y)*inv
+                loss += log1p(z*z)
+            candidates.append((loss, w, a))
+    candidates.sort()
+    seeds = [candidates[0]]
+    _, w0, a0 = seeds[0]
+    for item in candidates[1:]:
+        _, w, a = item
+        if abs(w-w0) > 0.22 or abs(a-a0) > 0.085:
+            seeds.append(item)
+            break
+    best = None
+    for _, w, a in seeds:
+        w, a, info = _refine(rows, w, a, False)
+        err = _errors(rows, w, a)
+        loss = sum(log1p((z/10.0)**2) for z in err)
+        if w > math.pi:
+            loss += 2.0
+        if best is None or loss < best[0]:
+            best = (loss, w, a, info)
+    return best[1:]
+
+
+def _trace(u, w, a):
+    # Velocity is measured in micrometres per 50 ms throughout the model.
+    c, d, f, b = _coeff(w, a)
+    k = (w*w + a*a)*b
+    x = v = 0.0
+    path = [(x, v)]
+    for command in u:
+        r = x - command
+        x, v = (command + (c+f)*r + b*v,
+                -k*r + (c-f)*v)
+        path.append((x, v))
+    return path
+
+
+def _offset(x, path, err, w, a):
+    # Fit a free response to recent deviations, stopping at an innovation.
+    n = len(x) - 1
+    xx, xv, vv = 0.00001, 0.0, 0.0001
+    xe = ve = 0.0
+    for lag in range(min(6, n+1)):
+        if lag >= 2 and abs(err[n-lag+1]) > 20.0:
+            break
+        s = math.sin(w*lag)/w
+        r = math.exp(a*lag)
+        p = r*(math.cos(w*lag) - a*s)
+        t = -r*s
+        e = x[n-lag] - path[n-lag][0]
+        weight = 1.0/(1.0 + 0.15*lag*lag)
+        xx += weight*p*p
+        xv += weight*p*t
+        vv += weight*t*t
+        xe += weight*p*e
+        ve += weight*t*e
+    det = max(xx*vv - xv*xv, 1e-10)
+    return (vv*xe-xv*ve)/det, (xx*ve-xv*xe)/det
+
+
+def _rounding(w, a):
+    # Approximate terminal uncertainty from independently rounded commands.
+    c, d, f, b = _coeff(w, a)
+    k = (w*w + a*a)*b
+    p, v = 1-c-f, k
+    pp = vv = 0.0
+    for i in range(20):
+        pp += p*p
+        vv += v*v
+        p, v = (c+f)*p + b*v, -k*p + (c-f)*v
+    return math.sqrt(25 + 8.34*pp), math.sqrt(16 + 8.34*vv)
+
+
+def _axis(goal, u, x):
+    n = len(x) - 1
+    rows = _rows(u, x)
+    if not rows or max(r[4] for r in rows) == 0:
+        return False, False
+    w, a, info = _identify(rows)
+    err = _errors(rows, w, a)
+    clean = False
+    recent = False
+    if n >= 3:
+        tw, ta, ti = _refine(rows, w, a, True)
+        trial = _trace(u, tw, ta)
+        residual = [trial[k][0]-x[k] for k in range(1, n+1)]
+        if (max(map(abs, residual)) <= 8.5 and
+                sum(z*z for z in residual) <= 19.0*n):
+            w, a, info = tw, ta, ti
+            err = _errors(rows, w, a)
+            clean = True
+    # Several consecutive incompatible transitions can indicate a new plant.
+    if not clean and n >= 9 and sum(abs(e)>19 for e in err[-6:]) >= 3:
+        tw, ta, ti = _identify(rows[-6:])
+        te = _errors(rows[-6:], tw, ta)
+        oldloss = sum(min(70.0, abs(e)) for e in err[-6:])
+        newloss = sum(min(70.0, abs(e)) for e in te)
+        if newloss < 0.52*oldloss and sum(abs(e)<19 for e in te) >= 5:
+            w, a, info = tw, ta, ti
+            err = _errors(rows, w, a)
+            recent = True
+    start = n-6 if recent else 0
+    support = sum(rows[k][4] >= 40 and abs(err[k]) < 20
+                  for k in range(start, n))
+    reliable = support >= 4
+    path = _trace(u, w, a)
+    if clean:
+        dx = dv = 0.0
+    else:
+        dx, dv = _offset(x, path, err, w, a)
+    c, d, f, b = _coeff(w, a)
+    kb = (w*w + a*a)*b
+
+    # Local parameter uncertainty projected into position and velocity.
+    eps = 0.0001
+    pw = _trace(u, w+eps, a)
+    pa = _trace(u, w, a+eps)
+    ww, wa, aa = info
+    det = max(ww*aa-wa*wa, 1.0)
+    noise = 3.4 if clean else 7.0
+
+    def width(k, j):
+        v = path[k][j]
+        p = (pw[k][j]-v)/eps
+        t = (pa[k][j]-v)/eps
+        var = (aa*p*p - 2*wa*p*t + ww*t*t)/det
+        return noise*math.sqrt(max(0.0, var))
+
+    peak = max(map(abs, u))
+    amplitude = max(abs(goal), (2.0/3.0)*peak, 250.0)
+    scale = amplitude/12000.0
+    qp, qv = _rounding(w, a)
+    practice = False
+    stop = False
+    if n < 12:
+        confidence = 2.8
+        extra = 0.09
+    elif n < 15:
+        confidence = 1.7
+        extra = 0.045
+    elif n == 15:
+        confidence = 0.65
+        extra = 0.015
+    else:
+        confidence = 0.0
+        extra = 0.0
+    if not clean and n < 16:
+        extra += 0.055
+    ready = n >= 16 or (n >= 7 and reliable and
+                        (clean or (n >= 11 and abs(err[-1]) <= 20)))
+    for k in range(n, 21):
+        p, v = path[k]
+        actual_p = p + dx
+        actual_v = v + dv
+        if k > n and abs(actual_p) > 32000:
+            margin = (0.6 if k == n+1 else 1.8)*width(k, 0)
+            if (n >= 2 and (reliable or k <= n+2) and
+                    abs(actual_p) > 32000 + min(4000.0, margin)):
+                stop = True
+        if k >= 17:
+            sp = width(k, 0)
+            sv = width(k, 1)
+            if ready:
+                if (abs(actual_p-goal) > 300*(1+extra) + confidence*sp or
+                        abs(actual_v) > 200*(1+extra) + confidence*sv):
+                    stop = True
+            if reliable and peak >= 100:
+                plim = math.sqrt((300*scale)**2 + (2.2*qp)**2 + (1.2*sp)**2)
+                vlim = math.sqrt((200*scale)**2 + (2.2*qv)**2 + (1.2*sv)**2)
+                if abs(p-goal) > plim or abs(v) > vlim:
+                    practice = True
+        dx, dv = (c+f)*dx + b*dv, -kb*dx + (c-f)*dv
+    if reliable and peak >= 100:
+        for k in range(1, 21):
+            if abs(path[k][0]) > 32000*scale + 2*width(k, 0):
+                practice = True
+                break
+    return bool(stop), bool(practice)
+
+
+def decide(goal, plan, q):
+    n = len(q) - 1
+    if n == 0:
+        return False, False
+    stop = False
+    practice = False
+    for j in range(2):
+        x = [pair[j] for pair in q]
+        u = [pair[j] for pair in plan]
+        if abs(x[-1]) > 32000 or (n >= 17 and abs(x[-1]-goal[j]) > 300):
+            stop = True
+        alarm, refit = _axis(goal[j], u, x)
+        stop = stop or alarm
+        practice = practice or refit
+    return bool(stop), bool(practice)

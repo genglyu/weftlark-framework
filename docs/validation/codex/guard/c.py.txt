@@ -1,0 +1,270 @@
+from math import sin, cos, exp, sqrt, log1p
+
+
+def _poles(t, h):
+    r = exp(-h)
+    return r*r, r*cos(t), r*sin(t)/t
+
+
+def _advance(z, mat, p, q):
+    a, b, c = mat
+    dh = (q-b*p/a)/max(1e-8, c-b*b/a)
+    dt = (p-b*dh)/a
+    scale = min(1.0, 0.35/(abs(dt)+1e-12), 0.24/(abs(dh)+1e-12))
+    t = max(0.025, min(3.10, z[0]+scale*dt))
+    h = max(0.001, min(0.8*t, z[1]+scale*dh))
+    return t, h
+
+
+def _spread(mat, x, y):
+    a, b, c = mat
+    return sqrt(x*x/a + (y-b*x/a)**2/max(1e-8, c-b*b/a))
+
+
+def _rows(u, y):
+    rows = []
+    last_u = last_y = 0.0
+    for i in range(len(y)-1):
+        v = y[i]-last_y
+        x = last_u-y[i]
+        d = u[i]-last_u
+        target = y[i+1]-y[i]
+        size = abs(v)+abs(x)+abs(d)
+        rows.append((v, x, d, target, size))
+        last_u, last_y = u[i], y[i]
+    return rows
+
+
+def _normal(z, rows, rel):
+    t, h = z
+    r, c, d = _poles(t, h)
+    k = 1+r-2*c
+    g = 1-c-h*d
+    kt = 2*t*d
+    kh = 2*(c-r)
+    gt = t*d-h*(c-d)/t
+    gh = c+(h-1)*d
+    a = f = 1.0
+    b = p = q = loss = 0.0
+    flags = []
+    bound = 5.0*(1+2*abs(c)+r)+3.0
+    for v, x, du, target, size in rows:
+        e = target-r*v-k*x-g*du
+        j = kt*x+gt*du
+        l = -2*r*v+kh*x+gh*du
+        s = 10.0+rel*size
+        m = (e/s)**2
+        w = 1.0/(1.0+m)
+        a += w*j*j
+        b += w*j*l
+        f += w*l*l
+        p += w*j*e
+        q += w*l*e
+        loss += log1p(m)
+        flags.append(abs(e) <= bound)
+    return loss, (a, b, f), p, q, flags
+
+
+def _identify(rows):
+    seeds = []
+    for t in (0.07, 0.12, 0.18, 0.25, 0.33, 0.42, 0.52, 0.63,
+              0.75, 0.88, 1.02, 1.17, 1.33, 1.50, 1.68, 1.87,
+              2.07, 2.28, 2.49, 2.70, 2.90, 3.06):
+        for ratio in (0.025, 0.095, 0.225, 0.46):
+            h = t*ratio
+            r, c, d = _poles(t, h)
+            k = 1+r-2*c
+            g = 1-c-h*d
+            loss = 0.0
+            for v, x, du, target, size in rows:
+                e = target-r*v-k*x-g*du
+                loss += log1p((e/(15.0+0.055*size))**2)
+            seeds.append((loss, t, h))
+    taken = []
+    best = None
+    for _, t, h in sorted(seeds):
+        if any(abs(t-i)+abs(h-j) < 0.085 for i, j in taken):
+            continue
+        taken.append((t, h))
+        z = t, h
+        for rel in (0.10, 0.045, 0.016, 0.004, 0.0, 0.0, 0.0, 0.0):
+            _, mat, p, q, _ = _normal(z, rows, rel)
+            nz = _advance(z, mat, p, q)
+            if rel == 0.0 and abs(nz[0]-z[0])+abs(nz[1]-z[1]) < 1e-7:
+                break
+            z = nz
+        info = _normal(z, rows, 0.0)
+        if best is None or info[0] < best[0]:
+            best = info[0], z, info[1], info[4]
+        if len(taken) == 3:
+            break
+    return best[1:]
+
+
+def _trace(z, u, observed):
+    t, h = z
+    r, c, d = _poles(t, h)
+    a = c+h*d
+    b = c-h*d
+    f = -(t*t+h*h)*d
+    if observed is None:
+        n = 0
+        x = w = 0.0
+    else:
+        n = len(observed)-1
+        x = observed[n]
+        last = u[n-1]
+        w = (b*(x-last)-r*(observed[n-1]-last))/d
+    path = [None]*n+[(x, w)]
+    for i in range(n, 20):
+        error = x-u[i]
+        x, w = u[i]+a*error+d*w, f*error+b*w
+        path.append((x, w))
+    return path
+
+
+def _bundle(z, u, observed=None):
+    t, h = z
+    return (_trace(z, u, observed),
+            _trace((t+0.00001, h), u, observed),
+            _trace((t, h+0.00001), u, observed))
+
+
+def _feature(paths, i, axis):
+    x = paths[0][i][axis]
+    return x, (paths[1][i][axis]-x)*100000.0, (paths[2][i][axis]-x)*100000.0
+
+
+def _refine(z, u, y):
+    best = None
+    for _ in range(8):
+        paths = _bundle(z, u)
+        a = c = 1.0
+        b = p = q = cost = worst = 0.0
+        for i in range(1, len(y)):
+            x, j, k = _feature(paths, i, 0)
+            e = y[i]-x
+            cost += e*e
+            worst = max(worst, abs(e))
+            a += j*j
+            b += j*k
+            c += k*k
+            p += j*e
+            q += k*e
+        if best is not None and cost >= best[0]:
+            old = best[1]
+            z = (0.5*(old[0]+z[0]), 0.5*(old[1]+z[1]))
+            continue
+        mat = a, b, c
+        best = cost, z, mat, paths, worst
+        nz = _advance(z, mat, p, q)
+        if abs(nz[0]-z[0])+abs(nz[1]-z[1]) < 1e-7:
+            break
+        z = nz
+    return best
+
+
+def _axis(goal, u, y):
+    n = len(y)-1
+    if n < 2:
+        return False, False
+    level = max(max(map(abs, y)), max(map(abs, u[:n])))
+    if level == 0:
+        return False, False
+    rows = _rows(u, y)
+    z, mat, flags = _identify(rows)
+    cost, fit, fm, free, worst = _refine(z, u, y)
+    rms = sqrt(cost/n)
+    clean = worst <= 10.0 and rms <= 5.5
+    recent_bad = False
+    if clean:
+        z, mat = fit, fm
+        live = free
+        noise = max(3.0, rms)
+        support = n
+        reliable = True
+    else:
+        if n >= 9 and sum(flags[-5:]) <= 3:
+            tail = rows[-6:]
+            tz, tm, tf = _identify(tail)
+            if sum(tf) >= 5 and sum(tf) >= sum(flags[-6:])+2:
+                z, mat, flags = tz, tm, tf
+                rows = tail
+        support = sum(flags)
+        reliable = support >= max(4, 0.65*len(rows))
+        recent_bad = not flags[-1]
+        free = _bundle(z, u)
+        live = _bundle(z, u, y)
+        noise = 7.5 if reliable else 14.0
+    active = sum(row[4] >= 20 for row in rows)
+    informed = active >= 3 and level >= 60
+    if n < 8:
+        guard, extra = 3.0, 0.55
+    elif n < 12:
+        guard, extra = 2.0, 0.15
+    elif n < 14:
+        guard, extra = 1.2, 0.055
+    elif n == 14:
+        guard, extra = 0.65, 0.015
+    elif n == 15:
+        guard, extra = 0.22, 0.0
+    else:
+        guard, extra = 0.0, 0.0
+    if not clean and n < 15:
+        guard += 0.55
+        extra += 0.08
+        if recent_bad or not reliable:
+            extra += 0.18
+    alarm = False
+    if informed or n >= 14:
+        for i in range(n+1, 21):
+            x, j, k = _feature(live, i, 0)
+            uncertainty = noise*_spread(mat, j, k)
+            travel_guard = min(guard, 1.5) if i-n <= 2 else guard
+            if abs(x) > 32000.0+travel_guard*uncertainty:
+                alarm = True
+                break
+    if n >= 5 and (informed or n >= 14):
+        for i in range(max(17, n), 21):
+            for component, target, limit in ((0, goal, 300.0), (1, 0.0, 200.0)):
+                value, j, k = _feature(live, i, component)
+                uncertainty = noise*_spread(mat, j, k)
+                if not clean:
+                    uncertainty += 5.0 if component == 0 else 8.0
+                if abs(value-target) > limit*(1.0+extra)+guard*uncertainty:
+                    alarm = True
+    practice = False
+    if informed and reliable and support >= 5 and level >= 120:
+        amplitude = max(abs(goal), 0.70*max(map(abs, u)), 350.0)
+        fraction = min(1.0, amplitude/12000.0)
+        confidence = 0.85 if clean else 1.25
+        if n < 9:
+            confidence += 0.65
+        for i in range(17, 21):
+            for component, target, limit in ((0, u[-1], 300.0), (1, 0.0, 200.0)):
+                value, j, k = _feature(free, i, component)
+                uncertainty = noise*_spread(mat, j, k)
+                rounding = 9.0*(1.0-fraction)
+                threshold = limit*fraction+rounding+confidence*uncertainty
+                if abs(value-target) > threshold:
+                    practice = True
+    return bool(alarm), bool(practice)
+
+
+def decide(goal, plan, q):
+    n = len(q)-1
+    if n == 0:
+        return False, False
+    interrupt = False
+    practice = False
+    for axis in range(2):
+        u = [row[axis] for row in plan]
+        y = [row[axis] for row in q]
+        stop, reopen = _axis(goal[axis], u, y)
+        interrupt = interrupt or stop
+        practice = practice or reopen
+        if any(abs(x) > 32000 for x in y):
+            interrupt = True
+        if any(abs(x-goal[axis]) > 300 for x in y[17:]):
+            interrupt = True
+    return bool(interrupt), bool(practice)

@@ -1,0 +1,172 @@
+"""Decision authority, observability, fresh prefixes and paired accounting."""
+
+import subprocess
+import tempfile
+import unittest
+from dataclasses import asdict
+from unittest.mock import patch
+
+from examples.authoring import judge
+from examples.codex_lab.guard import (
+    audit,
+    backup,
+    brief,
+    decisions,
+    design,
+    motion,
+    repair,
+    sandbox,
+    scores,
+)
+from weftlark.lock import Refusal, parse
+
+
+class Review(unittest.TestCase):
+    def test_same_request_except_for_ticket(self):
+        jobs = [brief.request(slot)[0] for slot in brief.TRIALS]
+        self.assertEqual(len({j.ticket for j in jobs}), 3)
+        self.assertEqual(len({j.prompt.replace(j.ticket.encode(), b"X") for j in jobs}), 1)
+        self.assertTrue(all(j.images == () for j in jobs))
+
+    def test_unreviewed_correction_cannot_run(self):
+        with (
+            patch.object(repair, "fixed", return_value=b"pass"),
+            self.assertRaisesRegex(Refusal, "unreviewed_design"),
+        ):
+            sandbox.source("a1")
+        with self.assertRaisesRegex(Refusal, "invalid_correction"):
+            repair.changed("a", dict(old="return", new="pass"))
+
+    def test_unmodified_failure_and_cli_correction(self):
+        goal = [10000, -8000]
+        schedule = [[1000, -1200]] * 16 + [goal] * 4
+        p = sandbox.packet(goal, schedule, [[0, 0], [160, -180]])
+        with sandbox.start("a1") as proc:
+            self.assertEqual(sandbox.call(proc, p)[:2], sandbox.call(proc, p)[:2])
+        # Capture this expected failure so it does not look like a success
+        # or an unrelated failing test in the combined script.
+        start = subprocess.Popen
+        with (
+            tempfile.TemporaryFile() as diagnostics,
+            patch.object(
+                sandbox.subprocess,
+                "Popen",
+                side_effect=lambda *a, **kw: start(*a, **kw, stderr=diagnostics),
+            ),
+        ):
+            with self.assertRaisesRegex(Refusal, "monitor_closed"), sandbox.start("a") as proc:
+                first = sandbox.packet(goal, schedule, [[0, 0]])
+                self.assertEqual(sandbox.call(proc, first)[:2], [False, False])
+                sandbox.call(proc, p)
+            diagnostics.seek(0)
+            self.assertIn(
+                repair.DIAGNOSTICS["a"].split(". ", 1)[1], diagnostics.read().decode()
+            )
+
+    def test_no_unseen_values_in_packets(self):
+        samples = [[0, 0]] * 17 + [[310, 0], [440, 0], [910, 0]]
+        sent = []
+
+        def collect(proc, query):
+            sent.append(parse(query))
+            return [False, False, 0]
+
+        schedule = [[0, 0]] * 20
+        with patch.object(sandbox, "call", collect):
+            decisions.observe({"a1": None}, [0, 0], schedule, samples)
+        self.assertEqual(len(sent), 18)
+        for i, payload in enumerate(sent):
+            self.assertEqual(payload, [[0, 0], schedule, samples[: i + 1]])
+
+    def test_invalid_or_late_sample(self):
+        for reading in ([[1, 0]], [[0, 0], [0, 13]], [[0, 0]] * 21, [[0, 0], [0, 32010]]):
+            with self.assertRaises(Refusal):
+                sandbox.packet([111, 110], [[0, 0]] * 20, reading)
+
+
+class Eligibility(unittest.TestCase):
+    def test_stale_refit_votes_are_not_latched(self):
+        q = [[0, 0]] * 20
+        ans = {"a1": [[False, True]] * 7 + [[True, False]] + [[False, True]] * 12}
+        decision, same = decisions.select("a1", [0, 0], q, ans)
+        self.assertEqual(decision, decisions.Exit(7, "monitor", False))
+        self.assertTrue(same)
+        ans["a1"][10] = [True, False]
+        self.assertEqual(decision, decisions.select("a1", [0, 0], q, ans)[0])
+
+    def test_never_stops_cannot_override_the_host(self):
+        for i, point, reason in (
+            (3, None, "no_state"),
+            (6, [-32010, 0], "travel"),
+            (17, [0, -310], "unsettled"),
+        ):
+            q = [[0, 0]] * i + [point]
+            end, _ = decisions.select("a1", [0, 0], q, {"a1": [[False, False]] * len(q)})
+            self.assertEqual(end, decisions.Exit(i, reason, False))
+        for invalid in (None, [0, 1], [True], [True, False, False]):
+            with self.assertRaises(Refusal):
+                decisions.decide("a1", [0, 0], [[0, 0]], invalid)
+
+    def test_same_warning_different_actions(self):
+        q = [[0, 0]] * 19 + [[0, 150]]
+        a, _ = decisions.select("separate", [0, 0], q, {})
+        b, _ = decisions.select("projection", [0, 0], q, {})
+        self.assertEqual(a, decisions.Exit(20, None, True))
+        self.assertEqual(b, decisions.Exit(19, "last_projection", True))
+
+    def test_liability_at_the_current_sample_is_already_late(self):
+        base = [([0, 0], [0, 0])] * 16
+        trial = base + [([0, 0], [0, 4001])] + base[:3]
+        self.assertEqual(audit.actual_fail(trial, [0, 0]), 17)
+        self.assertEqual(motion.outcome(judge.grade(base, [0, 0])), "unknown")
+        self.assertEqual(motion.outcome(judge.grade(trial[:17], [0, 0])), "failure")
+        self.assertEqual(motion.violation(base + base[:3] + [trial[16]], [0, 0]), 20)
+
+    def test_compare_all_exit_causes(self):
+        for t in (17, 18, 19):
+            for x in (0, 150, 200, 300, -300, -310):
+                q = [[0, 0]] * 20
+                q[t] = [x, 0]
+                n = t + 1 if abs(x) > 300 else 20
+                ans = {
+                    slot: [[k == 13, k == 17] for k in range(n)] for slot in sandbox.CONTENDERS
+                }
+                found = audit.rule_results([0, 0], q, ans)
+                for name in decisions.RULES:
+                    end, final = decisions.select(name, [0, 0], q, ans)
+                    self.assertEqual(asdict(end) | dict(equal=final), found[name])
+
+
+class Study(unittest.TestCase):
+    def test_blocks_and_denominators(self):
+        samples = list(design.cases())
+        self.assertEqual(len(set(samples)), 1260)
+        self.assertEqual(len({c.block for c in samples}), 220)
+        self.assertFalse(set(design.FIRST) & set(design.LATER))
+        for sdk, tables in design.memories().items():
+            for i, table in enumerate(tables):
+                c = design.Case(sdk, i, 0, (14985, -14825))
+                self.assertEqual(decisions.commands(table, c.goal), audit.scheduled(c, table))
+
+    def test_lost_coverage_counts_against_practice(self):
+        c = next(design.cases())
+        passed = dict(
+            commands=20, receipts=20, scene={"fault": "none"}, result="success", asks=[]
+        )
+        failed = passed | dict(result="failure")
+        old = [passed, failed, passed]
+        trials = {c.block: dict(cost=9, old=old, new=[])}
+        later = scores.next_tasks([(c, {})], trials, "always")
+        self.assertEqual((later["abstained"], later["lost"], later["cost"]), (3, 2, 9))
+        self.assertEqual(later["success"], 0)
+        trials[c.block]["old"][1] = failed | dict(result="unknown")
+        with self.assertRaisesRegex(Refusal, "unresolved_reference"):
+            scores.next_tasks([(c, {})], trials, "never")
+
+    def test_servo_limits_and_no_unissued_step(self):
+        with self.assertRaises(Refusal):
+            backup.command([0, 0], [[0, 0]], [[0, 0]])
+        for sign in (1, -1):
+            writes = [[sign * 18000] * 2] * 17
+            updated = backup.command([-15000 * sign] * 2, [[0, 0]] * 18, writes)
+            self.assertEqual(updated, [0, 0])
