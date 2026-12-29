@@ -6,6 +6,10 @@
 
 [跨机体试验与逐对结果](validation/collective/README.md)包含 15 条复测分支、60 对合成比较和 15 次练习。直接复制两种本体参数的分支均被拒绝。目标标定、镜像映射、双向学习及协作组合另行比较。Rust 通过 [Collective 1](../protocol/COLLECTIVE.md) 的 62 项检查。[工业审核与历史复核测试](../tests/native/collective.py)覆盖拒批、撤回、回退和成员变化。全部为隔离试验，未产生人员批准或设备权限。
 
+## 感知和动作的共同记忆
+
+[接球程序](validation/catch/README.md)的 628 场 MuJoCo 和 52 场 Kit / PhysX 验证了局部光学触发、独立证据、求助、范围检查和回退。包含 30 对未用于选择的范围外挑战。结合测距后两组都出现过物理接稳而未确认的情况。
+
 ## 推演接收与适用范围
 
 [内部推演与技能记忆](validation/rehearsal/README.md)比较了 3 种执行与预测引擎组合，另做了 38 场学习及回退试验。保留分支明细、留出条件、实际执行前缀误差和按本机耗时复核的过期结果。
@@ -15,6 +19,8 @@
 ## 原生仿真与接入
 
 [进程内接口](engines.zh-CN.md)的 12 项测试和 Kit 的 5 项生命周期试验通过。另取 AMBAC [20fa5f9](https://github.com/genglyu/AMBAC/tree/20fa5f9) 的独立代码快照，依次把 `WEFTLARK_REPLAY` 指向 Rust、C++ 和独立 Python 接收器，运行 `python -B -m pytest -q tests/test_weftlark*.py`，三组各 54/54 通过。铁球复合转姿样例为 56 路输入、34 路输出和 30 次提交，原滑行判据通过。灵巧手 [7b683d9](https://github.com/genglyu/Astra-hand/tree/7b683d9) 的 22 路编码器与关节动作接入通过 3 项纯接口测试。未重跑手部研究批次。
+
+在 AMBAC [585a400](https://github.com/genglyu/AMBAC/tree/585a400d59cd51c8d3e60618c07e84df7a041ed2) 快照复测同组命令，新增关节程序交接等检查后，三种接收器各通过 64/64。球形机体样例的输入、输出、写入次数与验收结果保持一致。快照与结果保存在 `build/v02-verification/consumer-585a400/`，测试只读取领域项目的已有数据。
 
 ## 协议 0.2 与资源规模
 

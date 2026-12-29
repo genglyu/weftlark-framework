@@ -12,5 +12,11 @@ cp -R bindings/kit/weftlark.sim/config bindings/kit/weftlark.sim/weftlark_kit "$
 cp weftlark/__init__.py weftlark/lock.py "$dest/weftlark/"
 cp weftlark/sim/__init__.py weftlark/sim/native.py "$dest/weftlark/sim/"
 cp tests/native/kit_check.py build/sim/
+mkdir -p build/sim/examples/catch
+cp examples/__init__.py build/sim/examples/
+for module in __init__ bench policy judge kit_plant plan transfer
+do
+    cp "examples/catch/$module.py" build/sim/examples/catch/
+done
 cp "$out/release/lib_weftlark.so" "$dest/_weftlark.abi3.so"
 printf '%s\n' "$dest"

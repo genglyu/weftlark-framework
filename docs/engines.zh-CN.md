@@ -4,6 +4,8 @@
 
 引擎也能承担[内部推演](validation/rehearsal/README.md)。内部模型独立运行，使用自己的时间和状态。以下入口介绍任务执行场景。
 
+[接球案例](validation/catch/README.md)在两种引擎的原生步进中使用同一份局部记忆和验收器。练习与版本选择可以在 MuJoCo 上完成。
+
 ## 运行方式
 
 这是可选的、同步的仿真入口。装载时用独立的 [PyO3 工作区](../bindings/python/Cargo.toml)把 Rust 编译成 Python 模块。构建和测试使用 Linux x86_64，扩展采用 [CPython 的稳定 ABI](https://pyo3.rs/v0.30.1/building-and-distribution.html)。控制周期内由同一进程的仿真适配器调 Rust。普通 Rust 核心、JSON Lines 工具和可选仿真绑定分别构建。

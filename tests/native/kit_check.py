@@ -161,6 +161,14 @@ def main():
         sim = omni.physics.core.get_physics_simulation_interface()
         extension = weftlark_kit.extension()
         smoke(extension, sim)
+        if "--catch" in sys.argv:
+            sys.path.insert(0, str(ROOT))
+            from examples.catch.kit_plant import Plant
+            from examples.catch.transfer import compare
+            from weftlark.lock import Archive
+
+            with TemporaryDirectory() as temp:
+                compare(Plant, Archive(temp), ROOT / "candidate.json")
         print(
             "WEFTLARK", json.dumps(dict(done=True, python=sys.version.split()[0])), flush=True
         )
