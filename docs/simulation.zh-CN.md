@@ -1,6 +1,6 @@
 # 织翎的全仿真验证 · 直线推送
 
-[实验结果](validation/rail/README.md) · [体系设计](architecture.zh-CN.md) · [来源约束](../protocol/SCOPE.md) · [执行入口](../examples/rail.py) · [逐场复核](../examples/check_rail.py)
+[实验结果](validation/rail/README.md) · [补充恢复试验](validation/recovery/README.md) · [体系设计](architecture.zh-CN.md) · [来源约束](../protocol/SCOPE.md) · [执行入口](../examples/rail.py) · [逐场复核](../examples/check_rail.py)
 
 **问题**　一次高层协助结束后，局部技能能否凭自己的观测提前调整，在熟悉条件下减少求助，同时在失败或证据不足时保留求助与拒绝的能力？
 
@@ -63,7 +63,7 @@ python3 -B -m examples.rail
 python3 -B -m examples.rail --engines both --matrix full
 ```
 
-每次运行打印独立目录名。将下方 `BATCH` 换成该目录。离线复核只需 Python 标准库和已初始化的协议子模块。
+基础批次每次运行打印独立目录名。将下方 `BATCH` 换成该目录。离线复核只需 Python 标准库和已初始化的协议子模块。
 
 ```sh
 python3 -B -m examples.check_rail BATCH
@@ -72,6 +72,8 @@ python3 -B -m examples.check_rail BATCH
 `manifest.json` 记录版本、求解器、参数与计数。`cold.json`、`card.json` 分别保留初次推演和程序卡。`trials.csv` 前四行是筛选，其余为评估。`summary.csv` 只统计评估。`records/*.json.gz` 是本机逐场证据，含作用域、事件、提议、实发指令、回执、量化读数、推演和外部评分。`complete=false` 的目录不能作为完整批次。
 
 ## 补充试验 · 扩大推演范围
+
+[补充结果与取舍](validation/recovery/README.md)
 
 首批测试中，阻力系数 95–100 N·s/m 超出了原有推演假设。补充批次单独绑定技能版本 2，沿用原有协议、任务、机构、时间预算和验收条件。没有加载版本 1 的程序卡。各组以每拍 0.7 mm 的慢程序起步，只有固定细步组从第一拍使用 0.5 mm。
 

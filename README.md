@@ -54,7 +54,7 @@ Each trace runs in a new process. The [independent Python peer](examples/python_
 
 ## Closed-loop rail experiment
 
-[Design and reproduction](docs/simulation.zh-CN.md) · [Paired results](docs/validation/rail/README.md) · [Per-engine counts](docs/validation/rail/summary.csv)
+[Design and reproduction](docs/simulation.zh-CN.md) · [Paired results](docs/validation/rail/README.md) · [Per-engine counts](docs/validation/rail/summary.csv) · [Recovery study](docs/validation/recovery/README.md)
 
 The optional [rail example](examples/rail.py) connects the native writer to a contact simulation. A separate MuJoCo model rehearses candidate programs. The skill can form a local transition from its own encoder and command history. An independent station gauge checks the load. Each event is also checked by the Python peer. Run in a virtual environment from this checkout after building the adapter above.
 
