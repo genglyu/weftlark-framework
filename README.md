@@ -11,8 +11,8 @@ The [native runtime](include/weftlark/runtime.hpp) has no third-party dependenci
 Both private repositories require read access. The submodule pins the tested protocol commit. Existing checkouts can start at the submodule update.
 
 ```sh
-git clone --recurse-submodules git@github.com:genglyu/weftlark.git
-cd weftlark
+git clone --recurse-submodules git@github.com:genglyu/weftlark-framework.git
+cd weftlark-framework
 git submodule update --init --recursive
 cmake -S . -B build/local -DCMAKE_BUILD_TYPE=Release
 cmake --build build/local --parallel
