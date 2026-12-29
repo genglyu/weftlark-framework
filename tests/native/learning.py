@@ -115,6 +115,37 @@ class Choices(unittest.TestCase):
         self.assertIn("fail", git("show", f"reviews/{failed}:review.json"))
         self.assertIn("memory", git("diff", "selected^1", "selected", "--", "release.json"))
 
+    def test_domain_gate_before_staging(self):
+        which = self.h.append(self.proposal(self.review))
+
+        def assess(domain, evidence):
+            self.assertEqual(domain, b"corridor.1")
+            return evidence.decode()
+
+        def resolve(evidence):
+            return self.open_history().resolve(which, evidence=evidence, assess=assess)
+
+        self.assertEqual(resolve(b"pass"), self.child)
+        for value, code in [
+            (None, "domain_unknown"),
+            (b"unknown", "domain_unknown"),
+            (b"fail", "outside_domain"),
+            (b"1", "invalid_assessment"),
+        ]:
+            with self.assertRaisesRegex(Refusal, code):
+                resolve(value)
+        (self.a.root / digest(b"slow")).unlink()
+        with self.assertRaises(FileNotFoundError):
+            resolve(b"pass")
+
+    def test_replaced_during_assessment(self):
+        def race(domain, evidence):
+            self.open_history().append(self.proposal(self.review))
+            return "pass"
+
+        with self.assertRaisesRegex(Refusal, "stale_selection"):
+            self.h.resolve(self.first, evidence=b"current", assess=race)
+
     def test_missing_asset_prevents_promotion(self):
         packet = self.proposal(self.review)
         (self.a.root / digest(b"slow")).unlink()

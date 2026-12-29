@@ -18,3 +18,7 @@ path = "src/main.rs"
 [[bin]]
 name = "weftlark-learn"
 path = "src/learn.rs"
+
+[[bin]]
+name = "weftlark-forecast"
+path = "src/check_forecast.rs"

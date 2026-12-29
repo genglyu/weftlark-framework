@@ -67,6 +67,32 @@ class History:
             result.append(record)
             previous = key
 
+    def resolve(self, expected_selection, *, evidence, assess):
+        """Return a release for staging only after checking today's domain evidence.
+
+        The assessment is application-specific. An asynchronous verifier cannot
+        revive a choice retired while it was inspecting the evidence. A later
+        change to the default never edits a staged or running binding.
+        """
+
+        def current():
+            choices = self.history()
+            require(choices and identity(choices[-1]) == expected_selection, "stale_selection")
+            return choices[-1]["release_id"]
+
+        release_id = current()
+        require(isinstance(evidence, bytes) and evidence, "domain_unknown")
+        result = assess(self.archive.read(self.scope["domain"]), evidence)
+        require(result in ("pass", "fail", "unknown"), "invalid_assessment")
+        require(result != "unknown", "domain_unknown")
+        require(result == "pass", "outside_domain")
+        release = self.get(release_id)
+        for ref in release["artifacts"].values():
+            if ref is not None:
+                self.archive.read(ref)
+        require(current() == release_id, "stale_selection")
+        return release_id
+
     def propose(self, parent, candidate, *, part, author, method, practice, plan, holdout):
         return self.store(
             dict(

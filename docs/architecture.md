@@ -54,6 +54,10 @@ The [four-language rail replay](validation/languages/README.md) compares the sam
 
 The [Rust framework](../src/lib.rs) preserves authority across sessions on each resource. When several skills request help, the default policy selects the earliest deadline. A custom policy may change their ranking. Advice still requires a new observation and local review, and the platform retains veto authority. Independent Python and C++ peers passed [synthetic replay checks](validation.zh-CN.md). Hardware integration, timing and recovery require further validation on each platform.
 
+## Optional internal simulation
+
+An execution environment supplies measurements for its own run. An internal model explores alternatives from an authorized snapshot. Both roles can use existing engines such as MuJoCo or PhysX with separate state, clocks and evidence. [Forecast 1](../protocol/FORECAST.md) records the question, model, conditions, trajectories and expiry. Its result can inform planning or answer a live request. Resumption requires observation and local review. Only actions actually taken can be compared with later measurements. Persisting a revised model or a learned shortcut requires a separate [learning review](../protocol/LEARNING.md).
+
 ## Skill learning
 
 A testable interpretation of muscle memory is that a practiced skill could retain success and recovery on unfamiliar cases while requiring fewer high-level interventions and fewer live images.

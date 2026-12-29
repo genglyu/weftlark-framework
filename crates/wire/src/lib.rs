@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 pub mod decode;
+pub mod forecast;
 pub mod lock;
 pub mod parse;
 

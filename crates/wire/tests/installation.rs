@@ -188,3 +188,58 @@ fn reconfiguration_can_drain_but_never_resurrect_a_binding() {
         );
     }
 }
+
+#[test]
+fn review_only_returns_advice_for_a_live_question() {
+    use weftlark_wire::forecast::PendingReview;
+    let mut names = Default::default();
+    let i = lock::preflight(&sample(), &mut names).unwrap();
+    let mut device = Mock::default();
+    let mut ep = i.clone().open(&mut device).unwrap();
+    let data: Value =
+        serde_json::from_str(include_str!("../../../protocol/forecast-cases.json")).unwrap();
+    let mut q = data["sample"]["query"].clone();
+    let mut r = data["sample"]["reply"].clone();
+    send(&mut ep, &i, "grant", 0).unwrap();
+    assert!(PendingReview::issue(q.clone(), &ep, &names).is_err());
+    send(&mut ep, &i, "ask", 10).unwrap();
+    let help = ep.resource().help().unwrap();
+    q["pin"] = json!(lock::hex(&i.binding_id));
+    q["run"] = json!(names.resolve(&i.scope.run()));
+    q["task"] = json!(names.resolve(&help.key.task));
+    q["goal"] = json!(names.resolve(&help.goal));
+    q["request"] = json!(help.request.request);
+    q["generation"] = json!(help.key.generation);
+    q["issued_ns"] = json!("10");
+    assert!(matches!(
+        PendingReview::issue(q.clone(), &ep, &names),
+        Err("invalid_window")
+    ));
+    q["until_ns"] = json!("25");
+    r["query"] = json!(lock::hex(&lock::manifest_id(&q)));
+    let pending = PendingReview::issue(q.clone(), &ep, &names).unwrap();
+    assert_eq!(
+        pending.receive(r.clone(), &ep, &mut names, || 25),
+        Err("expired_forecast")
+    );
+    let pending = PendingReview::issue(q.clone(), &ep, &names).unwrap();
+    let hint = pending
+        .receive(r.clone(), &ep, &mut names, || 15)
+        .unwrap()
+        .unwrap();
+    assert_eq!(names.resolve(&hint.hint), Some("slow"));
+    assert_eq!(ep.resource().help(), Some(help));
+    q["request"] = json!(help.request.request + 1);
+    assert!(matches!(
+        PendingReview::issue(q.clone(), &ep, &names),
+        Err("obsolete_forecast")
+    ));
+    q["request"] = json!(help.request.request);
+    let pending = PendingReview::issue(q, &ep, &names).unwrap();
+    send(&mut ep, &i, "revoke", 20).unwrap();
+    assert_eq!(
+        pending.receive(r, &ep, &mut names, || panic!()),
+        Err("obsolete_forecast")
+    );
+    assert!(device.0.is_empty());
+}
