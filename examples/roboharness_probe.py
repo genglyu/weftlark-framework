@@ -118,6 +118,9 @@ def client_for(workspace, ev, *, camera_thread=None):
 
     class Service(socketserver.StreamRequestHandler):
         def handle(self):
+            # A generated handler class can survive until cyclic GC. Keep
+            # ownership of the large evaluator on this one server instead.
+            ev = self.server.evaluator
             msg = parse(self.rfile.readline())
             require(
                 msg["episode_id"] == session["episode_id"]
@@ -146,6 +149,7 @@ def client_for(workspace, ev, *, camera_thread=None):
             self.wfile.write(canonical(dict(ok=True, result=result)))
 
     with socketserver.UnixStreamServer(socket_path, Service) as server:
+        server.evaluator = ev
         worker = camera_thread or ThreadPoolExecutor(max_workers=1)
         serving = worker.submit(server.serve_forever, poll_interval=0.02)
         try:
@@ -154,6 +158,7 @@ def client_for(workspace, ev, *, camera_thread=None):
         finally:
             server.shutdown()
             serving.result()
+            del server.evaluator
             if camera_thread is None:
                 worker.shutdown()
 

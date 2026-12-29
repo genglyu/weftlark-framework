@@ -1,12 +1,40 @@
 """Simulated client contract tests, with no external workspace or SDK required."""
 
+import gc
+import sys
 import unittest
+import weakref
+from contextlib import nullcontext
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+from unittest import mock
 
+from examples.roboharness_probe import client_for
 from tests.test_locking import SAMPLE
 from weftlark.lock import Refusal, canonical
 from weftlark.sim.roboharness import JointPosition, validate
+
+
+class EvaluatorLifetime(unittest.TestCase):
+    @unittest.skipUnless(sys.implementation.name == "cpython", "checks reference counting")
+    def test_completed_server_releases_evaluator_before_cyclic_gc(self):
+        sdk = SimpleNamespace(RobotClient=lambda **settings: nullcontext())
+        sim = SimpleNamespace(write_perception_snapshot=None)
+        with (
+            mock.patch.dict(sys.modules, {"robot_sdk": sdk, "sim.base": sim}),
+            TemporaryDirectory() as work,
+        ):
+            if gc.isenabled():
+                self.addCleanup(gc.enable)
+                gc.disable()
+            ev = Source(1)
+            ref = weakref.ref(ev)
+            with client_for(Path(work), ev):
+                self.assertIs(ref(), ev)
+            del ev
+            self.assertIsNone(ref())
 
 
 class Source:

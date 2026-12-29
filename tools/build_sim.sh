@@ -18,5 +18,14 @@ for module in __init__ bench policy judge kit_plant plan transfer
 do
     cp "examples/catch/$module.py" build/sim/examples/catch/
 done
-cp "$out/release/lib_weftlark.so" "$dest/_weftlark.abi3.so"
+# A live replay may still have the extension mapped. Publish a complete new
+# inode so a concurrent rebuild never truncates a running simulator's library.
+library="$dest/_weftlark.abi3.so"
+if ! cmp -s "$out/release/lib_weftlark.so" "$library"; then
+    staging=$(mktemp "$dest/.weftlark.XXXXXX")
+    trap 'rm -f "$staging"' EXIT
+    cp "$out/release/lib_weftlark.so" "$staging"
+    chmod 755 "$staging"
+    mv -f "$staging" "$library"
+fi
 printf '%s\n' "$dest"
