@@ -31,6 +31,8 @@ In the [two-resource example](examples/skills.rs) a hand and a mobile base reque
 | [weftlark-wire](crates/wire/src/lock.rs) | Shared offline codec and [Lock 1](protocol/LOCK.md) installer. Use `weftlark-lock` for preflight, [Endpoint](src/binding.rs) for typed delivery, and the [Python archive](weftlark/lock.py) for local version history. |
 | [Forecast 1](protocol/FORECAST.md) | [Rust receiver](crates/wire/src/forecast.rs) and [Python orchestration](weftlark/forecast.py) for optional, bounded model rollouts with no authority to write. |
 | [Learning 1](protocol/LEARNING.md) | [Review, select and roll back](weftlark/learning.py) a local behavior. Require evidence of applicability for reuse. Export the small history records as Git branches if needed. |
+| [Collective 1](protocol/COLLECTIVE.md) | [Transfer and merge](docs/validation/collective/README.md) portable skills, fit each body separately and qualify groups against joint evidence. |
+| [Industrial AGVs](protocol/INDUSTRIAL.md) | [Deterministic behavior tree and review gate](weftlark/industrial.py). Every change requires independent human approval before use. |
 | [weftlark-replay](crates/replay/src/main.rs) | JSON Lines process using `std`, serde and a simulated writer. The `--scope RUN` receiver binds to a single simulation run. |
 
 To use the core from a sibling Rust project, add the following dependency. The package is private. Downstream builds of the library do not require the replay package. To work offline in this full workspace, use `cargo fetch --locked` once to cache workspace dependencies.

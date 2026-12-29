@@ -2,6 +2,10 @@
 
 **2026-12-29**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [逐轮统计](validation/2026-12-29-native.csv)
 
+## 集合学习与工业 AGV
+
+[跨机体试验与逐对结果](validation/collective/README.md)包含 15 条复测分支、60 对合成比较和 15 次练习。直接复制两种本体参数的分支均被拒绝。目标标定、镜像映射、双向学习及协作组合另行比较。Rust 通过 [Collective 1](../protocol/COLLECTIVE.md) 的 62 项检查。[工业审核与历史复核测试](../tests/native/collective.py)覆盖拒批、撤回、回退和成员变化。全部为隔离试验，未产生人员批准或设备权限。
+
 ## 推演接收与适用范围
 
 [内部推演与技能记忆](validation/rehearsal/README.md)比较了 3 种执行与预测引擎组合，另做了 38 场学习及回退试验。保留分支明细、留出条件、实际执行前缀误差和按本机耗时复核的过期结果。

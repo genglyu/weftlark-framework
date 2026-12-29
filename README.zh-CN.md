@@ -19,6 +19,8 @@
 | [版本锁 Lock 1](protocol/LOCK.md) | [离线装载检查](crates/wire/src/lock.rs)和[运行入口](src/binding.rs)分开。可用 [Python 归档](weftlark/lock.py)保留旧行为、独立核对安装内容和准备回滚 |
 | [脑内推演 Forecast 1](protocol/FORECAST.md) | [Rust 接收器](crates/wire/src/forecast.rs)与[Python 编排](weftlark/forecast.py)核对分支、当前请求与时限。预测只能供选择和复核 |
 | [学习记录 Learning 1](protocol/LEARNING.md) | [版本选择和回退](weftlark/learning.py)将练习、独立复测和装载分开，可把选择历史导出到 Git |
+| [集合学习 Collective 1](protocol/COLLECTIVE.md) | [跨机体试验](docs/validation/collective/README.md)展示独立分支、镜像、目标标定、冲突裁决与群体复测 |
+| [工业 AGV](protocol/INDUSTRIAL.md) | [固定行为树与审批检查](weftlark/industrial.py)保留核准的执行顺序，任何迭代能力使用前需独立人工审核 |
 | [C++ 对照](docs/cpp.zh-CN.md) | 原有 CMake、头文件、示例、FTLC 和 clang-repl 接入保留 |
 | [独立 Python 实现](examples/python_peer.py) | 用协议字段和标准库复核结果。研究原型、推演和仿真编排仍可用 Python |
 

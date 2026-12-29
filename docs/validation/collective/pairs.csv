@@ -1,0 +1,61 @@
+subject,branch,slot,landmark,before,after,error,finding
+AGV.1,teach.gate,gate,"(9,)",failure,success,[0],pass
+AGV.1,teach.gate,gate,"(44,)",failure,success,[0],pass
+AGV.1,teach.gate,gate,"(73,)",failure,success,[0],pass
+AGV.1,revise.gate,gate,"(9,)",success,success,[1],pass
+AGV.1,revise.gate,gate,"(44,)",success,success,[1],pass
+AGV.1,revise.gate,gate,"(73,)",success,success,[1],pass
+AGV.1,tune.gate.one,gate,"(9,)",success,success,[-1],pass
+AGV.1,tune.gate.one,gate,"(44,)",success,success,[-1],pass
+AGV.1,tune.gate.one,gate,"(73,)",success,success,[-1],pass
+AGV.1,peer.bay,gate,"(9,)",success,success,[-1],pass
+AGV.1,peer.bay,gate,"(44,)",success,success,[-1],pass
+AGV.1,peer.bay,gate,"(73,)",success,success,[-1],pass
+AGV.1,peer.bay,bay,"(21,)",failure,success,[0],pass
+AGV.1,peer.bay,bay,"(50,)",failure,success,[0],pass
+AGV.1,peer.bay,bay,"(81,)",failure,success,[0],pass
+AGV.2,native.copy,gate,"(9,)",failure,failure,[11],fail
+AGV.2,native.copy,gate,"(44,)",failure,failure,[11],fail
+AGV.2,native.copy,gate,"(73,)",failure,failure,[11],fail
+AGV.2,calibrated.same,gate,"(9,)",failure,success,[0],pass
+AGV.2,calibrated.same,gate,"(44,)",failure,success,[0],pass
+AGV.2,calibrated.same,gate,"(73,)",failure,success,[0],pass
+AGV.2,teach.bay,gate,"(9,)",success,success,[0],pass
+AGV.2,teach.bay,gate,"(44,)",success,success,[0],pass
+AGV.2,teach.bay,gate,"(73,)",success,success,[0],pass
+AGV.2,teach.bay,bay,"(21,)",failure,success,[0],pass
+AGV.2,teach.bay,bay,"(50,)",failure,success,[0],pass
+AGV.2,teach.bay,bay,"(81,)",failure,success,[0],pass
+AGV.2,combine,gate,"(9,)",success,success,[1],pass
+AGV.2,combine,gate,"(44,)",success,success,[1],pass
+AGV.2,combine,gate,"(73,)",success,success,[1],pass
+AGV.2,combine,bay,"(21,)",success,success,[0],pass
+AGV.2,combine,bay,"(50,)",success,success,[0],pass
+AGV.2,combine,bay,"(81,)",success,success,[0],pass
+AGV.2,tune.gate.two,gate,"(9,)",success,success,[2],pass
+AGV.2,tune.gate.two,gate,"(44,)",success,success,[2],pass
+AGV.2,tune.gate.two,gate,"(73,)",success,success,[2],pass
+AGV.2,tune.gate.two,bay,"(21,)",success,success,[0],pass
+AGV.2,tune.gate.two,bay,"(50,)",success,success,[0],pass
+AGV.2,tune.gate.two,bay,"(81,)",success,success,[0],pass
+AGV.2,resolve.gate,gate,"(9,)",success,success,[-1],pass
+AGV.2,resolve.gate,gate,"(44,)",success,success,[-1],pass
+AGV.2,resolve.gate,gate,"(73,)",success,success,[-1],pass
+AGV.2,resolve.gate,bay,"(21,)",success,success,[0],pass
+AGV.2,resolve.gate,bay,"(50,)",success,success,[0],pass
+AGV.2,resolve.gate,bay,"(81,)",success,success,[0],pass
+left,teach.pinch,pinch,"(2, 4)",failure,success,"[0, 0]",pass
+left,teach.pinch,pinch,"(10, 3)",failure,success,"[0, 0]",pass
+left,teach.pinch,pinch,"(0, 8)",failure,success,"[0, 0]",pass
+right,native.copy,pinch,"(2, 4)",failure,failure,"[-13, 41]",fail
+right,native.copy,pinch,"(10, 3)",failure,failure,"[-20, 50]",fail
+right,native.copy,pinch,"(0, 8)",failure,failure,"[-15, 35]",fail
+right,calibrated.mirror,pinch,"(2, 4)",failure,success,"[0, 0]",pass
+right,calibrated.mirror,pinch,"(10, 3)",failure,success,"[0, 0]",pass
+right,calibrated.mirror,pinch,"(0, 8)",failure,success,"[0, 0]",pass
+fleet,stagger,cross,"(4,)",failure,success,[0],pass
+fleet,stagger,cross,"(7,)",failure,success,[0],pass
+fleet,stagger,cross,"(11,)",failure,success,[0],pass
+fleet,requalify,cross,"(5,)",failure,success,[0],pass
+fleet,requalify,cross,"(8,)",failure,success,[0],pass
+fleet,requalify,cross,"(12,)",failure,success,[0],pass

@@ -2,6 +2,7 @@
 //! Keep JSON, hashing and file access out of the control loop.
 #![forbid(unsafe_code)]
 
+pub mod collective;
 pub mod decode;
 pub mod forecast;
 pub mod lock;

@@ -58,6 +58,16 @@ The [Rust framework](../src/lib.rs) preserves authority across sessions on each 
 
 An execution environment supplies measurements for its own run. An internal model explores alternatives from an authorized snapshot. Both roles can use existing engines such as MuJoCo or PhysX with separate state, clocks and evidence. [Forecast 1](../protocol/FORECAST.md) records the question, model, conditions, trajectories and expiry. Its result can inform planning or answer a live request. Resumption requires observation and local review. Only actions actually taken can be compared with later measurements. Persisting a revised model or a learned shortcut requires a separate [learning review](../protocol/LEARNING.md).
 
+## Individuals and collectives
+
+A hand, a robot or a swarm can each own a task, memory, skills and a selection history. A collective can itself fill a role in a larger collective. Members may learn independently, share a candidate, refuse a task or roll back locally. Each resource retains its own final writer. A fleet must demonstrate its joint outcome. Two vehicles can both follow their schedules and still occupy the same crossing.
+
+[Collective 1](../protocol/COLLECTIVE.md) separates transferable task entries from the recipient's private fit. Transferring a left-hand skill may require a reflection, a joint permutation and new zeros. Two AGVs of the same design can require different mounting corrections. Compatible chassis behavior does not establish arm capability or clearance. Merge relative to a known common selection, explicitly resolve divergent edits and qualify the result on the recipient. A change of member selection invalidates the old group combination, including a return to previously selected content. See the [synthetic comparisons](validation/collective/README.md).
+
+## Industrial AGVs
+
+Use a fixed, deterministic behavior tree by default. Preserve feedback, pre-commit checks, independent acceptance and the approved cycle. Repetition cannot silently speed up operations or remove checks. Consider a simplified component only after measuring a resource constraint on the target. Every iteration, including calibration changes, transfers and group policies, requires independent evaluation and explicit human approval before use. Recheck approval at loading. The [industrial policy](../protocol/INDUSTRIAL.md) applies to these deployments.
+
 ## Skill learning
 
 A testable interpretation of muscle memory is that a practiced skill could retain success and recovery on unfamiliar cases while requiring fewer high-level interventions and fewer live images.

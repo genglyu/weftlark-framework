@@ -124,6 +124,18 @@ fn step_and_commit<P: Platform, A: Audit>(
 
 装载方可以调用 `History.resolve(选择摘要, evidence=本次证据, assess=领域判定函数)`。判定函数接收历史范围及证据的原始字节，返回 `pass / fail / unknown`。只有仍是当前选择且适用时才返回待装载的版本号。证据缺失、核对期间发生回退、文件缺失等情况都不能启用默认版本。另为本次运行准备绑定并独立检查。
 
+### 跨机体学习与工业审核
+
+[CollectiveHistory](../weftlark/collective.py) 为每个主体和适用范围保留独立选择史。设定固定的学习构件 `part`，由受信的 `snapshot()` 提供当前接口、构型、适配、标定和成员。保存相应内容后再初始化基线。每个成员由其历史的 `member(role)` 提供当前选择和上下文，需按角色排序。应用在读取前排除递归环和资源别名。
+
+1. 以 `share()` 产生允许共享的条目，接收端用 `Contribution.stage` 检查独立取得的来源摘要并记录映射。来源包只有索引和共享字节。标定、私有拟合及历史轨迹不会随包安装。
+2. 单纯转移不得覆盖本地条目。分支发生分歧时，从完整的可信历史用 `common_base` 找共同基础，再用 `merge` 比较共享表。捕获 `Conflict` 后查阅 `choices`，按槽显式指定分支选择摘要。无法确认基础就停止此次合并。
+3. 在目标上形成 `package`、`method` 和每次试验的 `receipt`。独立比较新旧版本，群体每次还要记录单独的共同结果。授权方提供可信 `origins` 和 `ancestor`。采纳时由 [Rust 检查器](../crates/wire/src/collective.rs)检查 [Collective 1](../protocol/COLLECTIVE.md) 和 Learning 1。初始与回退沿用 Learning 1。
+4. [IndustrialHistory](../weftlark/industrial.py) 固定 `skill` 的行为树和审核规则，只接受单一 `planner` 的候选。先用 `request(packet, **pins)` 归档拟议选择并取得请求摘要。独立审核方按[工业应用约束](../protocol/INDUSTRIAL.md)留存报告、决定和当前有效状态。`lookup(request)` 从受信来源返回决定摘要，缺批或撤回返回 `None`。经批准才可 `append(packet, **pins)`。历史记录由 `audit(selection)` 查看，不能充当现行批准。
+5. 重新装载时先 `resolve` 再 `inspect(选择摘要, 绑定摘要, 实际构件)`。本实现要求 `configure.resource` 等于主体、`configure.context` 等于上下文摘要。新运行仍需新委托。选择、原始证据、参考实现的 `choices` 目录及独立审批账本均须妥善保存。单机硬链接用于有条件地追加，无法代替跨机一致性或人员身份核验。
+
+[可运行示例](validation/collective/README.md)使用模拟审批。多主体 `collective.export_git` 只在新目录生成本地裸库，`selected/<scope>` 保留各自主线，`reviews/<review>` 保留复测。该导出不参与执行。
+
 ### 多个技能同时求助
 
 `registry.select::<1>(now)` 推进资源时钟，返回至多一个待答复快照。`select::<2>` 可取两个，默认截止早的优先，同期限按注册顺序。可用 `DynamicRegistry` 在装载时增加任意数量的资源。两种注册表都支持 `select_into(now, &mut slots, earliest_deadline)`，每拍按提供的槽位数量进行仲裁。槽位数为零也会推进超时检查。`select_by` 支持基于风险或经验的有界严格排序。仲裁不占用执行权。异步求解器按 `(resource, task, generation, request)` 去重，自行限制在途请求。答复仍要经本地新观测和 `Resume` 复核。

@@ -24,7 +24,7 @@ fn record(v: &Value, kind: &str, keys: &[&str]) -> bool {
     fields(v, keys) && v["learning"] == VERSION && v["kind"] == kind
 }
 
-fn selection(s: &Value) -> bool {
+pub(crate) fn selection(s: &Value) -> bool {
     record(
         s,
         "selection",
@@ -108,7 +108,7 @@ fn review(r: &Value) -> bool {
 
 // Both inputs must already be validated Lock 1 releases. A change to the
 // contract other than the skill revision is outside single-component learning.
-fn release(v: &Value) -> bool {
+pub(crate) fn release(v: &Value) -> bool {
     fields(
         v,
         &["lock", "base", "scope", "parent", "contract", "artifacts"],

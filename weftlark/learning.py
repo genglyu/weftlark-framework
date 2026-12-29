@@ -12,7 +12,7 @@ def identity(record):
     return digest(canonical(record))
 
 
-def decide(checker, packet):
+def decide(checker, packet, *, selection=None):
     """Use the independent Rust checker before publishing a default for future runs."""
     result = subprocess.run(
         [checker],
@@ -24,7 +24,10 @@ def decide(checker, packet):
     reply = parse(result.stdout)
     if reply["error"] is not None:
         raise Refusal(reply["error"])
-    require(reply["accepted"] == identity(packet["selection"]), "selection_mismatch")
+    require(
+        reply["accepted"] == identity(packet["selection"] if selection is None else selection),
+        "selection_mismatch",
+    )
     return reply["accepted"]
 
 
@@ -42,6 +45,23 @@ class History:
         self.scope = {"subject": subject, "world": world, "domain": archive.put(domain)}
         self.links = archive.root / "choices" / identity(self.scope)
         self.links.mkdir(parents=True, exist_ok=True)
+        self._profile = {"learning": "1"}
+
+    def _check_profile(self, *, create=False):
+        """Keep a protected history from being reopened with a weaker application API."""
+        link = self.links / "profile"
+        if not link.exists():
+            if (self.links / "seed").exists():
+                # Original Learning 1 histories did not carry a profile marker.
+                require(self._profile == {"learning": "1"}, "wrong_profile")
+                return
+            if not create:
+                return
+            try:
+                os.link(self.archive.root / self.store(self._profile), link)
+            except FileExistsError:
+                pass
+        require(link.read_bytes() == canonical(self._profile), "wrong_profile")
 
     def get(self, key):
         return parse(self.archive.read(key))
@@ -76,6 +96,7 @@ class History:
         """
 
         def current():
+            self._check_profile()
             choices = self.history()
             require(choices and identity(choices[-1]) == expected_selection, "stale_selection")
             return choices[-1]["release_id"]
@@ -152,8 +173,12 @@ class History:
             )
         return packet
 
+    def _before_publish(self, selection):
+        """Last application check before a conditional append. Never grants dispatch."""
+
     def append(self, packet):
         """Select once. A caller cannot replace an existing choice, even after a rollback."""
+        self._check_profile()
         s = packet["selection"]
         require(all(s[k] == v for k, v in self.scope.items()), "wrong_domain")
         require(canonical(packet["history"]) == canonical(self.history()), "stale_selection")
@@ -174,6 +199,8 @@ class History:
                 for side in ("before", "after"):
                     self.archive.read(trial[side]["evidence"])
         require(accepted == self.store(s), "selection_mismatch")
+        self._before_publish(s)
+        self._check_profile(create=True)
         try:
             os.link(self.archive.root / accepted, self.links / (s["previous"] or "seed"))
         except FileExistsError:
@@ -181,7 +208,7 @@ class History:
         return accepted
 
 
-def export_git(history, reviews, destination):
+def _git_writer(destination, branch):
     """Create a new bare Git view of small records only. Never update a user's repository."""
     root = Path(destination)
     root.mkdir(parents=True, exist_ok=False)
@@ -216,7 +243,13 @@ def export_git(history, reviews, destination):
         args = [item for parent in parents for item in ("-p", parent)]
         return git("commit-tree", tree, *args, "-m", message)
 
-    git("init", "--bare", "--initial-branch=selected", ".")
+    git("init", "--bare", "--initial-branch=" + branch, ".")
+    return git, commit
+
+
+def export_git(history, reviews, destination):
+    """Export one choice history, including the supplied unsuccessful reviews."""
+    git, commit = _git_writer(destination, "selected")
     choices = history.history()
     branches = {key: history.get(key) for key in reviews}
     heads = {}
