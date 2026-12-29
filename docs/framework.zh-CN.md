@@ -82,7 +82,7 @@ JSON 回放中的角色和来源仅为合成声明。`--scope RUN` 只启用仿�
 
 ### 在执行前核对锁定的版本
 
-[Lock 1](../protocol/LOCK.md)把对决策产生影响的内容和本次运行的设备、模型、适配与通信区分开。[通信边界](../protocol/TRANSPORT.md)允许进程内调用和外部通信共用相同的技能及验收器。完整工作区的 [weftlark-wire](../crates/wire) 使用标准库、serde、serde_json 和 sha2。`weftlark` 控制核心仍无第三方依赖。
+[Lock 1](../protocol/LOCK.md)把对决策产生影响的内容和本次运行的设备、模型、适配与通信区分开。[通信边界](../protocol/TRANSPORT.md)允许进程内调用和外部通信共用相同的技能及验收器。可参考 [ROS 2 双向回放](validation/transport/README.md)校验新通道。完整工作区的 [weftlark-wire](../crates/wire) 使用标准库、serde、serde_json 和 sha2。`weftlark` 控制核心仍无第三方依赖。
 
 1. 用 [Archive](../weftlark/lock.py) 的 `publish` 保存行为，`prepare` 指定环境、资源配置和新运行号。应用在复核后单独保留批准的绑定摘要。对已装载字节计算实际清单，调用 `inspect` 复核。单机仿真可用 `claim_simulation` 在同一目录用硬链接登记一次性运行，崩溃后也不重新使用。这里没有实现跨机器互斥、持久化物理控制权或存储容灾。
 2. Rust 装载方用 `weftlark_wire::lock::verify` 核对行为清单、运行清单、受信批准值和实装摘要。返回的 `Installation` 固定初始配置。用 `open` 或 `open_with_audit` 创建 [Endpoint](../src/binding.rs)。嵌入式构建由受信启动代码提供安装结果。检查器不负责鉴权。
