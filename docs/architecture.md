@@ -29,6 +29,27 @@ These responsibilities can run concurrently. As the fingers track a reference, v
 
 These responsibilities can share a network, run at different rates or sit in different processes. For a mobile robot, the passage through a doorway takes the place of a stitch, and the traversable region replaces loop geometry. Both can share observation timing, outcome checks and recovery principles while defining their own state variables and motion limits.
 
+## Device abstraction and implementation languages
+
+**Weftlark defines shared behavior above the device abstraction. Implementations may use different languages.** The framework can specify how to request an action and verify its outcome. Actual capabilities depend on the device.
+
+| Boundary | Owner | Responsibility |
+| --- | --- | --- |
+| Devices, firmware and drivers | Device provider | Existing languages, SDKs, control modes, inner loops, clocks and fault behavior |
+| Adaptation and capability declarations | Platform integrator | Translate verified capabilities, units, frames, timing and acknowledgments. Preserve missing or unknown information |
+| Perception, planning, skills, feedback, memory and learning | Framework users | Exchange information with agreed semantics. Choose languages, models, process boundaries and transports independently |
+
+**Evidence for one action**
+
+1. Declare the resource, modes, axis order, units, bounds, feedback sources and clock constraints. A velocity-only driver cannot fulfill a position request by relabeling a field.
+2. Check skill prerequisites and issue a time-limited reference with bounded deviations. Local feedback proposes a candidate from observations available at decision time. Arrival time alone cannot establish freshness when capture time is unknown.
+3. Local supervision retains veto authority. Give each resource one writer. Recheck capabilities and generations on reconnect and invalidate old permissions. The platform defines task-specific expiry behavior.
+4. Record a proposal, dispatch, acknowledgment, observed effect and task verification separately. Closed fingers alone cannot prove a secure grasp. A stop acknowledgment still needs evidence of a stationary base.
+
+**Status on 2026-12-29.** Python types and the interpreter serve as an offline reference. Cross-language formats, driver integration, scheduling and hardware acceptance remain open. No language, middleware or process layout is mandatory. Evaluate implementations on the target platform with sample-to-execution delays, jitter, missed deadlines and recovery. Function timings describe only local costs.
+
+A future conformance check would compare decisions and rejection reasons from two independent implementations on identical inputs. With the same policy, also compare proposed values and clipping. Include unsupported modes, unknown capture times, pre-reconnect data and strict expiry. This check is still a proposal.
+
 ## Skill learning
 
 A testable interpretation of muscle memory is that a practiced skill could retain success and recovery on unfamiliar cases while requiring fewer high-level interventions and fewer live images.
@@ -38,7 +59,9 @@ A testable interpretation of muscle memory is that a practiced skill could retai
 3. **Consolidate a local skill.** Train a smaller closed-loop policy on stable segments. Restore observation, request help or replan when evidence is insufficient or operating conditions change.
 4. **Evaluate independently.** Hold out objects, poses and environments. Compare continuous guidance, reduced guidance, fixed trajectories and feedback with recovery. Report success, unknown outcomes, interventions per success, observation rate, recovery time and energy. Retest earlier skills after learning new ones.
 
-For example, compare two visually identical pens with opposite mass offsets. The policy receives monocular images and joint feedback. An independent evaluator checks five consecutive turns, drops, autonomous retrieval and success within three attempts. Report results separately by offset direction and vary occlusion and delay. This is an experimental proposal.
+Count high-level interventions and visual observations separately. A pen may slip while joint tracking looks accurate. Intermittent vision can check predictions and prompt renewed observation or planning.
+
+For example, compare two visually identical pens with opposite mass offsets. The policy receives monocular images and joint feedback. An independent evaluator checks five consecutive turns, drops, autonomous retrieval and success within three attempts. Report results separately by offset direction and vary occlusion and delay. Weftlark has yet to demonstrate this transfer. The [hand experiments](https://github.com/genglyu/Astra-hand/blob/main/research/RESULTS.md) use task-specific policies and evaluation criteria.
 
 ## Runnable subset
 

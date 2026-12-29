@@ -1,6 +1,6 @@
 # Weftlark · 织翎
 
-[简体中文](README.zh-CN.md) · [System design](docs/architecture.md) · [Control example](docs/control.md#replace-the-local-policy)
+[简体中文](README.zh-CN.md) · [System design](docs/architecture.md) · [Devices and languages](docs/architecture.md#device-abstraction-and-implementation-languages) · [Control example](docs/control.md#replace-the-local-policy)
 
 **Can a robot learn a few stitches and use them to knit a pattern it has never seen?**
 
@@ -8,7 +8,9 @@ Weftlark takes its name from *weft*, the yarn running across a fabric, and *lark
 
 We study how robots learn from demonstrations, practice with less supervision and reuse skills when goals or materials change. The framework connects perception, world models, planning, action and learning.
 
-**Current implementation** · Python 3.10+ · Standard library at runtime · Offline only
+**Reference implementation** · Python 3.10+ · Standard library at runtime · Offline only
+
+The design allows multiple languages and existing vendor drivers. Adapters declare what each device can actually provide. Cross-language conformance and hardware integration remain untested.
 
 The first executable example follows an order through resource assignment, skill selection, motion and local feedback. A recorded episode preserves the observation, reference and decision at each tick. Hand and mobile-base examples use the same interfaces with different units and clocks.
 
