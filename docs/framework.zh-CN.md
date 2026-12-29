@@ -32,6 +32,19 @@
 3. `accept` 核对引用和分支归属，在接收端重新读时钟并串行消费问题。模型和评分函数是应用信任的程序。内容摘要可发现字节变化，不能证明推演可信或提供进程隔离。评估证据后仍由应用决定是否使用建议。
 4. [Rust](../crates/wire/src/forecast.rs) 的 `forecast::check` 和 `weftlark-forecast` 处理离线案例。联机复核可在控制线程外用 `PendingReview::issue` 从已装载的 `Endpoint` 核对问题，替换时销毁旧值。`receive` 消费问题，核对当前求助，最多返回一条 `Advice`。交由原建议通道按实际时间送达，还要经过 `observe / resume / propose / commit`。撤销、重连或上下文切换不得重贴标签。
 
+### 检查预测与实际动作是否相符
+
+[Residual 1](../protocol/RESIDUAL.md) 核对某一次实际动作造成的可测后果。可先装载传感器的有序通道、单位和误差约定。动作前冻结预测、模型版本和输入快照，将预测摘要与实际写入日志关联。核对真实下发值及回执，使用执行端对齐的后续观测。模型输出无法代替平台的写入记录。
+
+- 在已核对归属和顺序的本地通道上调用 [`residual::Window::assess`](../src/residual.rs)。接口以切片接收各维上下界，不要求分配器。调用方保管一次性身份和采样履历。只有 `Pending` 可以再等。`Inconclusive` 包含缺失、超时、质量和重叠等原因。`Contradicted` 表示至少一项可比较测量与预期分离。`Consistent` 要求所有测量区间都被预测包含。
+- [Rust 检查器](../crates/wire/src/residual.rs)及[独立 Python 实现](../weftlark/residual.py)另核对字段、摘要、源、写入和时序。仿真扩展的 `_weftlark.check_residual(packet_bytes)` 调用同一个 Rust 检查器，返回状态和原因，拒绝时抛出 `ValueError`。JSON、摘要和文件归档留在硬实时路径之外。
+- 选择能判别假设的观测量。若目标会移动，可以预测末端相对于基座的变化，同时保留独立的目标距离。这里只提供比较结果。求助、局部调整、是否恢复和任务验收各有独立入口。
+
+```sh
+python3 -B protocol/conformance.py --residual -- target/release/weftlark-residual
+python3 -B protocol/conformance.py --residual -- python3 -B -m weftlark.residual
+```
+
 ### 接入可选的按需观测
 
 [Sampling 1](../protocol/SAMPLING.md)针对一次请求最多一份新采样的任务。局部请求不会使资源进入 `waiting`。高层另有复核需求时发送 `ask`，继续遵循 `advise` 之后重新观测的要求。

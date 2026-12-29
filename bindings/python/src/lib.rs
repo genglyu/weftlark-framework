@@ -292,8 +292,16 @@ impl Simulation {
     }
 }
 
+/// Compare a single immutable prediction packet outside the control path.
+/// The caller owns the active ID, observation source and clock.
+#[pyfunction]
+fn check_residual(packet: &[u8]) -> PyResult<weftlark_wire::residual::Verdict> {
+    weftlark_wire::residual::evaluate(&mut packet.to_vec()).map_err(refused)
+}
+
 #[pymodule]
 fn _weftlark(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("PROTOCOL", PROTOCOL_VERSION)?;
+    m.add_function(wrap_pyfunction!(check_residual, m)?)?;
     m.add_class::<Simulation>()
 }

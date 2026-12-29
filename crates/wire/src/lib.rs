@@ -8,6 +8,7 @@ pub mod decode;
 pub mod forecast;
 pub mod lock;
 pub mod parse;
+pub mod residual;
 pub mod sampling;
 pub mod transition;
 

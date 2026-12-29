@@ -66,6 +66,8 @@ A model can issue a numerical proposal for one observation, choose an informativ
 
 The [visual arm experiment](validation/visual/README.md) compares two mechanisms with identical starting pixels and opposite shoulder responses. One authorized motion can distinguish them. A moving target can also put the arm near its goal after an incorrect prediction. Keep the task result, the evidence about the model and the eligibility of a skill for later reuse separate. The [workspace handoff](../protocol/AUTHORING.md) preserves the tools and proposals. Each receiver evaluates behavior under its own conditions.
 
+[Residual 1](../protocol/RESIDUAL.md) binds a pre-action expectation to the actual dispatch, acknowledgement and a comparable sample. One disjoint interval contradicts the prediction. Partial overlap or missing evidence can leave it inconclusive. Control and task acceptance remain separate.
+
 ## Reuse existing components
 
 Prefer established tools for clearly defined roles. Examples include [MuJoCo or Omniverse Kit / PhysX](validation/rehearsal/README.md) for physics, [ROS 2](validation/transport/README.md) for delivery, [RoboHarness](validation/roboharness/README.md) for a development workspace and Git for small revision records. Choose each independently. The integration supplies explicit units, time bounds, sources, capability checks and failure behavior. Weftlark keeps authority, evidence and version selection consistent across those choices. A fixed local skill may require none of these external services.

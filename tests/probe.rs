@@ -461,11 +461,45 @@ fn no_allocator_through_consultation() {
     assert_eq!(consultation(), 2);
 }
 
+fn compare_prediction() -> i32 {
+    use residual::{Band, Frame, Receipt, Status, Window};
+    let window = Window {
+        issued_ns: 0,
+        at_ns: 1,
+        ends_ns: 2,
+        from_ns: 2,
+        through_ns: 3,
+        until_ns: 4,
+    };
+    let p = core::hint::black_box([Band { low: -10, high: 10 }; 32]);
+    let mut m = p;
+    m[31] = core::hint::black_box(Band { low: 11, high: 14 });
+    let f = Frame {
+        sampled_ns: 2,
+        error_ns: 0,
+        ready_ns: 3,
+        bands: Some(&m),
+    };
+    let receipt = Receipt { ack_ns: Some(1) };
+    assert_eq!(
+        window.assess(&p, Some(receipt), Some(f), 3),
+        Ok(Status::Contradicted)
+    );
+    m.len() as i32
+}
+
+#[test]
+fn no_allocator_through_prediction_check() {
+    assert_eq!(compare_prediction(), 32);
+}
+
 // The standalone probe owns this single entry symbol. No unsafe calls in the library.
 #[cfg(any(target_arch = "wasm32", target_os = "none"))]
 #[unsafe(no_mangle)]
 pub extern "C" fn probe(mode: i32) -> i32 {
-    if mode == 6 {
+    if mode == 7 {
+        compare_prediction()
+    } else if mode == 6 {
         consultation()
     } else if mode == 5 {
         one_to_many()

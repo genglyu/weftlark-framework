@@ -2,6 +2,10 @@
 
 **2026-12-29**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [逐轮统计](validation/2026-12-29-native.csv)
 
+## 动作前登记与执行后复核
+
+[Residual 1](../protocol/RESIDUAL.md) 的 85 个协议案例及 [5,094 组组合输入](../tests/native/residual.py)在 Rust 和 Python 中一致。[核心测试](../tests/residual.rs)覆盖 4,356 对小整数区间、极值时钟、缺回执与第 513 个通道。[独立模块](../tools/check_freestanding.sh)在 WebAssembly 与模拟 Cortex-M4 上各通过 8 项检查，含 32 通道的预测反例。仅为合成记录、链接与指令仿真检查，不提供设备时限或真实模型可靠性证明。
+
 ## 视觉反馈与动作预测
 
 [双关节臂试验](validation/visual/README.md)包括本次 Codex 会话参与的 2 场交互和 233 场离线验证。正常和反向关节可以有相同的初始图像。改变初态和相机后，未辨识方向的程序在反向臂上通过 3/32，但三场首步预测均偏差超过 99 像素。增加一次有界试动后通过 32/32。仿真可停表，未测真机时限。
