@@ -23,7 +23,7 @@ macro_rules! names {
     };
 }
 
-// The last three errors are local registry failures, never base protocol replies.
+// Binding and registry failures are local, never base protocol replies.
 names! { Error {
     InvalidEvent => "invalid_event",
     UnsupportedVersion => "unsupported_version",
@@ -71,6 +71,8 @@ names! { Error {
     WrongWorld => "wrong_world",
     WrongRun => "wrong_run",
     WrongSource => "wrong_source",
+    WrongBinding => "wrong_binding",
+    RetiredBinding => "retired_binding",
     Capacity => "capacity",
     Duplicate => "duplicate",
     ClockMismatch => "clock_mismatch",

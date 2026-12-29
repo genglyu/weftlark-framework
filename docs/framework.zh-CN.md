@@ -58,6 +58,22 @@ cargo test --locked --test execution
 
 JSON 回放中的角色和来源仅为合成声明。`--scope RUN` 只启用仿真接收端。程序没有联网、鉴权或设备发现功能。
 
+### 在执行前核对锁定的版本
+
+[Lock 1](../protocol/LOCK.md)把对决策产生影响的内容和本次运行的设备、模型、适配与通信区分开。[通信边界](../protocol/TRANSPORT.md)允许进程内调用和外部通信共用相同的技能及验收器。完整工作区的 [weftlark-wire](../crates/wire) 使用标准库、serde、serde_json 和 sha2。`weftlark` 控制核心仍无第三方依赖。
+
+1. 用 [Archive](../weftlark/lock.py) 的 `publish` 保存行为，`prepare` 指定环境、资源配置和新运行号。应用在复核后单独保留批准的绑定摘要。对已装载字节计算实际清单，调用 `inspect` 复核。单机仿真可用 `claim_simulation` 在同一目录用硬链接登记一次性运行，崩溃后也不重新使用。这里没有实现跨机器互斥、持久化物理控制权或存储容灾。
+2. Rust 装载方用 `weftlark_wire::lock::verify` 核对行为清单、运行清单、受信批准值和实装摘要。返回的 `Installation` 固定初始配置。用 `open` 或 `open_with_audit` 创建 [Endpoint](../src/binding.rs)。嵌入式构建由受信启动代码提供安装结果。检查器不负责鉴权。
+3. 接收端按绑定确定 `Route`。入队时保存原始路由，出队时调用 `deliver(route, key, &event, read_clock)`。异绑定和错误来源在读时钟之前拒绝。有效事件按实际处理时刻推进。连接或环境改变后旧入口只允许收尾，不能在改回旧配置后重新接单。独立调度器仍要在无消息时调用 `tick`。
+
+```sh
+cargo build --locked --release
+python3 -B protocol/conformance.py --lock -- target/release/weftlark-lock
+python3 -B protocol/conformance.py --lock -- python3 -B -m weftlark.lock
+cargo test --locked --test installation
+python3 -B -m unittest tests.test_locking
+```
+
 ## 接入一个技能
 
 实现 `LocalSkill::identity` 和 `decide`。`Frame` 提供当前委托、最近提交的值、最后提议序号、求助编号、可用观测和复核建议。缺测或过期时 `observation` 为 `None`，有观测也要检查 `clear`。技能可返回候选、求助、恢复、结束或本次无动作。`Choice::None` 保留原有待提交候选，若需要中止，应明确发出相应事件。

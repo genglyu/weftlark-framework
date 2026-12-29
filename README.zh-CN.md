@@ -12,6 +12,7 @@
 | --- | --- |
 | [Rust 控制核心](src/lib.rs) | `weftlark` 是 `no_std` 库，采用固定容量存储，无第三方依赖，禁止不安全代码。包含授权、技能、注意力、最终写入、审计、证据和可选[来源检查](src/scope.rs) |
 | [Rust 回放程序](crates/replay/src/main.rs) | `weftlark-replay` 使用标准库和 serde 处理 JSON Lines，仅写入模拟设备。`--scope RUN` 绑定指定仿真运行 |
+| [版本锁 Lock 1](protocol/LOCK.md) | [离线装载检查](crates/wire/src/lock.rs)和[运行入口](src/binding.rs)分开。可用 [Python 归档](weftlark/lock.py)保留旧行为、独立核对安装内容和准备回滚 |
 | [C++ 对照](docs/cpp.zh-CN.md) | 原有 CMake、头文件、示例、FTLC 和 clang-repl 接入保留 |
 | [独立 Python 实现](examples/python_peer.py) | 用协议字段和标准库复核结果。研究原型、推演和仿真编排仍可用 Python |
 

@@ -2,6 +2,12 @@
 
 **2026-12-29**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [逐轮统计](validation/2026-12-29-native.csv)
 
+## 版本锁和通信边界
+
+[协议 f99f9b5](https://github.com/genglyu/weftlark-protocol/tree/f99f9b5c50c2e0e47ebd9b457a9e0834f9284af1) 的 30 个 Lock 1 离线案例，Rust 和独立 Python 各通过 30 个。另有 [4 个入口测试](../crates/wire/tests/installation.rs)和 [5 个本地历史测试](../tests/test_locking.py)。迟到的提交按执行端时间拒绝。改变绑定、来源或运行的输入没有读取设备时钟或消费候选。改回原环境不能重新激活旧入口。更换传输、版本切换、回滚和进程重启使用合成输入与模拟写入。复现见[装载检查](framework.zh-CN.md#在执行前核对锁定的版本)。
+
+`tools/check.sh`、MuJoCo 集成、C++ 对照 14 项、无标准库探针和 ARM64 Linux 核心编译均通过。没有测量这次改动在真实内核上的最坏延迟。
+
 ## 官方 Rust 实现
 
 [迁移与实时验证](validation/rust/README.md)记录了 Cargo 工作区、独立接入、协议与两种对照、仿真复核、PREEMPT_RT 虚拟机和无分配器跨目标测试。主入口是 `tools/check.sh`。以下各节保留当时的实现和实测工具链，原 C++ 测量不能代替 Rust 或目标机数据。

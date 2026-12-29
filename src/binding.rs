@@ -1,0 +1,108 @@
+//! Transport-neutral entry point after a trusted Lock 1 installation check.
+use crate::*;
+
+pub const LOCK_VERSION: &str = "1";
+
+/// Opaque content identifiers. Hashing and storing manifests happen off the control path.
+pub type Digest = [u8; 32];
+
+/// An immutable installation receipt. Only a trusted loader should supply these fields.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Installation {
+    pub release_id: Digest,
+    pub binding_id: Digest,
+    pub scope: Scope,
+    pub profile: Profile,
+}
+
+/// Receiver-side metadata captured when the channel is bound. Keep the original
+/// route on queued events. Never relabel old messages at delivery time.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Route {
+    pub binding_id: Digest,
+    pub origin: Origin,
+    pub by: Role,
+}
+
+/// A single receiver with a frozen installation and a local execution clock.
+/// The caller still owns device exclusivity and the independent timeout driver.
+pub struct Endpoint<P: Platform, A: Audit = ()> {
+    binding_id: Digest,
+    release_id: Digest,
+    scope: Scope,
+    draining: bool,
+    resource: Resource<P, A>,
+}
+
+impl Installation {
+    pub fn open<P: Platform>(self, sink: P) -> Check<Endpoint<P>> {
+        self.open_with_audit(sink, ())
+    }
+
+    pub fn open_with_audit<P: Platform, A: Audit>(
+        self,
+        sink: P,
+        audit: A,
+    ) -> Check<Endpoint<P, A>> {
+        Ok(Endpoint {
+            binding_id: self.binding_id,
+            release_id: self.release_id,
+            scope: self.scope,
+            draining: false,
+            resource: Resource::bind_with_audit(self.profile, sink, audit)?,
+        })
+    }
+}
+
+impl<P: Platform, A: Audit> Endpoint<P, A> {
+    pub fn release_id(&self) -> Digest {
+        self.release_id
+    }
+    pub fn binding_id(&self) -> Digest {
+        self.binding_id
+    }
+    pub fn scope(&self) -> Scope {
+        self.scope
+    }
+    pub fn resource(&self) -> &Resource<P, A> {
+        &self.resource
+    }
+    pub fn draining(&self) -> bool {
+        self.draining
+    }
+
+    /// Validate routing before consulting the clock. This never accepts a
+    /// sender's claimed arrival time. Record outer refusals at the ingress.
+    pub fn deliver(
+        &mut self,
+        route: Route,
+        key: Key,
+        event: &Event,
+        read_clock: impl FnOnce() -> u64,
+    ) -> Check<Option<Write>> {
+        require(route.binding_id == self.binding_id, Error::WrongBinding)?;
+        self.scope.check(route.origin, event)?;
+        require(
+            !self.draining || !matches!(event, Event::Delegate(_)),
+            Error::RetiredBinding,
+        )?;
+        let context = self.resource.profile().context;
+        let result = self.resource.receive(read_clock(), route.by, key, event)?;
+        // Context and connection changes retire the original Lock 1 binding,
+        // even if the platform later switches back to the original context.
+        if matches!(event, Event::Reconnect(_)) || context != self.resource.profile().context {
+            self.draining = true;
+        }
+        Ok(result)
+    }
+
+    /// Trusted local scheduling only. External inputs must pass through `deliver`.
+    pub fn tick(&mut self, now: u64) -> Check {
+        self.resource.tick(now)
+    }
+
+    /// Invoke the installed local skill. A proposal still needs a writer's delivery.
+    pub fn step(&mut self, now: u64, key: Key, skill: &mut (impl LocalSkill + ?Sized)) -> Check {
+        self.resource.step(now, key, skill)
+    }
+}

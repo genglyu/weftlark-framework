@@ -1,0 +1,7 @@
+//! Decode offline records and check Lock 1 before opening a typed resource.
+//! Keep JSON, hashing and file access out of the control loop.
+#![forbid(unsafe_code)]
+
+pub mod decode;
+pub mod lock;
+pub mod parse;

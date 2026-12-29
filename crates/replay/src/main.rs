@@ -1,8 +1,7 @@
 //! Offline adapter. Allocation, parsing and I/O stay outside the control library.
 #![forbid(unsafe_code)]
 
-mod decode;
-mod parse;
+use weftlark_wire::{decode, parse};
 
 use decode::Packet;
 use serde_json::{Value, json};

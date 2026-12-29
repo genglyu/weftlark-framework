@@ -16,6 +16,8 @@ cargo run --locked --release --example skills
 "$PYTHON" -B -m unittest discover -s tests
 "$PYTHON" -B protocol/conformance.py -- "$PYTHON" -B examples/python_peer.py
 "$PYTHON" -B protocol/conformance.py --scope -- "$PYTHON" -B examples/python_peer.py --scope trial.1
+"$PYTHON" -B protocol/conformance.py --lock -- "${CARGO_TARGET_DIR:-target}/release/weftlark-lock"
+"$PYTHON" -B protocol/conformance.py --lock -- "$PYTHON" -B -m weftlark.lock
 
 if [ -n "${WEFTLARK_SIM_PYTHON:-}" ]; then
     "$WEFTLARK_SIM_PYTHON" -B -m tests.native.simulation \

@@ -24,6 +24,7 @@ In the [two-resource example](examples/skills.rs) a hand and a mobile base reque
 | Package | Use |
 | --- | --- |
 | [weftlark](src/lib.rs) | `no_std` library with fixed storage, no allocator and no external dependencies. Implements delegation, local feedback, attention, commit, revocation, auditing, evidence checks and optional [Scope 1](src/scope.rs). |
+| [weftlark-wire](crates/wire/src/lock.rs) | Shared offline codec and [Lock 1](protocol/LOCK.md) installer. Use `weftlark-lock` for preflight, [Endpoint](src/binding.rs) for typed delivery, and the [Python archive](weftlark/lock.py) for local version history. |
 | [weftlark-replay](crates/replay/src/main.rs) | JSON Lines process using `std`, serde and a simulated writer. The `--scope RUN` receiver binds to a single simulation run. |
 
 To use the core from a sibling Rust project, add the following dependency. The package is private. Downstream builds of the library do not require the replay package. To work offline in this full workspace, use `cargo fetch --locked` once to cache workspace dependencies.

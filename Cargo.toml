@@ -1,6 +1,6 @@
 [workspace]
-members = ["crates/replay"]
-default-members = [".", "crates/replay"]
+members = ["crates/replay", "crates/wire"]
+default-members = [".", "crates/replay", "crates/wire"]
 exclude = ["docs/validation/languages/rust"]
 resolver = "3"
 
