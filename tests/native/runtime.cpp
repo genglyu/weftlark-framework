@@ -277,6 +277,23 @@ void attention() {
     CHECK(device.barriers == 6 && device.calls == 0);
 }
 
+void attention_ties_after_displacement() {
+    Runtime<3> runtime;
+    Device device;
+    for (Id id : {Id{"arm"}, Id{"base"}, Id{"hand"}}) {
+        auto p = profile;
+        p.resource = id;
+        auto* lane = runtime.bind(p, device);
+        Key key{id, "task", 7};
+        CHECK(lane && lane->receive({1, Role::issuer, key}, grant).ok());
+        Time due = id == "hand" ? 30 : 40;
+        CHECK(lane->receive({2, Role::provider, key}, Ask{1, "inspect", due}).ok());
+    }
+    const auto pair = runtime.select<2>(3);
+    CHECK(pair[0] && pair[0]->key.resource == "hand");
+    CHECK(pair[1] && pair[1]->key.resource == "arm");
+}
+
 void full_width_loop() {
     Profile p = profile;
     Delegate g = grant;
@@ -318,6 +335,7 @@ int main() {
     guards();
     provider();
     attention();
+    attention_ties_after_displacement();
     full_width_loop();
     std::puts("native checks passed (10,000 full-width iterations without ordinary operator new)");
 }

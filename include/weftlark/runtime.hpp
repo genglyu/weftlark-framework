@@ -148,9 +148,13 @@ template <std::size_t Capacity> class Runtime final {
             if (!r.tick(now).ok()) continue;
             auto next = r.help();
             if (!next) continue;
-            for (auto& slot : queue) {
-                if (!slot || earlier(*next, *slot)) slot.swap(next);
-                if (!next) break;
+            for (std::size_t pos = 0; pos < Slots; ++pos) {
+                if (queue[pos] && !earlier(*next, *queue[pos])) continue;
+                // Shift the suffix together so displaced ties retain registration order.
+                for (std::size_t j = Slots - 1; j > pos; --j)
+                    queue[j] = queue[j - 1];
+                queue[pos] = next;
+                break;
             }
         }
         return queue;
