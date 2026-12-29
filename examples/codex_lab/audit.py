@@ -8,7 +8,7 @@ from examples.authoring import audit, bench, study
 from weftlark.codex import check_events
 from weftlark.lock import Archive, canonical, parse, require
 
-from . import package, retune, slides
+from . import package, physics, retune, slides
 
 
 def inspect(root, binaries):
@@ -42,11 +42,13 @@ def inspect(root, binaries):
         require(result.pop("producer") in ("codex.cli", "reviewed.replay"), "unknown_producer")
         fixtures[sdk] = result
     shifted = retune.verify(root)
+    episodes = shifted["episodes"] + sum(f["episodes"] for f in fixtures.values())
+    physics.standard(root, episodes)
     return dict(
         tool=package.REVIEWED,
         fixtures=fixtures,
         shifted=shifted,
-        episodes=shifted["episodes"] + sum(f["episodes"] for f in fixtures.values()),
+        episodes=episodes,
     )
 
 

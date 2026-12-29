@@ -53,6 +53,15 @@ python3 -B protocol/conformance.py --residual -- python3 -B -m weftlark.residual
 
 若 `step` 或 `complete` 在时钟检查时抛出 `DeadlineExpired`，原委托已退出执行态。仿真宿主先停止推进，确认无未决写入，再用 `exit_expired` 提交对应步号和同一边界的独立退出证据。只能得到 `unknown`。没有同期证据时保留未关闭状态。该方法不处理设备断线、写入结果不明或一般回调故障。
 
+### 可选的 Codex 建议方
+
+[`weftlark.codex.Request`](../weftlark/codex.py)只需 Python 标准库。它是监督进程的外部调用适配器。普通 Rust 核心与部署的局部技能均可独立运行。[仿真机械臂求助](../examples/codex_lab/interrupt.py)和[滑台工具交付](../examples/codex_lab/slides.py)分别演示运行期与离线用法。
+
+1. 由宿主为一次求助冻结上下文，至少写入运行标识、任务、代次、求助序号、当前写入序号及可见图像摘要。用单调时钟计算剩余期限。`Request(context_bytes, prompt, schema, images, budget_ns=remaining)` 把上下文摘要、问题、回复结构、有序图像和预算绑定到同一请求。要区分重复试验，宿主需提供不同的运行标识。
+2. 在工作线程调用 `job.invoke()`。它会访问本机已配置的 Codex 服务。进程最长等待时间和允许采纳的期限分别设置。控制回调只检查异步工作是否完成。暂停、保持还是继续反馈由当前平台决定。
+3. 回复就绪后，监督进程调用 `job.take(reply, current=read_context, validate=check_answer)`。`read_context` 重新读取上下文的规范字节，`check_answer` 只解析和核对领域输入。解析前后都检查上下文和期限。过期、换代、出错或已经消费的回复都不能再次使用。票据关联一次请求，身份认证和执行授权仍由宿主负责。
+4. 只有有效的单次建议可以交给 `Run.offer`。局部复核、下一拍的新观测和 Rust 端的提交检查仍须通过。工具源码另走 [Authoring 1](../protocol/AUTHORING.md) 与 [Learning 1](../protocol/LEARNING.md)。[完整示例与离线复现](validation/codex/README.md)列出了出错、超期和拒绝的实测记录。
+
 ### 接入可选的按需观测
 
 [Sampling 1](../protocol/SAMPLING.md)针对一次请求最多一份新采样的任务。局部请求不会使资源进入 `waiting`。高层另有复核需求时发送 `ask`，继续遵循 `advise` 之后重新观测的要求。

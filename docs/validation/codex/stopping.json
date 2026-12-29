@@ -1,0 +1,325 @@
+{
+  "calibration": 1119,
+  "designs": {
+    "ShadowHand": "e2fa05e34afc20ae876535fbc3543242830f0959eab3cbb16d8b31303265a4d6",
+    "SharpaWave": "97c7b01ae0dc72fefd380860d6880807539b133c2f3ef37d6c353e94e6c4590f"
+  },
+  "episodes": 3039,
+  "results": {
+    "first_pass": {
+      "inside": {
+        "abstained": 0,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 160,
+        "total": 160,
+        "unknown": 0
+      },
+      "outside": {
+        "abstained": 0,
+        "asks": 24,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 136,
+        "total": 160,
+        "unknown": 0
+      },
+      "practice": 120,
+      "stress": {
+        "abstained": 0,
+        "asks": 72,
+        "missed": 11,
+        "missed_speed_only": 0,
+        "success": 77,
+        "total": 160,
+        "unknown": 0
+      }
+    },
+    "full": {
+      "inside": {
+        "abstained": 0,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 160,
+        "total": 160,
+        "unknown": 0
+      },
+      "outside": {
+        "abstained": 0,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 160,
+        "total": 160,
+        "unknown": 0
+      },
+      "practice": 720,
+      "stress": {
+        "abstained": 0,
+        "asks": 20,
+        "missed": 1,
+        "missed_speed_only": 0,
+        "success": 139,
+        "total": 160,
+        "unknown": 0
+      }
+    },
+    "reference": {
+      "inside": {
+        "abstained": 24,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 136,
+        "total": 160,
+        "unknown": 0
+      },
+      "outside": {
+        "abstained": 24,
+        "asks": 16,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 120,
+        "total": 160,
+        "unknown": 0
+      },
+      "practice": 339,
+      "stress": {
+        "abstained": 24,
+        "asks": 56,
+        "missed": 12,
+        "missed_speed_only": 5,
+        "success": 68,
+        "total": 160,
+        "unknown": 0
+      }
+    },
+    "reference_reserve": {
+      "inside": {
+        "abstained": 24,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 136,
+        "total": 160,
+        "unknown": 0
+      },
+      "outside": {
+        "abstained": 24,
+        "asks": 16,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 120,
+        "total": 160,
+        "unknown": 0
+      },
+      "practice": 165,
+      "stress": {
+        "abstained": 24,
+        "asks": 56,
+        "missed": 14,
+        "missed_speed_only": 4,
+        "success": 66,
+        "total": 160,
+        "unknown": 0
+      }
+    },
+    "reserve": {
+      "inside": {
+        "abstained": 0,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 160,
+        "total": 160,
+        "unknown": 0
+      },
+      "outside": {
+        "abstained": 0,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 160,
+        "total": 160,
+        "unknown": 0
+      },
+      "practice": 147,
+      "stress": {
+        "abstained": 0,
+        "asks": 59,
+        "missed": 13,
+        "missed_speed_only": 1,
+        "success": 88,
+        "total": 160,
+        "unknown": 0
+      }
+    },
+    "seven": {
+      "inside": {
+        "abstained": 0,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 160,
+        "total": 160,
+        "unknown": 0
+      },
+      "outside": {
+        "abstained": 0,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 160,
+        "total": 160,
+        "unknown": 0
+      },
+      "practice": 420,
+      "stress": {
+        "abstained": 0,
+        "asks": 49,
+        "missed": 7,
+        "missed_speed_only": 1,
+        "success": 104,
+        "total": 160,
+        "unknown": 0
+      }
+    }
+  },
+  "scans": 60,
+  "tried": {
+    "first_pass": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      3,
+      3,
+      5,
+      6,
+      6
+    ],
+    "full": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "reference": [
+      10,
+      10,
+      8,
+      8,
+      8,
+      8,
+      8,
+      5,
+      4,
+      4,
+      8,
+      8,
+      7,
+      4,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "reference_reserve": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "reserve": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      7,
+      6,
+      7,
+      6,
+      6
+    ],
+    "seven": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ]
+  }
+}

@@ -12,6 +12,8 @@ The [language-independent protocol](https://github.com/genglyu/weftlark-protocol
 
 A [robot workspace](docs/harness.zh-CN.md) lets a coding harness such as Codex create new diagnostic tools and motion strategies. In a [two-slide simulation study](docs/validation/authoring/README.md), local providers practiced with the resulting motion tables, passed separate checks and ran after removal of the authoring workspace.
 
+The optional [Codex CLI adapter](weftlark/codex.py) accepts a single scoped reply in a supervisory process. [Live calls and offline reproductions](docs/validation/codex/README.md) cover visual advice while physics advances, an offline tool generated from three step responses, and local practice under changing loads. The Rust core has no dependency on a model or network service. [Replay the records](tools/check_codex.sh) without a Codex account.
+
 The [visual arm experiment](docs/validation/visual/README.md) separates direct numerical advice, feedback code written mid-task and a local probe for an unknown joint direction. Simulation pauses while waiting for a reply. Task acceptance and the accuracy of the predicted motion are scored separately.
 
 In a [follow-up with advancing physics](docs/validation/attention/README.md), an inverted joint and an external load produce identical first images. A [pre-action prediction](protocol/RESIDUAL.md) can trigger a request for help. A local provider can learn when a previous correction may apply and test it with a permitted motion before reuse.

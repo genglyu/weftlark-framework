@@ -1,0 +1,650 @@
+{
+  "episodes": 1936,
+  "groups": [
+    {
+      "choices": {
+        "codex": {
+          "eligible": 10,
+          "index": 1
+        },
+        "reference": {
+          "eligible": 9,
+          "index": 9
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "load": 800,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "sdk": "SharpaWave",
+      "slots": 10
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 10,
+          "index": 0
+        },
+        "reference": {
+          "eligible": 9,
+          "index": 9
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "load": 1000,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "sdk": "SharpaWave",
+      "slots": 10
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 8,
+          "index": 6
+        },
+        "reference": {
+          "eligible": 7,
+          "index": 6
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "load": 1200,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "sdk": "SharpaWave",
+      "slots": 8
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 8,
+          "index": 7
+        },
+        "reference": {
+          "eligible": 7,
+          "index": 3
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "load": 1400,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "sdk": "SharpaWave",
+      "slots": 8
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 8,
+          "index": 7
+        },
+        "reference": {
+          "eligible": 7,
+          "index": 7
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 4,
+        "reference": 8
+      },
+      "load": 1600,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 5,
+        "reference": 8
+      },
+      "sdk": "SharpaWave",
+      "slots": 8
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 8,
+          "index": 6
+        },
+        "reference": {
+          "eligible": 7,
+          "index": 4
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 4,
+        "reference": 8
+      },
+      "load": 1800,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 0,
+        "reference": 8
+      },
+      "sdk": "SharpaWave",
+      "slots": 8
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 8,
+          "index": 6
+        },
+        "reference": {
+          "eligible": 7,
+          "index": 6
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 0,
+        "reference": 8
+      },
+      "load": 2000,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 0,
+        "reference": 8
+      },
+      "sdk": "SharpaWave",
+      "slots": 8
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 7,
+          "index": 0
+        },
+        "reference": {
+          "eligible": 6,
+          "index": 5
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 0,
+        "reference": 8
+      },
+      "load": 2200,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 0,
+        "reference": 8
+      },
+      "sdk": "SharpaWave",
+      "slots": 7
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 4,
+          "index": 0
+        },
+        "reference": {
+          "eligible": 2,
+          "index": 2
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 0,
+        "reference": 8
+      },
+      "load": 2400,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 0,
+        "reference": 8
+      },
+      "sdk": "SharpaWave",
+      "slots": 4
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 4,
+          "index": 0
+        },
+        "reference": {
+          "eligible": 2,
+          "index": 3
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 0,
+        "reference": 8
+      },
+      "load": 2600,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 0,
+        "reference": 8
+      },
+      "sdk": "SharpaWave",
+      "slots": 4
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 8,
+          "index": 7
+        },
+        "reference": {
+          "eligible": 7,
+          "index": 2
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "load": 800,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "sdk": "ShadowHand",
+      "slots": 8
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 8,
+          "index": 7
+        },
+        "reference": {
+          "eligible": 7,
+          "index": 6
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "load": 1000,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "sdk": "ShadowHand",
+      "slots": 8
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 8,
+          "index": 6
+        },
+        "reference": {
+          "eligible": 7,
+          "index": 6
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "load": 1200,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "sdk": "ShadowHand",
+      "slots": 8
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 5,
+          "index": 0
+        },
+        "reference": {
+          "eligible": 3,
+          "index": 2
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 5,
+        "reference": 8
+      },
+      "load": 1400,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 8,
+        "reference": 8
+      },
+      "sdk": "ShadowHand",
+      "slots": 5
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 4,
+          "index": 0
+        },
+        "reference": {
+          "eligible": 2,
+          "index": 3
+        }
+      },
+      "far": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 4,
+        "reference": 8
+      },
+      "load": 1600,
+      "near": {
+        "codex": 8,
+        "first": 8,
+        "frozen": 4,
+        "reference": 8
+      },
+      "sdk": "ShadowHand",
+      "slots": 4
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 0,
+          "index": null
+        },
+        "reference": {
+          "eligible": 0,
+          "index": null
+        }
+      },
+      "far": {
+        "codex": null,
+        "first": 0,
+        "frozen": 4,
+        "reference": null
+      },
+      "load": 1800,
+      "near": {
+        "codex": null,
+        "first": 4,
+        "frozen": 0,
+        "reference": null
+      },
+      "sdk": "ShadowHand",
+      "slots": 2
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 0,
+          "index": null
+        },
+        "reference": {
+          "eligible": 0,
+          "index": null
+        }
+      },
+      "far": {
+        "codex": null,
+        "first": 0,
+        "frozen": 0,
+        "reference": null
+      },
+      "load": 2000,
+      "near": {
+        "codex": null,
+        "first": 4,
+        "frozen": 0,
+        "reference": null
+      },
+      "sdk": "ShadowHand",
+      "slots": 2
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 0,
+          "index": null
+        },
+        "reference": {
+          "eligible": 1,
+          "index": 1
+        }
+      },
+      "far": {
+        "codex": null,
+        "first": 0,
+        "frozen": 0,
+        "reference": 0
+      },
+      "load": 2200,
+      "near": {
+        "codex": null,
+        "first": 4,
+        "frozen": 0,
+        "reference": 8
+      },
+      "sdk": "ShadowHand",
+      "slots": 2
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 0,
+          "index": null
+        },
+        "reference": {
+          "eligible": 1,
+          "index": 1
+        }
+      },
+      "far": {
+        "codex": null,
+        "first": 0,
+        "frozen": 0,
+        "reference": 0
+      },
+      "load": 2400,
+      "near": {
+        "codex": null,
+        "first": 7,
+        "frozen": 0,
+        "reference": 8
+      },
+      "sdk": "ShadowHand",
+      "slots": 2
+    },
+    {
+      "choices": {
+        "codex": {
+          "eligible": 0,
+          "index": null
+        },
+        "reference": {
+          "eligible": 1,
+          "index": 1
+        }
+      },
+      "far": {
+        "codex": null,
+        "first": 0,
+        "frozen": 0,
+        "reference": 0
+      },
+      "load": 2600,
+      "near": {
+        "codex": null,
+        "first": 4,
+        "frozen": 0,
+        "reference": 8
+      },
+      "sdk": "ShadowHand",
+      "slots": 2
+    }
+  ],
+  "plans": {
+    "ShadowHand": "77897a1fb97843b36ee1e5c6794c0a130dbc566b479035cb2c4dee293685cbb0",
+    "SharpaWave": "3cc0825d9740fbdfca8ec86e8f7b92523115859e9380469d4303981fec6400ba"
+  },
+  "practice_per_tool": 354,
+  "results": {
+    "far": {
+      "codex": {
+        "abstained": 40,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 120,
+        "unknown": 0
+      },
+      "first": {
+        "abstained": 0,
+        "asks": 39,
+        "missed": 1,
+        "missed_speed_only": 0,
+        "success": 120,
+        "unknown": 0,
+        "vs_codex": {
+          "both": 120,
+          "not_paired": 40
+        }
+      },
+      "frozen": {
+        "abstained": 0,
+        "asks": 82,
+        "missed": 1,
+        "missed_speed_only": 0,
+        "success": 77,
+        "unknown": 0,
+        "vs_codex": {
+          "both": 73,
+          "codex_only": 47,
+          "not_paired": 40
+        }
+      },
+      "reference": {
+        "abstained": 16,
+        "asks": 24,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 120,
+        "unknown": 0,
+        "vs_codex": {
+          "both": 120,
+          "not_paired": 40
+        }
+      },
+      "total": 160
+    },
+    "near": {
+      "codex": {
+        "abstained": 40,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 120,
+        "unknown": 0
+      },
+      "first": {
+        "abstained": 0,
+        "asks": 12,
+        "missed": 5,
+        "missed_speed_only": 0,
+        "success": 143,
+        "unknown": 0,
+        "vs_codex": {
+          "both": 120,
+          "not_paired": 40
+        }
+      },
+      "frozen": {
+        "abstained": 0,
+        "asks": 87,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 73,
+        "unknown": 0,
+        "vs_codex": {
+          "both": 73,
+          "codex_only": 47,
+          "not_paired": 40
+        }
+      },
+      "reference": {
+        "abstained": 16,
+        "asks": 0,
+        "missed": 0,
+        "missed_speed_only": 0,
+        "success": 144,
+        "unknown": 0,
+        "vs_codex": {
+          "both": 120,
+          "not_paired": 40
+        }
+      },
+      "total": 160
+    }
+  },
+  "scans": 60,
+  "tests": 1168
+}

@@ -20,6 +20,8 @@ fn panic(_: &core::panic::PanicInfo<'_>) -> ! {
 }
 
 mod common;
+#[path = "../examples/codex_lab/replay.rs"]
+mod slides;
 use common::{id, setup};
 
 #[derive(Default)]
@@ -493,11 +495,63 @@ fn no_allocator_through_prediction_check() {
     assert_eq!(compare_prediction(), 32);
 }
 
+#[inline(never)]
+fn slide_memory(missing: bool) -> i32 {
+    // SharpaWave-lab's reviewed selection 71a825f4, synthetic sensor inputs.
+    // The executable contains neither the author's source nor a JSON parser.
+    let table: slides::memory::Table = [
+        [88, 86],
+        [175, 170],
+        [175, 173],
+        [175, 170],
+        [315, 246],
+        [522, 450],
+        [588, 584],
+        [590, 581],
+        [662, 602],
+        [808, 701],
+        [899, 845],
+        [915, 914],
+        [927, 912],
+        [960, 926],
+        [988, 958],
+        [999, 989],
+        [1000, 1000],
+        [1000, 1000],
+        [1000, 1000],
+        [1000, 1000],
+    ];
+    let goal = [12000, -9000];
+    let mut samples = [Some([0, 0]); 20];
+    samples[17..].fill(Some(goal));
+    if missing {
+        samples[4] = None;
+    }
+    let end = if missing { 5 } else { 20 };
+    let out = slides::play(table, goal, &samples[..end]).unwrap();
+    assert_eq!(out.writes()[0], [1060, -770]);
+    if missing {
+        assert_eq!(out.request, Some(id("no_state")));
+    } else {
+        assert_eq!(out.request, None);
+        assert_eq!(out.writes()[19], goal);
+    }
+    out.writes().len() as i32
+}
+
+#[test]
+fn slide_memory_without_allocator() {
+    assert_eq!(slide_memory(false), 20);
+    assert_eq!(slide_memory(true), 4);
+}
+
 // The standalone probe owns this single entry symbol. No unsafe calls in the library.
 #[cfg(any(target_arch = "wasm32", target_os = "none"))]
 #[unsafe(no_mangle)]
 pub extern "C" fn probe(mode: i32) -> i32 {
-    if mode == 7 {
+    if mode == 8 || mode == 9 {
+        slide_memory(mode == 9)
+    } else if mode == 7 {
         compare_prediction()
     } else if mode == 6 {
         consultation()

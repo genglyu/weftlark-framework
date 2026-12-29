@@ -6,6 +6,7 @@ can also be checked, including every event, photograph, tick and actuator value.
 
 import argparse
 import json
+from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -105,7 +106,32 @@ def compact(directory, seconds):
     )
 
 
-def verify(row, store, seconds):
+@contextmanager
+def images(plant, row, directory):
+    """Re-render by default. An explicit archive can supply the exact original pixels."""
+    if directory is None:
+        with mujoco.Renderer(plant.model, 480, 512) as renderer:
+            yield lambda i: plant.image(renderer, i)
+        return
+    store = Archive(directory / "objects")
+    events = parse(store.read(row["evidence"]))["events"]
+    frames = {}
+    for event in events:
+        if event["op"] == "camera":
+            view = parse(store.read(event["basis"]))
+            step = view["step"]
+            require(
+                view["pin"] == event["pin"] == row["pin"]
+                and step * TICK == view["time_ns"] == event["now"]
+                and step not in frames,
+                "wrong_photo",
+            )
+            frames[step] = store.read(view["rgb"])
+    yield frames.pop
+    require(not frames, "unused_photo")
+
+
+def verify(row, store, seconds, directory=None):
     """Replay from the snapshot and observed delivery tick, never a saved action."""
     scene = bench.Scene(live.SEED, "reversed", probe_allowed=False)
     initial, xml = scene.setup()
@@ -153,10 +179,15 @@ def verify(row, store, seconds):
         )
         n = offer + 2 + live.WRITES - 1
     require(row["ticks"] == n and row["stopped_ns"] >= n * TICK, "wrong_duration")
+    require(
+        row["resume"] == ([] if offer is None else [offer + 1])
+        and row["writes"] == ([0] if offer is None else [0, *range(offer + 2, n)]),
+        "wrong_order",
+    )
     history, photos = [], []
     seq = sample = 0
     phase = "running"
-    with mujoco.Renderer(plant.model, 480, 512) as renderer:
+    with images(plant, row, directory) as image:
         for i in range(n):
             trace.now = i * TICK
             plant.before(i)
@@ -165,7 +196,7 @@ def verify(row, store, seconds):
                     trace.event("advise", request=1, hint=mapping)
                     phase = "review"
             else:
-                png = plant.image(renderer, i)
+                png = image(i)
                 photos.append(png)
                 local.observe(trace.now, png)
                 sample += 1
@@ -208,7 +239,7 @@ def verify(row, store, seconds):
             result, cause = "unknown", "help_expired"
         else:
             plant.before(n)
-            local.observe(trace.now, plant.image(renderer, n))
+            local.observe(trace.now, image(n))
             require(
                 phase == "running"
                 and seq == live.WRITES
@@ -258,26 +289,33 @@ def verify(row, store, seconds):
     )
 
 
-def check(rows):
+def check(rows, recorded=None):
     require(rows[0]["frames"] == rows[1]["frames"], "different_inputs")
     with TemporaryDirectory() as temp:
         for row, seconds in zip(rows, (1, 60), strict=True):
-            verify(row, Archive(Path(temp) / str(seconds)), seconds)
+            directory = None if recorded is None else recorded / str(seconds)
+            verify(row, Archive(Path(temp) / str(seconds)), seconds, directory)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--archive", type=Path, help="Original local interrupt directory")
+    cli.add_argument(
+        "--recorded-frames",
+        action="store_true",
+        help="Read original PNGs from the archive instead of re-rendering",
+    )
     cli.add_argument("--export", action="store_true")
     args = cli.parse_args()
     if args.archive:
         rows = [compact(args.archive / str(s), s) for s in (1, 60)]
     else:
-        require(not args.export, "missing_archive")
+        require(not args.export and not args.recorded_frames, "missing_archive")
         rows = parse(RECORD.read_bytes())
-    check(rows)
+    check(rows, args.archive if args.recorded_frames else None)
     if args.export:
         print(json.dumps(rows, sort_keys=True, indent=2))
     else:
         require(canonical(rows) == canonical(parse(RECORD.read_bytes())), "changed_record")
-        print("Replayed both camera requests, logged interventions, commands and verdicts.")
+        mode = "recorded images" if args.recorded_frames else "re-rendered images"
+        print("Replayed both interventions, commands and verdicts with", mode)

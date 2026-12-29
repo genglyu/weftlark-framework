@@ -196,17 +196,19 @@ def trial(directory, seconds):
                     expired = True
                     break
                 if run.requests and future is None and gate is None:
-                    require(
+                    eligible = (
                         i == 1
                         and run.requests == ["motion_conflict"]
                         and run.receipts == 1
+                        and local.motion is not None
                         and local.motion.delta[0] == 350
-                        and len(photos) == 2,
-                        "unexpected_request",
+                        and len(photos) == 2
                     )
                     snapshot = context()
                     remaining = stop_ns - time.monotonic_ns()
-                    if remaining <= 0:
+                    if not eligible:
+                        gate = "unsupported_observation"
+                    elif remaining <= 0:
                         gate = "missed_dispatch"
                     else:
                         job = codex.Request(

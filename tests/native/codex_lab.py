@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from examples.codex_lab import camera, interrupt, live_audit, package, slides
+from examples.codex_lab import camera, interrupt, live_audit, package, physics, slides, stopping
 from weftlark import codex
 from weftlark.lock import Refusal, canonical, digest, parse
 
@@ -100,6 +100,24 @@ class Interrupts(unittest.TestCase):
         self.assertEqual(row["advise"], [2])
         self.stopped(row)
 
+    def test_missing_markers_never_generate_a_calibration_question(self):
+        ticks = Clock()
+        with (
+            TemporaryDirectory() as temp,
+            patch.object(interrupt.time, "monotonic_ns", ticks.read),
+            patch.object(interrupt.time, "sleep", ticks.sleep),
+            patch("examples.attention.feedback.pose", return_value=None),
+            patch.object(codex.Request, "invoke") as send,
+        ):
+            row = interrupt.trial(Path(temp) / "unresolved", 1)
+        send.assert_not_called()
+        self.assertEqual(row["gate"], "unsupported_observation")
+        self.assertEqual(row["requests"], ["unresolved_markers"])
+        self.assertEqual(row["writes"], [])
+        self.assertEqual(row["ticks"], 4)
+        self.assertEqual(row["cause"], "help_expired")
+        self.assertEqual(row["outcome"], "unknown")
+
     def test_confirmed_sign_requires_new_frame_and_separate_write(self):
         row = self.simulate("negative")
         self.assertEqual(row["advise"], [2])
@@ -157,3 +175,33 @@ class Delivery(unittest.TestCase):
             (room / "offer.json").write_bytes(manifest + b"\n")
             with self.assertRaisesRegex(Refusal, "wrong_offer"):
                 slides.request(room, expected=digest(manifest))
+
+
+class Practice(unittest.TestCase):
+    def test_stopping_requires_only_the_consumed_prefix(self):
+        def scores():
+            yield None
+            yield (0.55, 0, 1)
+            yield (0.25, 0, 2)
+            raise AssertionError("future practice leaked into the decision")
+
+        self.assertEqual(stopping.stop(scores(), 12, 1.0), dict(tried=2, choice=1))
+        self.assertEqual(stopping.stop(scores(), 12, 0.25), dict(tried=3, choice=2))
+        self.assertEqual(stopping.stop(scores(), 2, 0.25), dict(tried=2, choice=1))
+        self.assertEqual(stopping.stop(scores(), 1, None), dict(tried=1, choice=None))
+        self.assertEqual(stopping.stop(iter([None]), 12, None), dict(tried=1, choice=None))
+
+    def test_motion_without_drive_is_rejected(self):
+        row = dict(
+            sdk="SharpaWave",
+            scene=dict(goal=[6000, 10000], load=1000, fault="unpowered"),
+            commands=1,
+            receipts=1,
+            grade=dict(target="unknown", constraints="unknown", history="unknown"),
+        )
+        truth = [[[0, 0], [0, 0]]]
+        trace = dict(log=[dict(op="commit", values=[6000, 10000])], truth=truth)
+        self.assertEqual(physics.integrate(row, trace), 0)
+        truth[0][1][0] = 1.0
+        with self.assertRaisesRegex(Refusal, "dynamics_mismatch"):
+            physics.integrate(row, trace)

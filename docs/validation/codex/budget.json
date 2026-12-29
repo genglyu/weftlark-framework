@@ -1,0 +1,498 @@
+{
+  "curve": [
+    {
+      "cap": 1,
+      "codex": {
+        "far": {
+          "abstained": 40,
+          "asks": 0,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 40,
+          "asks": 0,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 60
+      },
+      "reference": {
+        "far": {
+          "abstained": 160,
+          "asks": 0,
+          "missed": 0,
+          "success": 0,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 160,
+          "asks": 0,
+          "missed": 0,
+          "success": 0,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 60
+      }
+    },
+    {
+      "cap": 2,
+      "codex": {
+        "far": {
+          "abstained": 40,
+          "asks": 0,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 40,
+          "asks": 0,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 120
+      },
+      "reference": {
+        "far": {
+          "abstained": 48,
+          "asks": 111,
+          "missed": 1,
+          "success": 0,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 48,
+          "asks": 0,
+          "missed": 0,
+          "success": 112,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 120
+      }
+    },
+    {
+      "cap": 3,
+      "codex": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 180
+      },
+      "reference": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 165
+      }
+    },
+    {
+      "cap": 4,
+      "codex": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 240
+      },
+      "reference": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 210
+      }
+    },
+    {
+      "cap": 5,
+      "codex": {
+        "far": {
+          "abstained": 8,
+          "asks": 32,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 8,
+          "asks": 0,
+          "missed": 0,
+          "success": 152,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 300
+      },
+      "reference": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 246
+      }
+    },
+    {
+      "cap": 6,
+      "codex": {
+        "far": {
+          "abstained": 8,
+          "asks": 16,
+          "missed": 0,
+          "success": 136,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 8,
+          "asks": 0,
+          "missed": 0,
+          "success": 152,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 360
+      },
+      "reference": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 279
+      }
+    },
+    {
+      "cap": 7,
+      "codex": {
+        "far": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 420
+      },
+      "reference": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 312
+      }
+    },
+    {
+      "cap": 8,
+      "codex": {
+        "far": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 480
+      },
+      "reference": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 342
+      }
+    },
+    {
+      "cap": 9,
+      "codex": {
+        "far": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 540
+      },
+      "reference": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 348
+      }
+    },
+    {
+      "cap": 10,
+      "codex": {
+        "far": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 600
+      },
+      "reference": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 354
+      }
+    },
+    {
+      "cap": 11,
+      "codex": {
+        "far": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 660
+      },
+      "reference": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 354
+      }
+    },
+    {
+      "cap": 12,
+      "codex": {
+        "far": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 0,
+          "asks": 0,
+          "missed": 0,
+          "success": 160,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 720
+      },
+      "reference": {
+        "far": {
+          "abstained": 16,
+          "asks": 24,
+          "missed": 0,
+          "success": 120,
+          "total": 160,
+          "unknown": 0
+        },
+        "near": {
+          "abstained": 16,
+          "asks": 0,
+          "missed": 0,
+          "success": 144,
+          "total": 160,
+          "unknown": 0
+        },
+        "practice": 354
+      }
+    }
+  ],
+  "extra_episodes": 1454,
+  "extra_practice": 366
+}
