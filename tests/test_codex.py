@@ -88,6 +88,26 @@ class Records(unittest.TestCase):
             with self.assertRaisesRegex(Refusal, "late_advice"):
                 job.invoke(executable=sys.executable)
 
+    def test_strict_turn_boundaries(self):
+        rows = journal()
+        for invalid in (
+            rows[1:],
+            rows[2:],
+            [*rows[:2], *rows[1:]],
+            [rows[1], rows[0], *rows[2:]],
+            [*rows[:2], dict(type="item.started", item=dict(type="reasoning")), *rows[2:]],
+            [*rows[:-1], dict(type="turn.completed", usage=["unexpected"])],
+        ):
+            with self.assertRaises(Refusal):
+                decode(dump(invalid), "t", 1)
+        valid = [
+            *rows[:2],
+            dict(type="item.completed", item=dict(type="reasoning")),
+            dict(type="item.started", item=dict(type="agent_message")),
+            *rows[2:],
+        ]
+        self.assertEqual(decode(dump(valid), "t", 1).payload, b"{}")
+
 
 @unittest.skipUnless(os.name == "posix", "test stub uses a POSIX executable")
 class ExternalProcess(unittest.TestCase):

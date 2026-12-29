@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 from examples.authoring import plan, policy
+from weftlark.codex import check_events
 from weftlark.deliver import pack
 from weftlark.lock import canonical, digest, parse, require
 
@@ -80,8 +81,8 @@ def generate(source, logs, approved):
     return canonical(dict(tables=tables))
 
 
-def package(room, answer, approved):
-    _, logs = slides.public(room)
+def package(room, answer, approved, *, expected=None):
+    _, logs = slides.public(room, expected=expected)
     answer = slides.validate(answer)
     source = answer["source"].encode()
     payload = generate(source, logs, approved)
@@ -101,18 +102,23 @@ def main():
     cli.add_argument("room", type=Path)
     cli.add_argument("response", type=Path, nargs="?")
     cli.add_argument("--approved-sha256")
+    cli.add_argument("--lab", type=Path, required=True, help="Trusted receiver directory")
     args = cli.parse_args()
+    offer = slides.active_offer(args.lab)
     if args.response is not None:
         response = parse(args.response.read_bytes())
-        job, _ = slides.request(args.room)
+        job, _ = slides.request(args.room, expected=offer)
+        check_events(response["events"])
         require(
-            response["ticket"] == job.ticket and 0 <= response["elapsed_ns"] < job.budget,
+            response["ticket"] == job.ticket
+            and type(response["elapsed_ns"]) is int
+            and 0 < response["elapsed_ns"] < job.budget,
             "wrong_authoring_request",
         )
-        packet = package(args.room, response["answer"], args.approved_sha256)
+        packet = package(args.room, response["answer"], args.approved_sha256, expected=offer)
     else:
         require(args.approved_sha256 is None, "missing_response")
-        packet = package(args.room, reviewed(), REVIEWED)
+        packet = package(args.room, reviewed(), REVIEWED, expected=offer)
     with (args.room / "proposal.json").open("xb") as f:
         f.write(packet)
 

@@ -19,6 +19,7 @@ from .lock import canonical, digest, parse, require
 MAX_OUTPUT = 128 * 1024
 MAX_JOURNAL = 2 * 1024 * 1024
 DISABLED = ("shell_tool", "unified_exec", "apps", "plugins", "computer_use", "image_generation")
+COUNTERS = ("input_tokens", "cached_input_tokens", "output_tokens")
 
 
 @dataclass(frozen=True)
@@ -28,6 +29,28 @@ class Response:
     elapsed_ns: int
     usage: dict
     events: tuple
+
+
+def check_events(events):
+    """Require a single tool-free CLI turn, including when inspecting a saved receipt."""
+    require(
+        isinstance(events, (list, tuple))
+        and tuple(events[:2]) == ("thread.started", "turn.started")
+        and tuple(events[-2:]) == ("item.completed.agent_message", "turn.completed"),
+        "bad_turn",
+    )
+    pending = None
+    for label in events[2:-2]:
+        if label in ("item.started.reasoning", "item.started.agent_message"):
+            require(pending is None, "bad_turn")
+            pending = label
+        else:
+            require(
+                label == "item.completed.reasoning" and pending != "item.started.agent_message",
+                "bad_turn",
+            )
+            pending = None
+    require(pending != "item.started.reasoning", "bad_turn")
 
 
 def decode(journal, ticket, elapsed_ns):
@@ -59,18 +82,16 @@ def decode(journal, ticket, elapsed_ns):
         elif kind == "turn.completed":
             complete = True
             events.append(kind)
-            stats = event.get("usage") or {}
+            stats = event.get("usage", {})
+            require(isinstance(stats, dict), "bad_usage")
             usage = {
-                k: v
-                for k, v in stats.items()
-                if k in ("input_tokens", "cached_input_tokens", "output_tokens")
-                and type(v) is int
-                and v >= 0
+                k: v for k, v in stats.items() if k in COUNTERS and type(v) is int and v >= 0
             }
         else:
             require(kind in ("thread.started", "turn.started"), "unexpected_cli_event")
             events.append(kind)
     require(complete and len(outputs) == 1, "incomplete_response")
+    check_events(events)
     envelope = parse(outputs[0])
     require(
         isinstance(envelope, dict)
@@ -138,7 +159,10 @@ class Request:
     def invoke(self, *, executable="codex", timeout_s=120, effort="low", model=None):
         """Blocking external work. The process limit is distinct from the action deadline."""
         require(
-            effort in ("low", "medium", "high") and 0 < timeout_s <= 3600, "invocation_settings"
+            effort in ("low", "medium", "high")
+            and type(timeout_s) in (float, int)
+            and 0 < timeout_s <= 3600,
+            "invocation_settings",
         )
         binary = shutil.which(executable)
         if not binary:
@@ -208,7 +232,8 @@ class Request:
                 require(child.returncode == 0, "codex_failed")
             journal.seek(0)
             raw = journal.read(MAX_JOURNAL + 1)
-        self._response = decode(raw, self.ticket, time.monotonic_ns() - self._start)
+        with self._lock:
+            self._response = decode(raw, self.ticket, time.monotonic_ns() - self._start)
         return self._response
 
     def take(self, response, *, current, validate):

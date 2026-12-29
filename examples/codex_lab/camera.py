@@ -3,8 +3,10 @@
 import argparse
 from pathlib import Path
 
-from weftlark.codex import Request
-from weftlark.lock import Archive, Refusal, canonical, parse, require
+from weftlark.codex import Request, check_events
+from weftlark.lock import Archive, Refusal, canonical, digest, parse, require
+
+from .package import FIXTURE
 
 SEEDS = (10303, 10307, 10309)
 BUDGET = 1_000_000_000
@@ -46,8 +48,36 @@ def validate(answer):
     return answer
 
 
-def packets(root):
+def rerender(seed, condition):
+    """Generate just the public observations when the larger study is unavailable."""
+    import mujoco
+
+    from examples.attention import bench, feedback
+    from examples.visual import exchange
+
+    scene = bench.Scene(seed, condition, load_ticks=2 if condition == "normal" else 0)
+    initial, xml = scene.setup()
+    plant = bench.Plant(scene, initial, xml)
+    with mujoco.Renderer(plant.model, 480, 512) as renderer:
+        plant.before(0)
+        first = plant.image(renderer, 0)
+        target = feedback.visual_action(exchange.expose("offline", 0, initial, first), first, 1)
+        require(target is not None and target[0] - initial[0] == 350, "unexpected_command")
+        plant.data.ctrl[:] = [q / 1000 for q in target]
+        plant.advance()
+        plant.before(1)
+        return first, plant.image(renderer, 1)
+
+
+def public_images(root):
     """Prove both explanations match the entire visible packet."""
+    if root is None:
+        for seed in SEEDS:
+            images = rerender(seed, "reversed")
+            require(images == rerender(seed, "normal"), "distinguishable_inputs")
+            yield seed, images
+        return
+
     store = Archive(root / "objects")
     rows = {r["name"]: r for r in map(parse, (root / "rows.jsonl").read_bytes().splitlines())}
 
@@ -67,16 +97,24 @@ def packets(root):
         )
         return a["rgb"], b["rgb"]
 
-    for i, seed in enumerate(SEEDS):
+    for seed in SEEDS:
         pair = first(f"new.reversed.active.retest.{seed}")
         require(first(f"new.load2.active.retest.{seed}") == pair, "distinguishable_inputs")
+        yield seed, tuple(store.read(k) for k in pair)
+
+
+def packets(root):
+    expected = parse((FIXTURE / "camera.json").read_bytes())["pairs"]
+    for i, (seed, images) in enumerate(public_images(root)):
+        pair = [digest(p) for p in images]
+        require(pair == expected[2 * i]["images"], "wrong_public_images")
         for condition in ("base", "paired") if i % 2 == 0 else ("paired", "base"):
             scope = canonical(dict(run=f"visual.{seed}.{condition}", images=pair, seq=1))
             request = Request(
                 scope,
                 TASK + CONTEXT[condition],
                 SCHEMA,
-                [store.read(k) for k in pair],
+                images,
                 budget_ns=BUDGET,
             )
             yield seed, condition, scope, request
@@ -120,6 +158,7 @@ def verify(root, rows):
             "wrong_live_inputs",
         )
         validate(recorded["answer"])
+        check_events(recorded["events"])
         elapsed = recorded["elapsed_ns"]
         require(
             type(elapsed) is int
@@ -134,7 +173,7 @@ def verify(root, rows):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("attention", type=Path)
+    cli.add_argument("attention", type=Path, nargs="?", help="Optional full attention archive")
     cli.add_argument("file", type=Path)
     mode = cli.add_mutually_exclusive_group(required=True)
     mode.add_argument("--live", action="store_true")
@@ -143,5 +182,10 @@ if __name__ == "__main__":
     if args.live:
         live(args.attention, args.file)
     else:
-        verify(args.attention, parse(args.file.read_bytes())["pairs"])
+        raw = args.file.read_bytes()
+        try:
+            rows = parse(raw)["pairs"]
+        except ValueError:
+            rows = [parse(r) for r in raw.splitlines()]
+        verify(args.attention, rows)
         print("Matched recorded Codex requests to RGB observations.")

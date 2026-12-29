@@ -4,7 +4,8 @@ import argparse
 from pathlib import Path
 
 from weftlark.codex import Request
-from weftlark.lock import canonical, digest, parse, require
+from weftlark.learning import History, identity
+from weftlark.lock import Archive, canonical, digest, parse, require
 
 SCHEMA = dict(
     type="object",
@@ -34,9 +35,31 @@ five CPU seconds. The evaluator is separate and will not reveal test cases.
 BUDGET = 240_000_000_000
 
 
-def public(room):
+def active_offer(lab):
+    """Read the host's offer independently of the detached author directory."""
+    from examples.authoring import plan
+
+    job = parse((lab / "study.json").read_bytes())
+    sdk = job["sdk"]
+    history = History(
+        Archive(lab / "objects"), None, subject=sdk, world="simulation", domain=plan.domain(sdk)
+    )
+    choices = history.history()
+    require(
+        not (lab / "practice.json").exists()
+        and choices
+        and identity(choices[-1]) == job["parent"]
+        and history.get(job["offer"])["parent"] == job["parent"],
+        "closed_offer",
+    )
+    return job["offer"]
+
+
+def public(room, *, expected=None):
     """Only the original public brief and ordered step traces go to the model."""
-    manifest = parse((room / "offer.json").read_bytes())
+    raw = (room / "offer.json").read_bytes()
+    require(expected is None or digest(raw) == expected, "wrong_offer")
+    manifest = parse(raw)
     task = (room / "TASK.md").read_bytes()
     inputs = [
         "AGENTS.md",
@@ -57,11 +80,10 @@ def public(room):
     return task.decode(), logs
 
 
-def request(room):
-    task, logs = public(room)
-    context = canonical(
-        dict(offer=digest((room / "offer.json").read_bytes()), input=digest(canonical(logs)))
-    )
+def request(room, *, expected=None):
+    offer = digest((room / "offer.json").read_bytes()) if expected is None else expected
+    task, logs = public(room, expected=offer)
+    context = canonical(dict(offer=offer, input=digest(canonical(logs))))
     prompt = BRIEF + "\n" + task + "\nPractice logs\n" + canonical(logs).decode()
     return Request(context, prompt, SCHEMA, budget_ns=BUDGET), context
 
@@ -81,13 +103,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("room", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--lab", type=Path, required=True, help="Trusted receiver directory")
     parser.add_argument("--live", action="store_true", required=True)
     args = parser.parse_args()
     require(not args.out.exists(), "fresh_output")
-    job, context = request(args.room)
+    job, _ = request(args.room, expected=active_offer(args.lab))
     reply = job.invoke(timeout_s=270, effort="medium")
-    _, current = request(args.room)
-    require(context == current, "changed_inputs")
+
+    def current():
+        return request(args.room, expected=active_offer(args.lab))[1]
+
     result = job.take(reply, current=current, validate=validate)
     with args.out.open("xb") as f:
         f.write(

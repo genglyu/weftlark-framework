@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from examples.authoring import audit, bench, study
+from weftlark.codex import check_events
 from weftlark.lock import Archive, canonical, parse, require
 
 from . import package, retune, slides
@@ -13,13 +14,14 @@ from . import package, retune, slides
 def inspect(root, binaries):
     receipt = study.load(package.FIXTURE, "author.json")
     # Only the first fixture's three scans were supplied to the CLI.
-    first, _ = slides.request(root / "SharpaWave-room")
+    job = study.load(root / "SharpaWave-lab", "study.json")
+    first, _ = slides.request(root / "SharpaWave-room", expected=job["offer"])
     require(
         receipt["ticket"] == first.ticket and 0 < receipt["elapsed_ns"] < first.budget,
         "wrong_request",
     )
     answer = package.reviewed()
-    require(receipt["events"][-1] == "turn.completed", "incomplete_response")
+    check_events(receipt["events"])
     fixtures = {}
     for sdk in bench.MASSES_G:
         result = audit.audit(root, sdk, binaries)
@@ -33,7 +35,8 @@ def inspect(root, binaries):
             and store.read(proposal["knowledge"]["modes.json"]) == note,
             "different_tool",
         )
-        _, logs = slides.public(root / f"{sdk}-room")
+        offer = study.load(root / f"{sdk}-lab", "study.json")["offer"]
+        _, logs = slides.public(root / f"{sdk}-room", expected=offer)
         regenerated = package.generate(answer["source"].encode(), logs, package.REVIEWED)
         require(regenerated == store.read(proposal["payload"]), "different_tables")
         require(result.pop("producer") in ("codex.cli", "reviewed.replay"), "unknown_producer")

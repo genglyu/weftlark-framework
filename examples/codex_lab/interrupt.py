@@ -45,6 +45,30 @@ def validate(answer):
     return answer["mapping"]
 
 
+def receive(future, job, current):
+    """A failed helper cannot interrupt the tick loop or keep the grant alive."""
+    try:
+        reply = future.result()
+    except Exception:
+        # The worker boundary includes a local executable, I/O, JSON and timeouts.
+        # Do not place its output or exception text in the evidence record.
+        return None, None, "advisor_error"
+    if not isinstance(reply, codex.Response):
+        return None, None, "invalid_response"
+    try:
+        mapping = job.take(reply, current=current, validate=validate)
+    except Refusal as exc:
+        # This branch is solely for reporting a late or invalid answer.
+        try:
+            observed = validate(parse(reply.payload))
+        except (ValueError, RecursionError):
+            observed = None
+        return reply, observed, str(exc)
+    except (ValueError, RecursionError):
+        return reply, None, "invalid_response"
+    return reply, mapping, None
+
+
 def trial(directory, seconds):
     """Control owns Run and the clock. The worker has only a single telemetry snapshot."""
     directory.mkdir(parents=True, exist_ok=False)
@@ -139,7 +163,7 @@ def trial(directory, seconds):
             )
         )
 
-    job = future = answer = gate = None
+    job = future = answer = gate = mapping = None
     expired = False
     with ThreadPoolExecutor(max_workers=1) as worker:
         with mujoco.Renderer(plant.model, 480, 512) as renderer:
@@ -156,18 +180,14 @@ def trial(directory, seconds):
                     break
                 plant.before(i)
                 if future is not None and future.done() and gate is None:
-                    answer = future.result()
-                    try:
-                        hint = job.take(answer, current=context, validate=validate)
-                    except Refusal as e:
-                        gate = str(e)
-                    else:
+                    answer, mapping, gate = receive(future, job, context)
+                    if gate is None:
                         if time.monotonic_ns() >= stop_ns or target >= stop_ns:
                             gate = "late_advice"
-                        elif hint == "unclear":
+                        elif mapping == "unclear":
                             gate = "abstained"
                         else:
-                            run.offer(pin, 1, hint)
+                            run.offer(pin, 1, mapping)
                             gate = "offered"
                 tick_start = time.monotonic_ns() - start
                 try:
@@ -175,7 +195,7 @@ def trial(directory, seconds):
                 except DeadlineExpired:
                     expired = True
                     break
-                if run.requests and future is None:
+                if run.requests and future is None and gate is None:
                     require(
                         i == 1
                         and run.requests == ["motion_conflict"]
@@ -184,14 +204,18 @@ def trial(directory, seconds):
                         and len(photos) == 2,
                         "unexpected_request",
                     )
-                    job = codex.Request(
-                        context(),
-                        PROMPT,
-                        SCHEMA,
-                        tuple(photos),
-                        budget_ns=stop_ns - time.monotonic_ns(),
-                    )
-                    future = worker.submit(job.invoke)
+                    snapshot = context()
+                    remaining = stop_ns - time.monotonic_ns()
+                    if remaining <= 0:
+                        gate = "missed_dispatch"
+                    else:
+                        job = codex.Request(
+                            snapshot, PROMPT, SCHEMA, tuple(photos), budget_ns=remaining
+                        )
+                        try:
+                            future = worker.submit(job.invoke)
+                        except RuntimeError:
+                            gate = "advisor_error"
                 history.append(
                     plant.advance()
                     | dict(
@@ -223,17 +247,12 @@ def trial(directory, seconds):
             run.complete(
                 n, Assessment(measured, True, score, "pass", "pass" if complete else "unknown")
             )
-        require(future is not None and run.status[0] == "closed", "bad_end")
+        require(run.status[0] == "closed" and run.requests, "bad_end")
         # No further steps after the simulator exit. A slow answer can only
         # become an offline observation about latency, never a new command.
-        if answer is None:
-            answer = future.result()
-            try:
-                job.take(answer, current=context, validate=validate)
-            except Refusal as e:
-                gate = str(e)
-            else:
-                raise ValueError("accepted_after_exit")
+        if gate is None:
+            answer, mapping, gate = receive(future, job, context)
+            require(gate is not None, "accepted_after_exit")
 
     def times(op):
         return [e["now"] // TICK for e in log if e["op"] == op]
@@ -242,15 +261,15 @@ def trial(directory, seconds):
         seconds=seconds,
         seed=SEED,
         pin=pin,
-        ticket=job.ticket,
-        elapsed_ns=answer.elapsed_ns,
-        worker_budget_ns=job.budget,
+        ticket=job.ticket if job else None,
+        elapsed_ns=answer.elapsed_ns if answer else None,
+        worker_budget_ns=job.budget if job else None,
         stopped_ns=stopped,
-        mapping=validate(parse(answer.payload)),
+        mapping=mapping,
         frames=[digest(p) for p in photos[:2]],
         gate=gate,
-        events=answer.events,
-        usage=answer.usage,
+        events=answer.events if answer else (),
+        usage=answer.usage if answer else {},
         requests=run.requests,
         ask=times("ask"),
         advise=times("advise"),
