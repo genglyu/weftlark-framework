@@ -52,6 +52,17 @@ build/full/weftlark-bench
 
 Each trace runs in a new process. The [independent Python peer](examples/python_peer.py) uses the wire definitions and Python standard library. The [checker](protocol/conformance.py) compares prescribed decisions and simulated writes. It cannot detect a hidden hardware path.
 
+## Closed-loop rail experiment
+
+The optional [rail example](examples/rail.py) connects the native writer to a contact simulation. A separate MuJoCo model rehearses candidate programs. The skill can form a local transition from its own encoder and command history. An independent station gauge checks the load. Each event is also checked by the Python peer. Run in a virtual environment from this checkout after building the adapter above.
+
+```sh
+python3 -m pip install '.[simulation]'
+python3 -B -m examples.rail --native build/full/weftlark-replay
+```
+
+Use `python3 -B -m examples.check_rail BATCH` on the directory printed by the runner. For offline Isaac Sim 6.3.0 with the local, licensed Docker image already configured, add `--engines both`. The default uses MuJoCo alone. Add `--matrix full` for all paired seeds and physics steps. Native integration tests can be enabled with `-DWEFTLARK_SIM_PYTHON=/absolute/path/to/python` alongside the replay option. The bench freezes simulation time during computation and measures no real-time deadlines.
+
 ## Original Python experiments
 
 Weftlark takes its name from *weft* and *lark*. Can a robot learn a few stitches, then knit a pattern it has never seen? Our [research design](docs/architecture.md) describes this longer-term objective. The original Python package explores motion and feedback within one skill generation.

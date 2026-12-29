@@ -40,7 +40,7 @@ tools/repl.sh < tools/skill.repl
 tools/repl.sh < tools/revoke.repl
 ```
 
-跨语言回放工具另需 `nlohmann_json` 3.11+ 的 CMake 配置。JSON 解析只用于回放。若已安装 `clang-repl`，可额外打开 `-DWEFTLARK_TEST_REPL=ON`。
+跨语言回放工具另需 `nlohmann_json` 3.11+ 的 CMake 配置。JSON 解析用于离线回放和仿真实验。若已安装 `clang-repl`，可额外打开 `-DWEFTLARK_TEST_REPL=ON`。
 
 ```sh
 cmake -S . -B build/full -DCMAKE_BUILD_TYPE=Release \
@@ -55,6 +55,17 @@ python3 -B -m examples.bridge build/full/weftlark-replay
 build/full/weftlark-bench
 ```
 
+## 全仿真推送实验
+
+[推送示例](examples/rail.py)将 C++ 最终写入接到接触仿真上。另一个 MuJoCo 模型负责推演，局部技能根据自己的下发与编码器历史形成减速规则，独立工位测量负责验收。每条事件另由 Python 对照实现复核。在上述回放适配器构建完成后，从仓库根目录用独立 Python 环境运行。
+
+```sh
+python3 -m pip install '.[simulation]'
+python3 -B -m examples.rail --native build/full/weftlark-replay
+```
+
+将输出目录代入 `python3 -B -m examples.check_rail BATCH` 可离线复核。默认仅运行 MuJoCo。在已配置许可和本机 Isaac Sim 6.3.0 Docker 镜像的环境中可追加 `--engines both`。追加 `--matrix full` 可运行全部配对种子和步长。启用回放适配器后，另设 `-DWEFTLARK_SIM_PYTHON=/绝对路径/python` 即可在 CTest 中运行 MuJoCo 集成测试。推演和通信期间仿真时钟暂停，实验不测实时性能。
+
 ## 保留的 Python 研究原型
 
 ```sh
@@ -64,8 +75,8 @@ python3 -B -m weftlark both --summary
 python3 -B -m unittest
 ```
 
-[运动参考和局部反馈](docs/control.md)研究单项技能如何根据可用观测生成候选。手部每 2 ms、底盘每 20 ms 计算一次。两者各有 9 次决策、6 份独立观测、7 个候选和 2 次拒绝。[桥接示例](examples/bridge.py)将候选送往 C++ 最终写入检查，保留拒绝和未知结果。`python3 -m pip install .` 只安装原有 Python 包与 `weftlark` 命令。
+[运动参考和局部反馈](docs/control.md)研究单项技能如何根据可用观测生成候选。手部每 2 ms、底盘每 20 ms 计算一次。两者各有 9 次决策、6 份独立观测、7 个候选和 2 次拒绝。[桥接示例](examples/bridge.py)将候选送往 C++ 最终写入检查，保留拒绝和未知结果。`python3 -m pip install .` 安装 Python 包与 `weftlark` 命令。
 
 ## 研究边界
 
-织翎的名字取自鸟衔枝筑巢和人用熟悉针法织出新花纹这两个画面。长期目标是从少量示范理解意图，通过练习减少指导，在条件变化时重新观察或求助。当前使用固定程序和合成输入，尚无通用训练、真机验收、分布式互锁或端到端实时保证。平台须自行验证最终写入、物理退出和测量可信度。
+织翎的名字取自鸟衔枝筑巢和人用熟悉针法织出新花纹这两个画面。长期目标是从少量示范理解意图，通过练习减少指导，在条件变化时重新观察或求助。当前包括合成轨迹、接触仿真和有限的局部规则提取，尚无通用训练、真机验收、分布式互锁或端到端实时保证。平台须自行验证最终写入、物理退出和测量可信度。

@@ -11,6 +11,7 @@ option(WEFTLARK_BUILD_EXAMPLES "Build the offline C++ skill example" ${PROJECT_I
 option(WEFTLARK_BUILD_REPLAY "Build the JSON Lines adapter (requires nlohmann_json 3.11+)" OFF)
 option(WEFTLARK_BUILD_BENCHMARK "Measure the native loop on this host" OFF)
 option(WEFTLARK_TEST_REPL "Run the optional clang-repl development probes" OFF)
+set(WEFTLARK_SIM_PYTHON "" CACHE FILEPATH "Optional Python with MuJoCo for offline rail tests")
 
 add_library(weftlark src/runtime.cpp src/types.cpp)
 add_library(weftlark::runtime ALIAS weftlark)
@@ -35,6 +36,9 @@ if(WEFTLARK_BUILD_REPLAY)
 endif()
 
 if(PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
+  if(WEFTLARK_SIM_PYTHON AND NOT WEFTLARK_BUILD_REPLAY)
+    message(FATAL_ERROR "The rail tests need WEFTLARK_BUILD_REPLAY=ON")
+  endif()
   set(spec "${CMAKE_CURRENT_SOURCE_DIR}/protocol")
   if(NOT EXISTS "${spec}/VERSION")
     message(FATAL_ERROR "Initialize the protocol with git submodule update --init --recursive")
@@ -61,6 +65,10 @@ if(PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
     add_test(NAME repl COMMAND ${py} "${CMAKE_CURRENT_SOURCE_DIR}/tests/native/repl.py")
   endif()
   if(TARGET weftlark-replay)
+    if(WEFTLARK_SIM_PYTHON)
+      add_test(NAME simulation.rail COMMAND "${WEFTLARK_SIM_PYTHON}" -B -m tests.native.simulation
+               $<TARGET_FILE:weftlark-replay> WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+    endif()
     add_test(NAME protocol.cpp COMMAND ${py} "${spec}/conformance.py" -- $<TARGET_FILE:weftlark-replay>)
     add_test(NAME scope.cpp COMMAND ${py} "${spec}/conformance.py" --scope --
              $<TARGET_FILE:weftlark-replay> --scope trial.1)

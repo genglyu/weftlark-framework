@@ -10,6 +10,9 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
+[project.optional-dependencies]
+simulation = ["mujoco==3.10.0"]
+
 [project.scripts]
 weftlark = "weftlark.__main__:main"
 
