@@ -19,6 +19,9 @@ cargo run --locked --release --example skills
 "$PYTHON" -B protocol/conformance.py --lock -- "${CARGO_TARGET_DIR:-target}/release/weftlark-lock"
 "$PYTHON" -B protocol/conformance.py --lock -- "$PYTHON" -B -m weftlark.lock
 
+"$PYTHON" -B protocol/conformance.py --learning -- "${CARGO_TARGET_DIR:-target}/release/weftlark-learn"
+
+"$PYTHON" -B -m tests.native.learning "${CARGO_TARGET_DIR:-target}/release/weftlark-learn"
 if [ -n "${WEFTLARK_SIM_PYTHON:-}" ]; then
     "$WEFTLARK_SIM_PYTHON" -B -m tests.native.simulation \
         "${CARGO_TARGET_DIR:-target}/release/weftlark-replay"

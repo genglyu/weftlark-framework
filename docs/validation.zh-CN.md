@@ -2,6 +2,10 @@
 
 **2026-12-29**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [逐轮统计](validation/2026-12-29-native.csv)
 
+## 学习历史
+
+[学习记录](../protocol/LEARNING.md)有 28 个选择案例。Rust 的 [weftlark-learn](../crates/wire/src/learning.rs) 逐一通过。另用[本地分支与回退试验](../tests/native/learning.py)验证了进程重启、旧候选拒绝、缺失构件、保留失败分支及导出的 Git 历史。这里用的是合成记录。`tools/check.sh` 中的检查器审查材料和选择关系，不能独立核实测量真实性。
+
 ## 版本锁和通信边界
 
 [协议 f99f9b5](https://github.com/genglyu/weftlark-protocol/tree/f99f9b5c50c2e0e47ebd9b457a9e0834f9284af1) 的 30 个 Lock 1 离线案例，Rust 和独立 Python 各通过 30 个。另有 [4 个入口测试](../crates/wire/tests/installation.rs)和 [5 个本地历史测试](../tests/test_locking.py)。迟到的提交按执行端时间拒绝。改变绑定、来源或运行的输入没有读取设备时钟或消费候选。改回原环境不能重新激活旧入口。更换传输、版本切换、回滚和进程重启使用合成输入与模拟写入。复现见[装载检查](framework.zh-CN.md#在执行前核对锁定的版本)。

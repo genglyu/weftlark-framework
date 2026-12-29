@@ -37,7 +37,7 @@ impl std::fmt::Display for Failure {
 }
 impl std::error::Error for Failure {}
 
-const BEHAVIOR: &[&str] = &[
+pub(crate) const BEHAVIOR: &[&str] = &[
     "skill", "monitor", "verifier", "planner", "arbiter", "model", "memory",
 ];
 const OPTIONAL: &[&str] = &["planner", "arbiter", "model", "memory"];
@@ -50,16 +50,16 @@ const ENVIRONMENT: &[&str] = &[
     "scenario",
 ];
 
-fn fields(v: &Value, keys: &[&str]) -> bool {
+pub(crate) fn fields(v: &Value, keys: &[&str]) -> bool {
     v.as_object()
         .is_some_and(|m| m.len() == keys.len() && keys.iter().all(|k| m.contains_key(*k)))
 }
-fn digest(value: &Value) -> bool {
+pub(crate) fn digest(value: &Value) -> bool {
     value
         .as_str()
         .is_some_and(|s| s.len() == 64 && s.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')))
 }
-fn inventory(v: &Value, keys: &[&str]) -> bool {
+pub(crate) fn inventory(v: &Value, keys: &[&str]) -> bool {
     fields(v, keys)
         && keys
             .iter()
