@@ -60,6 +60,12 @@ The [four-language rail replay](validation/languages/README.md) compares the sam
 
 The [Rust framework](../src/lib.rs) preserves authority across sessions on each resource. When several skills request help, the default policy selects the earliest deadline. A custom policy may change their ranking. Advice still requires a new observation and local review, and the platform retains veto authority. Independent Python and C++ peers passed [synthetic replay checks](validation.zh-CN.md). Hardware integration, timing and recovery require further validation on each platform.
 
+## A model can take several roles
+
+A model can issue a numerical proposal for one observation, choose an informative test, predict the next measurement or write a controller for later use. An external task board supplies goals. Attention arbitration decides when to engage a model. Only the current resource writer can dispatch the proposal. A live controller must cover the entire time to effect, including queueing, inference, review and actuator response. A paused simulator can wait for a coding harness.
+
+The [visual arm experiment](validation/visual/README.md) compares two mechanisms with identical starting pixels and opposite shoulder responses. One authorized motion can distinguish them. A moving target can also put the arm near its goal after an incorrect prediction. Keep the task result, the evidence about the model and the eligibility of a skill for later reuse separate. The [workspace handoff](../protocol/AUTHORING.md) preserves the tools and proposals. Each receiver evaluates behavior under its own conditions.
+
 ## Reuse existing components
 
 Prefer established tools for clearly defined roles. Examples include [MuJoCo or Omniverse Kit / PhysX](validation/rehearsal/README.md) for physics, [ROS 2](validation/transport/README.md) for delivery, [RoboHarness](validation/roboharness/README.md) for a development workspace and Git for small revision records. Choose each independently. The integration supplies explicit units, time bounds, sources, capability checks and failure behavior. Weftlark keeps authority, evidence and version selection consistent across those choices. A fixed local skill may require none of these external services.

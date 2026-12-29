@@ -9,7 +9,7 @@ import json
 import secrets
 import socketserver
 import sys
-import threading
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -103,7 +103,7 @@ def evaluator(xml, width):
 
 
 @contextmanager
-def client_for(workspace, ev):
+def client_for(workspace, ev, *, camera_thread=None):
     """Local three-method test service for a newly created isolated evaluator."""
     from robot_sdk import RobotClient
     from sim.base import write_perception_snapshot
@@ -128,30 +128,46 @@ def client_for(workspace, ev):
             if method == "get_robot_spec":
                 result = dict(robot_spec=ev.robot_spec)
             else:
-                require(params["capture"] is False, "unexpected_camera")
+                capture = params["capture"]
+                require(
+                    type(capture) is bool and (not capture or camera_thread is not None),
+                    "unexpected_camera",
+                )
                 if method == "step":
-                    obs, done = ev._agent_step(params["action"], capture=False)
+                    obs, done = ev._agent_step(params["action"], capture=capture)
                 elif method == "observe":
-                    obs, done = ev.get_agent_obs(capture=False), False
+                    obs, done = ev.get_agent_obs(capture=capture), False
                 else:
                     raise ValueError("unsupported_method")
                 manifest = write_perception_snapshot(
-                    obs, workspace, done=done, write_cameras=False
+                    obs, workspace, done=done, write_cameras=capture
                 )
                 result = dict(obs=manifest, done=done)
             self.wfile.write(canonical(dict(ok=True, result=result)))
 
     with socketserver.UnixStreamServer(socket_path, Service) as server:
-        worker = threading.Thread(
-            target=server.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True
-        )
-        worker.start()
+        worker = camera_thread or ThreadPoolExecutor(max_workers=1)
+        serving = worker.submit(server.serve_forever, poll_interval=0.02)
         try:
             with RobotClient(workspace_dir=workspace, timeout_sec=5) as client:
                 yield client
         finally:
             server.shutdown()
-            worker.join()
+            serving.result()
+            if camera_thread is None:
+                worker.shutdown()
+
+
+@contextmanager
+def camera_client(workspace, factory):
+    """Keep MuJoCo renderer creation, capture and teardown on one EGL thread."""
+    with ThreadPoolExecutor(max_workers=1) as worker:
+        ev = worker.submit(factory).result()
+        try:
+            with client_for(workspace, ev, camera_thread=worker) as client:
+                yield ev, client
+        finally:
+            worker.submit(ev.close).result()
 
 
 def probe(source, body, width, work):

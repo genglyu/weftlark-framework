@@ -12,6 +12,8 @@ The [language-independent protocol](https://github.com/genglyu/weftlark-protocol
 
 A [robot workspace](docs/harness.zh-CN.md) lets a coding harness such as Codex create new diagnostic tools and motion strategies. In a [two-slide simulation study](docs/validation/authoring/README.md), local providers practiced with the resulting motion tables, passed separate checks and ran after removal of the authoring workspace.
 
+The [visual arm experiment](docs/validation/visual/README.md) separates direct numerical advice, feedback code written mid-task and a local probe for an unknown joint direction. Simulation pauses while waiting for a reply. Task acceptance and the accuracy of the predicted motion are scored separately.
+
 ## Build and run
 
 Use a stable Rust toolchain with the 2024 edition and Python 3.10+ for workspace conformance tests. Both private repositories require read access. Existing checkouts can start at the submodule update.

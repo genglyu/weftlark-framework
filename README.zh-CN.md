@@ -12,6 +12,8 @@
 
 [机器人工作区](docs/harness.zh-CN.md)推荐以 Codex 等成熟 coding harness 承担工具制作和技能发现。用同一份分析工具为不同机体生成解法，局部练习、独立复测和重新装载各有记录。见 [591 场仿真及复现入口](docs/validation/authoring/README.md)。
 
+[双关节臂的视觉反馈](docs/validation/visual/README.md)比较模型直接给控制量、运行中编写工具和局部程序独立执行。先用一次试动分辨关节方向，再看目标是否到达。交互时仿真停表，控制时限需另测。
+
 [组件选择](docs/architecture.zh-CN.md#优先复用已有组件) · [ROS 2 通信替换验证](docs/validation/transport/README.md) · [RoboHarness 接入实测](docs/validation/roboharness/README.md)
 
 ## 两个仓库，各自发版

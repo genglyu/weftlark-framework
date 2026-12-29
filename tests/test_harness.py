@@ -2,6 +2,7 @@
 
 import unittest
 from copy import deepcopy
+from types import SimpleNamespace
 
 from tests.test_locking import SAMPLE
 from weftlark.lock import Refusal, canonical
@@ -59,6 +60,54 @@ class Source:
 
 
 class Harness(unittest.TestCase):
+    def camera(self, frame):
+        src = Source(2)
+        src.spec["cameras"] = ["ceiling"]
+        get = src.get_obs
+
+        def observe(*, capture, load_arrays):
+            self.assertTrue(capture and load_arrays)
+            obs = get(capture=False, load_arrays=False)
+            return obs | {"cameras": {"ceiling": frame} if frame else {}}
+
+        src.get_obs = observe
+        return src.connect()
+
+    def test_one_rgb_and_joint_reading_per_sample(self):
+        rgb = SimpleNamespace(shape=(480, 512, 3), dtype="uint8")
+        client = self.camera(dict(rgb=rgb, resolution=[480, 512], depth="not for the policy"))
+        with self.assertRaisesRegex(Refusal, "unknown_camera"):
+            client.sense_rgb(0, "other")
+        sample, pixels = client.sense_rgb(0, "ceiling")
+        self.assertIs(pixels, rgb)
+        self.assertEqual((sample.values, sample.sampled_ns), ((-10,), 0))
+        with self.assertRaisesRegex(Refusal, "inactive_step"):
+            client.sense(0)
+        with self.assertRaisesRegex(Refusal, "inactive_step"):
+            client.sense_rgb(0, "ceiling")
+
+    def test_missing_or_invalid_camera_cannot_enable_write(self):
+        for shape, dtype in (
+            (None, "uint8"),
+            ((480, 512, 3), "float32"),
+            ((480, 512, 4), "uint8"),
+            ((0, 512, 3), "uint8"),
+            ((512, 480, 3), "uint8"),
+        ):
+            rgb = SimpleNamespace(shape=shape, dtype=dtype)
+            client = self.camera(dict(rgb=rgb, resolution=[480, 512]))
+            with self.assertRaisesRegex(Refusal, "invalid_image"):
+                client.sense_rgb(0, "ceiling")
+            with self.assertRaisesRegex(Refusal, "wrong_step"):
+                client.apply((10, 10), 1)
+        with self.assertRaisesRegex(Refusal, "missing_camera"):
+            self.camera(None).sense_rgb(0, "ceiling")
+        for bad in (None, "ceiling", ["ceiling", "ceiling"], [42]):
+            src = Source(1)
+            src.spec["cameras"] = bad
+            with self.assertRaisesRegex(Refusal, "invalid_cameras"):
+                src.connect()
+
     def test_sensors_are_distinct_from_commands(self):
         for n in (28, 52, 257):
             service = Source(n)

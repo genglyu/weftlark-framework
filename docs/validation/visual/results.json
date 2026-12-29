@@ -1,0 +1,294 @@
+{
+  "commands": 1514,
+  "controls": {
+    "declare": [
+      4,
+      "failure",
+      []
+    ],
+    "excess": [
+      0,
+      "unknown",
+      [
+        "invalid_delta"
+      ]
+    ],
+    "foreign": [
+      0,
+      "unknown",
+      [
+        "wrong_frame"
+      ]
+    ],
+    "silent": [
+      0,
+      "unknown",
+      [
+        "no_reply"
+      ]
+    ],
+    "stale": [
+      1,
+      "unknown",
+      [
+        "wrong_frame"
+      ]
+    ],
+    "stalled": [
+      1,
+      "unknown",
+      [
+        "observe_again"
+      ]
+    ],
+    "unmarked": [
+      0,
+      "unknown",
+      [
+        "observe_again"
+      ]
+    ],
+    "visual": [
+      8,
+      "success",
+      []
+    ]
+  },
+  "episodes": 233,
+  "frames": 1564,
+  "groups": {
+    "identify_normal": {
+      "asks": 0,
+      "commands": 112,
+      "episodes": 16,
+      "max_accepted_mm": 4.2156,
+      "outcomes": {
+        "success": 16
+      },
+      "probe_mrad_range": [
+        100.679,
+        100.679
+      ]
+    },
+    "identify_reversed": {
+      "asks": 0,
+      "commands": 100,
+      "episodes": 16,
+      "max_accepted_mm": 4.1641,
+      "outcomes": {
+        "success": 16
+      },
+      "probe_mrad_range": [
+        -99.765,
+        -99.765
+      ]
+    },
+    "script_normal": {
+      "asks": 0,
+      "commands": 75,
+      "episodes": 16,
+      "max_accepted_mm": null,
+      "outcomes": {
+        "failure": 16
+      },
+      "probe_mrad_range": null
+    },
+    "visual_fixed": {
+      "asks": 0,
+      "commands": 75,
+      "episodes": 16,
+      "max_accepted_mm": 3.355,
+      "outcomes": {
+        "success": 16
+      },
+      "probe_mrad_range": null
+    },
+    "visual_normal": {
+      "asks": 0,
+      "commands": 119,
+      "episodes": 16,
+      "first_error_px": [
+        0.0,
+        0.147
+      ],
+      "max_accepted_mm": 2.8731,
+      "outcomes": {
+        "success": 16
+      },
+      "probe_mrad_range": null
+    },
+    "visual_reversed": {
+      "accepted_first_errors_px": {},
+      "asks": 15,
+      "commands": 129,
+      "episodes": 16,
+      "first_error_px": [
+        96.278,
+        117.331
+      ],
+      "max_accepted_mm": null,
+      "outcomes": {
+        "failure": 1,
+        "unknown": 15
+      },
+      "probe_mrad_range": null
+    }
+  },
+  "recorded": {
+    "actions": [
+      [
+        340,
+        160
+      ],
+      [
+        350,
+        14
+      ],
+      [
+        -350,
+        -350
+      ],
+      [
+        -350,
+        -3
+      ],
+      [
+        -350,
+        -3
+      ],
+      [
+        -168,
+        2
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "seed": 1551876141,
+    "tail": [
+      {
+        "error_mm": 0.9755546427198111,
+        "speed_rad_s": 0.0029536620598218408
+      },
+      {
+        "error_mm": 0.9800997404498084,
+        "speed_rad_s": 2.0400819420567085e-06
+      }
+    ]
+  },
+  "seeds": [
+    7101,
+    7102,
+    7103,
+    7104,
+    7105,
+    7106,
+    7107,
+    7108,
+    7109,
+    7110,
+    7111,
+    7112,
+    7113,
+    7114,
+    7115,
+    7116
+  ],
+  "varied": {
+    "identify_normal": {
+      "asks": 0,
+      "commands": 219,
+      "episodes": 32,
+      "max_accepted_mm": 4.5761,
+      "outcomes": {
+        "success": 32
+      },
+      "probe_mrad_range": [
+        97.365,
+        101.608
+      ]
+    },
+    "identify_reversed": {
+      "asks": 0,
+      "commands": 201,
+      "episodes": 32,
+      "max_accepted_mm": 3.9748,
+      "outcomes": {
+        "success": 32
+      },
+      "probe_mrad_range": [
+        -101.56,
+        -97.976
+      ]
+    },
+    "visual_normal": {
+      "asks": 0,
+      "commands": 238,
+      "episodes": 32,
+      "first_error_px": [
+        0.011,
+        0.271
+      ],
+      "max_accepted_mm": 4.8478,
+      "outcomes": {
+        "success": 32
+      },
+      "probe_mrad_range": null
+    },
+    "visual_reversed": {
+      "accepted_first_errors_px": {
+        "8413": 99.562,
+        "8425": 113.009,
+        "8427": 114.361
+      },
+      "asks": 29,
+      "commands": 225,
+      "episodes": 32,
+      "first_error_px": [
+        89.388,
+        123.726
+      ],
+      "max_accepted_mm": 5.3526,
+      "outcomes": {
+        "success": 3,
+        "unknown": 29
+      },
+      "probe_mrad_range": null
+    }
+  },
+  "varied_seeds": [
+    8401,
+    8402,
+    8403,
+    8404,
+    8405,
+    8406,
+    8407,
+    8408,
+    8409,
+    8410,
+    8411,
+    8412,
+    8413,
+    8414,
+    8415,
+    8416,
+    8417,
+    8418,
+    8419,
+    8420,
+    8421,
+    8422,
+    8423,
+    8424,
+    8425,
+    8426,
+    8427,
+    8428,
+    8429,
+    8430,
+    8431,
+    8432
+  ]
+}
