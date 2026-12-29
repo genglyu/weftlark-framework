@@ -2,6 +2,10 @@
 
 **2026-12-29**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [逐轮统计](validation/2026-12-29-native.csv)
 
+## 原生仿真与接入
+
+[进程内接口](engines.zh-CN.md)的 12 项测试和 Kit 的 5 项生命周期试验通过。另取 AMBAC [20fa5f9](https://github.com/genglyu/AMBAC/tree/20fa5f9) 的独立代码快照，依次把 `WEFTLARK_REPLAY` 指向 Rust、C++ 和独立 Python 接收器，运行 `python -B -m pytest -q tests/test_weftlark*.py`，三组各 54/54 通过。铁球复合转姿样例为 56 路输入、34 路输出和 30 次提交，原滑行判据通过。灵巧手 [7b683d9](https://github.com/genglyu/Astra-hand/tree/7b683d9) 的 22 路编码器与关节动作接入通过 3 项纯接口测试。未重跑手部研究批次。
+
 ## 协议 0.2 与资源规模
 
 [维度、时间和注意力](validation/dimensions/README.md)记录三种实现的基础 73 案例、独立输入与输出、两个 65,537 项反例组、513 个资源和无分配器探针。0.2 的装载与学习检查一并复跑。下文保留历史提交和当时版本的测量。

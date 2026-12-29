@@ -51,6 +51,10 @@ cargo run --locked --release --example periodic
 
 [tools/check.sh](tools/check.sh) builds and tests Rust against the pinned protocol, then runs the independent Python checks. Set `WEFTLARK_SIM_PYTHON` to an interpreter with MuJoCo to include integration tests. The [periodic probe](examples/periodic.rs) measures wake-up delay, withheld writes and deadline misses on mock hardware. See the [real-time and portability results](docs/validation/rust/README.md) for PREEMPT_RT, Cortex-M4 emulation and WebAssembly. No device or hard real-time guarantees follow from these checks.
 
+## Native simulation adapters
+
+The optional [in-process bridge](docs/engines.zh-CN.md) runs a pinned Rust session in Python. [MuJoCo](weftlark/sim/native.py) and [Kit](bindings/kit/weftlark.sim) share the decision, dispatch and evidence interfaces. Build with `tools/build_sim.sh`. The Python extension has a separate lockfile.
+
 ## Closed-loop rail experiment
 
 [Design and reproduction](docs/simulation.zh-CN.md) · [Original paired results](docs/validation/rail/README.md) · [Recovery study](docs/validation/recovery/README.md)

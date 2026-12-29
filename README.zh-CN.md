@@ -48,6 +48,10 @@ cargo run --locked --release --example periodic
 
 [检查脚本](tools/check.sh)构建 Rust，运行协议与来源案例、扰动对照、双资源示例、Python 独立实现和旧原型测试。设置 `WEFTLARK_SIM_PYTHON` 指向有 MuJoCo 的解释器可追加仿真集成测试。`benchmark` 测量内存控制循环，`periodic` 额外统计唤醒、超期和被扣留的模拟写入。见 [Rust 迁移、实时内核与跨目标验证](docs/validation/rust/README.md)。
 
+## 原生仿真接入
+
+[MuJoCo 和 Omniverse Kit](docs/engines.zh-CN.md)可在模拟器进程内调用 Rust，支持固定步长、显式绑定、异常求助、独立验收和暂停撤销。`tools/build_sim.sh` 构建可选模块，`tools/check_kit.sh` 在本地已有的 Isaac Sim 镜像内验证生命周期。
+
 ## 全仿真推送实验
 
 [实验设计与复现](docs/simulation.zh-CN.md) · [原双引擎结果](docs/validation/rail/README.md) · [超出模型范围后的恢复](docs/validation/recovery/README.md)
