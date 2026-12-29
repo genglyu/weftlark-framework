@@ -2,38 +2,77 @@
 
 [English](README.md) · [织翎协议](protocol/SPEC.md) · [参考文献](protocol/REFERENCES.md) · [框架接入](docs/framework.zh-CN.md) · [体系设计](docs/architecture.zh-CN.md) · [验证记录](docs/validation.zh-CN.md)
 
-**织翎研究机器人如何把任务交给局部技能，在异常时集中注意力，并凭独立证据判断任务结果。** 本仓库提供官方推荐框架。控制核心使用 C++，支持用 `clang-repl` 交互试验。任务板、求解器、技能内部算法和厂商驱动可以独立选择。
+**官方框架采用 Rust，协议保持语言无关。** 机器人把有范围和期限的任务交给局部技能，遇到异常时请求帮助。只有最终写入方可以提交动作。设备回执、物理效果和独立验收分别记录。
 
 ## 两个仓库，各自发版
 
-| 入口 | 用途 |
+[协议仓](https://github.com/genglyu/weftlark-protocol)规定对外行为，提供案例和[检查器](protocol/conformance.py)。第三方可以独立实现。当前 0.1 是离线互操作草案，部署还需匹配技能、控制模式、轴序、单位、时钟和证据条件。[框架仓](https://github.com/genglyu/weftlark-framework)通过 `protocol/` 子模块锁定协议提交。两个私有仓库分别管理访问权。
+
+| 入口 | 职责 |
 | --- | --- |
-| [weftlark-protocol](https://github.com/genglyu/weftlark-protocol) | 规定委托、求助与恢复、最终写入和验收。提供字段、预期轨迹和第三方检查工具。 |
-| [weftlark-framework](https://github.com/genglyu/weftlark-framework) | 提供 [C++ 运行时](include/weftlark/runtime.hpp)、[双资源示例](examples/skills.cpp)、[独立 Python 对照](examples/python_peer.py) 和原有研究原型。 |
-
-`protocol/` 是固定提交的 Git 子模块。第三方可只依赖协议。协议 0.1 目前是离线互操作草案，相同版本还需要匹配技能、控制模式、轴序、单位、时钟和证据条件。私有仓库的访问权分别管理。
-
-使用[来源约束 Scope 1](protocol/SCOPE.md)可在进入基础时钟前隔离不同实验、仿真与物理来源。C++ 提供[类型化检查](include/weftlark/scope.hpp)，回放适配器的 `--scope RUN` 只接收指定的仿真运行。它不会生成物理执行凭据。
-
-[实现语言与设备依赖](docs/validation/languages/README.md)比较 Python、C++、Rust 和 Blood 的局部决策，包含可单独运行的 Blood 测试和跨目标验证。常规构建无需安装这些实验工具。
+| [Rust 控制核心](src/lib.rs) | `weftlark` 是 `no_std` 库，采用固定容量存储，无第三方依赖，禁止不安全代码。包含授权、技能、注意力、最终写入、审计、证据和可选[来源检查](src/scope.rs) |
+| [Rust 回放程序](crates/replay/src/main.rs) | `weftlark-replay` 使用标准库和 serde 处理 JSON Lines，仅写入模拟设备。`--scope RUN` 绑定指定仿真运行 |
+| [C++ 对照](docs/cpp.zh-CN.md) | 原有 CMake、头文件、示例、FTLC 和 clang-repl 接入保留 |
+| [独立 Python 实现](examples/python_peer.py) | 用协议字段和标准库复核结果。研究原型、推演和仿真编排仍可用 Python |
 
 ## 运行推荐框架
 
-需要 CMake 3.21+ 和至少支持 C++20 的编译器。构建默认使用工具链和 CMake 共同识别的最高模式，依次尝试 C++26、23、20。C++26 支持仍在完善，可用 `-DCMAKE_CXX_STANDARD=23` 固定版本。公开头文件保持 C++20 兼容。默认测试使用 Python 3.10+ 标准库。只使用控制核心可以关闭测试和示例。
+准备支持 2024 edition 的稳定版 Rust 和 Cargo。工作区的互操作测试还需 Python 3.10+。已有工作树从更新子模块开始。
 
 ```sh
 git clone --recurse-submodules git@github.com:genglyu/weftlark-framework.git
 cd weftlark-framework
 git submodule update --init --recursive
+cargo build --locked --release
+cargo test --locked --workspace
+cargo run --locked --example skills
+```
+
+[双资源示例](examples/skills.rs)中手部和底盘同时求助，只有一个注意力名额。手部截止更早，先得到建议。两个技能各自用新观测复核后恢复。资源都已交还，底盘合成验收成功，手部仍为未知。
+
+只接入控制核心可在外部项目使用[路径依赖](docs/framework.zh-CN.md#在其他工程里使用)。完整工作区共享 [Cargo.lock](Cargo.lock)，首次联网执行 `cargo fetch --locked` 后可以离线开发。构建核心无需 CMake 或厂商 SDK。
+
+## 快速修改和完整验证
+
+```sh
+cargo check --locked --workspace --all-targets --message-format=json
+cargo doc --locked --no-deps
+tools/check.sh
+python3 -B -m examples.bridge
+cargo run --locked --release --example benchmark
+cargo run --locked --release --example periodic
+```
+
+[检查脚本](tools/check.sh)构建 Rust，运行协议与来源案例、扰动对照、双资源示例、Python 独立实现和旧原型测试。设置 `WEFTLARK_SIM_PYTHON` 指向有 MuJoCo 的解释器可追加仿真集成测试。`benchmark` 测量内存控制循环，`periodic` 额外统计唤醒、超期和被扣留的模拟写入。见 [Rust 迁移、实时内核与跨目标验证](docs/validation/rust/README.md)。
+
+## 全仿真推送实验
+
+[实验设计与复现](docs/simulation.zh-CN.md) · [原双引擎结果](docs/validation/rail/README.md) · [超出模型范围后的恢复](docs/validation/recovery/README.md)
+
+[推送示例](examples/rail.py)默认用 Cargo 发布构建执行最终检查。MuJoCo 另建模型推演，局部技能根据自己的下发与编码器历史形成减速规则，独立工位测量负责验收。Python 对照实现复核每条回复。
+
+```sh
+python3 -m pip install '.[simulation]'
+python3 -B -m examples.rail
+python3 -B -m examples.check_rail BATCH --native
+```
+
+将 `BATCH` 换成打印出的目录。`--native PATH` 可指定其他实现，离线检查可多次指定。默认仅运行 MuJoCo。追加 `--matrix full` 或 `--matrix recovery` 运行配对设计。已有许可和本机 Isaac Sim 6.3.0 Docker 镜像时可追加 `--engines both`。仿真时钟在计算期间暂停。
+
+## C++ 对照构建
+
+现有项目可以保留原构建和链接配置。[设备接入与交互试验](docs/cpp.zh-CN.md)及[多语言对照](docs/validation/languages/README.md)继续保留。
+
+需要 CMake 3.21+ 和至少支持 C++20 的编译器。构建默认使用工具链和 CMake 共同识别的最高模式，依次尝试 C++26、23、20。C++26 支持仍在完善，可用 `-DCMAKE_CXX_STANDARD=23` 固定版本。公开头文件保持 C++20 兼容。默认测试使用 Python 3.10+ 标准库。只使用控制核心可以关闭测试和示例。
+
+```sh
 cmake -S . -B build/local -DCMAKE_BUILD_TYPE=Release
 cmake --build build/local --parallel
 ctest --test-dir build/local --output-on-failure
 build/local/weftlark-demo
 ```
 
-已有工作树从更新子模块那行开始。示例中手部和底盘同时求助，只有一个注意力名额。手部截止更早，先获得建议。两者都要重新观察、经本地技能确认后才能继续。独立合成验收给出底盘成功、手部未知。两个设备都已交还资源。
-
-## 快速修改和完整验证
+### C++ 快速迭代和回放
 
 推荐 AI Agent 用可选的 [FTLC](docs/validation/iteration/README.md) 快速编译能独立运行的 C++ 示例。将 `FTLC` 设为编译器路径，运行 `tools/ftlc.sh`。若已在 `PATH` 中提供 `ftlc`，可直接运行。脚本输出结构化编译诊断，只访问模拟设备。需要预编译厂商库或特定 C++26 特性时，直接使用目标平台的工具链。正式回归继续使用 CMake。
 
@@ -59,19 +98,6 @@ python3 -B -m examples.bridge build/full/weftlark-replay
 build/full/weftlark-bench
 ```
 
-## 全仿真推送实验
-
-[实验设计与复现](docs/simulation.zh-CN.md) · [双引擎结果](docs/validation/rail/README.md) · [超出模型范围后的恢复](docs/validation/recovery/README.md)
-
-[推送示例](examples/rail.py)将 C++ 最终写入接到接触仿真上。另一个 MuJoCo 模型负责推演，局部技能根据自己的下发与编码器历史形成减速规则，独立工位测量负责验收。每条事件另由 Python 对照实现复核。在上述回放适配器构建完成后，从仓库根目录用独立 Python 环境运行。
-
-```sh
-python3 -m pip install '.[simulation]'
-python3 -B -m examples.rail --native build/full/weftlark-replay
-```
-
-将输出目录代入 `python3 -B -m examples.check_rail BATCH` 可离线复核。默认仅运行 MuJoCo。在已配置许可和本机 Isaac Sim 6.3.0 Docker 镜像的环境中可追加 `--engines both`。追加 `--matrix full` 可运行全部配对种子和步长。启用回放适配器后，另设 `-DWEFTLARK_SIM_PYTHON=/绝对路径/python` 即可在 CTest 中运行 MuJoCo 集成测试。推演和通信期间仿真时钟暂停，实验不测实时性能。
-
 ## 保留的 Python 研究原型
 
 ```sh
@@ -81,7 +107,7 @@ python3 -B -m weftlark both --summary
 python3 -B -m unittest
 ```
 
-[运动参考和局部反馈](docs/control.md)研究单项技能如何根据可用观测生成候选。手部每 2 ms、底盘每 20 ms 计算一次。两者各有 9 次决策、6 份独立观测、7 个候选和 2 次拒绝。[桥接示例](examples/bridge.py)将候选送往 C++ 最终写入检查，保留拒绝和未知结果。`python3 -m pip install .` 安装 Python 包与 `weftlark` 命令。
+[运动参考和局部反馈](docs/control.md)研究单项技能如何根据可用观测生成候选。手部每 2 ms、底盘每 20 ms 计算一次。两者各有 9 次决策、6 份独立观测、7 个候选和 2 次拒绝。[桥接示例](examples/bridge.py)将候选默认送往 Rust 最终写入检查，保留拒绝和未知结果。`python3 -m pip install .` 安装 Python 包与 `weftlark` 命令。
 
 ## 研究边界
 

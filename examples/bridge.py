@@ -1,10 +1,11 @@
-"""Submit existing Python Session candidates to the C++ replay adapter, without a device."""
+"""Submit existing Python Session candidates to an offline replay adapter, without a device."""
 
 import argparse
 import json
 import subprocess
 from collections import Counter
 
+from examples import default_adapter
 from weftlark.demo import BASE, HAND, episode
 
 SCALE = 1_000_000
@@ -147,13 +148,16 @@ def check(adapter, resource):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("adapter", nargs="?", help="path to weftlark-replay")
+    parser.add_argument(
+        "adapter",
+        nargs="?",
+        default=default_adapter(),
+        help="path to weftlark-replay (default: Cargo release build)",
+    )
     parser.add_argument("--emit", choices=("hand", "base"))
     args = parser.parse_args()
     if args.emit:
         print(lines(records(args.emit)), end="")
-    elif args.adapter:
+    else:
         for name in ("hand", "base"):
             check(args.adapter, name)
-    else:
-        parser.error("supply an adapter or --emit hand|base")

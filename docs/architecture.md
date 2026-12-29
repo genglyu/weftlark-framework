@@ -1,6 +1,6 @@
 # Weftlark · Embodied intelligence system design
 
-[Overview](../README.md) · [简体中文](architecture.zh-CN.md) · [Protocol](../protocol/README.md) · [C++ runtime](../include/weftlark/runtime.hpp) · [Python local feedback](control.md)
+[Overview](../README.md) · [简体中文](architecture.zh-CN.md) · [Protocol](../protocol/README.md) · [Rust runtime](../src/runtime.rs) · [Python local feedback](control.md)
 
 Suppose a robot watches someone knit a sweater. To make the same pattern in a different size it needs to infer which loops connect, check each new stitch and recover a dropped loop. The observed finger trajectories describe a particular pair of needles, yarn and grip.
 
@@ -50,7 +50,7 @@ The [four-language rail replay](validation/languages/README.md) compares the sam
 
 **The protocol and the recommended framework have separate releases.** [Protocol 0.1](../protocol/README.md) defines bounded delegation, assistance and revalidation, a final authority check and evidence-based acceptance. The task board is external. Implementations can use fixed state machines, local controllers or optional high-level solvers. No specific layer count, language, connection or learning algorithm is required.
 
-The [C++ framework](../include/weftlark/runtime.hpp) preserves authority across sessions on each resource. When several skills request help, the default policy selects the earliest deadline. A custom policy may change their ranking. Advice still requires a new observation and local review, and the platform retains veto authority. Independent Python and C++ peers passed [synthetic replay checks](validation.zh-CN.md). Hardware integration, timing and recovery require further validation on each platform.
+The [Rust framework](../src/lib.rs) preserves authority across sessions on each resource. When several skills request help, the default policy selects the earliest deadline. A custom policy may change their ranking. Advice still requires a new observation and local review, and the platform retains veto authority. Independent Python and C++ peers passed [synthetic replay checks](validation.zh-CN.md). Hardware integration, timing and recovery require further validation on each platform.
 
 ## Skill learning
 
@@ -71,7 +71,7 @@ For example, compare two visually identical pens with opposite mass offsets. The
 
 The [simulated rail experiment](simulation.zh-CN.md) closes a single-resource loop across a separate rehearsal model and either MuJoCo or PhysX. The local skill extracts an early slowdown rule from its own applied commands and encoder history. A new run needs fresh authority and evidence. [Paired trials](validation/rail/README.md) include cases where the model declines to propose a continuation.
 
-The [C++ example](../examples/skills.cpp) exercises delegation, assistance, review, dispatch and acceptance. The original Python prototype assigns a resource and selects a skill using fixed rules. It generates motion references, applies local feedback, checks timing and limits, and records a decision history. Each synthetic hand or base episode uses one observation stream. Run this in the repository root.
+The [Rust example](../examples/skills.rs) exercises delegation, assistance, review, dispatch and acceptance. The original Python prototype assigns a resource and selects a skill using fixed rules. It generates motion references, applies local feedback, checks timing and limits, and records a decision history. Each synthetic hand or base episode uses one observation stream. Run this in the repository root.
 
 ```python
 from weftlark.demo import episode

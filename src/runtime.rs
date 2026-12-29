@@ -1,0 +1,573 @@
+use crate::*;
+
+/// Synchronous execution-side callbacks. Keep both bounded and nonblocking.
+pub trait Platform {
+    /// A false return means that the device was left untouched. A transport
+    /// with uncertain delivery must handle that uncertainty at the platform.
+    fn try_write(&mut self, command: Write) -> bool;
+
+    /// Apply the domain-specific waiting or retirement response. This callback
+    /// alone cannot certify physical exit or successful completion.
+    fn barrier(&mut self, key: Key, now_ns: u64, phase: Phase, cause: Cause);
+}
+impl<T: Platform + ?Sized> Platform for &mut T {
+    fn try_write(&mut self, command: Write) -> bool {
+        (**self).try_write(command)
+    }
+    fn barrier(&mut self, key: Key, now_ns: u64, phase: Phase, cause: Cause) {
+        (**self).barrier(key, now_ns, phase, cause)
+    }
+}
+
+/// Optional synchronous audit. Copy to preallocated storage before slow I/O.
+/// Each call to [`Resource::receive`], including internal ticks and rejected
+/// events, produces one record with the post-event status. The adapter is
+/// responsible for raw input, origin, parse errors and dropped records.
+pub trait Audit {
+    fn record(
+        &mut self,
+        input: Input,
+        event: &Event,
+        status: Status,
+        result: &Check<Option<Write>>,
+    );
+}
+impl Audit for () {
+    fn record(&mut self, _: Input, _: &Event, _: Status, _: &Check<Option<Write>>) {}
+}
+impl<T: Audit + ?Sized> Audit for &mut T {
+    fn record(
+        &mut self,
+        input: Input,
+        event: &Event,
+        status: Status,
+        result: &Check<Option<Write>>,
+    ) {
+        (**self).record(input, event, status, result)
+    }
+}
+
+/// A short-lived view of one execution. Even a fresh observation can be blocked.
+pub struct Frame<'a> {
+    pub profile: &'a Profile,
+    pub key: Key,
+    pub grant: &'a Grant,
+    /// Last committed values, retained across generations.
+    pub previous: &'a Values,
+    pub now: u64,
+    pub last_seq: u32,
+    pub last_request: u32,
+    pub observation: Option<&'a Observe>,
+    pub advice: Option<&'a Advice>,
+}
+
+/// Allowed local decisions. No choice can directly write to the device.
+pub enum Choice {
+    /// No new event. An earlier pending proposal may still be valid.
+    None,
+    Ask(Ask),
+    Resume(Resume),
+    Propose(Proposal),
+    Finish,
+}
+
+pub trait LocalSkill {
+    fn identity(&self) -> Skill;
+    fn decide(&mut self, frame: Frame<'_>) -> Choice;
+}
+
+/// Snapshot for a single attention request.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Help {
+    pub key: Key,
+    pub context: Id,
+    pub goal: Id,
+    pub request: Ask,
+}
+
+#[derive(Default)]
+struct Session {
+    status: Status,
+    grant: Grant,
+    start: u64,
+    barrier: u64,
+    last_end: u64,
+    advised_at: u64,
+    proposed: u32,
+    dispatched: u32,
+    verified: u32,
+    proof_at_barrier: u32,
+    conclusive: bool,
+    observation: Option<Observe>,
+    pending: Option<Proposal>,
+    question: Ask,
+    advice: Option<Advice>,
+    effect: Option<Effect>,
+}
+
+/// One serialized gate for all generations of a physical resource. The platform
+/// must additionally rule out other device aliases or writers in other processes.
+///
+/// ```compile_fail,E0499
+/// use weftlark::{Resource, Platform};
+/// fn alias<P: Platform>(r: &mut Resource<P>) {
+///     let first = &mut *r;
+///     let second = &mut *r;
+///     first.tick(10).unwrap();
+///     second.tick(11).unwrap();
+/// }
+/// ```
+pub struct Resource<P: Platform, A: Audit = ()> {
+    sink: P,
+    audit: A,
+    profile: Profile,
+    key: Key,
+    previous: Values,
+    now: u64,
+    veto: bool,
+    s: Session,
+}
+impl<P: Platform> Resource<P> {
+    pub fn bind(profile: Profile, platform: P) -> Check<Self> {
+        Self::bind_with_audit(profile, platform, ())
+    }
+}
+impl<P: Platform, A: Audit> Resource<P, A> {
+    pub fn bind_with_audit(profile: Profile, sink: P, audit: A) -> Check<Self> {
+        require(profile.valid(), Error::InvalidProfile)?;
+        let mut initial = [0; MAX_AXES];
+        for (i, a) in profile.axes.as_slice().iter().enumerate() {
+            initial[i] = a.initial;
+        }
+        Ok(Self {
+            sink,
+            audit,
+            profile,
+            key: Key::resource_only(profile.resource),
+            previous: Values::from_slice(&initial[..profile.axes.len()])?,
+            now: 0,
+            veto: false,
+            s: Session::default(),
+        })
+    }
+
+    pub fn profile(&self) -> &Profile {
+        &self.profile
+    }
+    pub fn key(&self) -> Key {
+        self.key
+    }
+    pub fn status(&self) -> Status {
+        self.s.status
+    }
+    pub fn pending(&self) -> Option<&Proposal> {
+        self.s.pending.as_ref()
+    }
+    pub fn help(&self) -> Option<Help> {
+        (self.s.status.phase == Phase::Waiting).then_some(Help {
+            key: self.key,
+            context: self.profile.context,
+            goal: self.s.grant.goal,
+            request: self.s.question,
+        })
+    }
+    /// Next automatic retirement deadline. Drive [`Self::tick`] even during silence.
+    pub fn deadline(&self) -> Option<u64> {
+        match self.s.status.phase {
+            Phase::Running => Some(self.s.grant.deadline_ns),
+            Phase::Waiting | Phase::Review => Some(self.s.question.until_ns),
+            _ => None,
+        }
+    }
+    pub fn tick(&mut self, now: u64) -> Check {
+        self.receive(
+            now,
+            Role::Platform,
+            Key::resource_only(self.profile.resource),
+            &Event::Tick,
+        )
+        .map(drop)
+    }
+
+    fn retire(&mut self, cause: Cause) {
+        if self.s.status.phase.live() {
+            self.s.status.phase = Phase::Retiring;
+            self.s.status.cause = cause;
+            self.s.pending = None;
+        }
+        if self.s.status.phase == Phase::Retiring {
+            self.s.barrier = self.now;
+            self.s.proof_at_barrier = self.s.effect.map_or(0, |e| e.proof);
+            self.sink
+                .barrier(self.key, self.now, Phase::Retiring, cause);
+        }
+    }
+    fn advance(&mut self, now: u64) -> Check {
+        require(now >= self.now, Error::ClockRegression)?;
+        self.now = now;
+        match self.s.status.phase {
+            Phase::Running if now >= self.s.grant.deadline_ns => self.retire(Cause::Expired),
+            Phase::Waiting | Phase::Review if now >= self.s.question.until_ns => {
+                self.retire(Cause::HelpExpired)
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+    fn stamp(&self, m: Stamp) -> Check {
+        require(m.context == self.profile.context, Error::WrongContext)?;
+        require(m.clock == self.profile.clock, Error::UntrustedTime)?;
+        require(
+            m.sampled_ns >= m.error_ns
+                && m.earliest() >= self.s.start
+                && m.sampled_ns + m.error_ns <= self.now,
+            Error::UnavailableSample,
+        )
+    }
+    fn sample(&self, id: u32, end: u64) -> Check<u64> {
+        let o = self
+            .s
+            .observation
+            .as_ref()
+            .filter(|o| o.sample == id)
+            .ok_or(Error::MissingSample)?;
+        let lower = o.stamp.earliest();
+        require(end < lower + self.profile.ttl_ns, Error::StaleSample)?;
+        require(o.clear, Error::Blocked)?;
+        Ok(lower)
+    }
+    fn candidate(&self, p: &Proposal) -> Check {
+        let end = self.now + self.profile.tick_ns;
+        let g = &self.s.grant;
+        require(
+            end < p.expires_ns && p.expires_ns <= g.deadline_ns,
+            Error::InvalidWindow,
+        )?;
+        self.sample(p.sample, end)?;
+        require(p.values.len() == self.profile.axes.len(), Error::AxisCount)?;
+        for (i, v) in p.values.as_slice().iter().copied().enumerate() {
+            require(
+                g.lower.as_slice()[i] <= v && v <= g.upper.as_slice()[i],
+                Error::OutOfScope,
+            )?;
+            require(
+                v.abs_diff(self.previous.as_slice()[i])
+                    <= self.profile.axes.as_slice()[i].max_step as u32,
+                Error::StepLimit,
+            )?;
+        }
+        Ok(())
+    }
+    fn evidence(&self, id: u32, final_check: bool) -> Check<&Effect> {
+        let e = self
+            .s
+            .effect
+            .as_ref()
+            .filter(|e| e.proof == id)
+            .ok_or(Error::MissingProof)?;
+        require(e.stamp.context == self.profile.context, Error::WrongContext)?;
+        let lower = e.stamp.earliest();
+        require(self.now < lower + self.profile.ttl_ns, Error::StaleProof)?;
+        if final_check {
+            require(
+                id > self.s.proof_at_barrier && lower >= self.s.barrier.max(self.s.last_end),
+                Error::EarlyProof,
+            )?;
+        }
+        Ok(e)
+    }
+    fn accept(&mut self, key: Key, g: &Grant) -> Check {
+        use Phase::*;
+        let p = &self.profile;
+        require(matches!(self.s.status.phase, Idle | Closed), Error::Busy)?;
+        require(!self.veto, Error::Vetoed)?;
+        require(g.epoch == p.epoch, Error::WrongEpoch)?;
+        require(
+            key.generation > p.floor.max(self.key.generation),
+            Error::WrongGeneration,
+        )?;
+        require(
+            g.profile == p.profile && g.skill == p.skill,
+            Error::Unsupported,
+        )?;
+        require(g.context == p.context, Error::WrongContext)?;
+        require(self.now + p.tick_ns < g.deadline_ns, Error::InvalidWindow)?;
+        require(
+            g.lower.len() == p.axes.len() && g.upper.len() == p.axes.len(),
+            Error::AxisCount,
+        )?;
+        for (i, a) in p.axes.as_slice().iter().enumerate() {
+            require(
+                a.min <= g.lower.as_slice()[i]
+                    && g.lower.as_slice()[i] <= g.upper.as_slice()[i]
+                    && g.upper.as_slice()[i] <= a.max,
+                Error::OutOfScope,
+            )?;
+        }
+        self.key = key;
+        self.s = Session {
+            start: self.now,
+            grant: *g,
+            status: Status {
+                phase: Running,
+                generation: key.generation,
+                ..Status::default()
+            },
+            ..Session::default()
+        };
+        Ok(())
+    }
+    fn key_check(&self, key: Key) -> Check {
+        require(
+            key.generation == self.key.generation,
+            Error::WrongGeneration,
+        )?;
+        require(key.task == self.key.task, Error::WrongTask)
+    }
+    /// Tick first. A skill decision can raise a request or propose a command, never write it.
+    pub fn step(&mut self, now: u64, key: Key, skill: &mut (impl LocalSkill + ?Sized)) -> Check {
+        self.tick(now)?;
+        require(self.key.resource == key.resource, Error::WrongResource)?;
+        self.key_check(key)?;
+        let s = &self.s;
+        require(
+            matches!(s.status.phase, Phase::Running | Phase::Review),
+            Error::WrongPhase,
+        )?;
+        require(skill.identity() == self.profile.skill, Error::Unsupported)?;
+        let choice = skill.decide(Frame {
+            profile: &self.profile,
+            key,
+            grant: &s.grant,
+            previous: &self.previous,
+            now,
+            last_seq: s.proposed,
+            last_request: s.question.request,
+            observation: s
+                .observation
+                .as_ref()
+                .filter(|o| now < o.stamp.earliest() + self.profile.ttl_ns),
+            advice: s.advice.as_ref(),
+        });
+        let event = match choice {
+            Choice::None => return Ok(()),
+            Choice::Ask(a) => Event::Ask(a),
+            Choice::Resume(r) => Event::Resume(r),
+            Choice::Propose(p) => Event::Propose(p),
+            Choice::Finish => Event::Finish,
+        };
+        self.receive(now, Role::Provider, key, &event).map(drop)
+    }
+    /// Deliver one event. Only a successful commit returns a write.
+    /// The role and time must come from trusted execution-side bindings.
+    pub fn receive(&mut self, now: u64, by: Role, key: Key, event: &Event) -> Check<Option<Write>> {
+        let result = self.apply(now, by, key, event);
+        self.audit.record(
+            Input {
+                at_ns: now,
+                by,
+                key,
+            },
+            event,
+            self.s.status,
+            &result,
+        );
+        result
+    }
+    fn apply(&mut self, now: u64, by: Role, key: Key, event: &Event) -> Check<Option<Write>> {
+        use Event::*;
+        use Phase::*;
+        require(
+            now <= MAX_TIME
+                && key.resource.valid()
+                && event.valid()
+                && (event.resource_only() || (key.generation > 0 && key.task.valid())),
+            Error::InvalidEvent,
+        )?;
+        require(key.resource == self.profile.resource, Error::WrongResource)?;
+        self.advance(now)?;
+        require(by == event.role(), Error::WrongRole)?;
+        if !event.resource_only() && !matches!(event, Delegate(_)) {
+            self.key_check(key)?;
+        }
+        let phase = self.s.status.phase;
+        match *event {
+            Tick => {}
+            Veto(active) => {
+                self.veto = active;
+                if active {
+                    self.retire(Cause::Vetoed)
+                }
+            }
+            Reconnect(epoch) => {
+                require(epoch > self.profile.epoch, Error::WrongEpoch)?;
+                self.profile.epoch = epoch;
+                self.retire(Cause::Reconnected);
+            }
+            Context(c) => {
+                if c != self.profile.context {
+                    self.profile.context = c;
+                    self.retire(Cause::ContextChanged);
+                }
+            }
+            Delegate(ref g) => self.accept(key, g)?,
+            Observe(o) => {
+                require(phase.live(), Error::WrongPhase)?;
+                require(o.values.len() == self.profile.axes.len(), Error::AxisCount)?;
+                self.stamp(o.stamp)?;
+                if let Some(old) = self.s.observation.as_ref() {
+                    require(
+                        o.sample > old.sample && o.stamp.sampled_ns > old.stamp.sampled_ns,
+                        Error::SampleOrder,
+                    )?;
+                }
+                self.s.observation = Some(o);
+                self.s.pending = None;
+            }
+            Ask(q) => {
+                let crate::Ask {
+                    request: r,
+                    until_ns,
+                    ..
+                } = q;
+                require(phase == Running, Error::WrongPhase)?;
+                require(r > self.s.question.request, Error::RequestOrder)?;
+                require(
+                    now < until_ns && until_ns <= self.s.grant.deadline_ns,
+                    Error::InvalidWindow,
+                )?;
+                self.s.question = q;
+                self.s.status.phase = Waiting;
+                self.s.pending = None;
+                self.sink.barrier(self.key, now, Waiting, Cause::None);
+            }
+            Advise(a) => {
+                let Advice {
+                    request: r,
+                    context,
+                    goal,
+                    ..
+                } = a;
+                require(phase == Waiting, Error::WrongPhase)?;
+                require(self.s.question.request == r, Error::WrongRequest)?;
+                require(context == self.profile.context, Error::WrongContext)?;
+                require(goal == self.s.grant.goal, Error::WrongGoal)?;
+                self.s.advice = Some(a);
+                self.s.advised_at = now;
+                self.s.status.phase = Review;
+            }
+            Resume(crate::Resume { request: r, sample }) => {
+                require(phase == Review, Error::WrongPhase)?;
+                require(self.s.question.request == r, Error::WrongRequest)?;
+                require(
+                    self.sample(sample, now)? > self.s.advised_at,
+                    Error::Reobserve,
+                )?;
+                self.s.status.phase = Running;
+                self.s.advice = None;
+            }
+            Propose(ref p) => {
+                require(phase == Running, Error::WrongPhase)?;
+                require(p.seq > self.s.proposed, Error::SequenceOrder)?;
+                self.candidate(p)?;
+                self.s.proposed = p.seq;
+                self.s.pending = Some(*p);
+            }
+            Commit(seq) => {
+                require(phase == Running, Error::WrongPhase)?;
+                let p = self
+                    .s
+                    .pending
+                    .as_ref()
+                    .filter(|p| p.seq == seq)
+                    .ok_or(Error::NoCandidate)?;
+                require(now >= self.s.last_end, Error::Overlap)?;
+                self.candidate(p)?;
+                let w = Write {
+                    key,
+                    seq,
+                    starts_ns: now,
+                    ends_ns: now + self.profile.tick_ns,
+                    values: p.values,
+                };
+                self.s.pending = None;
+                if !self.sink.try_write(w) {
+                    self.retire(Cause::WriteFailed);
+                    return Err(Error::WriteFailed);
+                }
+                self.previous = w.values;
+                self.s.dispatched = seq;
+                self.s.last_end = w.ends_ns;
+                return Ok(Some(w));
+            }
+            Ack(0) => require(phase == Retiring, Error::WrongPhase)?,
+            Ack(seq) => require(seq == self.s.dispatched, Error::NoDispatch)?,
+            Finish | Revoke => {
+                require(phase.live(), Error::WrongPhase)?;
+                self.retire(if matches!(event, Finish) {
+                    Cause::Finished
+                } else {
+                    Cause::Revoked
+                });
+            }
+            Effect(e) => {
+                self.stamp(e.stamp)?;
+                if let Some(old) = self.s.effect.as_ref() {
+                    require(
+                        e.proof > old.proof && e.stamp.sampled_ns > old.stamp.sampled_ns,
+                        Error::ProofOrder,
+                    )?;
+                }
+                self.s.effect = Some(e);
+            }
+            Violation(proof) => {
+                self.evidence(proof, false)?;
+                self.s.status.outcome = Outcome::Failure;
+            }
+            Verify(assessment) => {
+                let Assessment {
+                    proof,
+                    criterion,
+                    goal,
+                    target,
+                    constraints,
+                    history,
+                } = assessment;
+                let grades = [target, constraints, history];
+                require(self.s.status.cause == Cause::Finished, Error::WrongPhase)?;
+                require(self.s.grant.epoch == self.profile.epoch, Error::WrongEpoch)?;
+                require(
+                    self.s.grant.context == self.profile.context,
+                    Error::WrongContext,
+                )?;
+                require(
+                    criterion == self.profile.skill.criterion,
+                    Error::Unsupported,
+                )?;
+                require(goal == self.s.grant.goal, Error::WrongGoal)?;
+                require(self.s.dispatched != 0, Error::NoDispatch)?;
+                self.evidence(proof, true)?;
+                require(
+                    !self.s.conclusive && self.s.verified != proof,
+                    Error::AlreadyVerified,
+                )?;
+                self.s.verified = proof;
+                if grades.contains(&Grade::Fail) {
+                    self.s.status.outcome = Outcome::Failure;
+                    self.s.conclusive = true;
+                } else if grades == [Grade::Pass; 3] {
+                    if self.s.status.outcome != Outcome::Failure {
+                        self.s.status.outcome = Outcome::Success;
+                    }
+                    self.s.conclusive = true;
+                }
+            }
+            Exit(proof) => {
+                require(phase == Retiring, Error::WrongPhase)?;
+                require(self.evidence(proof, true)?.exited, Error::NotExited)?;
+                self.s.status.phase = Closed;
+            }
+        }
+        Ok(None)
+    }
+}

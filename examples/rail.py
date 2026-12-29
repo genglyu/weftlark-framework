@@ -29,6 +29,7 @@ from weftlark.sim.qualification import candidate, restore, retain
 from weftlark.sim.skill import WARNING_UM, Program
 from weftlark.sim.transport import IMAGE, PhysX
 
+from . import default_adapter
 from .python_peer import ScopedPeer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -183,9 +184,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engines", choices=["mujoco", "physx", "both"], default="mujoco")
     parser.add_argument("--matrix", choices=tuple(DESIGNS), default="smoke")
-    parser.add_argument("--native", type=Path, default=Path("build/release/weftlark-replay"))
+    parser.add_argument(
+        "--native",
+        type=Path,
+        default=default_adapter(),
+        help="replay executable (default: Cargo release build)",
+    )
     parser.add_argument("--output", type=Path, default=Path("build/rail"))
-    Batch(parser.parse_args()).execute()
+    args = parser.parse_args()
+    if not args.native.is_file():
+        parser.error(
+            f"missing {args.native}, run cargo build --locked --release or pass --native"
+        )
+    Batch(args).execute()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Reproducible checks for the default framework. No device access or elevated privileges.
+set -eu
+cd "$(dirname "$0")/.."
+: "${PYTHON:=python3}"
+export PYTHON
+if [ ! -f protocol/VERSION ]; then
+    echo 'Run git submodule update --init --recursive first' >&2
+    exit 1
+fi
+
+cargo build --locked --workspace --release
+cargo test --locked --workspace --release
+cargo run --locked --release --example skills
+"$PYTHON" -B -m unittest discover -s protocol
+"$PYTHON" -B -m unittest discover -s tests
+"$PYTHON" -B protocol/conformance.py -- "$PYTHON" -B examples/python_peer.py
+"$PYTHON" -B protocol/conformance.py --scope -- "$PYTHON" -B examples/python_peer.py --scope trial.1
+
+if [ -n "${WEFTLARK_SIM_PYTHON:-}" ]; then
+    "$WEFTLARK_SIM_PYTHON" -B -m tests.native.simulation \
+        "${CARGO_TARGET_DIR:-target}/release/weftlark-replay"
+fi

@@ -1,12 +1,12 @@
 # 从本地技能接入织翎
 
-[项目入口](../README.zh-CN.md) · [协议 0.1](../protocol/SPEC.md) · [C++ 接口](../include/weftlark/runtime.hpp) · [完整示例](../examples/skills.cpp) · [验证记录](validation.zh-CN.md)
+[项目入口](../README.zh-CN.md) · [协议 0.1](../protocol/SPEC.md) · [Rust 接口](../src/lib.rs) · [C++ 对照](cpp.zh-CN.md) · [完整示例](../examples/skills.rs) · [验证记录](validation.zh-CN.md)
 
 这套官方推荐框架把**提议动作、最终写入、物理验收**交给不同的接口。它可以全程使用固定程序。模型推演、训练和外部任务板可以单独部署。第三方框架按[协议](../protocol/SPEC.md)实现同一组行为即可参加回放检查。
 
 ## 先看一次控制权切换
 
-[双资源示例](../examples/skills.cpp)里，手部和底盘各有自己的局部程序。两者在合成时刻 7 发现条件不明，暂停并各自发出求助。手部的求助到 25 过期，底盘到 42 过期。默认仲裁器优先选择手部。唯一的建议方按次处理，之后退出。时刻 22 以后两个程序都能独立提出下一拍。数字只用于验证先后关系。
+[双资源示例](../examples/skills.rs)里，手部和底盘各有自己的局部程序。两者在合成时刻 7 发现条件不明，暂停并各自发出求助。手部的求助到 25 过期，底盘到 42 过期。默认仲裁器优先选择手部。唯一的建议方按次处理，之后退出。时刻 22 以后两个程序都能独立提出下一拍。数字只用于验证先后关系。
 
 | 时刻 | 手部 | 底盘 | 谁持有普通写入权 |
 | --- | --- | --- | --- |
@@ -21,91 +21,83 @@
 
 ## 用仿真验证控制权
 
-[推送实验](simulation.zh-CN.md)让一个模型推演候选程序，局部技能持有减速规则，独立仪表检查工件。接线时可对照[通道与角色映射](../weftlark/sim/gate.py)和[平台推进顺序](../weftlark/sim/episode.py)。实验每拍只对 C++ 放行的设定值推进一次动力学，等待时由本实验平台保持上一设定值。任何一次仿真结束都不解除物理资源的交还义务。
-
-## 接入一个设备
-
-1. **划分冲突资源。** 每个可能互相覆盖的执行器组只有一个最终写入点。同一 `Runtime<N>` 拒绝重复注册同名资源，容量在编译期确定。它无法发现其他进程、第二个运行时或厂商程序的旁路。部署方负责封闭这些路径。所有注册资源使用同一受信单调时钟。异域采样经过有误差上界的换算后才可使用。
-2. **声明真实能力。** [Profile](../include/weftlark/types.hpp) 绑定资源、能力标识、时钟、坐标系、环境版本、连接代号、代次下界、技能、周期、寿命与 1 至 32 个有序轴。`Values` 使用整数轴单位，转换和量化必须可核对。技能版本或能力不匹配会被拒绝。0.1 中每个资源固定一个能力组合。启动前确认初始设定、代次持久化和设备可接管条件。
-3. **实现 `Platform`。** `try_write` 只在最终提交检查通过后调用。返回真表示提交成功，返回假必须能确认完全未写入。后者触发 `write_failed` 并进入退出。`on_barrier` 在等待和退出时通知平台。对有未决下发、可能失联或内部排队的设备，接入前还需要解决最终阻断和不确定下发的记录。不能把这类情况强行映射成布尔成功或失败。
-4. **创建并持有运行时。** `runtime.bind(profile, platform, audit)` 返回一个稳定的 `Resource*`，失败返回空指针。`Audit*` 可省略。平台、记录器和运行时必须覆盖调用期。每个运行时由一个有序事件循环驱动。调用者负责串行化，禁止跨线程并发修改。回调中重入同一资源会被拒绝。
-5. **绑定来源和时间。** `Input{at_ns, role, key}` 中的角色由已授权的通道决定，`key` 含资源、任务和代次。回放中来自文件的角色只用于模拟。实际接入时重新读取执行端时间。`receive` 不提供联网或鉴权。`tick(now)` 必须在没有输入时也按期调用，`deadline()` 返回最早需要处理的委托或求助期限。没有后台定时器。
-6. **保留证据。** 在 `Audit::record` 中把输入、类型化事件和结果复制到应用管理的有界缓冲区，慢速存储移出控制路径。要另存能力、校准版本、原始测量、审核条件和丢失记录。`Audit` 观察进入 `receive` 的事件。外部解析失败、局部策略内部计算和未产生事件的决策由调用方另记。
-
-## 接入一个技能
-
-### 在接收端绑定来源
-
-需要区分预测、历史回放、仿真执行和实际设备时，在可信适配器内预先绑定[运行与来源](../protocol/SCOPE.md)。如 `weftlark::Scope scope{"simulation", "trial.1"}`。外部输入由通道提供 `Origin`，先调用 `scope.check(origin, event)`，仅当返回空字符串时再进入 `receive`。初始化对应 `Role::issuer`。所有回复和归档都要保留接收端环境与运行标识。基础 `Runtime` 可以单独使用，只有显式接入此检查的入口才提供跨运行隔离。设备接入还需验证通道身份及其他写入路径。
-
-### 在局部执行程序
-
-实现 `LocalSkill::identity` 和 `decide`。`Frame` 提供当前委托、最新有效观测、上次已提交指令、序号和复核中的建议。回调只能在调用期间使用这些引用。未观测或过期时指针为空，收到测量还要检查 `clear`。回调返回 `Propose`、`Ask`、`Resume`、`Finish` 或 `std::monostate`。最后一项表示本次无新事件，不会主动取消已有候选。
-
-```cpp
-// The event loop retains a copy of the Key accepted for this job.
-const auto decision = lane.step(now_ns, job, provider);
-if (decision.ok()) {
-    if (auto pending = lane.pending()) {
-        // Only the final writer performs this part, with a new reading of local time.
-        const auto result = lane.receive({read_clock(), weftlark::Role::writer, job},
-                                         weftlark::Commit{pending->seq});
-        record_result(result);
-    }
-}
-```
-
-上段是调用顺序，`read_clock` 和 `record_result` 由应用提供。正式代码见[双资源示例](../examples/skills.cpp)。最终写入检查以当时的时效和上一次成功提交为准。候选变旧、被后续观测替换、收到否决或委托退出后均不能提交。一次成功的 `step` 也可能只发出了求助或完成复核，不能据此认定产生动作。
-
-**技能存放在提供方。** [Program](../examples/skills.cpp) 持有局部程序表，[Follow](../tools/follow.hpp) 展示可替换的简单规则。上层可以设计、演示或离线训练一个新版本，再通过领域评估将它部署给局部提供方。更换建议方无需重新下发每一拍。重新授权不会清空提供方持有的程序。版本更新、练习数据、发布与回退由应用管理。示例没有进行学习或证明技能已经熟练。
-
-### 多个技能同时求助
-
-`runtime.select<1>(now)` 推进所有资源的时钟并返回至多一个待回答请求。`select<2>` 可取两个。默认按最早截止排序，同期限按注册顺序。自定义排序函数可基于风险或经验，但必须有界、无副作用，满足严格弱序。它只能影响挑选顺序。
-
-返回的是请求快照，调用本身不占用名额。异步求解器需要按 `(resource, task, generation, request)` 去重并自行限制在途请求数。到期、撤销和换代仍由资源执行端检查。`advise` 只能进入复核阶段，建议到达后要有新的实测依据和明确 `resume`。高耗时模型应在控制循环之外计算。
-
-## 用 clang-repl 试验
-
-已用 `clang-repl` 21 验证。可以设置 `CLANG_REPL=/path/to/clang-repl`。从框架仓库启动 `tools/repl.sh` 后逐行输入下列内容，也可以直接运行 `tools/repl.sh < tools/revoke.repl`。
-
-```cpp
-#include "lab.hpp"
-using namespace lab;
-Rig r;
-r.send(0, r.grant);
-r.send(1, Observe{{"mono","M12",1,0},1,true,{0}});
-r.send(2, Propose{1,1,10,{10}});
-r.send(3, Revoke{});
-r.send(3, Commit{1});
-```
-
-最后一行返回 `wrong_phase retiring revoked unknown writes=0 barriers=1`。新建另一个 `Rig` 并省去撤销行，可观察一次写入。`%quit` 退出。
-
-修改 [follow.hpp](../tools/follow.hpp) 后重新运行 `tools/repl.sh < tools/skill.repl`。多行声明放在头文件中，每条输入只保留一条完整语句。[lab.hpp](../tools/lab.hpp) 在会话中编译与库相同的源文件，专用于交互试验。正式构建只链接库，性能测试使用编译后的发布版本。
+[推送实验](simulation.zh-CN.md)让一个模型推演候选程序，局部技能持有减速规则，独立仪表检查工件。接线时可对照[通道与角色映射](../weftlark/sim/gate.py)和[平台推进顺序](../weftlark/sim/episode.py)。实验每拍只对 Rust 放行的设定值推进一次动力学，等待时由本实验平台保持上一设定值。任何一次仿真结束都不解除物理资源的交还义务。
 
 ## 在其他工程里使用
 
+将框架与应用并排检出，应用的 `Cargo.toml` 只依赖库。按本地目录名修改路径。
+
+```toml
+[dependencies]
+weftlark = { path = "../weftlark-framework" }
+```
+
+[核心](../src/lib.rs)不调用操作系统或分配器，禁止 `unsafe`。在独立应用里使用上述路径依赖无需解析其他工作区成员。完整[工作区](../Cargo.toml)另含 [JSON Lines 适配器](../crates/replay/src/main.rs)，使用标准库、serde 和 serde_json。按 [Cargo 工作区](https://doc.rust-lang.org/cargo/reference/workspaces.html)共享锁文件。完整工作树离线使用前先运行一次 `cargo fetch --locked`，包括只在仓库内构建单个包的情况。
+
 ```sh
-cmake -S . -B build/lib -DBUILD_TESTING=OFF -DWEFTLARK_BUILD_EXAMPLES=OFF \
-  -DCMAKE_BUILD_TYPE=Release
-cmake --build build/lib --parallel
-cmake --install build/lib --prefix "$PWD/build/install"
+cargo build --locked --release -p weftlark --lib
+cargo doc --locked -p weftlark --no-deps
+cargo run --locked --example skills
+cargo test --locked --test execution
 ```
 
-在消费项目配置时提供 `-DCMAKE_PREFIX_PATH=/absolute/path/to/build/install`，并在其 `CMakeLists.txt` 中加入
+已有 C++ 调用方可继续链接 [`weftlark::runtime`](cpp.zh-CN.md)。两种库各用自己的原生接口。仿真实验和逐行回放可直接替换进程路径。Rust 版没有假定 C++ ABI 或厂商驱动兼容。
 
-```cmake
-find_package(weftlark 0.1 CONFIG REQUIRED)
-target_link_libraries(my_controller PRIVATE weftlark::runtime)
+## 接入一个设备
+
+1. **划分互斥资源。** 每组可能互相覆盖的执行器只有一个普通写入点。平台还要排除其他进程、设备别名和厂商旁路。保护动作和紧急退出由平台独立处理。
+2. **声明能力。** [Profile](../src/types.rs) 绑定资源名、能力标识、单调时钟、坐标系、环境版本、连接代号、代次下界、技能、控制周期、证据寿命与 1 至 32 个有序轴。使用 `Axes::from_slice` 和 `Values::from_slice`，越界输入会拒绝。检查设备量化、初始设定、采样误差上界及持久化的代次下界。
+3. **实现 [Platform](../src/runtime.rs)。** `try_write` 成功才算模拟或实际提交。返回 `false` 必须保证完全未写入，此时进入 `write_failed` 和退出流程。设备可能在失联前已接单时，适配器需先解决在途命令的互锁和不确定状态。`barrier` 在等待或退出时触发平台特有的处置。回调结束本身不能证明停稳。
+4. **注册。** 单资源调用 `Resource::bind(profile, driver)`。使用 `Resource::bind_with_audit` 可加入同步 `Audit`。多资源用 `Registry::<Driver, N>::default()`、`register` 和 `lane(index)`，同表拒绝重复资源名和时钟域混用。异构驱动可使用 `Registry::<&mut dyn Platform, N>`，见[两种驱动与独立审计](../tests/execution.rs)。注册时移交驱动或借出其独占引用，平台回调不可重入。
+5. **驱动时钟。** 在接收端按顺序调用 `receive(now, role, key, &event)`。时间随执行端推进，不能照抄远端声明的接收时刻。角色由已授权通道绑定。即使无输入，也要按 `deadline()` 和平台需要驱动 `tick(now)`。运行时不创建线程和超时定时器。
+6. **保留证据。** `Audit::record` 可取得送达的 `Input`、事件、处理后状态及包含拒绝原因或写入的结果。包括内部 tick，解析前拒绝、来源检查和技能内部推理另记。同步回调要有界、无阻塞、无 panic。可写入预分配缓冲区，报告溢出，把慢速存储移到控制循环之外。
+
+### 在接收端绑定来源
+
+[Scope 1](../protocol/SCOPE.md) 在推进资源时钟之前隔离仿真、实机和不同运行。每次重置重新绑定 `Scope::new(World::Simulation, run)?` 或对应的物理环境。适配器从可信通道构造 `Origin`，先调用 `validate` 检查外层，再解析内层。配置使用 `check_configure`，其他事件使用 `scope.check(origin, &event)?`。操作决定允许的来源。检查成功才可进入 `Resource::receive`。基础运行时也可以不启用这个可选扩展。保存运行号、来源和证据归属，避免将仿真结论当成物理证据。
+
+JSON 回放中的角色和来源仅为合成声明。`--scope RUN` 只启用仿真接收端。程序没有联网、鉴权或设备发现功能。
+
+## 接入一个技能
+
+实现 `LocalSkill::identity` 和 `decide`。`Frame` 提供当前委托、最近提交的值、最后提议序号、求助编号、可用观测和复核建议。缺测或过期时 `observation` 为 `None`，有观测也要检查 `clear`。技能可返回候选、求助、恢复、结束或本次无动作。`Choice::None` 保留原有待提交候选，若需要中止，应明确发出相应事件。
+
+```rust
+use weftlark::{Audit, Check, Event, Key, LocalSkill, Platform, Resource, Role, Write};
+
+// Called by the trusted execution loop with the original key and local clock.
+fn step_and_commit<P: Platform, A: Audit>(
+    lane: &mut Resource<P, A>,
+    key: Key,
+    skill: &mut impl LocalSkill,
+    mut read_clock: impl FnMut() -> u64,
+) -> Check<Option<Write>> {
+    lane.step(read_clock(), key, skill)?;
+    let Some(seq) = lane.pending().map(|p| p.seq) else {
+        return Ok(None);
+    };
+    lane.receive(read_clock(), Role::Writer, key, &Event::Commit(seq))
+}
 ```
 
-只需 `#include <weftlark/runtime.hpp>`。也可以用 `add_subdirectory` 后链接相同的目标。核心无第三方库依赖。
+此例假设同一受信事件循环持有最终写入权限，并决定提交当前候选。若候选与提交分开调度，在提交端重新读取时间并沿用原任务键和序号。重新观测、撤销、否决或换代均可能使旧候选失效。执行端在提交前再次检查整个动作周期能否放入有效窗口。
+
+**技能存放在提供方。** [Program](../examples/skills.rs) 持有本地程序表。高层可以设计、演示或训练候选版本，由应用评估后部署给局部提供方。更换建议方无需重新下发每一拍。更新、回退和经验持久化仍由应用管理。
+
+### 多个技能同时求助
+
+`registry.select::<1>(now)` 推进资源时钟，返回至多一个待答复快照。`select::<2>` 可取两个，默认截止早的优先，同期限按注册顺序。`select_by` 支持基于风险或经验的有界严格排序。仲裁不占用执行权。异步求解器按 `(resource, task, generation, request)` 去重，自行限制在途请求。答复仍要经本地新观测和 `Resume` 复核。
+
+[实时验证](validation/rust/README.md)区分纯控制开销、操作系统唤醒、模拟写入和设备时限。不要让高耗时模型阻塞控制循环。
+
+## 用 clang-repl 试验
+
+C++ 对照实现保留 [clang-repl 与 FTLC 用法](cpp.zh-CN.md#用-clang-repl-试验)。Rust 的快速反馈可用 `cargo check --locked --all-targets --message-format=json` 和 `cargo test --locked --test execution`。两者都不访问实体设备。
 
 ## 自行实现协议
 
 [协议参考文献与设计对照](../protocol/REFERENCES.md)按具体决策列出相关协议、研究和框架。接入现有系统时，可先查[谁能写入](../protocol/REFERENCES.md#c3)，再查[哪些证据能支持结束任务](../protocol/REFERENCES.md#c4)。例如，任务系统已经返回取消成功，执行端仍需要核实未生效的候选已失效，设备是否退出也要有独立证据。
 
-[字段表](../protocol/wire.json)和[行为规则](../protocol/SPEC.md)独立于 C++。可先运行 `python3 -B protocol/conformance.py --case C2-01 --emit` 取得输入，用 `--expect` 取得预期结果。让自己的适配器逐行返回决定，最后运行 `python3 -B protocol/conformance.py -- ./my-adapter`。协议只规定可核实的外部行为，允许第三方保留自己的框架、状态机和模型。
+[字段表](../protocol/wire.json)和[行为规则](../protocol/SPEC.md)独立于实现语言。可先运行 `python3 -B protocol/conformance.py --case C2-01 --emit` 取得输入，用 `--expect` 取得预期结果。让自己的适配器逐行返回决定，最后运行 `python3 -B protocol/conformance.py -- ./my-adapter`。协议只规定可核实的外部行为，允许第三方保留自己的框架、状态机和模型。
 
 正常同步使用 `git submodule update --init --recursive`。要升级协议，先在协议仓提交、验证、推送并回读，再在框架仓更新 `protocol` 的引用，重跑完整测试后提交。不要让构建时自动跟随上游分支。

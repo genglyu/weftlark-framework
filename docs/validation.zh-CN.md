@@ -2,6 +2,10 @@
 
 **2026-12-29**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [逐轮统计](validation/2026-12-29-native.csv)
 
+## 官方 Rust 实现
+
+[迁移与实时验证](validation/rust/README.md)记录了 Cargo 工作区、独立接入、协议与两种对照、仿真复核、PREEMPT_RT 虚拟机和无分配器跨目标测试。主入口是 `tools/check.sh`。以下各节保留当时的实现和实测工具链，原 C++ 测量不能代替 Rust 或目标机数据。
+
 ## 实现语言和开发工具
 
 [语言与平台试验](validation/languages/README.md)覆盖四种实现的 32,888 拍局部决策回放、Blood 的观测服务与反例测试、WebAssembly 和 Cortex-M3 指令模拟。另见 [FTLC 快速迭代](validation/iteration/README.md)。两组试验都独立于设备接入，不提供真机时限保证。

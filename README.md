@@ -2,22 +2,71 @@
 
 [简体中文](README.zh-CN.md) · [Protocol](protocol/README.md) · [References](protocol/REFERENCES.md) · [System design](docs/architecture.md) · [Integration guide in Chinese](docs/framework.zh-CN.md) · [Validation](docs/validation.zh-CN.md)
 
-Weftlark studies how a robot delegates a bounded task to a local skill, requests help, transfers control and verifies the result. This repository provides the **recommended C++ framework**. The [protocol](https://github.com/genglyu/weftlark-protocol) has its own repository and release cycle. Other frameworks can implement it directly.
+**Rust is the official framework implementation.** A local skill proposes an action or asks for help. The resource checks the current authority, observation and limits again at commit. Dispatch, acknowledgement, physical effect and independent acceptance remain separate.
 
-The [native runtime](include/weftlark/runtime.hpp) has no third-party dependencies. A local skill owns its procedure or parameters. A supervisor can supply advice. Only the resource's final writer can submit a candidate. Successful dispatch, device acknowledgement, independent evidence and acceptance are separate events.
-
-The optional [Scope 1 profile](protocol/SCOPE.md) isolates runs and evidence sources. Use the [C++ scope check](include/weftlark/scope.hpp) before the resource clock. Both offline adapters support `--scope RUN` with a simulation-only receiver.
-
-The [portability experiments](docs/validation/languages/README.md) compare Python, C++, Rust and Blood on the same local decisions. The Blood tests and cross-target probes are independent of the standard build.
+The [language-independent protocol](https://github.com/genglyu/weftlark-protocol) has its own repository and release cycle. This checkout pins it under `protocol/`. Third parties can use the [conformance runner](protocol/conformance.py) without Cargo. The [C++ runtime](include/weftlark/runtime.hpp) stays available for comparison. The [independent Python peer](examples/python_peer.py) and Python research package remain usable.
 
 ## Build and run
 
-Both private repositories require read access. The submodule pins the tested protocol commit. Existing checkouts can start at the submodule update.
+Use a stable Rust toolchain with the 2024 edition and Python 3.10+ for workspace conformance tests. Both private repositories require read access. Existing checkouts can start at the submodule update.
 
 ```sh
 git clone --recurse-submodules git@github.com:genglyu/weftlark-framework.git
 cd weftlark-framework
 git submodule update --init --recursive
+cargo build --locked --release
+cargo test --locked --workspace
+cargo run --locked --example skills
+```
+
+In the [two-resource example](examples/skills.rs) a hand and a mobile base request help at once. The hand has the earlier deadline. Each provider must check a fresh observation before resuming. The base succeeds while the grip remains unknown even after release.
+
+| Package | Use |
+| --- | --- |
+| [weftlark](src/lib.rs) | `no_std` library with fixed storage, no allocator and no external dependencies. Implements delegation, local feedback, attention, commit, revocation, auditing, evidence checks and optional [Scope 1](src/scope.rs). |
+| [weftlark-replay](crates/replay/src/main.rs) | JSON Lines process using `std`, serde and a simulated writer. The `--scope RUN` receiver binds to a single simulation run. |
+
+To use the core from a sibling Rust project, add the following dependency. The package is private. Downstream builds of the library do not require the replay package. To work offline in this full workspace, use `cargo fetch --locked` once to cache workspace dependencies.
+
+```toml
+[dependencies]
+weftlark = { path = "../weftlark-framework" }
+```
+
+Start with [Platform and LocalSkill](src/runtime.rs). Call `tick` on a trusted monotonic clock even when no messages arrive. Keep slow work outside all callbacks. Use [Registry](src/registry.rs) for multiple resources sharing a clock. A [Scope](protocol/SCOPE.md) check must happen before advancing time. Protect every other path to the physical device separately.
+
+## Iterate and compare
+
+```sh
+cargo check --locked --workspace --all-targets --message-format=json
+cargo doc --locked --no-deps
+tools/check.sh
+python3 -B -m examples.bridge
+cargo run --locked --release --example benchmark
+cargo run --locked --release --example periodic
+```
+
+[tools/check.sh](tools/check.sh) builds and tests Rust against the pinned protocol, then runs the independent Python checks. Set `WEFTLARK_SIM_PYTHON` to an interpreter with MuJoCo to include integration tests. The [periodic probe](examples/periodic.rs) measures wake-up delay, withheld writes and deadline misses on mock hardware. See the [real-time and portability results](docs/validation/rust/README.md) for PREEMPT_RT, Cortex-M4 emulation and WebAssembly. No device or hard real-time guarantees follow from these checks.
+
+## Closed-loop rail experiment
+
+[Design and reproduction](docs/simulation.zh-CN.md) · [Original paired results](docs/validation/rail/README.md) · [Recovery study](docs/validation/recovery/README.md)
+
+The [rail example](examples/rail.py) defaults to the Cargo release adapter. A separate MuJoCo model rehearses programs, the skill can learn a transition from encoder and command history, and an independent station gauge checks the load. Python verifies every protocol reply. The simulation clock pauses during computation.
+
+```sh
+python3 -m pip install '.[simulation]'
+python3 -B -m examples.rail
+python3 -B -m examples.check_rail BATCH --native
+```
+
+Replace `BATCH` with the printed directory. Use `--native PATH` to select a different adapter. The audit accepts multiple `--native` flags. Add `--matrix full` or `--matrix recovery` to the runner for the paired designs. Use `--engines both` only with a licensed local Isaac Sim 6.3.0 Docker setup.
+
+## C++ comparison implementation
+
+Existing CMake projects can keep their build and link targets. The optional [language experiments](docs/validation/languages/README.md) remain separate from the framework.
+
+```sh
 cmake -S . -B build/local -DCMAKE_BUILD_TYPE=Release
 cmake --build build/local --parallel
 ctest --test-dir build/local --output-on-failure
@@ -26,11 +75,9 @@ build/local/weftlark-demo
 
 Use CMake 3.21+, a compiler supporting at least C++20 and Python 3.10+ for tests. By default, the build selects the newest mode recognized by both CMake and the compiler from C++26, C++23 and C++20. C++26 support is partial. Set `-DCMAKE_CXX_STANDARD=23` to pin the mode. Public headers remain compatible with C++20.
 
-The [synthetic example](examples/skills.cpp) gives a hand and a mobile base one shared attention slot. The hand has the earlier deadline. Both providers must check a new observation before resuming. The base has positive outcome evidence. The grip remains unknown even after the resource is released.
+For a library-only build, configure with `-DBUILD_TESTING=OFF -DWEFTLARK_BUILD_EXAMPLES=OFF`. Install using `cmake --install build/local --prefix /your/prefix`. A separate project can use `find_package(weftlark 0.1 CONFIG REQUIRED)` and `target_link_libraries(my_app PRIVATE weftlark::runtime)`.
 
-To use only the core, configure with `-DBUILD_TESTING=OFF -DWEFTLARK_BUILD_EXAMPLES=OFF`. Install using `cmake --install build/local --prefix /your/prefix`. A separate project can use `find_package(weftlark 0.1 CONFIG REQUIRED)` and `target_link_libraries(my_app PRIVATE weftlark::runtime)`.
-
-## Iterate and compare
+### C++ tooling
 
 For quick agent edits to the self-contained example, set `FTLC` to the compiler path or put `ftlc` on `PATH` and run [tools/ftlc.sh](tools/ftlc.sh). This optional path emits JSON diagnostics and runs a simulated device. See the [measurements and limitations](docs/validation/iteration/README.md). Use the target toolchain for vendor binaries or specific C++26 features, and CMake for regression checks.
 
@@ -57,19 +104,6 @@ build/full/weftlark-bench
 ```
 
 Each trace runs in a new process. The [independent Python peer](examples/python_peer.py) uses the wire definitions and Python standard library. The [checker](protocol/conformance.py) compares prescribed decisions and simulated writes. It cannot detect a hidden hardware path.
-
-## Closed-loop rail experiment
-
-[Design and reproduction](docs/simulation.zh-CN.md) · [Paired results](docs/validation/rail/README.md) · [Per-engine counts](docs/validation/rail/summary.csv) · [Recovery study](docs/validation/recovery/README.md)
-
-The optional [rail example](examples/rail.py) connects the native writer to a contact simulation. A separate MuJoCo model rehearses candidate programs. The skill can form a local transition from its own encoder and command history. An independent station gauge checks the load. Each event is also checked by the Python peer. Run in a virtual environment from this checkout after building the adapter above.
-
-```sh
-python3 -m pip install '.[simulation]'
-python3 -B -m examples.rail --native build/full/weftlark-replay
-```
-
-Use `python3 -B -m examples.check_rail BATCH` on the directory printed by the runner. For offline Isaac Sim 6.3.0 with the local, licensed Docker image already configured, add `--engines both`. The default uses MuJoCo alone. Add `--matrix full` for all paired seeds and physics steps. Native integration tests can be enabled with `-DWEFTLARK_SIM_PYTHON=/absolute/path/to/python` alongside the replay option. The bench freezes simulation time during computation and measures no real-time deadlines.
 
 ## Original Python experiments
 

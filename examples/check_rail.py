@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import subprocess
 from dataclasses import asdict
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from weftlark.sim.mechanics import TICK_NS, Fixture
 from weftlark.sim.qualification import restore, retain
 from weftlark.sim.skill import Feedback
 
+from . import default_adapter
 from .python_peer import ScopedPeer
 
 
@@ -68,7 +70,33 @@ def reproduce(record, advisor, legacy):
     return len(decisions)
 
 
-def check(folder, *, rehearse=False):
+def replay(adapter, run, events):
+    """Start a fresh peer, feed only archived inputs, check every typed reply."""
+
+    def dump(value):
+        return json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":"))
+
+    lines = "".join(dump(packet) + "\n" for packet, _ in events)
+    process = subprocess.run(
+        [adapter, "--scope", run],
+        input=lines,
+        encoding="utf-8",
+        stdout=subprocess.PIPE,
+        check=True,
+        timeout=30,
+    )
+    replies = process.stdout.splitlines()
+    if len(replies) != len(events):
+        raise ValueError(
+            f"{run}: {adapter} returned {len(replies)} lines for {len(events)} events"
+        )
+    for index, ((packet, expected), line) in enumerate(zip(events, replies, strict=True)):
+        if dump(json.loads(line)) != dump(expected):
+            op = packet["event"]["op"]
+            raise ValueError(f"{run}: {adapter} differs at event {index} ({op})")
+
+
+def check(folder, *, rehearse=False, adapters=()):
     def read(name):
         return json.loads((folder / (name + ".json")).read_text())
 
@@ -90,7 +118,7 @@ def check(folder, *, rehearse=False):
     initial = design.program(read("cold")["selected"] if design.calibrate else "gentle")
     sequence = expected(meta, initial, restore(card) if design.calibrate else None)
     paths = sorted((folder / "records").glob("*.json.gz"))
-    calls = 0
+    calls = refusals = 0
     for path, (engine, name, seed, setup, advisor) in zip(paths, sequence, strict=True):
         record = archive.load(path)
         run = f"{meta['batch']}.{len(rows) + 1:04d}"
@@ -102,7 +130,10 @@ def check(folder, *, rehearse=False):
         ):
             raise ValueError(f"{run}: duplicated, missing or incorrect condition")
         peer = ScopedPeer(run)
+        for adapter in adapters:
+            replay(adapter, run, record["events"])
         for packet, reply in record["events"]:
+            refusals += int(reply["result"] is None or not reply["result"]["ok"])
             if peer.process(json.dumps(packet, allow_nan=False)) != reply:
                 raise ValueError(f"{run}: archived reply disagrees with Python peer")
         audit(record)
@@ -127,6 +158,8 @@ def check(folder, *, rehearse=False):
         f"Verified {len(calibration)} calibration and {len(rows) - len(calibration)} evaluation runs"
     )
     print(totals)
+    for adapter in adapters:
+        print(f"{adapter}: all replies match, including {refusals} refusals")
     if rehearse:
         print(f"Reproduced {calls} advice computations from encoder and command prefixes")
 
@@ -139,5 +172,14 @@ if __name__ == "__main__":
         action="store_true",
         help="Repeat the recorded advice computations with MuJoCo",
     )
+    parser.add_argument(
+        "--native",
+        type=Path,
+        nargs="?",
+        action="append",
+        default=[],
+        const=default_adapter(),
+        help="Also replay all inputs with a native adapter (default: Cargo release). Repeatable.",
+    )
     args = parser.parse_args()
-    check(args.folder, rehearse=args.rehearse)
+    check(args.folder, rehearse=args.rehearse, adapters=args.native)

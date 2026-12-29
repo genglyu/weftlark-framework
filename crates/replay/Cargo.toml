@@ -1,0 +1,11 @@
+[package]
+name = "weftlark-replay"
+description = "Offline Weftlark JSON Lines adapter with a simulated writer"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+weftlark = { path = "../.." }
+serde = "1"
+serde_json = "1"

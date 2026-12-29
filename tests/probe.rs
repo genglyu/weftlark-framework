@@ -1,0 +1,286 @@
+//! Compiled as a native test and as standalone modules with no allocator.
+#![cfg_attr(any(target_arch = "wasm32", target_os = "none"), no_std)]
+#![cfg_attr(target_os = "none", no_main)]
+use core::cell::Cell;
+use weftlark::*;
+
+#[cfg(target_arch = "wasm32")]
+#[panic_handler]
+fn panic(_: &core::panic::PanicInfo<'_>) -> ! {
+    core::arch::wasm32::unreachable()
+}
+#[cfg(target_os = "none")]
+#[panic_handler]
+fn panic(_: &core::panic::PanicInfo<'_>) -> ! {
+    // A probe that fails to return also fails the emulator's instruction bound.
+    loop {
+        core::hint::spin_loop();
+    }
+}
+
+mod common;
+use common::{id, setup};
+
+#[derive(Default)]
+struct Trace {
+    writes: Cell<u32>,
+    stops: Cell<u32>,
+}
+struct Device<'a> {
+    trace: &'a Trace,
+    accept: bool,
+}
+impl Platform for Device<'_> {
+    fn try_write(&mut self, w: Write) -> bool {
+        if !self.accept {
+            return false;
+        }
+        assert_eq!(w.values.as_slice(), &[10]);
+        self.trace.writes.set(self.trace.writes.get() + 1);
+        true
+    }
+    fn barrier(&mut self, _: Key, _: u64, _: Phase, _: Cause) {
+        self.trace.stops.set(self.trace.stops.get() + 1)
+    }
+}
+fn scenario(mode: i32) -> i32 {
+    let log = Trace::default();
+    let (p, k, g) = setup("base");
+    let mut lane = Resource::bind(
+        p,
+        Device {
+            trace: &log,
+            accept: mode != 2,
+        },
+    )
+    .unwrap();
+    let mut send = |now, event: Event| lane.receive(now, event.role(), k, &event);
+    send(0, Event::Delegate(g)).unwrap();
+    send(
+        1,
+        Event::Observe(Observe {
+            stamp: Stamp {
+                clock: p.clock,
+                context: p.context,
+                sampled_ns: 1,
+                error_ns: 0,
+            },
+            sample: 1,
+            clear: true,
+            values: Values::from_slice(&[0]).unwrap(),
+        }),
+    )
+    .unwrap();
+    send(
+        2,
+        Event::Propose(Proposal {
+            seq: 1,
+            sample: 1,
+            expires_ns: 10,
+            values: Values::from_slice(&[10]).unwrap(),
+        }),
+    )
+    .unwrap();
+    match mode {
+        0 => {
+            assert!(send(3, Event::Commit(1)).unwrap().is_some());
+            assert_eq!(send(3, Event::Commit(1)), Err(Error::NoCandidate));
+            send(4, Event::Ack(1)).unwrap();
+            send(5, Event::Revoke).unwrap();
+        }
+        1 => {
+            send(3, Event::Revoke).unwrap();
+            assert_eq!(send(3, Event::Commit(1)), Err(Error::WrongPhase));
+        }
+        2 => {
+            assert_eq!(send(3, Event::Commit(1)), Err(Error::WriteFailed));
+            assert_eq!(send(4, Event::Commit(1)), Err(Error::WrongPhase));
+        }
+        _ => return -1,
+    }
+    assert_eq!(log.stops.get(), 1);
+    log.writes.get() as i32
+}
+
+fn schedule() {
+    let log = Trace::default();
+    let dev = || Device {
+        trace: &log,
+        accept: true,
+    };
+    let mut reg = Registry::<_, 3>::default();
+    for (name, due) in [("arm", 70), ("base", 40), ("hand", 40)] {
+        let (p, k, g) = setup(name);
+        let idx = reg.register(p, dev()).unwrap();
+        if name == "arm" {
+            assert_eq!(reg.register(p, dev()), Err(Error::Duplicate));
+            assert_eq!(
+                reg.register(
+                    Profile {
+                        clock: id("foreign"),
+                        resource: id("other"),
+                        ..p
+                    },
+                    dev()
+                ),
+                Err(Error::ClockMismatch)
+            );
+        }
+        let lane = reg.lane(idx).unwrap();
+        lane.receive(1, Role::Issuer, k, &Event::Delegate(g))
+            .unwrap();
+        lane.receive(
+            2,
+            Role::Provider,
+            k,
+            &Event::Ask(Ask {
+                request: 1,
+                reason: id("inspect"),
+                until_ns: due,
+            }),
+        )
+        .unwrap();
+    }
+    assert_eq!(
+        reg.select::<1>(3).unwrap()[0].unwrap().key.resource,
+        id("base")
+    );
+    let pair = reg.select::<2>(4).unwrap();
+    assert_eq!(pair[0].unwrap().key.resource, id("base"));
+    assert_eq!(pair[1].unwrap().key.resource, id("hand"));
+    let urgent = reg
+        .select_by::<1>(5, |a, b| {
+            a.key.resource == id("arm") && b.key.resource != id("arm")
+        })
+        .unwrap();
+    assert_eq!(urgent[0].unwrap().key.resource, id("arm"));
+    let remaining = reg.select::<3>(40).unwrap();
+    assert_eq!(remaining[0].unwrap().key.resource, id("arm"));
+    assert!(remaining[1].is_none() && remaining[2].is_none());
+    assert!(reg.select::<1>(70).unwrap()[0].is_none());
+    assert_eq!(log.writes.get(), 0);
+    assert_eq!(log.stops.get(), 6);
+}
+struct FullSkill(Skill);
+impl LocalSkill for FullSkill {
+    fn identity(&self) -> Skill {
+        self.0
+    }
+    fn decide(&mut self, frame: Frame<'_>) -> Choice {
+        let obs = frame.observation.unwrap();
+        Choice::Propose(Proposal {
+            seq: frame.last_seq + 1,
+            sample: obs.sample,
+            expires_ns: frame.now + 7,
+            values: obs.values,
+        })
+    }
+}
+#[derive(Default)]
+struct Count {
+    commits: u32,
+    events: u32,
+}
+impl Audit for Count {
+    fn record(
+        &mut self,
+        input: Input,
+        event: &Event,
+        status: Status,
+        result: &Check<Option<Write>>,
+    ) {
+        self.events += 1;
+        assert_eq!(event.role(), input.by);
+        assert_eq!(status.phase, Phase::Running);
+        if let Some(w) = result.unwrap() {
+            assert_eq!(*event, Event::Commit(w.seq));
+            assert_eq!(w.starts_ns, input.at_ns);
+            self.commits += 1;
+        }
+    }
+}
+struct FullDevice(u32);
+impl Platform for FullDevice {
+    fn try_write(&mut self, w: Write) -> bool {
+        self.0 += 1;
+        w.values.as_slice() == [self.0 as i32 % 2; MAX_AXES]
+    }
+    fn barrier(&mut self, _: Key, _: u64, _: Phase, _: Cause) {
+        panic!()
+    }
+}
+fn full_width() -> i32 {
+    let (mut p, k, mut grant) = setup("arm");
+    let mut axes = [p.axes.as_slice()[0]; MAX_AXES];
+    let tokens = "abcdefghijklmnopqrstuvwxyz012345";
+    for (i, a) in axes.iter_mut().enumerate() {
+        a.name = id(&tokens[i..i + 1]);
+    }
+    p.axes = Axes::from_slice(&axes).unwrap();
+    grant.lower = Values::from_slice(&[-50; MAX_AXES]).unwrap();
+    grant.upper = Values::from_slice(&[50; MAX_AXES]).unwrap();
+    grant.deadline_ns = 1_000;
+    let mut count = Count::default();
+    let mut device = FullDevice(0);
+    let mut gate = Resource::bind_with_audit(p, &mut device, &mut count).unwrap();
+    let mut skill = FullSkill(p.skill);
+    gate.receive(0, Role::Issuer, k, &Event::Delegate(grant))
+        .unwrap();
+    for sample in 1..=64 {
+        let now = u64::from(sample) * 5;
+        let obs = Observe {
+            stamp: Stamp {
+                clock: p.clock,
+                context: p.context,
+                sampled_ns: now,
+                error_ns: 0,
+            },
+            sample,
+            clear: true,
+            values: Values::from_slice(&[sample as i32 % 2; MAX_AXES]).unwrap(),
+        };
+        gate.receive(now, Role::Observer, k, &Event::Observe(obs))
+            .unwrap();
+        gate.step(now, k, &mut skill).unwrap();
+        let seq = gate.pending().unwrap().seq;
+        gate.receive(now + 1, Role::Writer, k, &Event::Commit(seq))
+            .unwrap();
+    }
+    assert_eq!(count.events, 1 + 4 * 64);
+    assert_eq!(count.commits, device.0);
+    device.0 as i32
+}
+#[test]
+fn full_width_with_audit() {
+    assert_eq!(full_width(), 64);
+}
+
+// The standalone probe owns this single entry symbol. No unsafe calls in the library.
+#[cfg(any(target_arch = "wasm32", target_os = "none"))]
+#[unsafe(no_mangle)]
+pub extern "C" fn probe(mode: i32) -> i32 {
+    if mode == 4 {
+        full_width()
+    } else if mode == 3 {
+        schedule();
+        3
+    } else {
+        scenario(mode)
+    }
+}
+#[test]
+fn accept_once() {
+    assert_eq!(scenario(0), 1)
+}
+#[test]
+fn revoked_first() {
+    assert_eq!(scenario(1), 0)
+}
+#[test]
+fn write_rejected() {
+    assert_eq!(scenario(2), 0)
+}
+#[test]
+fn three_contenders() {
+    schedule()
+}

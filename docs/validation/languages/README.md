@@ -7,9 +7,9 @@
 | 技术 | 适合当前织翎的职责 | 需要承担的成本 |
 | --- | --- | --- |
 | [Python](https://packaging.python.org/en/latest/tutorials/installing-packages/) | 规划、模型推演、训练、离线对照和普通技能。仓库已有 [pyproject.toml](../../../pyproject.toml) 和独立实现 | 虚拟环境、包安装和原生扩展有各自的平台条件。先量完整循环，再决定是否迁移 |
-| Rust 与 [Cargo](https://doc.rust-lang.org/cargo/guide/) | 如果新组件希望统一包管理、锁定依赖和原生性能，优先试用。可将不依赖系统服务的决策编成 [no_std](https://doc.rust-lang.org/embedded-book/intro/no-std.html) | 要明确可用的依赖、内存策略、错误处理和设备适配。跨语言边界还需约定数据布局与生命周期 |
+| Rust 与 [Cargo](https://doc.rust-lang.org/cargo/guide/) | 官方[控制核心](../../../src/lib.rs)与[回放适配器](../../../crates/replay/src/main.rs)已采用 Rust。可将不依赖系统服务的决策编成 [no_std](https://doc.rust-lang.org/embedded-book/intro/no-std.html) | 要明确可用的依赖、内存策略、错误处理和设备适配。跨语言边界还需约定数据布局与生命周期 |
 | [Blood](https://github.com/anomalyco/blood) | 试验可替换的观测服务、差分验证和独立技能。自带 `blood pkg` 和锁文件 | 官方标为 early pre-alpha，1.0 前不承诺向后兼容，所有权检查仍有已知缺口。当前只用于可复验的独立试验 |
-| C++ | 保留已验证的[控制权与最终写入实现](../../../include/weftlark/runtime.hpp)和现有厂商 SDK 接入方式。可用 FTLC 加快独立示例迭代 | 目标工具链、标准库与部署平台需要配套。保持公开头文件的最低要求，避免把库内部对象当成跨语言协议 |
+| C++ | 保留[独立控制权与最终写入对照](../../../include/weftlark/runtime.hpp)和现有厂商 SDK 接入方式。可用 FTLC 加快独立示例迭代 | 目标工具链、标准库与部署平台需要配套。保持公开头文件的最低要求，避免把库内部对象当成跨语言协议 |
 
 以下是离线选型实验。四份短程序都**没有写设备的能力**。对照只覆盖一个局部规则，未实现新的协议适配器。常规框架构建不依赖本目录的工具。
 

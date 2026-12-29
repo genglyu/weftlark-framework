@@ -13,13 +13,13 @@
 | 外部任务与委托 | 指定资源 `rail`、目标 `station.160` 和 3.2 s 委托。每场使用独立的运行号、配置与委托，时间从 0 开始。 |
 | [局部技能](../weftlark/sim/skill.py) | 只有上次设定值、编码器和本地程序可用。每 10 ms 提议一次，接近终点逐渐缩小步幅。跟踪误差大于 9.5 mm 时主动求助。 |
 | [推演](../weftlark/sim/forecast.py) | 单独的 MuJoCo 模型回放已执行前缀，评估后续候选。只返回可供复核的建议，无法提交执行。 |
-| [最终写入](../weftlark/sim/gate.py) | C++ 运行时接收 `Scope 1` 事件，检查角色、时效、代次和范围。Python 独立实现对每条响应作对照。只有 C++ 成功提交产生的写入可以更改仿真伺服目标。 |
+| [最终写入](../weftlark/sim/gate.py) | Rust 运行时接收 `Scope 1` 事件，检查角色、时效、代次和范围。Python 独立实现对每条响应作对照。只有执行端成功提交产生的写入可以更改仿真伺服目标。 |
 | [平台与反馈](../weftlark/sim/episode.py) | 每拍同步推进动力学，再产生回执和测量。等待、复核和退出期间，平台保持上一设定值且不接受普通写入。机械体仍能运动。 |
 | [独立验收](../weftlark/sim/evidence.py) | 只使用带量化与偏差的仪表记录和已生效的设定值。另在执行结束后用仿真原值复算同一采样判据。 |
 | [局部记忆](../weftlark/sim/qualification.py) | 从成功恢复的已执行轨迹提取一个本地切换条件。三次复验后才允许在新任务加载它。 |
 | [离线审计](../weftlark/sim/audit.py) | 重建传感器读数、局部提议、建议、复核、写入与回执的配对，检查屏障期间设定值、独立验收和事后评分。 |
 
-这一条闭环只有一个资源。多个请求争用注意力由[双资源示例](../examples/skills.cpp)单独检验。规划、技能、平台和评分使用 Python 编排，控制权和最终写入由 C++ 把关。两种协议实现对同一条事件作出判断，仿真只推进一次。
+这一条闭环只有一个资源。多个请求争用注意力由[双资源示例](../examples/skills.rs)单独检验。规划、技能、平台和评分使用 Python 编排，控制权和最终写入默认由 Rust 把关。两种协议实现对同一条事件作出判断，仿真只推进一次。
 
 ## 为什么同一程序可以进入另一个环境
 
@@ -47,15 +47,15 @@
 
 ## 复现
 
-需要 C++20 或更高版本、CMake 3.21+、`nlohmann_json` 3.11+、Python 3.10+ 和 MuJoCo 3.10.0。先按[框架说明](../README.zh-CN.md)递归取得两个私有仓库，在框架根目录执行。可直接使用已有的 MuJoCo 环境，或在独立虚拟环境运行 `python3 -m pip install '.[simulation]'`。
+需要支持 2024 edition 的 Rust、Cargo、Python 3.10+ 和 MuJoCo 3.10.0。先按[框架说明](../README.zh-CN.md)递归取得两个私有仓库，在框架根目录执行。可直接使用已有的 MuJoCo 环境，或在独立虚拟环境运行 `python3 -m pip install '.[simulation]'`。
 
 ```sh
-cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release \
-  -DWEFTLARK_BUILD_REPLAY=ON -DWEFTLARK_SIM_PYTHON="$(command -v python3)"
-cmake --build build/release --parallel
-ctest --test-dir build/release --output-on-failure
+cargo build --locked --release
+python3 -B -m tests.native.simulation target/release/weftlark-replay
 python3 -B -m examples.rail
 ```
+
+默认使用 Cargo 发布目录的 Rust 实现。传入 `--native build/full/weftlark-replay` 可选择 [C++ 对照](cpp.zh-CN.md)。`examples.check_rail BATCH --native --native build/full/weftlark-replay` 会为每场启动独立的 Rust 和 C++ 进程，重放输入并与存档和 Python 对照。该命令不推进物理仿真。此前入库的双引擎批次使用 C++ 提交，保留原清单和判据。
 
 默认只跑 MuJoCo，种子 424242、物理步长 1 ms。双引擎另需本机已有的 `nvcr.io/nvidia/isaac-sim:6.3.0` 镜像、Docker、可用的 NVIDIA 容器运行时及用户已配置的许可环境。启动器检查 `ACCEPT_EULA` 和 `OMNI_KIT_ACCEPT_EULA`。离线容器不拉取新镜像、禁用网络和渲染，只读挂载仿真代码。Kit 可见设备 0，PhysX 使用 CPU 求解。`--engines physx` 仍需 MuJoCo 做推演和程序筛选。
 

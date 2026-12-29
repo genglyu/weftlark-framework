@@ -1,4 +1,4 @@
-"""MuJoCo/C++ integration and negative controls. Invoked explicitly by CTest."""
+"""MuJoCo integration and negative controls for the selected replay executable."""
 
 import copy
 import sys
