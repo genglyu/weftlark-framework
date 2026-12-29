@@ -15,6 +15,7 @@ from examples.codex_lab.guard import (
     decisions,
     design,
     gentle,
+    inspection,
     latency,
     mixed,
     motion,
@@ -22,11 +23,24 @@ from examples.codex_lab.guard import (
     repair,
     sandbox,
     scores,
+    transient,
 )
 from weftlark.lock import Refusal, parse
 
 
 class Review(unittest.TestCase):
+    def test_reviewed_interfaces_on_rest_and_small_single_axis_moves(self):
+        with sandbox.group() as workers:
+            for goal in ([0, 0], [4, -3], [-100, 0], [0, 100], [15000, -15000]):
+                plan = [[10 * round(g / 10) for g in goal]] * 20
+                for i in range(20):
+                    q = [[0, 0]] * (i + 1)
+                    query = sandbox.packet(goal, plan, q)
+                    for proc in workers.values():
+                        reply = sandbox.call(proc, query)
+                        if goal == [0, 0]:
+                            self.assertEqual(reply[:2], [False, False])
+
     def test_same_request_except_for_ticket(self):
         jobs = [brief.request(slot)[0] for slot in brief.TRIALS]
         self.assertEqual(len({j.ticket for j in jobs}), 3)
@@ -90,6 +104,27 @@ class Review(unittest.TestCase):
 
 
 class Eligibility(unittest.TestCase):
+    def test_confirmation_keeps_hard_stop_and_does_not_count_the_same_alarm_twice(self):
+        sample = dict(
+            exits={"separate": {"tick": 17, "practice": True}},
+            answers={"a1": [[False, False] for _ in range(18)]},
+        )
+        flags = sample["answers"]["a1"]
+        flags[7] = [True, True]
+        flags[9] = [True, False]
+        self.assertEqual(transient.confirmed("a1", sample), (17, False))
+        flags[10] = [True, True]
+        self.assertEqual(transient.confirmed("a1", sample), (10, True))
+        self.assertEqual(transient.confirmed("separate", sample), (17, True))
+
+    def test_injected_measurement_does_not_persist(self):
+        case = next(design.cases())
+        normal = {"reference": {"q": [[0, 0], [20, 20], [30, 30]]}}
+        shifted = {"reference": {"q": [[0, 0], [70, 0], [130, 50]]}}
+        with transient.glitch(normal, shifted, 1):
+            self.assertEqual(motion.offsets(case)[:3], [[0, 0], [50, -20], [0, 0]])
+        self.assertEqual(motion.offsets(case), [[0, 0]] * 20)
+
     def test_stale_refit_votes_are_not_latched(self):
         q = [[0, 0]] * 20
         ans = {"a1": [[False, True]] * 7 + [[True, False]] + [[False, True]] * 12}
@@ -143,6 +178,17 @@ class Eligibility(unittest.TestCase):
 
 
 class Study(unittest.TestCase):
+    def test_inspection_regrades_early_exit_and_unseen_failure(self):
+        exact = [([300, -300], [4000, -4000])] * 20
+        self.assertEqual(inspection.grade(exact, [0, 0]), ("success", None))
+        self.assertEqual(inspection.grade(exact[:-1], [0, 0]), ("unknown", None))
+        exact[-1] = ([0, 0], [0, -4001])
+        self.assertEqual(inspection.grade(exact, [0, 0]), ("failure", 20))
+        self.assertEqual(inspection.classify(20, 20), "miss")
+        self.assertEqual(inspection.classify(19, 20), "early")
+        with self.assertRaises(ValueError):
+            inspection.grade([([0.0, float("nan")], [0, 0])], [0, 0])
+
     def test_opportunity_depends_on_handover_time_not_alarm_severity(self):
         for delay in (1, 2, 4):
             last = 17 - 2 - delay

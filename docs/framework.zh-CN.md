@@ -62,6 +62,8 @@ python3 -B protocol/conformance.py --residual -- python3 -B -m weftlark.residual
 3. 回复就绪后，监督进程调用 `job.take(reply, current=read_context, validate=check_answer)`。`read_context` 重新读取上下文的规范字节，`check_answer` 只解析和核对领域输入。解析前后都检查上下文和期限。过期、换代、出错或已经消费的回复都不能再次使用。票据关联一次请求，身份认证和执行授权仍由宿主负责。
 4. 只有有效的单次建议可以交给 `Run.offer`。局部复核、下一拍的新观测和 Rust 端的提交检查仍须通过。工具源码另走 [Authoring 1](../protocol/AUTHORING.md) 与 [Learning 1](../protocol/LEARNING.md)。[完整示例与离线复现](validation/codex/README.md)列出了出错、超期和拒绝的实测记录。
 
+在[滑台中断与复练示例](validation/codex/guard/README.md)中，离线交付的程序每拍返回 `(interrupt_now, practice_after)`。这是该实验的局部约定。宿主另行检查缺测、行程和停稳位置，将中断请求转为 `Attention`。退出时保存复练建议。每次复练、选表和恢复需要各自的授权与证据。参见[逐拍接入](../examples/codex_lab/guard/active.py)和[独立复核](validation/codex/guard/reproduce.zh-CN.md)。普通 Rust 核心无需加载这些程序。
+
 ### 接入可选的按需观测
 
 [Sampling 1](../protocol/SAMPLING.md)针对一次请求最多一份新采样的任务。局部请求不会使资源进入 `waiting`。高层另有复核需求时发送 `ask`，继续遵循 `advise` 之后重新观测的要求。

@@ -14,6 +14,8 @@
 
 [Codex 实际接入](docs/validation/codex/README.md)让模型在物理仿真继续运行时看图给建议，也让它根据三次阶跃响应生成可反复使用的工具。局部技能根据异常[重新练习和选择版本](docs/validation/codex/local.zh-CN.md)，Rust 核心保留提交检查。可用[离线脚本](tools/check_codex.sh)复核原结果，无需账号。
 
+[Codex 设计的中断与复练判断](docs/validation/codex/guard/README.md)与手写规则在相同的旧技能上比较。分别统计提前报警、误中断、实际恢复、后续任务和练习开销。[复核程序](tools/check_guard.sh)可离线执行。
+
 [双关节臂的视觉反馈](docs/validation/visual/README.md)比较模型直接给控制量、运行中编写工具和局部程序独立执行。先用一次试动分辨关节方向，再看目标是否到达。交互时仿真停表，控制时限需另测。
 
 [动作预测与注意力中断](docs/validation/attention/README.md)让物理仿真在求助时继续推进。反装关节与短时外力能产生完全相同的首步图像。局部技能从复核过的经验估计纠正办法的适用范围，并在获准时用小幅试动检验解释。

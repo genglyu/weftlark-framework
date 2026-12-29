@@ -2,20 +2,21 @@
 # Reproduce only from the reviewed programs. Never call a model or connect to hardware.
 set -eu
 cd "$(dirname "$0")/.."
-out=${1:?Supply a fresh output directory}
+out=${1:?Supply a fresh output directory, or use an existing archive with --review}
 shift
 python=$(command -v "${WEFTLARK_SIM_PYTHON:-python3}")
 case "$python" in
     /*) ;;
     *) python="$PWD/$python" ;;
 esac
-sdkroot=${ROBOHARNESS_ROOT:?Set ROBOHARNESS_ROOT to the trusted offline checkout}
+review=no
 windows=no
 history=no
 mixed=no
 latency=no
 while [ "$#" -gt 0 ]; do
     case "$1" in
+        --review) review=yes ;;
         --windows) windows=yes ;;
         --mixed) mixed=yes ;;
         --latency) latency=yes ;;
@@ -25,18 +26,21 @@ while [ "$#" -gt 0 ]; do
             pairs=${3:?Previous watch directory}
             blocks=${4:?Previous relearn directory}
             shift 3 ;;
-        *) echo "usage: $0 fresh-directory [--windows] [--mixed] [--latency] [--history stopping watch relearn]" >&2; exit 2 ;;
+        *) echo "usage: $0 directory [--review] [--windows] [--mixed] [--latency] [--history stopping watch relearn]" >&2; exit 2 ;;
     esac
     shift
 done
-manifest="$PWD/examples/authoring/dex.sha256"
-(cd "$sdkroot" && sha256sum -c "$manifest")
-mkdir "$out"
+if [ "$review" = no ]; then
+    sdkroot=${ROBOHARNESS_ROOT:?Set ROBOHARNESS_ROOT to the trusted offline checkout}
+    manifest="$PWD/examples/authoring/dex.sha256"
+    (cd "$sdkroot" && sha256sum -c "$manifest")
+    mkdir "$out"
+fi
 out=$(cd "$out" && pwd)
 export PYTHONPATH="$PWD/build/sim/exts/weftlark.sim"
 export MUJOCO_GL=${MUJOCO_GL:-egl}
 export OPENBLAS_NUM_THREADS=1
-tools/build_sim.sh
+if [ "$review" = no ]; then tools/build_sim.sh; fi
 "$python" -B -m unittest tests.native.guard tests.native.relearn tests.test_codex
 record=docs/validation/codex/guard
 guard() {
@@ -44,42 +48,72 @@ guard() {
     shift
     "$python" -B -m "examples.codex_lab.guard.$module" "$@"
 }
-for sdk in SharpaWave ShadowHand; do
-    guard first "$out" "$sdkroot" "$sdk"
-done
-for sdk in SharpaWave ShadowHand; do
-    guard future "$out" "$sdkroot" "$sdk"
-    guard active "$out" "$sdkroot" "$sdk"
-done
-guard summary "$out" --compare "$record/results.json" > "$out/results.json"
-guard summary "$out" --cpu > "$out/timing.json"
-guard prediction "$out" --compare "$record/claims.json" > "$out/claims.json"
-printf 'Verified active interventions, paired controls and practice in %s\n' "$out"
-if [ "$windows" = yes ]; then
-    mkdir "$out/windows"
+verify_report() {
+    filename=$1.json
+    shift
+    if [ "$review" = yes ]; then
+        guard "$@" --compare "$record/$filename" > /dev/null
+    else
+        guard "$@" --compare "$record/$filename" > "$out/$filename"
+    fi
+    printf 'Verified %s\n' "$filename"
+}
+paired_test() {
+    # SDK imports must run in fresh processes because both use the same module name.
+    experiment=$1
+    shift
+    if [ "$review" = no ]; then
+        mkdir "$out/$experiment"
+        for sdk in SharpaWave ShadowHand; do
+            guard "$experiment" "$out/$experiment" "$@" --source "$sdkroot" --sdk "$sdk"
+        done
+    fi
+    verify_report "$experiment" "$experiment" "$out/$experiment" "$@"
+}
+if [ "$review" = no ]; then
     for sdk in SharpaWave ShadowHand; do
-        guard windows "$out/windows" "$sdkroot" "$sdk"
+        guard first "$out" "$sdkroot" "$sdk"
     done
-    guard summary "$out" --windows "$out/windows" \
-        --compare "$record/windows.json" > "$out/windows.json"
-    printf 'Verified fixed-time handovers in %s/windows.json\n' "$out"
+    for sdk in SharpaWave ShadowHand; do
+        guard future "$out" "$sdkroot" "$sdk"
+        guard active "$out" "$sdkroot" "$sdk"
+    done
+    guard summary "$out" --cpu > "$out/timing.json"
+    guard inspection "$out" "$out/comparison.csv"
+else
+    guard inspection "$out"
+fi
+verify_report results summary "$out"
+verify_report claims prediction "$out"
+if [ "$windows" = yes ]; then
+    if [ "$review" = no ]; then
+        mkdir "$out/windows"
+        for sdk in SharpaWave ShadowHand; do
+            guard windows "$out/windows" "$sdkroot" "$sdk"
+        done
+    fi
+    verify_report windows summary "$out" --windows "$out/windows"
 fi
 if [ "$mixed" = yes ]; then
-    mkdir "$out/mixed"
-    for sdk in SharpaWave ShadowHand; do
-        guard mixed "$out/mixed" --source "$sdkroot" --sdk "$sdk"
-    done
-    guard mixed "$out/mixed" --primary "$out" \
-        --compare "$record/mixed.json" > "$out/mixed.json"
-    printf 'Verified stress cases in %s/mixed.json\n' "$out"
+    if [ "$review" = no ]; then
+        mkdir "$out/mixed"
+        for sdk in SharpaWave ShadowHand; do
+            guard mixed "$out/mixed" --source "$sdkroot" --sdk "$sdk"
+        done
+    fi
+    verify_report mixed mixed "$out/mixed" --primary "$out"
+    paired_test deadline "$out"
+    paired_test transient "$out"
 fi
 if [ "$latency" = yes ]; then
-    guard latency "$out" > "$out/latency.json"
-    printf 'Local elapsed times are in %s/latency.json\n' "$out"
+    if [ "$review" = yes ]; then
+        guard latency "$out"
+    else
+        guard latency "$out" > "$out/latency.json"
+    fi
 fi
 if [ "$history" = yes ]; then
-    guard probe "$prior" "$out" --compare "$record/probe.json" > "$out/probe.json"
-    guard historical "$prior" "$pairs" "$blocks" \
-        --compare "$record/replay.json" > "$out/replay.json"
-    printf 'Verified prior observations and diagnostic scans in %s\n' "$out"
+    verify_report probe probe "$prior" "$out"
+    paired_test gentle "$prior" "$out"
+    verify_report replay historical "$prior" "$pairs" "$blocks"
 fi

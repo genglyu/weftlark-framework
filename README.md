@@ -14,6 +14,8 @@ A [robot workspace](docs/harness.zh-CN.md) lets a coding harness such as Codex c
 
 The optional [Codex CLI adapter](weftlark/codex.py) accepts a single scoped reply in a supervisory process. [Live calls and offline reproductions](docs/validation/codex/README.md) cover visual advice while physics advances and an offline tool generated from three step responses. [Follow-up simulations](docs/validation/codex/local.zh-CN.md) measure when local skills interrupt a task, practice again or switch between learned versions. The Rust core has no dependency on a model or network service. [Replay the records](tools/check_codex.sh) without a Codex account.
 
+[Codex-designed monitors](docs/validation/codex/guard/README.md) run locally against the same learned motions as the handwritten controls. The [offline comparison](tools/check_guard.sh) measures warning time, unnecessary interruptions, actual recoveries, later performance and practice cost separately.
+
 The [visual arm experiment](docs/validation/visual/README.md) separates direct numerical advice, feedback code written mid-task and a local probe for an unknown joint direction. Simulation pauses while waiting for a reply. Task acceptance and the accuracy of the predicted motion are scored separately.
 
 In a [follow-up with advancing physics](docs/validation/attention/README.md), an inverted joint and an external load produce identical first images. A [pre-action prediction](protocol/RESIDUAL.md) can trigger a request for help. A local provider can learn when a previous correction may apply and test it with a permitted motion before reuse.
