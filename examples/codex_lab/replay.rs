@@ -35,10 +35,25 @@ impl Platform<Layout> for Simulation {
 }
 
 pub fn play(table: Table, goal: [i32; 2], samples: &[Option<[i32; 2]>]) -> Option<Simulation> {
-    let mut skill = Player::new(table, goal)?;
     if samples.is_empty() || samples.len() > STEPS {
         return None;
     }
+    let out = drive(
+        Player::new(table, goal)?,
+        |i| samples.get(i).copied(),
+        |_| true,
+    )?;
+    (samples.len() == out.count + usize::from(out.request.is_some())).then_some(out)
+}
+
+/// Exchange one observation at a time with an isolated step-driven simulator.
+/// The callback consumes a *committed* write outside the bounded platform
+/// callback. No retry or acknowledgement is allowed if its effect is unknown.
+pub fn drive(
+    mut skill: Player,
+    mut observe: impl FnMut(usize) -> Option<Option<[i32; 2]>>,
+    mut apply: impl FnMut(Write<Layout>) -> bool,
+) -> Option<Simulation> {
     let key = Key {
         resource: id("slides"),
         task: id("move"),
@@ -85,10 +100,11 @@ pub fn play(table: Table, goal: [i32; 2], samples: &[Option<[i32; 2]>]) -> Optio
     gate.receive(0, Role::Issuer, key, &Event::Delegate(grant))
         .ok()?;
     let mut reason = None;
-    for (i, reading) in samples.iter().enumerate() {
+    let mut count = 0;
+    for i in 0..STEPS {
         let now = i as u64 * PERIOD;
         let seq = i as u32 + 1;
-        if let Some(values) = reading {
+        if let Some(values) = observe(i)? {
             let observation = Observe {
                 sample: seq,
                 clear: true,
@@ -98,16 +114,13 @@ pub fn play(table: Table, goal: [i32; 2], samples: &[Option<[i32; 2]>]) -> Optio
                     sampled_ns: now,
                     error_ns: 0,
                 },
-                values: Axes::from_slice(values).unwrap(),
+                values: Axes::from_slice(&values).unwrap(),
             };
             let event = Event::Observe(observation);
             gate.receive(now, event.role(), key, &event).ok()?;
         }
         gate.step(now, key, &mut skill).ok()?;
         if let Some(help) = gate.help() {
-            if i + 1 != samples.len() {
-                return None;
-            }
             reason = Some(help.request.reason);
             break;
         }
@@ -116,16 +129,48 @@ pub fn play(table: Table, goal: [i32; 2], samples: &[Option<[i32; 2]>]) -> Optio
             return None;
         }
         let commit = Event::Commit(seq);
-        gate.receive(now, commit.role(), key, &commit).ok()??;
+        let write = gate.receive(now, commit.role(), key, &commit).ok()??;
+        if !apply(write) {
+            return None;
+        }
         gate.receive(now, Role::Device, key, &Event::Ack(seq))
             .ok()?;
+        count += 1;
     }
-    if reason.is_none() && samples.len() != STEPS {
-        return None;
-    }
-    let end = (samples.len() - usize::from(reason.is_some())) as u64 * PERIOD;
+    let end = count * PERIOD;
     let finish = Event::Finish;
     gate.receive(end, finish.role(), key, &finish).ok()?;
     sink.request = reason;
     Some(sink)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn watch_stops_before_submitting_the_suspect_step() {
+        let table = [[1000; 2]; STEPS];
+        let skill = Player::new(table, [0, 0]).unwrap().with_watch();
+        let result = drive(
+            skill,
+            |i| Some(Some([if i == 17 { 210 } else { 0 }, 0])),
+            |w| w.seq <= 17,
+        )
+        .unwrap();
+        assert_eq!(result.writes().len(), 17);
+        assert_eq!(result.request, Some(id("motion_margin")));
+    }
+    #[test]
+    fn unconfirmed_delivery_ends_the_exchange_without_another_request() {
+        let skill = Player::new([[1000; 2]; STEPS], [0, 0]).unwrap();
+        let result = drive(
+            skill,
+            |i| {
+                assert!(i < 2);
+                Some(Some([0, 0]))
+            },
+            |w| w.seq < 2,
+        );
+        assert!(result.is_none());
+    }
 }

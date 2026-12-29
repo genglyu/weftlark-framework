@@ -6,6 +6,8 @@
 
 在线建议受时间限制。仿真机械臂在两个相同的初始场景分别请求一次帮助，两次答复都正确，只有给足时间的那次用上了。建议把**工具制作、异常解释、是否允许动作、验收**分开。控制端在没有答复时也要能按时处置，验收端还要发现局部没有察觉的失败。
 
+[异常、复练与版本选择的后续试验](local.zh-CN.md)发现，临近动作结束时发出的预警，可能已经无法挽救本轮，却足以帮助下一轮。用预警决定何时重练，后续通过 420/420，首轮一并计算为 520/560。质量恢复后一直选最新版本只通过 28/132。保留原表并按当前响应选版后通过 132/132。改变表和决定哪一张适用都要留下记录。
+
 这次共调用 11 次 Codex CLI，包括两次预试、六次配对看图、两次仿真中断和一次程序生成。只有程序生成使用了新的模型输出作为工具。后文数千场仿真均在检验这一次交付和对照组。全部为隔离的 MuJoCo 仿真，没有设备、工业审批、正式比赛成绩或跨任务成功率。
 
 ## 调用边界
@@ -91,10 +93,23 @@ CLI 用时 85.304 秒。返回 7,917 字节的 Python 源码、可证伪的预�
 [局部技能](../../../examples/codex_lab/memory.rs) · [提交检查](../../../examples/codex_lab/replay.rs) · [独立动力学复算](../../../examples/codex_lab/physics.py) · [回放统计](native.json)
 
 - 原滑台实验由 Python 选择本地动作、Rust 检查提交。另用 `LocalSkill<Inline<2>>` 仅接收动作表、目标和逐拍量化观测。两轴、20 行只在这项样例里固定。对 405 + 1,936 + 1,454 + 3,039 = 6,834 场逐拍复核，共 133,661 次写入和 1,094 次求助均一致。程序不读评分真值、模型源码或后续目标。缺少当前拍读数时，即使上次观测在资源有效期内也求助。
-- [桌面回放外壳](../../../crates/wire/examples/slide_memory.rs)使用标准库解析 JSON。控制计算和模拟写入使用固定存储及整数运算。[独立指令测试](../../../tests/probe.rs)将 A 台所选的 80 字节表编入无堆分配器的模块。无导入 WebAssembly 与 Cortex-M4 指令仿真各验证正常写完 20 步及在第 5 拍缺测时只写 4 步。这些检查没有测设备时限。
+- [桌面回放外壳](../../../crates/wire/examples/slide_memory.rs)使用标准库解析 JSON。控制计算和模拟写入使用固定存储及整数运算。[独立指令测试](../../../tests/probe.rs)将 A 台所选的 80 字节表编入无堆分配器的模块。无导入 WebAssembly 与 Cortex-M4 指令仿真各验证正常写完 20 步、第 5 拍缺测时只写 4 步、末拍预测越界时停在第 19 步。这些检查没有测设备时限。
 - 另从实际提交量、台架质量、刚度和阻尼复算运动。每拍做 25 次半隐式更新，途中不用 MuJoCo 的状态纠正计算。每个采样点的位置和速度与日志的数值差分别不超过 10⁻⁶ µm 和 10⁻⁶ µm/s，复算判决也须一致。这只检查两根独立线性轴的数值与记录，无法验证真实机械模型。
 
 ## 复现
+
+### 先检查接口
+
+在框架仓根目录运行以下检查，无需 Codex、模拟器或 RoboHarness。第一个命令用本机替身核对外部进程约束和学习规则，后两个命令核对 Rust 播放器及其同步通信。这里使用默认 Cargo 输出路径。
+
+```sh
+python3 -B -m unittest tests.test_codex tests.native.relearn
+cargo test --locked --release -p weftlark-wire --example slide_memory
+cargo build --locked --release -p weftlark-wire --example slide_memory
+python3 -B -m tests.native.slide_pipe target/release/examples/slide_memory
+```
+
+### 离线重做仿真
 
 本机 Linux，Cargo 1.101.0、Python 3.14.4、MuJoCo 3.10.0、Pillow 13.0.0、NumPy 2.5.5、SciPy 1.18.1、EGL、Bubblewrap 0.11.1 和 util-linux prlimit 2.41.3。使用已核准的本地 RoboHarness 目录。[清单](../../../examples/authoring/dex.sha256)限定此次使用的文件。仓库根执行，输出路径须未使用。
 
@@ -102,17 +117,19 @@ CLI 用时 85.304 秒。返回 7,917 字节的 Python 源码、可证伪的预�
 export ROBOHARNESS_ROOT=/absolute/path/to/RoboHarness-932a6b11c04e432518743d6cabb0488d68804829
 export WEFTLARK_SIM_PYTHON=/absolute/path/to/python
 export MUJOCO_GL=egl
-tools/check_codex.sh build/codex-new --loads --stopping
+tools/check_codex.sh build/codex-new --loads --watch --relearn
 ```
 
-脚本默认重跑基础滑台、接口检查和看图证据，不调用 Codex。`--loads` 增加两组负载与预算检查，`--stopping` 增加新条件下的停练检查。默认重渲染两组图像并逐字节匹配。不同渲染器可能改变像素。可显式加 `--no-camera` 只做滑台与通用检查，不能据此声称核对了图片。本机完整离线复核使用下列选项指定实际留存的原图，重新计算动作、时限关系和轨迹。滑台仍需可用的 EGL 环境。
+脚本默认重跑基础滑台、接口检查和看图证据，不调用 Codex。`--loads` 增加两组负载与预算检查，`--stopping` 增加新条件下的停练检查。`--watch` 增加逐拍中断配对，`--relearn` 增加复练、负载恢复与小动作辨识。这两项都会启用停练检查。已有完整的停练归档时，可将 `WEFTLARK_CODEX_PRACTICE_ARCHIVE` 指向其 `stopping` 子目录复核存档并复用原选择。
+
+默认重渲染两组图像并逐字节匹配。不同渲染器可能改变像素。可显式加 `--no-camera` 只做滑台与通用检查，不能据此声称核对了图片。本机复核也使用以下选项指定实际留存的原图，重新计算动作、时限关系和轨迹。滑台仍需可用的 EGL 环境。
 
 ```sh
 export WEFTLARK_ATTENTION_ARCHIVE="$PWD/build/attention-04"
 export WEFTLARK_CODEX_INTERRUPT_ARCHIVE="$PWD/build/codex-session-01/interrupt"
 export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2
-tools/check_codex.sh build/codex-recheck --loads --stopping
+tools/check_codex.sh build/codex-recheck --loads --watch --relearn
 ```
 
 原始数据留在本机 `build/codex-session-01`、`build/codex-loads-02`、`build/codex-stopping-04`。重跑目录为 `build/codex-replay-05`。未发布完整轨迹、工作区或账号数据。未纳入统计的尝试包括早期渲染缺失标记和未完成的预算批次。`codex-stopping-02` 和 `-03` 均在 A 台的同一处本地调用超时。该条件分开重跑两批各 96 场均完成。排查发现服务处理类的闭包会保留已关闭的评测器直到循环回收，改用[单次服务持有](../../../examples/roboharness_probe.py)后，连续 24 场残留对象从 24 降为 0。保留 5 秒超时和原始选择，丢弃中断批次的统计，整批重新运行。该现象不足以唯一确定超时原因。改用软件渲染重跑另一个[视觉试验](../visual/README.md)的 233 场，结果分组和求助数一致，总指令数由 1,514 变成 1,512。这里仍以原始图像核对给模型的输入。
@@ -132,10 +149,10 @@ export PYTHONPATH="$PWD/build/sim/exts/weftlark.sim"
 ```sh
 lab="$PWD/build/new-cli-lab"
 room="$PWD/build/new-cli-room"
-study() {
+slide_study() {
     "$WEFTLARK_SIM_PYTHON" -B -m examples.authoring.study "$ROBOHARNESS_ROOT" "$lab" --bin target/release "$@"
 }
-study prepare SharpaWave "$room"
+slide_study prepare SharpaWave "$room"
 "$WEFTLARK_SIM_PYTHON" -B -m examples.codex_lab.slides "$room" build/new-proposal.json --lab "$lab" --live
 ```
 
@@ -144,7 +161,7 @@ study prepare SharpaWave "$room"
 ```sh
 "$WEFTLARK_SIM_PYTHON" -B -m examples.codex_lab.package "$room" build/new-proposal.json \
     --lab "$lab" --approved-sha256 "$REVIEWED_SHA256"
-study practice --producer codex.cli < "$room/proposal.json"
-study review
-study restore
+slide_study practice --producer codex.cli < "$room/proposal.json"
+slide_study review
+slide_study restore
 ```

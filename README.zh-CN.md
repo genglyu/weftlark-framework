@@ -12,7 +12,7 @@
 
 [机器人工作区](docs/harness.zh-CN.md)推荐以 Codex 等成熟 coding harness 承担工具制作和技能发现。用同一份分析工具为不同机体生成解法，局部练习、独立复测和重新装载各有记录。见 [591 场仿真及复现入口](docs/validation/authoring/README.md)。
 
-[Codex 实际接入](docs/validation/codex/README.md)让模型在物理仿真继续运行时看图给建议，也让它根据三次阶跃响应生成可反复使用的工具。局部技能选表、恢复和求助，Rust 核心保留提交检查。可用[离线脚本](tools/check_codex.sh)复核原结果，无需账号。
+[Codex 实际接入](docs/validation/codex/README.md)让模型在物理仿真继续运行时看图给建议，也让它根据三次阶跃响应生成可反复使用的工具。局部技能根据异常[重新练习和选择版本](docs/validation/codex/local.zh-CN.md)，Rust 核心保留提交检查。可用[离线脚本](tools/check_codex.sh)复核原结果，无需账号。
 
 [双关节臂的视觉反馈](docs/validation/visual/README.md)比较模型直接给控制量、运行中编写工具和局部程序独立执行。先用一次试动分辨关节方向，再看目标是否到达。交互时仿真停表，控制时限需另测。
 

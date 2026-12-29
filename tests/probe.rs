@@ -496,7 +496,7 @@ fn no_allocator_through_prediction_check() {
 }
 
 #[inline(never)]
-fn slide_memory(missing: bool) -> i32 {
+fn slide_memory(mode: i32) -> i32 {
     // SharpaWave-lab's reviewed selection 71a825f4, synthetic sensor inputs.
     // The executable contains neither the author's source nor a JSON parser.
     let table: slides::memory::Table = [
@@ -524,6 +524,17 @@ fn slide_memory(missing: bool) -> i32 {
     let goal = [12000, -9000];
     let mut samples = [Some([0, 0]); 20];
     samples[17..].fill(Some(goal));
+    if mode == 2 {
+        samples[16] = Some(goal);
+        samples[19] = Some([12_150, -9_000]);
+        let player = slides::memory::Player::new(table, goal)
+            .unwrap()
+            .with_watch();
+        let out = slides::drive(player, |i| Some(samples[i]), |w| w.seq <= 19).unwrap();
+        assert_eq!(out.request, Some(id("last_projection")));
+        return out.writes().len() as i32;
+    }
+    let missing = mode == 1;
     if missing {
         samples[4] = None;
     }
@@ -541,16 +552,17 @@ fn slide_memory(missing: bool) -> i32 {
 
 #[test]
 fn slide_memory_without_allocator() {
-    assert_eq!(slide_memory(false), 20);
-    assert_eq!(slide_memory(true), 4);
+    assert_eq!(slide_memory(0), 20);
+    assert_eq!(slide_memory(1), 4);
+    assert_eq!(slide_memory(2), 19);
 }
 
 // The standalone probe owns this single entry symbol. No unsafe calls in the library.
 #[cfg(any(target_arch = "wasm32", target_os = "none"))]
 #[unsafe(no_mangle)]
 pub extern "C" fn probe(mode: i32) -> i32 {
-    if mode == 8 || mode == 9 {
-        slide_memory(mode == 9)
+    if (8..=10).contains(&mode) {
+        slide_memory(mode - 8)
     } else if mode == 7 {
         compare_prediction()
     } else if mode == 6 {

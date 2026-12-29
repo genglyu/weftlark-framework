@@ -10,6 +10,25 @@ pub type Layout = Inline<2>;
 pub struct Player {
     table: Table,
     goal: [i32; 2],
+    watch: bool,
+    last_position: Option<(usize, [i32; 2])>,
+}
+
+// These warnings are local heuristics for 50 ms ticks and a 10 µm sensor grid.
+// The velocity test uses an interval average. The forecast assumes constant
+// velocity over one more sample. Neither certifies an instantaneous bound.
+fn warning(i: usize, q: [i32; 2], prev: [i32; 2], goal: [i32; 2]) -> Option<&'static str> {
+    // The caller has already bounded q, prev and goal by 32 mm.
+    if (0..2).any(|j| q[j].abs_diff(goal[j]) + 5 > 300) {
+        return Some("position_margin");
+    }
+    if (0..2).any(|j| q[j].abs_diff(prev[j]) + 10 > 200) {
+        return Some("motion_margin");
+    }
+    if i == STEPS - 1 && (0..2).any(|j| (2 * q[j] - prev[j]).abs_diff(goal[j]) + 15 > 300) {
+        return Some("last_projection");
+    }
+    None
 }
 
 // Scale by a gain in thousandths, rounding to the nearest 10 µm, ties to even.
@@ -30,7 +49,17 @@ impl Player {
         {
             return None;
         }
-        Some(Self { table, goal })
+        Some(Self {
+            table,
+            goal,
+            watch: false,
+            last_position: None,
+        })
+    }
+
+    pub fn with_watch(mut self) -> Self {
+        self.watch = true;
+        self
     }
 }
 
@@ -38,7 +67,12 @@ impl LocalSkill<Layout> for Player {
     fn identity(&self) -> Skill {
         Skill {
             name: Id::new("position").unwrap(),
-            revision: Id::new("rust-replay.1").unwrap(),
+            revision: Id::new(if self.watch {
+                "rust-watch.1"
+            } else {
+                "rust-replay.1"
+            })
+            .unwrap(),
             mode: Id::new("position").unwrap(),
             criterion: Id::new("settle.1").unwrap(),
         }
@@ -77,6 +111,18 @@ impl LocalSkill<Layout> for Player {
         if i > STEPS - 4 && q.iter().zip(self.goal).any(|(&x, g)| x.abs_diff(g) > 300) {
             return ask("unsettled");
         }
+        if self.watch && i >= STEPS - 4 {
+            let point = [q[0], q[1]];
+            let previous = self.last_position.replace((i, point));
+            if i > STEPS - 4 {
+                let Some((_, prior)) = previous.filter(|(tick, _)| *tick + 1 == i) else {
+                    return ask("no_state");
+                };
+                if let Some(reason) = warning(i, point, prior, self.goal) {
+                    return ask(reason);
+                }
+            }
+        }
         let row = self.table[i];
         let targets = [
             position(self.goal[0], row[0]),
@@ -114,5 +160,21 @@ mod tests {
         assert!(Player::new(table, [0, 0]).is_some());
         table[STEPS - 4][1] = 999;
         assert!(Player::new(table, [0, 0]).is_none());
+    }
+
+    #[test]
+    fn watch_uses_quantization_on_both_axes_and_only_projects_the_final_step() {
+        let goal = [0, 0];
+        for sign in [-1, 1] {
+            let a = [sign * 300, 0];
+            assert_eq!(warning(17, a, a, goal), Some("position_margin"));
+            let b = [0, sign * 200];
+            assert_eq!(warning(17, b, goal, goal), Some("motion_margin"));
+            assert_eq!(warning(17, [0, sign * 190], goal, goal), None);
+            let c = [0, sign * 150];
+            assert_eq!(warning(18, c, goal, goal), None);
+            assert_eq!(warning(19, c, goal, goal), Some("last_projection"));
+            assert_eq!(warning(19, [0, sign * 140], goal, goal), None);
+        }
     }
 }

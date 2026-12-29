@@ -84,6 +84,10 @@ if __name__ == "__main__":
     cli.add_argument("--standard", type=Path)
     cli.add_argument("--loads", type=Path)
     cli.add_argument("--stopping", type=Path)
+    cli.add_argument("--watch", type=Path, help="Baseline half of the fresh alarm pairs")
+    cli.add_argument("--relearn", type=Path)
+    cli.add_argument("--versions", type=Path)
+    cli.add_argument("--small-move", type=Path)
     cli.add_argument("--compare", type=Path)
     args = cli.parse_args()
     report = {}
@@ -92,6 +96,10 @@ if __name__ == "__main__":
         ("matched", args.loads, "loads.json", "episodes"),
         ("extra", args.loads, "budget.json", "extra_episodes"),
         ("stopping", args.stopping, "stopping.json", "episodes"),
+        ("watch", args.watch, "watch.json", "pairs"),
+        ("relearn", args.relearn, "relearn.json", "episodes"),
+        ("versions", args.versions, "versions.json", "episodes"),
+        ("small_move", args.small_move, "small_move.json", "episodes"),
     ):
         if folder:
             report[kind] = check(
