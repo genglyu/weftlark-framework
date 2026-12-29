@@ -13,7 +13,10 @@ from examples.codex_lab.guard import (
     brief,
     decisions,
     design,
+    latency,
+    mixed,
     motion,
+    probe,
     repair,
     sandbox,
     scores,
@@ -138,6 +141,48 @@ class Eligibility(unittest.TestCase):
 
 
 class Study(unittest.TestCase):
+    def test_diagnostic_cost_and_observation(self):
+        c = next(design.cases())
+        accepted = dict(
+            commands=20, receipts=20, scene={"fault": "none"}, result="success", asks=[]
+        )
+        original = dict(u=[1000, -1000], q=[[10, -20], [40, -60]])
+        reading = dict(u=[-2000, 2000], q=[[-20, 40], [-80, 120]])
+        self.assertTrue(probe.confirm(original, reading))
+        reading["q"][1][0] = -100
+        self.assertFalse(probe.confirm(original, reading))
+        record = {c.block: dict(cost=7, old=[accepted] * 3, new=[accepted] * 3)}
+        rows = [(c, {"exits": {"b": dict(practice=False, tick=11)}})]
+        for same, mode, expected in (
+            (True, "on_practice", 0),
+            (True, "on_either", 1),
+            (False, "on_either", 7),
+        ):
+            result = probe.assess(rows, record, {c.block: same}, "b", mode)
+            self.assertEqual(result["total_cost"], expected)
+
+    def test_stress_cases_use_new_goals_and_existing_later_pairs(self):
+        extra = [case for sdk in design.SDKS for case in mixed.cases(sdk)]
+        self.assertEqual(len(set(extra)), 2700)
+        self.assertEqual(len({c.block for c in extra}), 100)
+        self.assertLess({c.block for c in extra}, {c.block for c in design.cases()})
+        self.assertFalse(set(mixed.GOALS) & set(design.FIRST + design.LATER))
+        for i in range(0, len(extra), 9):
+            control = extra[i]
+            self.assertIsNone(control.force)
+            for c in extra[i + 1 : i + 9]:
+                self.assertEqual(c.block, control.block)
+                self.assertEqual(c.goal, control.goal)
+                self.assertIn(c.force[0], (4, 14))
+                self.assertIn(abs(c.force[2]), (3, 12))
+
+    def test_latency_covers_all_cases_including_misses(self):
+        counts = latency.distribution([100] * 98 + [5000001, 50000001])
+        self.assertEqual(counts["p50_ns"], 100)
+        self.assertEqual(counts["p99_ns"], 5000001)
+        self.assertEqual(counts["over_5ms"], 2)
+        self.assertEqual(counts["over_50ms"], 1)
+
     def test_blocks_and_denominators(self):
         samples = list(design.cases())
         self.assertEqual(len(set(samples)), 1260)
