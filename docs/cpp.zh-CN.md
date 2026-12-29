@@ -1,6 +1,6 @@
 # C++ 对照实现的设备和技能接入
 
-[项目入口](../README.zh-CN.md) · [协议 0.1](../protocol/SPEC.md) · [C++ 接口](../include/weftlark/runtime.hpp) · [完整示例](../examples/skills.cpp) · [验证记录](validation.zh-CN.md)
+[项目入口](../README.zh-CN.md) · [协议 0.2](../protocol/SPEC.md) · [C++ 接口](../include/weftlark/runtime.hpp) · [完整示例](../examples/skills.cpp) · [验证记录](validation.zh-CN.md)
 
 官方框架已迁移到 [Rust](framework.zh-CN.md)。本页保留 C++ 对照实现及现有接入方法。C++ 运行时把**提议动作、最终写入、物理验收**交给不同的接口。它可以全程使用固定程序。模型推演、训练和外部任务板可以单独部署。第三方框架按[协议](../protocol/SPEC.md)实现同一组行为即可参加回放检查。
 
@@ -26,7 +26,7 @@
 ## 接入一个设备
 
 1. **划分冲突资源。** 每个可能互相覆盖的执行器组只有一个最终写入点。同一 `Runtime<N>` 拒绝重复注册同名资源，容量在编译期确定。它无法发现其他进程、第二个运行时或厂商程序的旁路。部署方负责封闭这些路径。所有注册资源使用同一受信单调时钟。异域采样经过有误差上界的换算后才可使用。
-2. **声明真实能力。** [Profile](../include/weftlark/types.hpp) 绑定资源、能力标识、时钟、坐标系、环境版本、连接代号、代次下界、技能、周期、寿命与 1 至 32 个有序轴。`Values` 使用整数轴单位，转换和量化必须可核对。技能版本或能力不匹配会被拒绝。0.1 中每个资源固定一个能力组合。启动前确认初始设定、代次持久化和设备可接管条件。
+2. **声明真实能力。** [Profile](../include/weftlark/types.hpp) 绑定资源、能力标识、时钟、坐标系、环境版本、连接代号、代次下界、技能、周期、寿命、独立的 `inputs` 输入表与 `axes` 输出表。短向量使用内联空间，更大的向量和长名称可能分配内存。C++ 对照只用于有足够内存的离线试验，部分 `noexcept` 路径在耗尽内存时可能终止。`Values` 使用整数轴单位，转换和量化必须可核对。技能版本或能力不匹配会被拒绝。0.2 中每个资源固定一个能力组合。启动前确认初始设定、代次持久化和设备可接管条件。
 3. **实现 `Platform`。** `try_write` 只在最终提交检查通过后调用。返回真表示提交成功，返回假必须能确认完全未写入。后者触发 `write_failed` 并进入退出。`on_barrier` 在等待和退出时通知平台。对有未决下发、可能失联或内部排队的设备，接入前还需要解决最终阻断和不确定下发的记录。不能把这类情况强行映射成布尔成功或失败。
 4. **创建并持有运行时。** `runtime.bind(profile, platform, audit)` 返回一个稳定的 `Resource*`，失败返回空指针。`Audit*` 可省略。平台、记录器和运行时必须覆盖调用期。每个运行时由一个有序事件循环驱动。调用者负责串行化，禁止跨线程并发修改。回调中重入同一资源会被拒绝。
 5. **绑定来源和时间。** `Input{at_ns, role, key}` 中的角色由已授权的通道决定，`key` 含资源、任务和代次。回放中来自文件的角色只用于模拟。实际接入时重新读取执行端时间。`receive` 不提供联网或鉴权。`tick(now)` 必须在没有输入时也按期调用，`deadline()` 返回最早需要处理的委托或求助期限。没有后台定时器。
@@ -96,7 +96,7 @@ cmake --install build/lib --prefix "$PWD/build/install"
 在消费项目配置时提供 `-DCMAKE_PREFIX_PATH=/absolute/path/to/build/install`，并在其 `CMakeLists.txt` 中加入
 
 ```cmake
-find_package(weftlark 0.1 CONFIG REQUIRED)
+find_package(weftlark 0.2 CONFIG REQUIRED)
 target_link_libraries(my_controller PRIVATE weftlark::runtime)
 ```
 

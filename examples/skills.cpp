@@ -103,9 +103,9 @@ void assist(Runtime<2>& runtime, Job& expected, Time now) {
 } // namespace
 
 int main() {
-    constexpr Skill dock{"dock", "1", "velocity", "station.1"};
-    constexpr Skill pinch{"pinch", "4", "position", "grip.1"};
-    constexpr Profile base{"base",
+    const Skill dock{"dock", "1", "velocity", "station.1"};
+    const Skill pinch{"pinch", "4", "position", "grip.1"};
+    const Profile base{"base",
                            "base.1",
                            "mono",
                            "body",
@@ -115,8 +115,8 @@ int main() {
                            dock,
                            2,
                            10,
-                           {{"forward", "mm_s", -100, 100, 20, 0}}};
-    constexpr Profile hand{
+                           {{"forward", "mm_s", -100, 100, 20, 0}}, {{"speed", "mm_s"}}};
+    const Profile hand{
         "hand",
         "hand.1",
         "mono",
@@ -127,7 +127,8 @@ int main() {
         pinch,
         2,
         10,
-        {{"index", "mrad", 0, 1800, 100, 0}, {"thumb", "mrad", 0, 1800, 100, 0}}};
+        {{"index", "mrad", 0, 1800, 100, 0}, {"thumb", "mrad", 0, 1800, 100, 0}},
+        {{"a", "mrad"}, {"b", "mrad"}}};
     SimulatedDevice a, b;
     Runtime<2> runtime;
     auto* base_lane = runtime.bind(base, a);

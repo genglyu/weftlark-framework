@@ -12,16 +12,16 @@ fn sample() -> Value {
 }
 
 #[derive(Default)]
-struct Mock(Vec<Write>);
-impl Platform for Mock {
-    fn try_write(&mut self, w: Write) -> bool {
+struct Mock(Vec<Write<Dynamic>>);
+impl Platform<Dynamic> for Mock {
+    fn try_write(&mut self, w: Write<Dynamic>) -> bool {
         self.0.push(w);
         true
     }
     fn barrier(&mut self, _: Key, _: u64, _: Phase, _: Cause) {}
 }
 
-fn route(i: &Installation, by: Role, source: Source) -> Route {
+fn route(i: &Installation<Dynamic>, by: Role, source: Source) -> Route {
     Route {
         binding_id: i.binding_id,
         origin: Origin {
@@ -33,20 +33,21 @@ fn route(i: &Installation, by: Role, source: Source) -> Route {
     }
 }
 
-fn frame(name: &str) -> (Input, Event) {
+fn frame(name: &str) -> (Input, Event<Dynamic>) {
     let data: Value = serde_json::from_str(include_str!("../../../protocol/suite.json")).unwrap();
-    let Packet::Timed(i, e) = decode(&data["frames"][name]).unwrap() else {
+    let Packet::Timed(i, e) = decode(&data["frames"][name], &mut Default::default()).unwrap()
+    else {
         panic!()
     };
     (i, *e)
 }
 
 fn send(
-    ep: &mut Endpoint<&mut Mock>,
-    i: &Installation,
+    ep: &mut Endpoint<&mut Mock, (), Dynamic>,
+    i: &Installation<Dynamic>,
     name: &str,
     at: u64,
-) -> Check<Option<Write>> {
+) -> Check<Option<Write<Dynamic>>> {
     let (input, event) = frame(name);
     let source = if input.by == Role::Observer {
         Source::Measurement
@@ -59,21 +60,33 @@ fn send(
 #[test]
 fn changes_rejected_at_the_first_boundary() {
     let mut sample = sample();
-    let i = lock::preflight(&sample).unwrap();
+    let i = lock::preflight(&sample, &mut Default::default()).unwrap();
     assert_eq!(lock::hex(&i.release_id), sample["binding"]["release_id"]);
     sample["installed"]["skill"] = json!(lock::hex(&lock::hash(b"other")));
-    assert_eq!(lock::preflight(&sample), Err(Failure::ArtifactMismatch));
+    assert_eq!(
+        lock::preflight(&sample, &mut Default::default()),
+        Err(Failure::ArtifactMismatch)
+    );
     sample["binding"]["run"] = json!("another");
-    assert_eq!(lock::preflight(&sample), Err(Failure::WrongBinding));
+    assert_eq!(
+        lock::preflight(&sample, &mut Default::default()),
+        Err(Failure::WrongBinding)
+    );
     sample["release"]["parent"] = json!(lock::hex(&i.release_id));
-    assert_eq!(lock::preflight(&sample), Err(Failure::WrongRelease));
+    assert_eq!(
+        lock::preflight(&sample, &mut Default::default()),
+        Err(Failure::WrongRelease)
+    );
     sample["release"]["contract"]["tick_ns"] = json!("1");
-    assert_eq!(lock::preflight(&sample), Err(Failure::IncompatibleProfile));
+    assert_eq!(
+        lock::preflight(&sample, &mut Default::default()),
+        Err(Failure::IncompatibleProfile)
+    );
 }
 
 #[test]
 fn foreign_routes_do_not_read_the_clock_or_consume_candidates() {
-    let i = lock::preflight(&sample()).unwrap();
+    let i = lock::preflight(&sample(), &mut Default::default()).unwrap();
     let mut device = Mock::default();
     {
         let mut ep = i.clone().open(&mut device).unwrap();
@@ -116,7 +129,7 @@ fn foreign_routes_do_not_read_the_clock_or_consume_candidates() {
 
 #[test]
 fn late_delivery_uses_execution_clock_and_silence_still_expires() {
-    let i = lock::preflight(&sample()).unwrap();
+    let i = lock::preflight(&sample(), &mut Default::default()).unwrap();
     let mut device = Mock::default();
     {
         let mut ep = i.clone().open(&mut device).unwrap();
@@ -135,7 +148,7 @@ fn late_delivery_uses_execution_clock_and_silence_still_expires() {
 #[test]
 fn reconfiguration_can_drain_but_never_resurrect_a_binding() {
     for event in [Event::Reconnect(4), Event::Context(Id::new("M13").unwrap())] {
-        let i = lock::preflight(&sample()).unwrap();
+        let i = lock::preflight(&sample(), &mut Default::default()).unwrap();
         let mut device = Mock::default();
         let mut ep = i.clone().open(&mut device).unwrap();
         let platform = route(&i, Role::Platform, Source::Local);

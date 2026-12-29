@@ -6,11 +6,12 @@
 #include <initializer_list>
 #include <optional>
 #include <string_view>
+#include <string>
+#include <vector>
 #include <variant>
 
 namespace weftlark {
-inline constexpr std::string_view protocol_version = "0.1";
-inline constexpr std::size_t max_axes = 32;
+inline constexpr std::string_view protocol_version = "0.2";
 using Time = std::uint64_t;
 using Counter = std::uint32_t;
 // One spare bit lets the entire tick and uncertainty interval be checked without wraparound.
@@ -18,54 +19,62 @@ inline constexpr Time max_time = (Time{1} << 63) - 1;
 
 // Invalid input stays invalid. Neither identifiers nor axis vectors are truncated to fit.
 class Id {
-    std::array<char, 32> data_{};
-    std::uint8_t length_{};
+    std::string data_;
 
   public:
-    constexpr Id() noexcept = default;
-    constexpr Id(std::string_view text) noexcept {
-        if (text.empty() || text.size() > data_.size()) return;
+    constexpr Id() = default;
+    constexpr Id(std::string_view text) {
         for (const auto c : text) {
             if (!(('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z') || ('0' <= c && c <= '9') ||
                   c == '-' || c == '_' || c == '.'))
                 return;
         }
-        std::copy(text.begin(), text.end(), data_.begin());
-        length_ = static_cast<std::uint8_t>(text.size());
+        data_ = text;
     }
     template <std::size_t N>
-    constexpr Id(const char (&literal)[N]) noexcept
+    constexpr Id(const char (&literal)[N])
         : Id(std::string_view(literal, literal[N - 1] == '\0' ? N - 1 : N)) {}
-    constexpr bool valid() const noexcept { return length_ != 0; }
-    constexpr std::string_view view() const noexcept { return {data_.data(), length_}; }
+    constexpr bool valid() const noexcept { return !data_.empty(); }
+    constexpr std::string_view view() const noexcept { return data_; }
     constexpr bool operator==(const Id&) const noexcept = default;
 };
 
+// The C++ peer keeps a short inline prefix, with no wire limit on the tail.
 template <typename T> class Axes {
-    std::array<T, max_axes> data_{};
-    std::size_t size_{};
+    std::array<T, 32> data_{};
+    std::size_t used_{};
+    std::vector<T> tail_;
 
   public:
-    constexpr Axes() noexcept = default;
-    constexpr Axes(std::initializer_list<T> values) noexcept {
+    constexpr Axes() = default;
+    constexpr Axes(std::initializer_list<T> values) {
         for (const auto& v : values)
             append(v);
     }
-    constexpr bool append(const T& value) noexcept {
-        if (size_ >= max_axes) {
-            size_ = max_axes + 1;
-            return false;
+    constexpr bool append(const T& value) {
+        if (used_ == data_.size()) tail_.push_back(value);
+        else {
+            data_[used_] = value;
+            ++used_;
         }
-        data_[size_++] = value;
         return true;
     }
-    constexpr bool valid() const noexcept { return size_ > 0 && size_ <= max_axes; }
-    constexpr std::size_t size() const noexcept { return valid() ? size_ : 0; }
-    constexpr const T& operator[](std::size_t i) const noexcept { return data_[i]; }
-    constexpr T& operator[](std::size_t i) noexcept { return data_[i]; }
+    constexpr bool valid() const noexcept { return used_ != 0; }
+    constexpr std::size_t size() const noexcept { return used_ + tail_.size(); }
+    constexpr const T& operator[](std::size_t i) const noexcept {
+        return i < used_ ? data_[i] : tail_[i - used_];
+    }
+    constexpr T& operator[](std::size_t i) noexcept {
+        return i < used_ ? data_[i] : tail_[i - used_];
+    }
     bool operator==(const Axes&) const noexcept = default;
 };
 using Values = Axes<std::int32_t>;
+
+struct Signal {
+    Id name, unit;
+    bool operator==(const Signal&) const noexcept = default;
+};
 
 struct Axis {
     Id name, unit;
@@ -87,6 +96,7 @@ struct Profile {
     Skill skill;
     Time tick_ns{}, ttl_ns{};
     Axes<Axis> axes;
+    Axes<Signal> inputs{};
     bool well_formed() const noexcept;
     bool valid() const noexcept;
 };
@@ -136,6 +146,7 @@ enum class Code {
     wrong_goal,
     invalid_window,
     axis_count,
+    input_count,
     out_of_scope,
     step_limit,
     wrong_phase,

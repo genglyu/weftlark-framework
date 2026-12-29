@@ -75,9 +75,9 @@ struct Fields {
         require(result.ec == std::errc{} && result.ptr == end && value <= max_time);
         return value;
     }
-    Values vector(const char* key) {
+    Values vector(const char* key, bool allow_empty = false) {
         const auto& list = get(key);
-        require(list.is_array() && !list.empty());
+        require(list.is_array() && (allow_empty || !list.empty()));
         Values result;
         for (const auto& x : list)
             require(result.append(signed32(x)));
@@ -104,6 +104,13 @@ struct Fields {
                                    signed32(a.get("max")), signed32(a.get("max_step")),
                                    signed32(a.get("initial"))}));
             a.complete();
+        }
+        const auto& inputs = get("inputs");
+        require(inputs.is_array());
+        for (const auto& input : inputs) {
+            Fields f{input};
+            require(p.inputs.append({f.id("name"), f.id("unit")}));
+            f.complete();
         }
         require(p.well_formed());
         return p;
@@ -137,7 +144,7 @@ struct Fields {
             return Delegate{id("profile"), number("epoch"),   id("context"),   skill(),
                             id("goal"),    ns("deadline_ns"), vector("lower"), vector("upper")};
         if (op == "observe")
-            return Observe{stamp(), number("sample"), get("clear").get<bool>(), vector("values")};
+            return Observe{stamp(), number("sample"), get("clear").get<bool>(), vector("values", true)};
         if (op == "ask") return Ask{number("request"), id("reason"), ns("until_ns")};
         if (op == "advise") return Advise{number("request"), id("context"), id("goal"), id("hint")};
         if (op == "resume") return Resume{number("request"), number("sample")};

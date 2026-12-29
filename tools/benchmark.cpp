@@ -13,7 +13,7 @@ constexpr Counter warmup = 10000;
 constexpr Counter count = 100000;
 using Clock = std::chrono::steady_clock;
 using Samples = std::vector<std::int64_t>;
-constexpr Skill skill{"track", "1", "position", "target.1"};
+const Skill skill{"track", "1", "position", "target.1"};
 struct Sink final : Platform {
     std::int64_t checksum{};
     bool try_write(const Write& w) noexcept override {
@@ -56,6 +56,7 @@ void run(int axes) {
     for (int i = 0; i < axes; ++i) {
         char name[16]{};
         std::snprintf(name, sizeof name, "q%d", i);
+        p.inputs.append({Id{std::string_view{name}}, "mrad"});
         p.axes.append({Id{std::string_view{name}}, "mrad", -1000, 1000, 2, 0});
         d.lower.append(-100);
         d.upper.append(100);
@@ -94,6 +95,6 @@ void run(int axes) {
 
 int main() {
     std::puts("axes,stage,n,p50_ns,p95_ns,p99_ns,p999_ns,max_ns");
-    for (int axes : {1, 22, 32})
+    for (int axes : {1, 22, 32, 52, 257})
         run(axes);
 }

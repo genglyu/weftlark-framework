@@ -6,7 +6,7 @@ version.workspace = true
 publish.workspace = true
 
 [dependencies]
-weftlark = { path = "../.." }
+weftlark = { path = "../..", features = ["alloc"] }
 serde = "1"
 serde_json = "1"
 sha2 = "0.11"

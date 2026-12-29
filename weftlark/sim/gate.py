@@ -55,6 +55,7 @@ class Gate:
             floor=0,
             tick_ns=str(TICK_NS),
             ttl_ns=str(3 * TICK_NS),
+            inputs=[dict(name="tool.encoder", unit="um")],
             axes=[dict(name="x", unit="um", min=0, max=150_000, max_step=2500, initial=0)],
         )
         self.send(
@@ -68,7 +69,7 @@ class Gate:
 
     def send(self, op, *, expect="ok", **fields):
         source, actor = CHANNELS[op]
-        event = dict(v="0.1", op=op, resource="rail", **fields)
+        event = dict(v="0.2", op=op, resource="rail", **fields)
         if actor:
             event.update(by=actor, at_ns=str(self.now))
         if op not in ("configure", "tick", "veto"):

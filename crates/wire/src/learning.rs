@@ -9,7 +9,7 @@ pub const VERSION: &str = "1";
 const INVALID: &str = "invalid_learning";
 
 fn token(v: &Value) -> bool {
-    v.as_str().is_some_and(|s| Id::new(s).is_ok())
+    v.as_str().is_some_and(Id::is_token)
 }
 
 fn id(v: &Value) -> String {

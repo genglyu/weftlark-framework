@@ -1,0 +1,4 @@
+axes=22 period_ns=1000000 tick_ns=250000 releases=5000 writes=5000 skipped=0 withheld=0 missed_deadlines=0 late_returns=0
+wake_ns n=5000 p50=57166 p99=207886 p999=326396 max=664595
+completion_ns n=5000 p50=57726 p99=210491 p999=328565 max=665212
+active_ns n=5000 p50=656 p99=3322 p999=4417 max=4713

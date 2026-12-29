@@ -15,8 +15,8 @@ const PERIOD: u64 = 1_000_000;
 const CYCLES: usize = 5000;
 
 struct Mock<'a>(&'a Cell<usize>);
-impl Platform for Mock<'_> {
-    fn try_write(&mut self, w: Write) -> bool {
+impl Platform<Inline<AXES>> for Mock<'_> {
+    fn try_write(&mut self, w: Write<Inline<AXES>>) -> bool {
         std::hint::black_box(w);
         self.0.set(self.0.get() + 1);
         true
@@ -28,11 +28,11 @@ struct Follow {
     identity: Skill,
     deadline: u64,
 }
-impl LocalSkill for Follow {
+impl LocalSkill<Inline<AXES>> for Follow {
     fn identity(&self) -> Skill {
         self.identity
     }
-    fn decide(&mut self, f: Frame<'_>) -> Choice {
+    fn decide(&mut self, f: Frame<'_, Inline<AXES>>) -> Choice<Inline<AXES>> {
         let Some(o) = f.observation.filter(|o| o.clear) else {
             return Choice::None;
         };
@@ -70,7 +70,7 @@ fn report(label: &str, mut data: Vec<u64>) {
 }
 
 fn main() {
-    let (profile, key, grant, mut obs) = support::fixture(AXES, PERIOD / 4, PERIOD, MAX_TIME);
+    let (profile, key, grant, mut obs) = support::fixture::<AXES>(PERIOD / 4, PERIOD, MAX_TIME);
     let count = Cell::new(0);
     let mut gate = Resource::bind(profile, Mock(&count)).unwrap();
     let mut skill = Follow {

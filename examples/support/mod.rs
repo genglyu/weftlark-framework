@@ -1,16 +1,18 @@
 //! Fixed synthetic inputs shared by the throughput and periodic probes.
 use weftlark::*;
+pub type Fixture<const N: usize> = (
+    Profile<Inline<N>>,
+    Key,
+    Grant<Inline<N>>,
+    Observe<Inline<N>>,
+);
 
 fn id(s: &str) -> Id {
     Id::new(s).unwrap()
 }
 
-pub fn fixture(
-    n: usize,
-    tick_ns: u64,
-    ttl_ns: u64,
-    deadline_ns: u64,
-) -> (Profile, Key, Grant, Observe) {
+pub fn fixture<const WIDTH: usize>(tick_ns: u64, ttl_ns: u64, deadline_ns: u64) -> Fixture<WIDTH> {
+    let n = WIDTH;
     let skill = Skill {
         name: id("track"),
         revision: id("1"),
@@ -22,7 +24,7 @@ pub fn fixture(
         task: id("example"),
         generation: 1,
     };
-    let mut axes = [Axis::default(); MAX_AXES];
+    let mut axes = [Axis::default(); WIDTH];
     for (i, axis) in axes[..n].iter_mut().enumerate() {
         *axis = Axis {
             name: id(&format!("q{i}")),
@@ -45,6 +47,11 @@ pub fn fixture(
         tick_ns,
         ttl_ns,
         axes: Axes::from_slice(&axes[..n]).unwrap(),
+        inputs: Axes::collect(axes[..n].iter().map(|a| Signal {
+            name: a.name,
+            unit: a.unit,
+        }))
+        .unwrap(),
     };
     let g = Grant {
         profile: p.profile,
@@ -53,8 +60,8 @@ pub fn fixture(
         skill,
         goal: id("hold"),
         deadline_ns,
-        lower: Values::from_slice(&[-100; MAX_AXES][..n]).unwrap(),
-        upper: Values::from_slice(&[100; MAX_AXES][..n]).unwrap(),
+        lower: Values::from_slice(&[-100; WIDTH][..n]).unwrap(),
+        upper: Values::from_slice(&[100; WIDTH][..n]).unwrap(),
     };
     let o = Observe {
         stamp: Stamp {
@@ -65,7 +72,7 @@ pub fn fixture(
         },
         sample: 0,
         clear: true,
-        values: Values::from_slice(&[0; MAX_AXES][..n]).unwrap(),
+        values: Values::from_slice(&[0; WIDTH][..n]).unwrap(),
     };
 
     (p, k, g, o)

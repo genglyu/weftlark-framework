@@ -3,9 +3,7 @@
 use crate::decode::{Packet, decode};
 use serde_json::Value;
 use sha2::{Digest as _, Sha256};
-use weftlark::{
-    Digest, Id, Installation, LOCK_VERSION, PROTOCOL_VERSION, SCOPE_VERSION, Scope, World,
-};
+use weftlark::{Digest, Installation, LOCK_VERSION, PROTOCOL_VERSION, SCOPE_VERSION, Scope, World};
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
 pub enum Failure {
@@ -104,7 +102,10 @@ pub fn contract(configure: &Value) -> Result<Value, Failure> {
 
 /// Check the offline test record. A live loader must instead supply the trusted
 /// pin and independently measured inventory to [`verify`].
-pub fn preflight(v: &Value) -> Result<Installation, Failure> {
+pub fn preflight(
+    v: &Value,
+    names: &mut crate::Names,
+) -> Result<Installation<weftlark::Dynamic>, Failure> {
     if !fields(v, &["release", "binding", "pin", "installed"]) {
         return Err(InvalidLock);
     }
@@ -113,6 +114,7 @@ pub fn preflight(v: &Value) -> Result<Installation, Failure> {
         &v["binding"],
         v["pin"].as_str().ok_or(InvalidLock)?,
         &v["installed"],
+        names,
     )
 }
 
@@ -122,7 +124,8 @@ pub fn verify(
     binding: &Value,
     pin: &str,
     installed: &Value,
-) -> Result<Installation, Failure> {
+    names: &mut crate::Names,
+) -> Result<Installation<weftlark::Dynamic>, Failure> {
     let config = &binding["configure"];
     let behavior = &release["artifacts"];
     let environment = &binding["artifacts"];
@@ -163,7 +166,9 @@ pub fn verify(
         Some("simulation") => World::Simulation,
         _ => return Err(InvalidLock),
     };
-    let run = Id::new(binding["run"].as_str().ok_or(InvalidLock)?).map_err(|_| InvalidLock)?;
+    let run = names
+        .intern(binding["run"].as_str().ok_or(InvalidLock)?)
+        .map_err(|_| InvalidLock)?;
     if release["lock"] != LOCK_VERSION
         || binding["lock"] != LOCK_VERSION
         || release["base"] != PROTOCOL_VERSION
@@ -171,7 +176,7 @@ pub fn verify(
     {
         return Err(UnsupportedLock);
     }
-    let Ok(Packet::Configure(profile)) = decode(config) else {
+    let Ok(Packet::Configure(profile)) = decode(config, names) else {
         return Err(IncompatibleProfile);
     };
     if !profile.valid() || contract(config)? != release["contract"] {

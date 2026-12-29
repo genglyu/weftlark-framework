@@ -1,10 +1,9 @@
-use crate::require;
+use crate::{Buffer, Inline, Storage, require};
 use core::fmt;
 
 /// All times are nanoseconds on the bound execution clock. One spare bit keeps
 /// the sum of a timestamp and a duration or uncertainty representable.
 pub const MAX_TIME: u64 = i64::MAX as u64;
-pub const MAX_AXES: usize = 32;
 
 macro_rules! names {
     ($name:ident { $($variant:ident => $text:literal,)* }) => {
@@ -42,6 +41,7 @@ names! { Error {
     WrongContext => "wrong_context",
     WrongGoal => "wrong_goal",
     InvalidWindow => "invalid_window",
+    InputCount => "input_count",
     AxisCount => "axis_count",
     OutOfScope => "out_of_scope",
     StepLimit => "step_limit",
@@ -131,18 +131,33 @@ impl Default for Status {
     }
 }
 
-/// A protocol token. The default value is empty and invalid where a token is required.
-#[derive(Clone, Copy, PartialEq, Eq, Default, Hash)]
+/// A compact local token or a handle from a receiver-owned symbol table. The default value is empty and invalid where a token is required.
+#[derive(Clone, Copy, PartialEq, Eq, Default, Hash, PartialOrd, Ord)]
 pub struct Id([u8; 32]);
 impl Id {
+    pub fn is_token(s: &str) -> bool {
+        !s.is_empty()
+            && s.bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"_.-".contains(&b))
+    }
+
+    /// Named handles cannot alias a literal. Resolve them through the original table.
+    pub fn handle(mut index: usize) -> Self {
+        let mut data = [0; 32];
+        data[0] = b'@';
+        for byte in &mut data[1..] {
+            *byte = b'0' + (index % 10) as u8;
+            index /= 10;
+            if index == 0 {
+                break;
+            }
+        }
+        Self(data)
+    }
+    /// Short names fit directly. Long wire names require a symbol table.
     pub fn new(s: &str) -> Check<Id> {
-        require(
-            !s.is_empty()
-                && s.len() <= 32
-                && s.bytes()
-                    .all(|b| b.is_ascii_alphanumeric() || b"_.-".contains(&b)),
-            Error::InvalidEvent,
-        )?;
+        require(Self::is_token(s), Error::InvalidEvent)?;
+        require(s.len() <= 32, Error::Capacity)?;
         let mut data = [0; 32];
         data[..s.len()].copy_from_slice(s.as_bytes());
         Ok(Id(data))
@@ -167,39 +182,12 @@ impl fmt::Display for Id {
     }
 }
 
-/// One to 32 ordered axes. No truncation. The empty default is rejected at the gate.
-#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
-pub struct Axes<T> {
-    n: usize,
-    data: [T; MAX_AXES],
+/// A numerical input channel, independent of the output axes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Signal {
+    pub name: Id,
+    pub unit: Id,
 }
-impl<T: Default + Copy> Axes<T> {
-    pub fn from_slice(values: &[T]) -> Check<Self> {
-        require((1..=MAX_AXES).contains(&values.len()), Error::InvalidEvent)?;
-        let mut data = [T::default(); MAX_AXES];
-        data[..values.len()].copy_from_slice(values);
-        Ok(Self {
-            n: values.len(),
-            data,
-        })
-    }
-}
-impl<T> Axes<T> {
-    pub fn len(&self) -> usize {
-        self.n
-    }
-    pub fn is_empty(&self) -> bool {
-        self.n == 0
-    }
-    pub fn as_slice(&self) -> &[T] {
-        &self.data[..self.n]
-    }
-    pub fn as_mut_slice(&mut self) -> &mut [T] {
-        &mut self.data[..self.n]
-    }
-}
-pub type Values = Axes<i32>;
-
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Axis {
     pub name: Id,
@@ -223,8 +211,8 @@ impl Skill {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Profile {
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Profile<S: Storage = Inline> {
     pub resource: Id,
     pub profile: Id,
     pub clock: Id,
@@ -236,9 +224,10 @@ pub struct Profile {
     pub skill: Skill,
     pub tick_ns: u64,
     pub ttl_ns: u64,
-    pub axes: Axes<Axis>,
+    pub axes: S::Array<Axis>,
+    pub inputs: S::Inputs<Signal>,
 }
-impl Profile {
+impl<S: Storage> Profile<S> {
     pub fn well_formed(&self) -> bool {
         self.epoch > 0
             && self.skill.valid()
@@ -253,6 +242,11 @@ impl Profile {
             .all(Id::valid)
             && self.tick_ns <= MAX_TIME
             && self.ttl_ns <= MAX_TIME
+            && self
+                .inputs
+                .as_slice()
+                .iter()
+                .all(|i| i.name.valid() && i.unit.valid())
             && !self.axes.is_empty()
             && self
                 .axes
@@ -265,24 +259,24 @@ impl Profile {
         self.well_formed()
             && self.tick_ns > 0
             && self.tick_ns < self.ttl_ns
-            && axes.iter().enumerate().all(|(i, a)| {
-                a.min < a.max
-                    && (a.min..=a.max).contains(&a.initial)
-                    && !axes[..i].iter().any(|b| b.name == a.name)
-            })
+            && S::unique(self.inputs.as_slice(), |s| s.name)
+            && S::unique(axes, |a| a.name)
+            && axes
+                .iter()
+                .all(|a| a.min < a.max && (a.min..=a.max).contains(&a.initial))
     }
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Grant {
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Grant<S: Storage = Inline> {
     pub profile: Id,
     pub epoch: u32,
     pub context: Id,
     pub skill: Skill,
     pub goal: Id,
     pub deadline_ns: u64,
-    pub lower: Values,
-    pub upper: Values,
+    pub lower: S::Array<i32>,
+    pub upper: S::Array<i32>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -293,6 +287,31 @@ pub struct Stamp {
     pub error_ns: u64,
 }
 impl Stamp {
+    /// Enclose all required sampling intervals after conversion to the same
+    /// clock and context. The adapter must also preserve the source identities.
+    /// Odd spans expand by 1 ns toward older times if possible. At time zero
+    /// the resulting stamp may require waiting an extra nanosecond for delivery.
+    pub fn cover(parts: &[Self]) -> Check<Self> {
+        let first = *parts.first().ok_or(Error::MissingSample)?;
+        let (mut lo, mut hi) = (MAX_TIME, 0);
+        for s in parts {
+            require(s.valid(), Error::InvalidEvent)?;
+            require(s.clock == first.clock, Error::UntrustedTime)?;
+            require(s.context == first.context, Error::WrongContext)?;
+            require(s.sampled_ns >= s.error_ns, Error::UnavailableSample)?;
+            lo = lo.min(s.earliest());
+            hi = hi.max(s.sampled_ns + s.error_ns);
+        }
+        let error_ns = (hi - lo).div_ceil(2);
+        let sampled_ns = (hi - error_ns).max(error_ns);
+        require(sampled_ns + error_ns <= MAX_TIME, Error::UnavailableSample)?;
+        Ok(Self {
+            sampled_ns,
+            error_ns,
+            ..first
+        })
+    }
+
     fn valid(&self) -> bool {
         self.clock.valid()
             && self.context.valid()
@@ -306,20 +325,20 @@ impl Stamp {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Observe {
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Observe<S: Storage = Inline> {
     pub stamp: Stamp,
     pub sample: u32,
     pub clear: bool,
-    pub values: Values,
+    pub values: S::Inputs<i32>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Proposal {
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Proposal<S: Storage = Inline> {
     pub seq: u32,
     pub sample: u32,
     pub expires_ns: u64,
-    pub values: Values,
+    pub values: S::Array<i32>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -345,13 +364,13 @@ impl Key {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Write {
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Write<S: Storage = Inline> {
     pub key: Key,
     pub seq: u32,
     pub starts_ns: u64,
     pub ends_ns: u64,
-    pub values: Values,
+    pub values: S::Array<i32>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -413,22 +432,22 @@ pub struct Assessment {
 }
 
 /// A typed base operation. The configuration step binds a resource separately.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 #[allow(
     clippy::large_enum_variant,
     reason = "fixed storage keeps all events allocation-free"
 )]
-pub enum Event {
+pub enum Event<S: Storage = Inline> {
     Tick,
     Veto(bool),
     Reconnect(u32),
     Context(Id),
-    Delegate(Grant),
-    Observe(Observe),
+    Delegate(Grant<S>),
+    Observe(Observe<S>),
     Ask(Ask),
     Advise(Advice),
     Resume(Resume),
-    Propose(Proposal),
+    Propose(Proposal<S>),
     Commit(u32),
     Ack(u32),
     Finish,
@@ -438,7 +457,7 @@ pub enum Event {
     Verify(Assessment),
     Exit(u32),
 }
-impl Event {
+impl<S: Storage> Event<S> {
     pub fn role(&self) -> Role {
         use Event::*;
         match self {
@@ -471,7 +490,7 @@ impl Event {
                     && !g.lower.is_empty()
                     && !g.upper.is_empty()
             }
-            Observe(o) => o.sample > 0 && o.stamp.valid() && !o.values.is_empty(),
+            Observe(o) => o.sample > 0 && o.stamp.valid(),
             Ask(a) => a.request > 0 && a.reason.valid() && a.until_ns <= MAX_TIME,
             Advise(a) => a.request > 0 && a.context.valid() && a.goal.valid() && a.hint.valid(),
             Resume(a) => a.request > 0 && a.sample > 0,
@@ -486,3 +505,15 @@ impl Event {
         }
     }
 }
+
+impl<const N: usize, const M: usize> Copy for Profile<Inline<N, M>> {}
+
+impl<const N: usize, const M: usize> Copy for Grant<Inline<N, M>> {}
+
+impl<const N: usize, const M: usize> Copy for Observe<Inline<N, M>> {}
+
+impl<const N: usize, const M: usize> Copy for Proposal<Inline<N, M>> {}
+
+impl<const N: usize, const M: usize> Copy for Write<Inline<N, M>> {}
+
+impl<const N: usize, const M: usize> Copy for Event<Inline<N, M>> {}

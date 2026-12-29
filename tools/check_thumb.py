@@ -21,15 +21,20 @@ def check(path, flag, expected):
             if segment.header.p_type == "PT_LOAD":
                 vm.mem_write(segment.header.p_vaddr, segment.data())
         entry = elf.header.e_entry
+    # Approximate high-water mark for these probes, including compiler
+    # temporaries. It is not a bound for an arbitrary program or interrupt.
+    vm.mem_write(ram, b"\xa5" * 0x10000)
     vm.reg_write(UC_ARM_REG_R0, flag)
     vm.reg_write(UC_ARM_REG_SP, ram + 0x10000)
     vm.reg_write(UC_ARM_REG_LR, stop | 1)
     vm.emu_start(entry | 1, stop, count=5_000_000)
     if vm.reg_read(UC_ARM_REG_PC) != stop or vm.reg_read(UC_ARM_REG_R0) != expected:
         raise ValueError(f"probe {flag} failed at {vm.reg_read(UC_ARM_REG_PC):#x}")
+    return len(bytes(vm.mem_read(ram, 0x10000)).lstrip(b"\xa5"))
 
 
 if __name__ == "__main__":
-    for flag, expected in enumerate((1, 0, 0, 3, 64)):
-        check(Path(sys.argv[1]), flag, expected)
-    print("Thumb Cortex-M4: all five probes passed")
+    for flag, expected in enumerate((1, 0, 0, 3, 64, 52)):
+        touched = check(Path(sys.argv[1]), flag, expected)
+        print(f"Thumb probe {flag} touched ~{touched} stack bytes")
+    print("Thumb Cortex-M4: all six probes passed")

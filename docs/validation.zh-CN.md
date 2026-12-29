@@ -2,6 +2,10 @@
 
 **2026-12-29**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [逐轮统计](validation/2026-12-29-native.csv)
 
+## 协议 0.2 与资源规模
+
+[维度、时间和注意力](validation/dimensions/README.md)记录三种实现的基础 73 案例、独立输入与输出、两个 65,537 项反例组、513 个资源和无分配器探针。0.2 的装载与学习检查一并复跑。下文保留历史提交和当时版本的测量。
+
 ## 学习历史
 
 [学习记录](../protocol/LEARNING.md)有 28 个选择案例。Rust 的 [weftlark-learn](../crates/wire/src/learning.rs) 逐一通过。另用[本地分支与回退试验](../tests/native/learning.py)验证了进程重启、旧候选拒绝、缺失构件、保留失败分支及导出的 Git 历史。这里用的是合成记录。`tools/check.sh` 中的检查器审查材料和选择关系，不能独立核实测量真实性。

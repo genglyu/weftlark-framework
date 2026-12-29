@@ -1,6 +1,7 @@
 //! Two synthetic local skills sharing one advisor. All writes go to memory.
 #![forbid(unsafe_code)]
 use weftlark::*;
+const WIDTH: usize = 32;
 
 fn id(s: &str) -> Id {
     Id::new(s).unwrap()
@@ -109,7 +110,7 @@ impl Job {
             generation: 7,
         };
         let goal = id(goal);
-        let mut axes = [Axis::default(); MAX_AXES];
+        let mut axes = [Axis::default(); WIDTH];
         let table = if hand {
             for (i, a) in ["index", "thumb"].into_iter().enumerate() {
                 axes[i] = Axis {
@@ -145,6 +146,11 @@ impl Job {
             tick_ns: 2,
             ttl_ns: 10,
             axes: Axes::from_slice(&axes[..n]).unwrap(),
+            inputs: Axes::collect(axes[..n].iter().map(|a| Signal {
+                name: a.name,
+                unit: a.unit,
+            }))
+            .unwrap(),
         };
         let idx = r.register(p, Device::default()).unwrap();
         let (lower, upper) = if hand {

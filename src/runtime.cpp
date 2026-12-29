@@ -36,7 +36,7 @@ bool valid(const Delegate& e) noexcept {
            e.deadline_ns <= max_time && e.lower.valid() && e.upper.valid();
 }
 bool valid(const Observe& e) noexcept {
-    return valid(e.stamp) && e.sample && e.values.valid();
+    return valid(e.stamp) && e.sample;
 }
 bool valid(const Ask& e) noexcept {
     return e.request && e.reason.valid() && e.until_ns <= max_time;
@@ -253,7 +253,7 @@ Code Resource::measurement(const Measurement& stamp) const noexcept {
 
 Code Resource::use(const Observe& e) noexcept {
     if (!live()) return Code::wrong_phase;
-    if (e.values.size() != previous_.size()) return Code::axis_count;
+    if (e.values.size() != profile_.inputs.size()) return Code::input_count;
     if (auto rc = measurement(e.stamp); rc != Code::ok) return rc;
     if (observation_ &&
         (e.sample <= observation_->sample || e.stamp.sampled_ns <= observation_->stamp.sampled_ns))

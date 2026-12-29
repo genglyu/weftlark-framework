@@ -3,6 +3,7 @@
 #![cfg_attr(target_os = "none", no_main)]
 use core::cell::Cell;
 use weftlark::*;
+const WIDTH: usize = 32;
 
 #[cfg(target_arch = "wasm32")]
 #[panic_handler]
@@ -30,8 +31,8 @@ struct Device<'a> {
     trace: &'a Trace,
     accept: bool,
 }
-impl Platform for Device<'_> {
-    fn try_write(&mut self, w: Write) -> bool {
+impl<S: Storage> Platform<S> for Device<'_> {
+    fn try_write(&mut self, w: Write<S>) -> bool {
         if !self.accept {
             return false;
         }
@@ -43,9 +44,10 @@ impl Platform for Device<'_> {
         self.trace.stops.set(self.trace.stops.get() + 1)
     }
 }
+#[inline(never)]
 fn scenario(mode: i32) -> i32 {
     let log = Trace::default();
-    let (p, k, g) = setup("base");
+    let (p, k, g) = common::dimensions::<Inline<1>>(id("base"), 1, 1).unwrap();
     let mut lane = Resource::bind(
         p,
         Device {
@@ -54,7 +56,7 @@ fn scenario(mode: i32) -> i32 {
         },
     )
     .unwrap();
-    let mut send = |now, event: Event| lane.receive(now, event.role(), k, &event);
+    let mut send = |now, event: Event<Inline<1>>| lane.receive(now, event.role(), k, &event);
     send(0, Event::Delegate(g)).unwrap();
     send(
         1,
@@ -102,15 +104,16 @@ fn scenario(mode: i32) -> i32 {
     log.writes.get() as i32
 }
 
+#[inline(never)]
 fn schedule() {
     let log = Trace::default();
     let dev = || Device {
         trace: &log,
         accept: true,
     };
-    let mut reg = Registry::<_, 3>::default();
+    let mut reg = Registry::<_, 3, (), Inline<1>>::default();
     for (name, due) in [("arm", 70), ("base", 40), ("hand", 40)] {
-        let (p, k, g) = setup(name);
+        let (p, k, g) = common::dimensions::<Inline<1>>(id(name), 1, 1).unwrap();
         let idx = reg.register(p, dev()).unwrap();
         if name == "arm" {
             assert_eq!(reg.register(p, dev()), Err(Error::Duplicate));
@@ -203,22 +206,28 @@ struct FullDevice(u32);
 impl Platform for FullDevice {
     fn try_write(&mut self, w: Write) -> bool {
         self.0 += 1;
-        w.values.as_slice() == [self.0 as i32 % 2; MAX_AXES]
+        w.values.as_slice() == [self.0 as i32 % 2; WIDTH]
     }
     fn barrier(&mut self, _: Key, _: u64, _: Phase, _: Cause) {
         panic!()
     }
 }
+#[inline(never)]
 fn full_width() -> i32 {
     let (mut p, k, mut grant) = setup("arm");
-    let mut axes = [p.axes.as_slice()[0]; MAX_AXES];
+    let mut axes = [p.axes.as_slice()[0]; WIDTH];
     let tokens = "abcdefghijklmnopqrstuvwxyz012345";
     for (i, a) in axes.iter_mut().enumerate() {
         a.name = id(&tokens[i..i + 1]);
     }
     p.axes = Axes::from_slice(&axes).unwrap();
-    grant.lower = Values::from_slice(&[-50; MAX_AXES]).unwrap();
-    grant.upper = Values::from_slice(&[50; MAX_AXES]).unwrap();
+    p.inputs = Axes::collect(axes.iter().map(|a| Signal {
+        name: a.name,
+        unit: a.unit,
+    }))
+    .unwrap();
+    grant.lower = Values::from_slice(&[-50; WIDTH]).unwrap();
+    grant.upper = Values::from_slice(&[50; WIDTH]).unwrap();
     grant.deadline_ns = 1_000;
     let mut count = Count::default();
     let mut device = FullDevice(0);
@@ -237,7 +246,7 @@ fn full_width() -> i32 {
             },
             sample,
             clear: true,
-            values: Values::from_slice(&[sample as i32 % 2; MAX_AXES]).unwrap(),
+            values: Values::from_slice(&[sample as i32 % 2; WIDTH]).unwrap(),
         };
         gate.receive(now, Role::Observer, k, &Event::Observe(obs))
             .unwrap();
@@ -255,11 +264,74 @@ fn full_width_with_audit() {
     assert_eq!(full_width(), 64);
 }
 
+type PairedHands = Inline<52, 1>;
+struct Hands(i32);
+impl Platform<PairedHands> for Hands {
+    fn try_write(&mut self, w: Write<PairedHands>) -> bool {
+        assert_eq!(self.0, 0);
+        assert_eq!(w.values.len(), 52);
+        assert_eq!(&w.values.as_slice()[..51], &[1; 51]);
+        assert_eq!(w.values.as_slice()[51], 19);
+        self.0 += w.values.len() as i32;
+        true
+    }
+    fn barrier(&mut self, _: Key, _: u64, _: Phase, _: Cause) {
+        panic!()
+    }
+}
+
+#[inline(never)]
+fn one_to_many() -> i32 {
+    let (p, k, g) = common::dimensions::<PairedHands>(id("hands"), 52, 1).unwrap();
+    let mut hands = Hands(0);
+    let mut gate = Resource::bind(p, &mut hands).unwrap();
+    let mut deliver = |now, e: Event<PairedHands>| gate.receive(now, e.role(), k, &e);
+    deliver(0, Event::Delegate(g)).unwrap();
+    deliver(
+        1,
+        Event::Observe(Observe {
+            stamp: Stamp {
+                clock: p.clock,
+                context: p.context,
+                sampled_ns: 1,
+                error_ns: 0,
+            },
+            sample: 1,
+            clear: true,
+            values: Values::from_slice(&[1]).unwrap(),
+        }),
+    )
+    .unwrap();
+    let submit = |tail| {
+        let mut v = [1; 52];
+        v[51] = tail;
+        Event::Propose(Proposal {
+            seq: 1,
+            sample: 1,
+            expires_ns: 10,
+            values: Values::from_slice(&v).unwrap(),
+        })
+    };
+    assert_eq!(deliver(2, submit(51)), Err(Error::OutOfScope));
+    assert_eq!(deliver(2, submit(21)), Err(Error::StepLimit));
+    assert_eq!(deliver(2, Event::Commit(1)), Err(Error::NoCandidate));
+    deliver(2, submit(19)).unwrap();
+    deliver(3, Event::Commit(1)).unwrap();
+    assert_eq!(deliver(3, Event::Commit(1)), Err(Error::NoCandidate));
+    hands.0
+}
+#[test]
+fn one_sensor_controls_two_hands_atomically() {
+    assert_eq!(one_to_many(), 52);
+}
+
 // The standalone probe owns this single entry symbol. No unsafe calls in the library.
 #[cfg(any(target_arch = "wasm32", target_os = "none"))]
 #[unsafe(no_mangle)]
 pub extern "C" fn probe(mode: i32) -> i32 {
-    if mode == 4 {
+    if mode == 5 {
+        one_to_many()
+    } else if mode == 4 {
         full_width()
     } else if mode == 3 {
         schedule();

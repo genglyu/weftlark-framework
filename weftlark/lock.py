@@ -15,9 +15,9 @@ from pathlib import Path
 BEHAVIOR = {"skill", "monitor", "verifier", "planner", "arbiter", "model", "memory"}
 OPTIONAL = {"planner", "arbiter", "model", "memory"}
 ENVIRONMENT = {"runtime", "adapter", "transport", "plant", "calibration", "scenario"}
-VERSIONS = {"lock": "1", "scope": "1", "base": "0.1"}
+VERSIONS = {"lock": "1", "scope": "1", "base": "0.2"}
 CONTRACT = {"profile", "frame", "skill", "revision", "mode", "criterion", "tick_ns", "ttl_ns"}
-TOKEN = re.compile("[A-Za-z0-9_.-]{1,32}")
+TOKEN = re.compile("[A-Za-z0-9_.-]+")
 DIGEST = re.compile("[a-f0-9]{64}")
 
 
@@ -79,17 +79,30 @@ def contract(config):
     error = "incompatible_profile"
     extra = {"resource", "clock", "context"}
     times = {"tick_ns", "ttl_ns"}
-    require(_fields(config, CONTRACT | extra | {"v", "op", "axes", "epoch", "floor"}), error)
-    require(config["op"] == "configure" and config["v"] == "0.1", error)
+    require(
+        _fields(config, CONTRACT | extra | {"v", "op", "inputs", "axes", "epoch", "floor"}),
+        error,
+    )
+    require(config["op"] == "configure" and config["v"] == "0.2", error)
     require(all(_matches(TOKEN, config[k]) for k in (CONTRACT - times) | extra), error)
     require(_number(config["epoch"], 1, 2**32) and _number(config["floor"], 0, 2**32), error)
     require(all(_matches(re.compile("[1-9][0-9]{0,18}"), config[k]) for k in times), error)
     require(int(config["tick_ns"]) < int(config["ttl_ns"]) < 2**63, error)
     axes = config["axes"]
-    require(isinstance(axes, list) and 1 <= len(axes) <= 32 and all(map(_axis, axes)), error)
+    require(isinstance(axes, list) and bool(axes) and all(map(_axis, axes)), error)
     require(len({a["name"] for a in axes}) == len(axes), error)
+    inputs = config["inputs"]
+    require(isinstance(inputs, list), error)
+    for channel in inputs:
+        require(
+            _fields(channel, {"name", "unit"})
+            and all(_matches(TOKEN, v) for v in channel.values()),
+            error,
+        )
+    require(len({i["name"] for i in inputs}) == len(inputs), error)
     return {k: config[k] for k in CONTRACT} | {
-        "axes": [{k: v for k, v in a.items() if k != "initial"} for a in axes]
+        "inputs": inputs,
+        "axes": [{k: v for k, v in a.items() if k != "initial"} for a in axes],
     }
 
 

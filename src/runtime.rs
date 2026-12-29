@@ -1,17 +1,17 @@
 use crate::*;
 
 /// Synchronous execution-side callbacks. Keep both bounded and nonblocking.
-pub trait Platform {
+pub trait Platform<S: Storage = Inline> {
     /// A false return means that the device was left untouched. A transport
     /// with uncertain delivery must handle that uncertainty at the platform.
-    fn try_write(&mut self, command: Write) -> bool;
+    fn try_write(&mut self, command: Write<S>) -> bool;
 
     /// Apply the domain-specific waiting or retirement response. This callback
     /// alone cannot certify physical exit or successful completion.
     fn barrier(&mut self, key: Key, now_ns: u64, phase: Phase, cause: Cause);
 }
-impl<T: Platform + ?Sized> Platform for &mut T {
-    fn try_write(&mut self, command: Write) -> bool {
+impl<S: Storage, T: Platform<S> + ?Sized> Platform<S> for &mut T {
+    fn try_write(&mut self, command: Write<S>) -> bool {
         (**self).try_write(command)
     }
     fn barrier(&mut self, key: Key, now_ns: u64, phase: Phase, cause: Cause) {
@@ -23,57 +23,57 @@ impl<T: Platform + ?Sized> Platform for &mut T {
 /// Each call to [`Resource::receive`], including internal ticks and rejected
 /// events, produces one record with the post-event status. The adapter is
 /// responsible for raw input, origin, parse errors and dropped records.
-pub trait Audit {
+pub trait Audit<S: Storage = Inline> {
     fn record(
         &mut self,
         input: Input,
-        event: &Event,
+        event: &Event<S>,
         status: Status,
-        result: &Check<Option<Write>>,
+        result: &Check<Option<Write<S>>>,
     );
 }
-impl Audit for () {
-    fn record(&mut self, _: Input, _: &Event, _: Status, _: &Check<Option<Write>>) {}
+impl<S: Storage> Audit<S> for () {
+    fn record(&mut self, _: Input, _: &Event<S>, _: Status, _: &Check<Option<Write<S>>>) {}
 }
-impl<T: Audit + ?Sized> Audit for &mut T {
+impl<S: Storage, T: Audit<S> + ?Sized> Audit<S> for &mut T {
     fn record(
         &mut self,
         input: Input,
-        event: &Event,
+        event: &Event<S>,
         status: Status,
-        result: &Check<Option<Write>>,
+        result: &Check<Option<Write<S>>>,
     ) {
         (**self).record(input, event, status, result)
     }
 }
 
 /// A short-lived view of one execution. Even a fresh observation can be blocked.
-pub struct Frame<'a> {
-    pub profile: &'a Profile,
+pub struct Frame<'a, S: Storage = Inline> {
+    pub profile: &'a Profile<S>,
     pub key: Key,
-    pub grant: &'a Grant,
+    pub grant: &'a Grant<S>,
     /// Last committed values, retained across generations.
-    pub previous: &'a Values,
+    pub previous: &'a S::Array<i32>,
     pub now: u64,
     pub last_seq: u32,
     pub last_request: u32,
-    pub observation: Option<&'a Observe>,
+    pub observation: Option<&'a Observe<S>>,
     pub advice: Option<&'a Advice>,
 }
 
 /// Allowed local decisions. No choice can directly write to the device.
-pub enum Choice {
+pub enum Choice<S: Storage = Inline> {
     /// No new event. An earlier pending proposal may still be valid.
     None,
     Ask(Ask),
     Resume(Resume),
-    Propose(Proposal),
+    Propose(Proposal<S>),
     Finish,
 }
 
-pub trait LocalSkill {
+pub trait LocalSkill<S: Storage = Inline> {
     fn identity(&self) -> Skill;
-    fn decide(&mut self, frame: Frame<'_>) -> Choice;
+    fn decide(&mut self, frame: Frame<'_, S>) -> Choice<S>;
 }
 
 /// Snapshot for a single attention request.
@@ -86,9 +86,9 @@ pub struct Help {
 }
 
 #[derive(Default)]
-struct Session {
+struct Session<S: Storage> {
     status: Status,
-    grant: Grant,
+    grant: Grant<S>,
     start: u64,
     barrier: u64,
     last_end: u64,
@@ -98,8 +98,8 @@ struct Session {
     verified: u32,
     proof_at_barrier: u32,
     conclusive: bool,
-    observation: Option<Observe>,
-    pending: Option<Proposal>,
+    observation: Option<Observe<S>>,
+    pending: Option<Proposal<S>>,
     question: Ask,
     advice: Option<Advice>,
     effect: Option<Effect>,
@@ -117,41 +117,38 @@ struct Session {
 ///     second.tick(11).unwrap();
 /// }
 /// ```
-pub struct Resource<P: Platform, A: Audit = ()> {
+pub struct Resource<P: Platform<S>, A: Audit<S> = (), S: Storage = Inline> {
     sink: P,
     audit: A,
-    profile: Profile,
+    profile: Profile<S>,
     key: Key,
-    previous: Values,
+    previous: S::Array<i32>,
     now: u64,
     veto: bool,
-    s: Session,
+    s: Session<S>,
 }
-impl<P: Platform> Resource<P> {
-    pub fn bind(profile: Profile, platform: P) -> Check<Self> {
+impl<S: Storage, P: Platform<S>> Resource<P, (), S> {
+    pub fn bind(profile: Profile<S>, platform: P) -> Check<Self> {
         Self::bind_with_audit(profile, platform, ())
     }
 }
-impl<P: Platform, A: Audit> Resource<P, A> {
-    pub fn bind_with_audit(profile: Profile, sink: P, audit: A) -> Check<Self> {
+impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
+    pub fn bind_with_audit(profile: Profile<S>, sink: P, audit: A) -> Check<Self> {
         require(profile.valid(), Error::InvalidProfile)?;
-        let mut initial = [0; MAX_AXES];
-        for (i, a) in profile.axes.as_slice().iter().enumerate() {
-            initial[i] = a.initial;
-        }
+        let initial = S::Array::<i32>::collect(profile.axes.as_slice().iter().map(|a| a.initial))?;
         Ok(Self {
             sink,
             audit,
-            profile,
             key: Key::resource_only(profile.resource),
-            previous: Values::from_slice(&initial[..profile.axes.len()])?,
+            profile,
+            previous: initial,
             now: 0,
             veto: false,
             s: Session::default(),
         })
     }
 
-    pub fn profile(&self) -> &Profile {
+    pub fn profile(&self) -> &Profile<S> {
         &self.profile
     }
     pub fn key(&self) -> Key {
@@ -160,7 +157,7 @@ impl<P: Platform, A: Audit> Resource<P, A> {
     pub fn status(&self) -> Status {
         self.s.status
     }
-    pub fn pending(&self) -> Option<&Proposal> {
+    pub fn pending(&self) -> Option<&Proposal<S>> {
         self.s.pending.as_ref()
     }
     pub fn help(&self) -> Option<Help> {
@@ -236,7 +233,7 @@ impl<P: Platform, A: Audit> Resource<P, A> {
         require(o.clear, Error::Blocked)?;
         Ok(lower)
     }
-    fn candidate(&self, p: &Proposal) -> Check {
+    fn candidate(&self, p: &Proposal<S>) -> Check {
         let end = self.now + self.profile.tick_ns;
         let g = &self.s.grant;
         require(
@@ -276,7 +273,7 @@ impl<P: Platform, A: Audit> Resource<P, A> {
         }
         Ok(e)
     }
-    fn accept(&mut self, key: Key, g: &Grant) -> Check {
+    fn accept(&mut self, key: Key, g: &Grant<S>) -> Check {
         use Phase::*;
         let p = &self.profile;
         require(matches!(self.s.status.phase, Idle | Closed), Error::Busy)?;
@@ -307,7 +304,7 @@ impl<P: Platform, A: Audit> Resource<P, A> {
         self.key = key;
         self.s = Session {
             start: self.now,
-            grant: *g,
+            grant: g.clone(),
             status: Status {
                 phase: Running,
                 generation: key.generation,
@@ -325,7 +322,7 @@ impl<P: Platform, A: Audit> Resource<P, A> {
         require(key.task == self.key.task, Error::WrongTask)
     }
     /// Tick first. A skill decision can raise a request or propose a command, never write it.
-    pub fn step(&mut self, now: u64, key: Key, skill: &mut (impl LocalSkill + ?Sized)) -> Check {
+    pub fn step(&mut self, now: u64, key: Key, skill: &mut (impl LocalSkill<S> + ?Sized)) -> Check {
         self.tick(now)?;
         require(self.key.resource == key.resource, Error::WrongResource)?;
         self.key_check(key)?;
@@ -360,7 +357,13 @@ impl<P: Platform, A: Audit> Resource<P, A> {
     }
     /// Deliver one event. Only a successful commit returns a write.
     /// The role and time must come from trusted execution-side bindings.
-    pub fn receive(&mut self, now: u64, by: Role, key: Key, event: &Event) -> Check<Option<Write>> {
+    pub fn receive(
+        &mut self,
+        now: u64,
+        by: Role,
+        key: Key,
+        event: &Event<S>,
+    ) -> Check<Option<Write<S>>> {
         let result = self.apply(now, by, key, event);
         self.audit.record(
             Input {
@@ -374,7 +377,7 @@ impl<P: Platform, A: Audit> Resource<P, A> {
         );
         result
     }
-    fn apply(&mut self, now: u64, by: Role, key: Key, event: &Event) -> Check<Option<Write>> {
+    fn apply(&mut self, now: u64, by: Role, key: Key, event: &Event<S>) -> Check<Option<Write<S>>> {
         use Event::*;
         use Phase::*;
         require(
@@ -411,9 +414,12 @@ impl<P: Platform, A: Audit> Resource<P, A> {
                 }
             }
             Delegate(ref g) => self.accept(key, g)?,
-            Observe(o) => {
+            Observe(ref o) => {
                 require(phase.live(), Error::WrongPhase)?;
-                require(o.values.len() == self.profile.axes.len(), Error::AxisCount)?;
+                require(
+                    o.values.len() == self.profile.inputs.len(),
+                    Error::InputCount,
+                )?;
                 self.stamp(o.stamp)?;
                 if let Some(old) = self.s.observation.as_ref() {
                     require(
@@ -421,7 +427,7 @@ impl<P: Platform, A: Audit> Resource<P, A> {
                         Error::SampleOrder,
                     )?;
                 }
-                self.s.observation = Some(o);
+                self.s.observation = Some(o.clone());
                 self.s.pending = None;
             }
             Ask(q) => {
@@ -471,7 +477,7 @@ impl<P: Platform, A: Audit> Resource<P, A> {
                 require(p.seq > self.s.proposed, Error::SequenceOrder)?;
                 self.candidate(p)?;
                 self.s.proposed = p.seq;
-                self.s.pending = Some(*p);
+                self.s.pending = Some(p.clone());
             }
             Commit(seq) => {
                 require(phase == Running, Error::WrongPhase)?;
@@ -488,14 +494,14 @@ impl<P: Platform, A: Audit> Resource<P, A> {
                     seq,
                     starts_ns: now,
                     ends_ns: now + self.profile.tick_ns,
-                    values: p.values,
+                    values: p.values.clone(),
                 };
                 self.s.pending = None;
-                if !self.sink.try_write(w) {
+                if !self.sink.try_write(w.clone()) {
                     self.retire(Cause::WriteFailed);
                     return Err(Error::WriteFailed);
                 }
-                self.previous = w.values;
+                self.previous = w.values.clone();
                 self.s.dispatched = seq;
                 self.s.last_end = w.ends_ns;
                 return Ok(Some(w));

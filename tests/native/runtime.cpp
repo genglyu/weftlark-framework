@@ -10,7 +10,7 @@ using namespace weftlark;
 static_assert(protocol_version == WEFTLARK_EXPECT_VERSION);
 static_assert(!std::is_copy_constructible_v<Resource>);
 static_assert(!std::is_move_constructible_v<Runtime<2>>);
-static_assert(std::is_trivially_copyable_v<Event>);
+static_assert(std::is_nothrow_move_constructible_v<Event>);
 
 // In this test executable only, detect a regression to ordinary heap allocation on the path.
 static std::size_t allocations{};
@@ -44,13 +44,13 @@ void operator delete[](void* p, std::size_t) noexcept {
     } while (false)
 
 namespace {
-constexpr Skill dock{"dock", "1", "velocity", "station.1"};
-constexpr Key k{"base", "T", 7};
-constexpr Profile profile{
-    "base", "base.1", "local", "body", "M12", 3, 6, dock, 2, 10, {{"v", "mm_s", -100, 100, 20, 0}}};
-constexpr Delegate grant{"base.1", 3, "M12", dock, "K", 120, {-50}, {50}};
-constexpr Observe obs{{"local", "M12", 1, 0}, 1, true, {0}};
-constexpr Propose proposal{1, 1, 10, {10}};
+const Skill dock{"dock", "1", "velocity", "station.1"};
+const Key k{"base", "T", 7};
+const Profile profile{
+    "base", "base.1", "local", "body", "M12", 3, 6, dock, 2, 10, {{"v", "mm_s", -100, 100, 20, 0}}, {{"speed", "mm_s"}}};
+const Delegate grant{"base.1", 3, "M12", dock, "K", 120, {-50}, {50}};
+const Observe obs{{"local", "M12", 1, 0}, 1, true, {0}};
+const Propose proposal{1, 1, 10, {10}};
 
 struct Device final : Platform {
     unsigned calls{}, writes{}, barriers{};
@@ -125,16 +125,16 @@ void registration() {
     CHECK(!registry.bind(p, device));
     CHECK(!registry.find("spare"));
     CHECK(!Id{"a b"}.valid());
-    CHECK(!Id{"too_long_012345678901234567890123456"}.valid());
+    CHECK(Id{"too_long_012345678901234567890123456"}.valid());
     CHECK(!Id{"hidden\0suffix"}.valid());
     CHECK(!Profile{}.valid());
 }
 
 void scope_checks() {
     // No physical adapter is created. Check both directions with otherwise identical IDs.
-    constexpr Scope physical{"physical", "r1"};
-    constexpr Scope simulation{"simulation", "r1"};
-    constexpr Origin reading{"simulation", "r1", "measurement"};
+    const Scope physical{"physical", "r1"};
+    const Scope simulation{"simulation", "r1"};
+    const Origin reading{"simulation", "r1", "measurement"};
     CHECK(physical.check(reading, obs) == "wrong_world");
     CHECK(physical.check({"simulation", "r1", "assessment"}, Verify{}) == "wrong_world");
     CHECK(physical.check({"simulation", "r1", "receipt"}, Ack{}) == "wrong_world");
@@ -194,10 +194,10 @@ void guards() {
     CHECK(f.send(1, bad).code == Code::unavailable_sample);
     CHECK(f.send(1, obs).ok());
     Values over;
-    for (std::size_t i = 0; i < max_axes; ++i)
+    for (std::size_t i = 0; i < 52; ++i)
         CHECK(over.append(1));
-    CHECK(!over.append(1) && !over.valid());
-    CHECK(f.send(2, Propose{1, 1, 9, over}).code == Code::invalid_event);
+    CHECK(over.valid() && over.size() == 52);
+    CHECK(f.send(2, Propose{1, 1, 9, over}).code == Code::axis_count);
     CHECK(f.send(2, Propose{0, 1, 9, {1}}).code == Code::invalid_event);
     CHECK(f.send(2, proposal).ok());
     CHECK(f.send(3, Revoke{}).ok());
@@ -303,6 +303,7 @@ void full_width_loop() {
     for (int i = 1; i < 32; ++i) {
         text[1] = static_cast<char>('0' + i / 10);
         text[2] = static_cast<char>('0' + i % 10);
+        CHECK(p.inputs.append({Id{text}, "mrad"}));
         CHECK(p.axes.append({Id{text}, "mrad", -100, 100, 20, 0}));
         CHECK(g.lower.append(-20) && g.upper.append(20));
         CHECK(o.values.append(0) && a.values.append(10));

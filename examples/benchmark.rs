@@ -6,11 +6,11 @@ use weftlark::*;
 const WARM: u32 = 10_000;
 const COUNT: u32 = 100_000;
 struct Echo(Skill);
-impl LocalSkill for Echo {
+impl<const N: usize> LocalSkill<Inline<N>> for Echo {
     fn identity(&self) -> Skill {
         self.0
     }
-    fn decide(&mut self, f: Frame<'_>) -> Choice {
+    fn decide(&mut self, f: Frame<'_, Inline<N>>) -> Choice<Inline<N>> {
         let o = f.observation.unwrap();
         assert!(o.clear);
         Choice::Propose(Proposal {
@@ -22,8 +22,8 @@ impl LocalSkill for Echo {
     }
 }
 struct Sink<'a>(&'a Cell<i64>);
-impl Platform for Sink<'_> {
-    fn try_write(&mut self, w: Write) -> bool {
+impl<S: Storage> Platform<S> for Sink<'_> {
+    fn try_write(&mut self, w: Write<S>) -> bool {
         self.0
             .set(self.0.get() + i64::from(*w.values.as_slice().last().unwrap()));
         true
@@ -32,8 +32,9 @@ impl Platform for Sink<'_> {
         panic!("barrier in loop");
     }
 }
-fn run(n: usize) {
-    let (p, k, g, mut o) = support::fixture(n, 2, 10, 1_000_000);
+fn run<const N: usize>() {
+    let n = N;
+    let (p, k, g, mut o) = support::fixture::<N>(2, 10, 1_000_000);
     let checksum = Cell::new(0);
     let mut r = Resource::bind(p, Sink(&checksum)).unwrap();
     let mut provider = Echo(p.skill);
@@ -76,7 +77,9 @@ fn run(n: usize) {
 }
 fn main() {
     println!("axes,stage,n,p50_ns,p95_ns,p99_ns,p999_ns,max_ns");
-    for axes in [1, 22, 32] {
-        run(axes);
-    }
+    run::<1>();
+    run::<22>();
+    run::<32>();
+    run::<52>();
+    run::<257>();
 }

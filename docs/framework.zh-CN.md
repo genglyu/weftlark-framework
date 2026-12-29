@@ -1,6 +1,6 @@
 # 从本地技能接入织翎
 
-[项目入口](../README.zh-CN.md) · [协议 0.1](../protocol/SPEC.md) · [Rust 接口](../src/lib.rs) · [C++ 对照](cpp.zh-CN.md) · [完整示例](../examples/skills.rs) · [验证记录](validation.zh-CN.md)
+[项目入口](../README.zh-CN.md) · [协议 0.2](../protocol/SPEC.md) · [Rust 接口](../src/lib.rs) · [C++ 对照](cpp.zh-CN.md) · [完整示例](../examples/skills.rs) · [验证记录](validation.zh-CN.md)
 
 这套官方推荐框架把**提议动作、最终写入、物理验收**交给不同的接口。它可以全程使用固定程序。模型推演、训练和外部任务板可以单独部署。第三方框架按[协议](../protocol/SPEC.md)实现同一组行为即可参加回放检查。
 
@@ -32,7 +32,7 @@
 weftlark = { path = "../weftlark-framework" }
 ```
 
-[核心](../src/lib.rs)不调用操作系统或分配器，禁止 `unsafe`。在独立应用里使用上述路径依赖无需解析其他工作区成员。完整[工作区](../Cargo.toml)另含 [JSON Lines 适配器](../crates/replay/src/main.rs)，使用标准库、serde 和 serde_json。按 [Cargo 工作区](https://doc.rust-lang.org/cargo/reference/workspaces.html)共享锁文件。完整工作树离线使用前先运行一次 `cargo fetch --locked`，包括只在仓库内构建单个包的情况。
+按默认特性构建的[核心](../src/lib.rs)不调用操作系统或分配器，禁止 `unsafe`。在独立应用里使用上述路径依赖无需解析其他工作区成员。完整[工作区](../Cargo.toml)另含 [JSON Lines 适配器](../crates/replay/src/main.rs)，使用标准库、serde 和 serde_json。按 [Cargo 工作区](https://doc.rust-lang.org/cargo/reference/workspaces.html)共享锁文件。完整工作树离线使用前先运行一次 `cargo fetch --locked`，包括只在仓库内构建单个包的情况。
 
 ```sh
 cargo build --locked --release -p weftlark --lib
@@ -43,10 +43,23 @@ cargo test --locked --test execution
 
 已有 C++ 调用方可继续链接 [`weftlark::runtime`](cpp.zh-CN.md)。两种库各用自己的原生接口。仿真实验和逐行回放可直接替换进程路径。Rust 版没有假定 C++ ABI 或厂商驱动兼容。
 
+## 按资源选择存储
+
+0.2 直接采用[两张有序表](../protocol/DIMENSIONS.md)，拒绝 0.1 报文。对完整能力做准入，始终按原顺序检查全部元素。0.1 历史材料使用原对应提交复核。
+
+| 场景 | 选型和检查 |
+| --- | --- |
+| 无分配器 | `Profile<Inline<52, 1>>` 预留 52 个输出、一条数值输入。`Inline<1, 257>` 可做密集感知。`Inline<N>` 默认给两张表相同容量。简写的 `Inline` 只为小示例预留 32 项。使用 `Buffer` 的 `collect` 或 `from_slice`，本地放不下返回 `Error::Capacity` |
+| 运行时装载 | 路径依赖加 `features = ["alloc"]`，使用 `Profile<Dynamic>`、`Grant<Dynamic>` 和 `Event<Dynamic>`。`Shared<T>` 可由 `Vec<T>` 转入。装载时检查重名，提交时按轴逐项复核。不可变缓冲可共享，分配及最后一次释放的时延须另测 |
+| 长标识 | 短名可直接用 `Id::new`。使用 `weftlark_wire::Names` 保存任意长度的合法协议名和本机句柄的双向表。共享注册表的资源须共用同一名字表。嵌入式可在构建时生成映射并用 `Id::handle`。禁止把内部句柄当成协议名传出 |
+| 多源观测 | 各源先换到有误差上界的同一时钟，保留原始采样标识。用 `Stamp::cover` 包住全部必需测量区间，不能只取最新一帧。转换失败、缺项或不新鲜时，拒绝依赖该快照的动作 |
+
+[双手探针](../tests/probe.rs)在无分配器环境使用 1 路输入和 52 路输出。[变长案例](../tests/dimensions.rs)覆盖运行时装载和多资源。所有方案要独立评估栈、堆、带宽、最坏路径和设备提交能力。`alloc` 路径不保证所有内存耗尽情况都能恢复。
+
 ## 接入一个设备
 
 1. **划分互斥资源。** 每组可能互相覆盖的执行器只有一个普通写入点。平台还要排除其他进程、设备别名和厂商旁路。保护动作和紧急退出由平台独立处理。
-2. **声明能力。** [Profile](../src/types.rs) 绑定资源名、能力标识、单调时钟、坐标系、环境版本、连接代号、代次下界、技能、控制周期、证据寿命与 1 至 32 个有序轴。使用 `Axes::from_slice` 和 `Values::from_slice`，越界输入会拒绝。检查设备量化、初始设定、采样误差上界及持久化的代次下界。
+2. **声明能力。** [Profile](../src/types.rs) 绑定资源名、能力标识、单调时钟、坐标系、环境版本、连接代号、代次下界、技能、控制周期、证据寿命、独立的 `inputs` 信号表及 `axes` 输出表。使用 `Axes::from_slice` 和 `Values::from_slice`，越界输入会拒绝。检查设备量化、初始设定、采样误差上界及持久化的代次下界。
 3. **实现 [Platform](../src/runtime.rs)。** `try_write` 成功才算模拟或实际提交。返回 `false` 必须保证完全未写入，此时进入 `write_failed` 和退出流程。设备可能在失联前已接单时，适配器需先解决在途命令的互锁和不确定状态。`barrier` 在等待或退出时触发平台特有的处置。回调结束本身不能证明停稳。
 4. **注册。** 单资源调用 `Resource::bind(profile, driver)`。使用 `Resource::bind_with_audit` 可加入同步 `Audit`。多资源用 `Registry::<Driver, N>::default()`、`register` 和 `lane(index)`，同表拒绝重复资源名和时钟域混用。异构驱动可使用 `Registry::<&mut dyn Platform, N>`，见[两种驱动与独立审计](../tests/execution.rs)。注册时移交驱动或借出其独占引用，平台回调不可重入。
 5. **驱动时钟。** 在接收端按顺序调用 `receive(now, role, key, &event)`。时间随执行端推进，不能照抄远端声明的接收时刻。角色由已授权通道绑定。即使无输入，也要按 `deadline()` 和平台需要驱动 `tick(now)`。运行时不创建线程和超时定时器。
@@ -102,7 +115,7 @@ fn step_and_commit<P: Platform, A: Audit>(
 
 ### 多个技能同时求助
 
-`registry.select::<1>(now)` 推进资源时钟，返回至多一个待答复快照。`select::<2>` 可取两个，默认截止早的优先，同期限按注册顺序。`select_by` 支持基于风险或经验的有界严格排序。仲裁不占用执行权。异步求解器按 `(resource, task, generation, request)` 去重，自行限制在途请求。答复仍要经本地新观测和 `Resume` 复核。
+`registry.select::<1>(now)` 推进资源时钟，返回至多一个待答复快照。`select::<2>` 可取两个，默认截止早的优先，同期限按注册顺序。可用 `DynamicRegistry` 在装载时增加任意数量的资源。两种注册表都支持 `select_into(now, &mut slots, earliest_deadline)`，每拍按提供的槽位数量进行仲裁。槽位数为零也会推进超时检查。`select_by` 支持基于风险或经验的有界严格排序。仲裁不占用执行权。异步求解器按 `(resource, task, generation, request)` 去重，自行限制在途请求。答复仍要经本地新观测和 `Resume` 复核。
 
 [实时验证](validation/rust/README.md)区分纯控制开销、操作系统唤醒、模拟写入和设备时限。不要让高耗时模型阻塞控制循环。
 

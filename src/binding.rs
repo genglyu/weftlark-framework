@@ -8,11 +8,11 @@ pub type Digest = [u8; 32];
 
 /// An immutable installation receipt. Only a trusted loader should supply these fields.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Installation {
+pub struct Installation<S: Storage = Inline> {
     pub release_id: Digest,
     pub binding_id: Digest,
     pub scope: Scope,
-    pub profile: Profile,
+    pub profile: Profile<S>,
 }
 
 /// Receiver-side metadata captured when the channel is bound. Keep the original
@@ -26,24 +26,24 @@ pub struct Route {
 
 /// A single receiver with a frozen installation and a local execution clock.
 /// The caller still owns device exclusivity and the independent timeout driver.
-pub struct Endpoint<P: Platform, A: Audit = ()> {
+pub struct Endpoint<P: Platform<S>, A: Audit<S> = (), S: Storage = Inline> {
     binding_id: Digest,
     release_id: Digest,
     scope: Scope,
     draining: bool,
-    resource: Resource<P, A>,
+    resource: Resource<P, A, S>,
 }
 
-impl Installation {
-    pub fn open<P: Platform>(self, sink: P) -> Check<Endpoint<P>> {
+impl<S: Storage> Installation<S> {
+    pub fn open<P: Platform<S>>(self, sink: P) -> Check<Endpoint<P, (), S>> {
         self.open_with_audit(sink, ())
     }
 
-    pub fn open_with_audit<P: Platform, A: Audit>(
+    pub fn open_with_audit<P: Platform<S>, A: Audit<S>>(
         self,
         sink: P,
         audit: A,
-    ) -> Check<Endpoint<P, A>> {
+    ) -> Check<Endpoint<P, A, S>> {
         Ok(Endpoint {
             binding_id: self.binding_id,
             release_id: self.release_id,
@@ -54,7 +54,7 @@ impl Installation {
     }
 }
 
-impl<P: Platform, A: Audit> Endpoint<P, A> {
+impl<S: Storage, P: Platform<S>, A: Audit<S>> Endpoint<P, A, S> {
     pub fn release_id(&self) -> Digest {
         self.release_id
     }
@@ -64,7 +64,7 @@ impl<P: Platform, A: Audit> Endpoint<P, A> {
     pub fn scope(&self) -> Scope {
         self.scope
     }
-    pub fn resource(&self) -> &Resource<P, A> {
+    pub fn resource(&self) -> &Resource<P, A, S> {
         &self.resource
     }
     pub fn draining(&self) -> bool {
@@ -77,9 +77,9 @@ impl<P: Platform, A: Audit> Endpoint<P, A> {
         &mut self,
         route: Route,
         key: Key,
-        event: &Event,
+        event: &Event<S>,
         read_clock: impl FnOnce() -> u64,
-    ) -> Check<Option<Write>> {
+    ) -> Check<Option<Write<S>>> {
         require(route.binding_id == self.binding_id, Error::WrongBinding)?;
         self.scope.check(route.origin, event)?;
         require(
@@ -102,7 +102,7 @@ impl<P: Platform, A: Audit> Endpoint<P, A> {
     }
 
     /// Invoke the installed local skill. A proposal still needs a writer's delivery.
-    pub fn step(&mut self, now: u64, key: Key, skill: &mut (impl LocalSkill + ?Sized)) -> Check {
+    pub fn step(&mut self, now: u64, key: Key, skill: &mut (impl LocalSkill<S> + ?Sized)) -> Check {
         self.resource.step(now, key, skill)
     }
 }

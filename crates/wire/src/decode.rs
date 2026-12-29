@@ -1,17 +1,20 @@
+use crate::Names;
 use serde_json::{Map, Value};
 use weftlark::*;
 const INVALID: Error = Error::InvalidEvent;
 
-struct Fields<'a> {
+struct Fields<'a, 't> {
+    names: &'t mut Names,
     m: &'a Map<String, Value>,
     n: usize,
 }
 fn number(v: &Value) -> Check<i32> {
     v.as_i64().and_then(|i| i.try_into().ok()).ok_or(INVALID)
 }
-impl<'a> Fields<'a> {
-    fn new(v: &'a Value) -> Check<Self> {
+impl<'a, 't> Fields<'a, 't> {
+    fn new(v: &'a Value, names: &'t mut Names) -> Check<Self> {
         Ok(Self {
+            names,
             m: v.as_object().ok_or(INVALID)?,
             n: 0,
         })
@@ -31,7 +34,8 @@ impl<'a> Fields<'a> {
         self.get(k)?.as_str().ok_or(INVALID)
     }
     fn id(&mut self, k: &str) -> Check<Id> {
-        Id::new(self.text(k)?)
+        let text = self.text(k)?;
+        self.names.intern(text)
     }
     fn time(&mut self, k: &str) -> Check<u64> {
         let s = self.text(k)?;
@@ -59,17 +63,14 @@ impl<'a> Fields<'a> {
         let n = self.count(k)?;
         if n == 0 { Err(INVALID) } else { Ok(n) }
     }
-    fn vector(&mut self, k: &str) -> Check<Values> {
-        let a = self
+    fn vector(&mut self, k: &str, empty: bool) -> Check<Shared<i32>> {
+        let list = self
             .get(k)?
             .as_array()
-            .filter(|a| (1..=MAX_AXES).contains(&a.len()))
+            .filter(|a| empty || !a.is_empty())
             .ok_or(INVALID)?;
-        let mut data = [0; MAX_AXES];
-        for (i, v) in a.iter().enumerate() {
-            data[i] = number(v)?
-        }
-        Values::from_slice(&data[..a.len()])
+        let values = list.iter().map(number).collect::<Check<Vec<_>>>()?;
+        Ok(values.into())
     }
     fn skill(&mut self) -> Check<Skill> {
         Ok(Skill {
@@ -79,16 +80,16 @@ impl<'a> Fields<'a> {
             criterion: self.id("criterion")?,
         })
     }
-    fn profile(&mut self, resource: Id) -> Check<Profile> {
+    fn profile(&mut self, resource: Id) -> Check<Profile<Dynamic>> {
         let list = self
             .get("axes")?
             .as_array()
-            .filter(|a| (1..=MAX_AXES).contains(&a.len()))
+            .filter(|a| !a.is_empty())
             .ok_or(INVALID)?;
-        let mut axes = [Axis::default(); MAX_AXES];
-        for (i, v) in list.iter().enumerate() {
-            let mut f = Fields::new(v)?;
-            axes[i] = Axis {
+        let mut axes = Vec::with_capacity(list.len());
+        for v in list {
+            let mut f = Fields::new(v, self.names)?;
+            let axis = Axis {
                 name: f.id("name")?,
                 unit: f.id("unit")?,
                 min: f.integer("min")?,
@@ -96,14 +97,26 @@ impl<'a> Fields<'a> {
                 max_step: f.integer("max_step")?,
                 initial: f.integer("initial")?,
             };
-            if axes[i].max_step <= 0 {
+            if axis.max_step <= 0 {
                 return Err(INVALID);
             }
+            f.done()?;
+            axes.push(axis);
+        }
+        let list = self.get("inputs")?.as_array().ok_or(INVALID)?;
+        let mut inputs = Vec::with_capacity(list.len());
+        for v in list {
+            let mut f = Fields::new(v, self.names)?;
+            inputs.push(Signal {
+                name: f.id("name")?,
+                unit: f.id("unit")?,
+            });
             f.done()?;
         }
         Ok(Profile {
             resource,
-            axes: Axes::from_slice(&axes[..list.len()])?,
+            axes: axes.into(),
+            inputs: inputs.into(),
             profile: self.id("profile")?,
             clock: self.id("clock")?,
             frame: self.id("frame")?,
@@ -145,7 +158,7 @@ impl<'a> Fields<'a> {
             _ => return Err(INVALID),
         })
     }
-    fn op(&mut self, op: &str) -> Check<Event> {
+    fn op(&mut self, op: &str) -> Check<Event<Dynamic>> {
         Ok(match op {
             "tick" => Event::Tick,
             "veto" => Event::Veto(self.bool("active")?),
@@ -158,14 +171,14 @@ impl<'a> Fields<'a> {
                 skill: self.skill()?,
                 goal: self.id("goal")?,
                 deadline_ns: self.time("deadline_ns")?,
-                lower: self.vector("lower")?,
-                upper: self.vector("upper")?,
+                lower: self.vector("lower", false)?,
+                upper: self.vector("upper", false)?,
             }),
             "observe" => Event::Observe(Observe {
                 stamp: self.stamp()?,
                 sample: self.positive("sample")?,
                 clear: self.bool("clear")?,
-                values: self.vector("values")?,
+                values: self.vector("values", true)?,
             }),
             "ask" => Event::Ask(Ask {
                 request: self.positive("request")?,
@@ -186,7 +199,7 @@ impl<'a> Fields<'a> {
                 seq: self.positive("seq")?,
                 sample: self.positive("sample")?,
                 expires_ns: self.time("expires_ns")?,
-                values: self.vector("values")?,
+                values: self.vector("values", false)?,
             }),
             "commit" => Event::Commit(self.positive("seq")?),
             "ack" => Event::Ack(self.count("seq")?),
@@ -212,11 +225,11 @@ impl<'a> Fields<'a> {
     }
 }
 pub enum Packet {
-    Configure(Box<Profile>),
-    Timed(Input, Box<Event>),
+    Configure(Box<Profile<Dynamic>>),
+    Timed(Input, Box<Event<Dynamic>>),
 }
-pub fn decode(v: &Value) -> Check<Packet> {
-    let mut f = Fields::new(v)?;
+pub fn decode(v: &Value, names: &mut Names) -> Check<Packet> {
+    let mut f = Fields::new(v, names)?;
     if f.text("v")? != PROTOCOL_VERSION {
         return Err(Error::UnsupportedVersion);
     }
@@ -248,25 +261,28 @@ pub fn decode(v: &Value) -> Check<Packet> {
     Ok(input)
 }
 
-pub fn envelope(v: &Value, scope: Scope) -> Check<(&Value, Origin)> {
+pub fn envelope<'a>(v: &'a Value, scope: Scope, names: &mut Names) -> Check<(&'a Value, Origin)> {
     let err = Error::InvalidScope;
     let m = v.as_object().filter(|o| o.len() == 5).ok_or(err)?;
-    let token = |k: &str| -> Check<Id> {
-        Id::new(m.get(k).and_then(Value::as_str).ok_or(err)?).map_err(|_| err)
+    let token = |k: &str| -> Check<&str> {
+        m.get(k)
+            .and_then(Value::as_str)
+            .filter(|s| Id::is_token(s))
+            .ok_or(err)
     };
     let world = token("world")?;
-    let run = token("run")?;
+    let run = names.intern(token("run")?)?;
     let source = token("source")?;
     let event = m.get("event").filter(|e| e.is_object()).ok_or(err)?;
     if m.get("scope").and_then(Value::as_str).ok_or(err)? != SCOPE_VERSION {
         return Err(Error::UnsupportedScope);
     }
-    let world = match world.as_str() {
+    let world = match world {
         "simulation" => World::Simulation,
         "physical" => World::Physical,
         _ => return Err(err),
     };
-    let source = match source.as_str() {
+    let source = match source {
         "local" => Source::Local,
         "measurement" => Source::Measurement,
         "receipt" => Source::Receipt,

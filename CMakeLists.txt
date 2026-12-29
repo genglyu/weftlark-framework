@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(Weftlark VERSION 0.1.0 LANGUAGES CXX)
+project(Weftlark VERSION 0.2.0 LANGUAGES CXX)
 
 # Prefer the newest mode known to both CMake and this toolchain. Keep the
 # public header requirement separate so SDK users can still build in C++20.

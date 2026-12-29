@@ -32,7 +32,7 @@ struct Rig {
                     skill,
                     2,
                     10,
-                    {{"forward", "mm_s", -100, 100, 20, 0}}};
+                    {{"forward", "mm_s", -100, 100, 20, 0}}, {{"speed", "mm_s"}}};
     Resource* lane = runtime.bind(profile, device);
     Delegate grant{"base.1", 3, "M12", skill, "K", 120, {-50}, {50}};
 

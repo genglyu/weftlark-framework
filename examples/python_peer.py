@@ -49,13 +49,16 @@ def decode(kind, value):
         )
         value = int(value)
         good = value < 2**63
-    elif kind in ("axes", "vector"):
-        require(isinstance(value, list) and 1 <= len(value) <= 32, "invalid_event")
-        if kind == "axes":
-            return [decode_fields(WIRE["axis"], axis) for axis in value]
+    elif kind in ("axes", "inputs", "vector", "readings"):
+        require(isinstance(value, list), "invalid_event")
+        if kind in ("axes", "vector"):
+            require(value, "invalid_event")
+        if kind in ("axes", "inputs"):
+            fields = WIRE["axis" if kind == "axes" else "input"]
+            return [decode_fields(fields, item) for item in value]
         return [decode("i32", item) for item in value]
     elif kind in ("token", "version"):
-        good = type(value) is str and re.fullmatch(r"[A-Za-z0-9_.-]{1,32}", value)
+        good = type(value) is str and re.fullmatch(r"[A-Za-z0-9_.-]+", value)
     elif kind == "bool":
         good = type(value) is bool
     else:
@@ -112,6 +115,8 @@ class Peer:
 
     def configure(self, e):
         require(self.profile is None, "already_configured")
+        inputs = e["inputs"]
+        require(len({i["name"] for i in inputs}) == len(inputs), "invalid_profile")
         axes = e["axes"]
         require(0 < e["tick_ns"] < e["ttl_ns"], "invalid_profile")
         require(len(set(a["name"] for a in axes)) == len(axes), "invalid_profile")
@@ -213,7 +218,7 @@ class Peer:
         sample = e["op"] == "observe"
         if sample:
             require(self.phase in LIVE, "wrong_phase")
-            require(len(e["values"]) == len(self.previous), "axis_count")
+            require(len(e["values"]) == len(self.profile["inputs"]), "input_count")
         require(e["context"] == self.context, "wrong_context")
         require(e["clock"] == self.profile["clock"], "untrusted_time")
         earliest = e["sampled_ns"] - e["error_ns"]

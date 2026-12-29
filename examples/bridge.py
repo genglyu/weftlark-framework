@@ -21,7 +21,7 @@ def records(resource):
     profile = {"hand": HAND, "base": BASE}[resource]
     history = episode(resource)
     skill = history.skill
-    common = dict(v="0.1", resource=resource)
+    common = dict(v="0.2", resource=resource)
     binding = dict(
         profile=resource + ".demo.1",
         epoch=1,
@@ -51,6 +51,7 @@ def records(resource):
         floor=0,
         tick_ns=str(profile.tick_ns),
         ttl_ns=str(profile.freshness_ns[0][1]),
+        inputs=[{"name": a["name"], "unit": a["unit"]} for a in axes],
         axes=axes,
     )
     key = dict(common, task=skill.mission.task_id, generation=skill.generation)

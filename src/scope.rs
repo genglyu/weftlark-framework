@@ -61,7 +61,7 @@ impl Scope {
     }
 
     /// Check the operation itself, independently of the claimed sender role.
-    pub fn check(&self, origin: Origin, event: &Event) -> Check {
+    pub fn check<S: crate::Storage>(&self, origin: Origin, event: &Event<S>) -> Check {
         self.validate(origin)?;
         let source = match event.role() {
             Role::Observer => Source::Measurement,

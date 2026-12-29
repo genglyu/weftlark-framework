@@ -6,6 +6,8 @@
 
 The [language-independent protocol](https://github.com/genglyu/weftlark-protocol) has its own repository and release cycle. This checkout pins it under `protocol/`. Third parties can use the [conformance runner](protocol/conformance.py) without Cargo. The [C++ runtime](include/weftlark/runtime.hpp) stays available for comparison. The [independent Python peer](examples/python_peer.py) and Python research package remain usable.
 
+**Protocol 0.2** derives the size and order of observations and actions from independent [input and output tables](protocol/DIMENSIONS.md). A single signal can drive a whole hand. Multiple sensors can guide one joint. Drivers must admit the complete resource before execution. Old 0.1 traces require the corresponding historical checkout.
+
 ## Build and run
 
 Use a stable Rust toolchain with the 2024 edition and Python 3.10+ for workspace conformance tests. Both private repositories require read access. Existing checkouts can start at the submodule update.
@@ -23,7 +25,7 @@ In the [two-resource example](examples/skills.rs) a hand and a mobile base reque
 
 | Package | Use |
 | --- | --- |
-| [weftlark](src/lib.rs) | `no_std` library with fixed storage, no allocator and no external dependencies. Implements delegation, local feedback, attention, commit, revocation, auditing, evidence checks and optional [Scope 1](src/scope.rs). |
+| [weftlark](src/lib.rs) | `no_std` library with no external dependencies. Choose allocation-free `Inline<OUTPUTS, INPUTS>` or opt in to `alloc` for dynamic buffers and resource tables. Implements delegation, local feedback, attention, commit, revocation, auditing, evidence checks and optional [Scope 1](src/scope.rs). |
 | [weftlark-wire](crates/wire/src/lock.rs) | Shared offline codec and [Lock 1](protocol/LOCK.md) installer. Use `weftlark-lock` for preflight, [Endpoint](src/binding.rs) for typed delivery, and the [Python archive](weftlark/lock.py) for local version history. |
 | [weftlark-replay](crates/replay/src/main.rs) | JSON Lines process using `std`, serde and a simulated writer. The `--scope RUN` receiver binds to a single simulation run. |
 
@@ -76,7 +78,7 @@ build/local/weftlark-demo
 
 Use CMake 3.21+, a compiler supporting at least C++20 and Python 3.10+ for tests. By default, the build selects the newest mode recognized by both CMake and the compiler from C++26, C++23 and C++20. C++26 support is partial. Set `-DCMAKE_CXX_STANDARD=23` to pin the mode. Public headers remain compatible with C++20.
 
-For a library-only build, configure with `-DBUILD_TESTING=OFF -DWEFTLARK_BUILD_EXAMPLES=OFF`. Install using `cmake --install build/local --prefix /your/prefix`. A separate project can use `find_package(weftlark 0.1 CONFIG REQUIRED)` and `target_link_libraries(my_app PRIVATE weftlark::runtime)`.
+For a library-only build, configure with `-DBUILD_TESTING=OFF -DWEFTLARK_BUILD_EXAMPLES=OFF`. Install using `cmake --install build/local --prefix /your/prefix`. A separate project can use `find_package(weftlark 0.2 CONFIG REQUIRED)` and `target_link_libraries(my_app PRIVATE weftlark::runtime)`.
 
 ### C++ tooling
 
@@ -119,4 +121,4 @@ python3 -B -m unittest
 
 Install this package with `python3 -m pip install .` to use the `weftlark` command outside the checkout. Each example records nine decisions, six observations, seven candidates, two refusals and an unknown result. The [bridge](examples/bridge.py) passes those candidates through the native writer check. See [local control](docs/control.md) for timing and feedback rules.
 
-**Scope** · Protocol 0.1 is an offline draft. Its tests cover bounded delegation, advice, expiry, revocation, generation changes and evidence accounting. They do not establish device compatibility, trained skill transfer, real-time operating bounds or physical safety. A deployment must independently validate its clock, authorization, single hardware write path, physical exit strategy and evidence.
+**Scope** · Protocol 0.2 is an offline draft. Its tests cover bounded delegation, advice, expiry, revocation, generation changes and evidence accounting. They do not establish device compatibility, trained skill transfer, real-time operating bounds or physical safety. A deployment must independently validate its clock, authorization, single hardware write path, physical exit strategy and evidence.

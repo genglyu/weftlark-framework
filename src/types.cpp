@@ -1,4 +1,5 @@
 #include <weftlark/types.hpp>
+#include <unordered_set>
 
 namespace weftlark {
 bool Profile::well_formed() const noexcept {
@@ -6,6 +7,8 @@ bool Profile::well_formed() const noexcept {
         !context.valid() || !epoch || !skill.valid() || tick_ns > max_time || ttl_ns > max_time ||
         !axes.valid())
         return false;
+    for (std::size_t i = 0; i < inputs.size(); ++i)
+        if (!inputs[i].name.valid() || !inputs[i].unit.valid()) return false;
     for (std::size_t i = 0; i < axes.size(); ++i) {
         const auto& a = axes[i];
         if (!a.name.valid() || !a.unit.valid() || a.max_step <= 0) return false;
@@ -15,11 +18,14 @@ bool Profile::well_formed() const noexcept {
 
 bool Profile::valid() const noexcept {
     if (!well_formed() || tick_ns == 0 || ttl_ns <= tick_ns) return false;
+    std::unordered_set<std::string_view> names;
+    for (std::size_t i = 0; i < inputs.size(); ++i)
+        if (!names.emplace(inputs[i].name.view()).second) return false;
+    names.clear();
     for (std::size_t i = 0; i < axes.size(); ++i) {
         const auto& a = axes[i];
         if (a.min >= a.max || a.initial < a.min || a.initial > a.max) return false;
-        for (std::size_t j = 0; j < i; ++j)
-            if (axes[j].name == a.name) return false;
+        if (!names.emplace(a.name.view()).second) return false;
     }
     return true;
 }
@@ -62,6 +68,8 @@ std::string_view name(Code value) noexcept {
         return "wrong_goal";
     case Code::invalid_window:
         return "invalid_window";
+    case Code::input_count:
+        return "input_count";
     case Code::axis_count:
         return "axis_count";
     case Code::out_of_scope:

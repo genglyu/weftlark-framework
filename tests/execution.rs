@@ -220,11 +220,12 @@ fn role_errors_can_advance_time_but_format_and_scope_errors_cannot() {
 fn numeric_edges_and_invalid_dimensions_never_wrap_or_truncate() {
     let max_id = "a".repeat(32);
     assert_eq!(id(&max_id).as_str(), max_id);
-    for invalid in ["", "a ", "ß", "a/b", "a\0b", &"a".repeat(33)] {
+    for invalid in ["", "a ", "ß", "a/b", "a\0b"] {
         assert_eq!(Id::new(invalid), Err(Error::InvalidEvent));
     }
-    assert_eq!(Values::from_slice(&[]), Err(Error::InvalidEvent));
-    assert_eq!(Values::from_slice(&[1; 33]), Err(Error::InvalidEvent));
+    assert_eq!(Id::new(&"a".repeat(33)), Err(Error::Capacity));
+    assert!(Values::<1>::from_slice(&[]).unwrap().is_empty());
+    assert_eq!(Values::<32>::from_slice(&[1; 33]), Err(Error::Capacity));
     let (mut p, k, mut g) = setup("arm");
     let axis = p.axes.as_slice()[0];
     let dup = Profile {
