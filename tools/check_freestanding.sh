@@ -16,8 +16,8 @@ const assert = require("node:assert/strict");
 const mod = new WebAssembly.Module(require("node:fs").readFileSync(process.argv[2]));
 assert.deepEqual(WebAssembly.Module.imports(mod), []);
 const e = new WebAssembly.Instance(mod, {}).exports;
-for (const flag of [0,1,2,3,4,5,5,4,3,2,1,0]) assert.equal(e.probe(flag), [1,0,0,3,64,52][flag]);
-console.log("WebAssembly: no imports, all six probes passed");
+for (const flag of [0,1,2,3,4,5,6,6,5,4,3,2,1,0]) assert.equal(e.probe(flag), [1,0,0,3,64,52,2][flag]);
+console.log("WebAssembly: no imports, all seven probes passed");
 JS
                ;;
         thumb*) rustc "$@" -C link-arg=--entry=probe -C link-arg=-Ttext=0x10000 \

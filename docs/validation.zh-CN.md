@@ -2,6 +2,10 @@
 
 **2026-12-29**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [逐轮统计](validation/2026-12-29-native.csv)
 
+## 等待、过渡和恢复
+
+[Transition 1](../protocol/TRANSITION.md) 的 114 条案例及 3,403 条组合输入在 Rust 和独立 Python 中一致。[双引擎逐项复核](validation/transition/README.md)含 256 对滑台试验。任务结果和退出阶段逐对相同，过渡开始时刻有 2 对不同，确认接手时刻有 3 对不同。PhysX 的两场制动失效反例越过原定位置残差界限，文中另列 192 场无驱动检查。三个领域项目只读复核各自已有记录。
+
 ## 集合学习与工业 AGV
 
 [跨机体试验与逐对结果](validation/collective/README.md)包含 15 条复测分支、60 对合成比较和 15 次练习。直接复制两种本体参数的分支均被拒绝。目标标定、镜像映射、双向学习及协作组合另行比较。Rust 通过 [Collective 1](../protocol/COLLECTIVE.md) 的 62 项检查。[工业审核与历史复核测试](../tests/native/collective.py)覆盖拒批、撤回、回退和成员变化。全部为隔离试验，未产生人员批准或设备权限。

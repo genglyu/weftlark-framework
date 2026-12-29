@@ -1,28 +1,12 @@
 //! Sampling 1 single-record checks. The caller supplies the trusted current
 //! intent ID and a fresh local time. A result has no control or verifier role.
 use crate::lock::{digest, fields, hex, manifest_id};
-use crate::parse::{time, token};
+use crate::parse::{grade, positive, time, token};
 use serde_json::Value;
-use weftlark::{
-    Grade,
-    sampling::{Error, Frame, Reason, Status, Window},
-};
+use weftlark::sampling::{Error, Frame, Reason, Status, Window};
 
 pub const VERSION: &str = "1";
 const INVALID: &str = "invalid_sampling";
-
-fn grade(v: &Value) -> Option<Grade> {
-    match v.as_str()? {
-        "pass" => Some(Grade::Pass),
-        "fail" => Some(Grade::Fail),
-        "unknown" => Some(Grade::Unknown),
-        _ => None,
-    }
-}
-
-fn positive(v: &Value) -> bool {
-    v.as_u64().is_some_and(|n| n > 0 && n <= u32::MAX as u64)
-}
 
 fn optional_time(v: &Value) -> Result<Option<u64>, &'static str> {
     if v.is_null() {

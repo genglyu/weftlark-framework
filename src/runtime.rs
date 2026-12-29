@@ -160,6 +160,18 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
     pub fn pending(&self) -> Option<&Proposal<S>> {
         self.s.pending.as_ref()
     }
+    pub(crate) fn goal(&self) -> Id {
+        self.s.grant.goal
+    }
+    pub(crate) fn observation(&self) -> Option<&Observe<S>> {
+        self.s.observation.as_ref()
+    }
+    pub(crate) fn last_time(&self) -> u64 {
+        self.now
+    }
+    pub(crate) fn discard_candidate(&mut self) {
+        self.s.pending = None;
+    }
     pub fn help(&self) -> Option<Help> {
         (self.s.status.phase == Phase::Waiting).then_some(Help {
             key: self.key,

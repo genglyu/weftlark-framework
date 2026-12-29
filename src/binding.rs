@@ -71,6 +71,13 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Endpoint<P, A, S> {
         self.draining
     }
 
+    /// A platform veto could not be timestamped. Disable ordinary writes
+    /// without inventing a barrier time or a physical result.
+    pub(crate) fn disable_writes(&mut self) {
+        self.resource.discard_candidate();
+        self.draining = true;
+    }
+
     /// Validate routing before consulting the clock. This never accepts a
     /// sender's claimed arrival time. Record outer refusals at the ingress.
     pub fn deliver(
@@ -83,7 +90,10 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Endpoint<P, A, S> {
         require(route.binding_id == self.binding_id, Error::WrongBinding)?;
         self.scope.check(route.origin, event)?;
         require(
-            !self.draining || !matches!(event, Event::Delegate(_)),
+            !self.draining
+                || !(matches!(event, Event::Delegate(_))
+                    || self.resource.status().phase == Phase::Running
+                        && matches!(event, Event::Propose(_) | Event::Commit(_))),
             Error::RetiredBinding,
         )?;
         let context = self.resource.profile().context;
@@ -103,6 +113,10 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Endpoint<P, A, S> {
 
     /// Invoke the installed local skill. A proposal still needs a writer's delivery.
     pub fn step(&mut self, now: u64, key: Key, skill: &mut (impl LocalSkill<S> + ?Sized)) -> Check {
+        require(
+            !self.draining || self.resource.status().phase != Phase::Running,
+            Error::RetiredBinding,
+        )?;
         self.resource.step(now, key, skill)
     }
 }

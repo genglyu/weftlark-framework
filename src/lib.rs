@@ -27,6 +27,7 @@ mod registry;
 pub use registry::*;
 pub mod sampling;
 mod scope;
+pub mod transition;
 pub use scope::*;
 mod binding;
 pub use binding::*;

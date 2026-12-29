@@ -86,6 +86,67 @@ class Rail:
         a, b = self.bodies
         return State(a[1].Get()[0], b[1].Get()[0], a[2].Get()[0], b[2].Get()[0]).checked()
 
+    def reset_cart(self, step_ms, initial):
+        """Separate one-body fixture for the controller transition study."""
+        import carb
+        from pxr import Gf, PhysicsSchemaTools, PhysxSchema, Usd, UsdGeom, UsdPhysics
+
+        self.close()
+        self.vec = carb.Float3
+        self.dt = step_ms / 1000
+        self.count = 10 // step_ms
+        self.stage = stage = Usd.Stage.CreateInMemory()
+        UsdGeom.SetStageMetersPerUnit(stage, 1.0)
+        UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
+        UsdPhysics.SetStageKilogramsPerUnit(stage, 1.0)
+        scene = UsdPhysics.Scene.Define(stage, "/Scene")
+        scene.CreateGravityMagnitudeAttr(0.0)
+        px = PhysxSchema.PhysxSceneAPI.Apply(scene.GetPrim())
+        px.CreateEnableGPUDynamicsAttr(False)
+        px.CreateBroadphaseTypeAttr("MBP")
+        px.CreateTimeStepsPerSecondAttr(1000 // step_ms)
+        cube = UsdGeom.Cube.Define(stage, "/Cart")
+        cube.CreateSizeAttr(0.02)
+        self.pos = cube.AddTranslateOp()
+        self.pos.Set(Gf.Vec3d(initial[0] / 1000, 0, 0))
+        prim = cube.GetPrim()
+        self.velocity = UsdPhysics.RigidBodyAPI.Apply(prim).CreateVelocityAttr()
+        UsdPhysics.MassAPI.Apply(prim).CreateMassAttr(1.0)
+        body = PhysxSchema.PhysxRigidBodyAPI.Apply(prim)
+        body.CreateSleepThresholdAttr(0)
+        body.CreateLinearDampingAttr(0)
+        guide = UsdPhysics.PrismaticJoint.Define(stage, "/Guide")
+        guide.CreateAxisAttr("X")
+        guide.CreateBody1Rel().SetTargets(["/Cart"])
+        self.cart = PhysicsSchemaTools.sdfPathToInt("/Cart")
+        self.handle = self.cache.Insert(stage)
+        self.stage_id = self.handle.ToLongInt()
+        if not self.sim.attach_stage(self.stage_id):
+            raise RuntimeError("PhysX could not attach cart")
+        self.sim.simulate(self.dt, 0.0)
+        self.sim.fetch_results()
+        self.step = 1
+        self.velocity.Set(Gf.Vec3f(initial[1] / 1000, 0, 0))
+        return self.cart_state()
+
+    def cart_state(self):
+        return [1000 * self.pos.Get()[0], 1000 * self.velocity.Get()[0]]
+
+    def cart_tick(self, force_mn):
+        states = []
+        for _ in range(self.count):
+            self.sim.apply_force_at_pos(
+                self.stage_id,
+                self.cart,
+                self.vec(force_mn / 1000, 0, 0),
+                self.vec(self.pos.Get()[0], 0, 0),
+            )
+            self.sim.simulate(self.dt, self.step * self.dt)
+            self.sim.fetch_results()
+            self.step += 1
+            states.append(self.cart_state())
+        return states
+
     def advance(self, target_um):
         for _ in range(self.fixture.steps):
             applied = forces(target_um, self.state, self.fixture.drag)
@@ -115,6 +176,11 @@ def serve():
             req = json.loads(line)
             if "reset" in req:
                 state = bench.reset(Fixture(**req["reset"]))
+            elif "cart" in req:
+                state = bench.reset_cart(**req["cart"])
+            elif "force_mn" in req:
+                reply({"id": req["id"], "states": bench.cart_tick(req["force_mn"])})
+                continue
             elif "advance" in req:
                 state = bench.advance(req["advance"])
             elif "predict" in req:

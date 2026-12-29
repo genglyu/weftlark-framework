@@ -325,11 +325,149 @@ fn one_sensor_controls_two_hands_atomically() {
     assert_eq!(one_to_many(), 52);
 }
 
+#[inline(never)]
+fn consultation() -> i32 {
+    use transition::{Branch, Decision, Delay, Findings, Intent, Reply, Window};
+    let (profile, key, grant) = common::dimensions::<Inline<1>>(id("cart"), 1, 1).unwrap();
+    let log = Trace::default();
+    let run = id("trial");
+    let mut ep = Installation {
+        scope: Scope::new(World::Simulation, run).unwrap(),
+        profile,
+        release_id: [1; 32],
+        binding_id: [2; 32],
+    }
+    .open(Device {
+        trace: &log,
+        accept: true,
+    })
+    .unwrap();
+    let route = |by, source| Route {
+        binding_id: [2; 32],
+        by,
+        origin: Origin {
+            world: World::Simulation,
+            run,
+            source,
+        },
+    };
+    ep.deliver(
+        route(Role::Issuer, Source::Local),
+        key,
+        &Event::Delegate(grant),
+        || 0,
+    )
+    .unwrap();
+    let intent = Intent {
+        id: [3; 32],
+        pin: [2; 32],
+        run,
+        key,
+        clock: profile.clock,
+        goal: grant.goal,
+        source: id("hold"),
+        target: id("move"),
+        window: Window {
+            opened_ns: 1,
+            until_ns: 18,
+            limit_ns: 20,
+            deadline_ns: grant.deadline_ns,
+            tick_ns: 2,
+            ttl_ns: 10,
+            review_ns: 4,
+            transfer_ns: 6,
+            recovery_ns: 7,
+        },
+    };
+    let time = Cell::new(1);
+    let mut g = intent.bind(&mut ep, || time.get()).unwrap();
+    let facts = Findings {
+        recovery: Grade::Pass,
+        maintain: Grade::Pass,
+        entry: Grade::Pass,
+        path: Grade::Pass,
+        release: Grade::Pass,
+        evidence: [4; 32],
+    };
+    for (n, at) in [(1, 3), (2, 7)] {
+        time.set(at);
+        g.forward(
+            route(Role::Observer, Source::Measurement),
+            key,
+            &Event::Observe(Observe {
+                stamp: Stamp {
+                    clock: profile.clock,
+                    context: profile.context,
+                    sampled_ns: at,
+                    error_ns: 0,
+                },
+                sample: n,
+                clear: true,
+                values: Values::from_slice(&[0]).unwrap(),
+            }),
+        )
+        .unwrap();
+        let reply = (n == 2).then_some(Reply {
+            intent: intent.id,
+            arrived_ns: 6,
+            recommend: true,
+        });
+        let branch = match g.preview(reply, Some((n, facts))).unwrap() {
+            Decision::Keep(Delay::Pending) if n == 1 => Branch::Maintain,
+            Decision::Offer if n == 2 => Branch::Transfer,
+            _ => panic!(),
+        };
+        g.propose(
+            branch,
+            Proposal {
+                seq: n,
+                sample: n,
+                expires_ns: 16,
+                values: Values::from_slice(&[10]).unwrap(),
+            },
+        )
+        .unwrap();
+        assert!(g.commit(reply, Some((n, facts))).unwrap().1.is_some());
+    }
+    time.set(9);
+    g.forward(
+        route(Role::Observer, Source::Measurement),
+        key,
+        &Event::Observe(Observe {
+            stamp: Stamp {
+                clock: profile.clock,
+                context: profile.context,
+                sampled_ns: 9,
+                error_ns: 0,
+            },
+            sample: 3,
+            clear: true,
+            values: Values::from_slice(&[0]).unwrap(),
+        }),
+    )
+    .unwrap();
+    assert_eq!(
+        g.commit(None, Some((3, facts))),
+        Ok((Decision::Admit, None))
+    );
+    assert_eq!(g.next_review(), None);
+    drop(g);
+    assert_eq!(log.stops.get(), 0);
+    log.writes.get() as i32
+}
+
+#[test]
+fn no_allocator_through_consultation() {
+    assert_eq!(consultation(), 2);
+}
+
 // The standalone probe owns this single entry symbol. No unsafe calls in the library.
 #[cfg(any(target_arch = "wasm32", target_os = "none"))]
 #[unsafe(no_mangle)]
 pub extern "C" fn probe(mode: i32) -> i32 {
-    if mode == 5 {
+    if mode == 6 {
+        consultation()
+    } else if mode == 5 {
         one_to_many()
     } else if mode == 4 {
         full_width()

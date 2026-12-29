@@ -1,0 +1,313 @@
+{
+  "pairs": 256,
+  "disagreements": {
+    "transition_ms": 2,
+    "capture_ms": 3,
+    "barrier_ms": 2,
+    "phase": 0,
+    "outcome": 0,
+    "recovery": 0,
+    "history": 0,
+    "reason": 0
+  },
+  "changes": [
+    {
+      "step_ms": 1,
+      "start": 7,
+      "case": "early",
+      "field": "capture_ms",
+      "mujoco": 400,
+      "physx": 410
+    },
+    {
+      "step_ms": 2,
+      "start": 0,
+      "case": "early",
+      "field": "transition_ms",
+      "mujoco": 100,
+      "physx": 90
+    },
+    {
+      "step_ms": 2,
+      "start": 0,
+      "case": "early",
+      "field": "barrier_ms",
+      "mujoco": 650,
+      "physx": 640
+    },
+    {
+      "step_ms": 2,
+      "start": 3,
+      "case": "early",
+      "field": "transition_ms",
+      "mujoco": 100,
+      "physx": 90
+    },
+    {
+      "step_ms": 2,
+      "start": 3,
+      "case": "early",
+      "field": "capture_ms",
+      "mujoco": 350,
+      "physx": 340
+    },
+    {
+      "step_ms": 2,
+      "start": 3,
+      "case": "early",
+      "field": "barrier_ms",
+      "mujoco": 650,
+      "physx": 640
+    },
+    {
+      "step_ms": 2,
+      "start": 7,
+      "case": "early",
+      "field": "capture_ms",
+      "mujoco": 400,
+      "physx": 410
+    }
+  ],
+  "numerical_model_pass": false,
+  "studies": [
+    {
+      "simulator": {
+        "engine": "mujoco",
+        "version": "3.10.0"
+      },
+      "release": "dd3b899e5eee4010d488772fa7d52e33ada75c6f2a77bc796444f899ce1a0bc2",
+      "runtime": "8783696ef6dd79b584f89e8d2c78ba62802914bd6c6d03c9303a0554d42d71d3",
+      "starts": [
+        [
+          -4,
+          -75
+        ],
+        [
+          -4,
+          75
+        ],
+        [
+          4,
+          -75
+        ],
+        [
+          4,
+          75
+        ],
+        [
+          -8,
+          -95
+        ],
+        [
+          -8,
+          95
+        ],
+        [
+          8,
+          -95
+        ],
+        [
+          8,
+          95
+        ]
+      ],
+      "steps": [
+        2,
+        1
+      ],
+      "cases": [
+        "early",
+        "consult",
+        "boundary",
+        "late",
+        "silence",
+        "support_unknown",
+        "missing",
+        "preempt",
+        "midway",
+        "no_capture_proof",
+        "no_exit_proof",
+        "brake_loss",
+        "ramp_end",
+        "brake_loss_end",
+        "ask_coast",
+        "ask_regulate"
+      ],
+      "bounds": {
+        "2": {
+          "transfer": {
+            "interval_max": [
+              17.436628,
+              121.636925,
+              2637.444
+            ],
+            "tail_max": [
+              1.061461,
+              11.861024
+            ]
+          },
+          "recovery": {
+            "interval_max": [
+              33.3788,
+              230.908688,
+              16560.68
+            ],
+            "tail_max": [
+              0.145511,
+              1.793843
+            ]
+          }
+        },
+        "1": {
+          "transfer": {
+            "interval_max": [
+              17.436628,
+              121.636925,
+              2637.444
+            ],
+            "tail_max": [
+              1.061461,
+              11.861024
+            ]
+          },
+          "recovery": {
+            "interval_max": [
+              33.3788,
+              230.908688,
+              16560.68
+            ],
+            "tail_max": [
+              0.145511,
+              1.793843
+            ]
+          }
+        }
+      },
+      "rows": 256,
+      "trials_sha256": "d69dc8ac0167ebbe0d2e1e6da802658431a98fd27be58ac68b9d952329e2706a",
+      "model_misses": 0,
+      "max_position_residual_mm": 3.552713678800501e-14,
+      "max_velocity_residual_mm_s": 2.2737367544323206e-13
+    },
+    {
+      "simulator": {
+        "engine": "physx",
+        "version": "6.3.0-rc.22+release.62219.24a273b0.gl",
+        "image": "sha256:7c1caf570b36406db126cf1ba1627b4cd22d43607dc66e59cdb8cda8b65aa94a"
+      },
+      "release": "dd3b899e5eee4010d488772fa7d52e33ada75c6f2a77bc796444f899ce1a0bc2",
+      "runtime": "8783696ef6dd79b584f89e8d2c78ba62802914bd6c6d03c9303a0554d42d71d3",
+      "starts": [
+        [
+          -4,
+          -75
+        ],
+        [
+          -4,
+          75
+        ],
+        [
+          4,
+          -75
+        ],
+        [
+          4,
+          75
+        ],
+        [
+          -8,
+          -95
+        ],
+        [
+          -8,
+          95
+        ],
+        [
+          8,
+          -95
+        ],
+        [
+          8,
+          95
+        ]
+      ],
+      "steps": [
+        2,
+        1
+      ],
+      "cases": [
+        "early",
+        "consult",
+        "boundary",
+        "late",
+        "silence",
+        "support_unknown",
+        "missing",
+        "preempt",
+        "midway",
+        "no_capture_proof",
+        "no_exit_proof",
+        "brake_loss",
+        "ramp_end",
+        "brake_loss_end",
+        "ask_coast",
+        "ask_regulate"
+      ],
+      "bounds": {
+        "2": {
+          "transfer": {
+            "interval_max": [
+              17.414066,
+              120.768952,
+              2637.444
+            ],
+            "tail_max": [
+              1.099144,
+              12.156658
+            ]
+          },
+          "recovery": {
+            "interval_max": [
+              33.212274,
+              230.719158,
+              16560.68
+            ],
+            "tail_max": [
+              0.160556,
+              1.955591
+            ]
+          }
+        },
+        "1": {
+          "transfer": {
+            "interval_max": [
+              17.425316,
+              121.201777,
+              2637.444
+            ],
+            "tail_max": [
+              1.080401,
+              12.009761
+            ]
+          },
+          "recovery": {
+            "interval_max": [
+              33.295537,
+              230.813847,
+              16560.68
+            ],
+            "tail_max": [
+              0.153013,
+              1.874681
+            ]
+          }
+        }
+      },
+      "rows": 256,
+      "trials_sha256": "e0dadd5de5dc2db2d3fbedb976bf91a7e6287c65d2db909cb77aaa00f91ad267",
+      "model_misses": 2,
+      "max_position_residual_mm": 0.00027492642402648926,
+      "max_velocity_residual_mm_s": 0.0001383590698083026
+    }
+  ]
+}

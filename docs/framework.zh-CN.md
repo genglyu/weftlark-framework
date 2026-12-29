@@ -45,6 +45,23 @@ python3 -B protocol/conformance.py --sampling --case SAMP-01 --emit | target/rel
 python3 -B protocol/conformance.py --sampling -- python3 -B -m weftlark.sampling
 ```
 
+## 在等待期间维持局部闭环
+
+[Transition 1](../protocol/TRANSITION.md)适用于同一已装载技能内预先批准的 A、过渡与 B。普通 `ask` 继续暂停本技能的普通写入。若必须维持当前反馈，先核定恢复时间和最晚接手时刻，再启用咨询。可参考[无分配器示例](../tests/probe.rs)、[写入端测试](../tests/transition.rs)和[仿真用接收器](../crates/wire/examples/transition_lab.rs)。
+
+1. 受信装载器核对运行、契约、适用条件、控制方式、咨询标识唯一性及原委托。用安装时的名称表解码 [`Intent`](../crates/wire/src/transition.rs)。摘要计算和日志放在控制路径以外。接收方在发问前调用 [`Intent::bind`](../src/transition/guard.rs)，传入独占的 `Endpoint` 和本机时钟。装入耗时计入首个复核窗口。新问题不能早于上一次执行端事件，同刻事件由调用方串行排序。
+2. `Guard::forward` 交付带真实来源的观测、回执、撤销等事件。控制端核实答复来源，保留原意图摘要和到达时刻。用本拍观测编号与领域判断构造 `Findings`。只有接收方能给出这些判断。观测缺失时用 `None`，禁止给旧帧换号。
+3. `preview` 只帮助准备候选，不消费答复。按预判的 `keep` 选 `Branch::Maintain`，按 `offer / advance` 选 `Branch::Transfer`。只有本地已核准的技能能生成这些候选。调用 `propose` 后把真实答复和证据交给 `commit`，此时重新读钟、核对上一拍写入、最新观测和基础 C3。没有动作时也要按时调用 `commit`。确认接手、缺测和保护时不要预留候选。
+4. `offer` 之后继续使用同一个 Guard。后续每拍的 `entry` 必须改用接手实测，`maintain` 对应过渡控制器。收到 `admit` 后再交回端点，允许 B 的普通控制。只有平台的 `try_write` 接受命令才会产生写入记录。技能接口不能证明接触、占用或执行器确实按期响应。
+5. 独立看门狗按 `next_review()` 和任何更早的设备时限驱动。失去反馈就按时交付缺测。提前释放仍活跃的 Guard 会尝试否决，进程终止、阻塞或时钟故障仍需独立保护。`BarrierFailed` 表示连否决时刻都无法可靠写入，原端点禁用普通写入，必须从平台侧处置并另取真实证据。保护、退出和任务验收分开记录。
+
+只有时间和证据复核需求时，可直接用 [`Consult::inspect / follow`](../src/transition.rs)。裸检查器不会写入或启动保护。实际部署还须核对设备、原始测量、所有域内前提和后备控制器。JSON 记录供离线复核。两个命令应得到相同的接手时间线。
+
+```sh
+python3 -B protocol/conformance.py --transition --case TR-86 --emit | target/release/weftlark-transition
+python3 -B protocol/conformance.py --transition --case TR-86 --emit | python3 -B -m weftlark.transition
+```
+
 ## 在其他工程里使用
 
 将框架与应用并排检出，应用的 `Cargo.toml` 只依赖库。按本地目录名修改路径。

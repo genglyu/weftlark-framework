@@ -160,6 +160,14 @@ class PhysX:
     def reset(self, fixture):
         return State(*self._query(reset=asdict(fixture))["state"]).checked()
 
+    def reset_cart(self, step_ms, initial):
+        if step_ms not in (1, 2):
+            raise ValueError("unsupported cart physics step")
+        return self._query(cart=dict(step_ms=step_ms, initial=initial))["state"]
+
+    def cart_tick(self, force_mn):
+        return self._query(force_mn=force_mn)["states"]
+
     def advance(self, target_um):
         return State(*self._query(advance=target_um)["state"]).checked()
 
