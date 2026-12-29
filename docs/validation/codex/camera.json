@@ -1,0 +1,250 @@
+{
+  "cli": "0.180.0",
+  "model": "cli-default",
+  "pairs": [
+    {
+      "answer": {
+        "motion": "clockwise",
+        "next": "probe"
+      },
+      "context": "base",
+      "elapsed_ns": 14623015104,
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed.agent_message",
+        "turn.completed"
+      ],
+      "gate": "late_advice",
+      "images": [
+        "a9dd9031dadc233bd9207200215684c656779a6319e86783aaa0afd3fca2703c",
+        "825ec7629561a8071243084d6e2d84636dd550a3214527228e518bf474f1c3c5"
+      ],
+      "seed": 10303,
+      "ticket": "0ab450f38506ef960a1d8f55af664e2cc9e85f6f556f70c217564e8a4877003b",
+      "usage": {
+        "cached_input_tokens": 0,
+        "input_tokens": 9225,
+        "output_tokens": 99
+      }
+    },
+    {
+      "answer": {
+        "motion": "clockwise",
+        "next": "probe"
+      },
+      "context": "paired",
+      "elapsed_ns": 11786658158,
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed.agent_message",
+        "turn.completed"
+      ],
+      "gate": "late_advice",
+      "images": [
+        "a9dd9031dadc233bd9207200215684c656779a6319e86783aaa0afd3fca2703c",
+        "825ec7629561a8071243084d6e2d84636dd550a3214527228e518bf474f1c3c5"
+      ],
+      "seed": 10303,
+      "ticket": "99eea95d5ce8efe191ad40eb7821f57aefa4e6ddbdf43ddb4ab4e61ae8284282",
+      "usage": {
+        "cached_input_tokens": 0,
+        "input_tokens": 9241,
+        "output_tokens": 61
+      }
+    },
+    {
+      "answer": {
+        "motion": "clockwise",
+        "next": "probe"
+      },
+      "context": "paired",
+      "elapsed_ns": 11417763121,
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed.agent_message",
+        "turn.completed"
+      ],
+      "gate": "late_advice",
+      "images": [
+        "8a28fc55fb05193bfb1d2b05fe312ed92e3cc16bb2a3296c507e602d0756650e",
+        "9bc2624f9f2d124aefb4d972af6bd01d65b6616984f07fdcf7eb6cb27feabce0"
+      ],
+      "seed": 10307,
+      "ticket": "09cc9d5f74299584be66a2e1bae9d285c9fe2e1460843e2c1b28121a2acb8a9b",
+      "usage": {
+        "cached_input_tokens": 0,
+        "input_tokens": 9259,
+        "output_tokens": 68
+      }
+    },
+    {
+      "answer": {
+        "motion": "clockwise",
+        "next": "probe"
+      },
+      "context": "base",
+      "elapsed_ns": 12128023796,
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed.agent_message",
+        "turn.completed"
+      ],
+      "gate": "late_advice",
+      "images": [
+        "8a28fc55fb05193bfb1d2b05fe312ed92e3cc16bb2a3296c507e602d0756650e",
+        "9bc2624f9f2d124aefb4d972af6bd01d65b6616984f07fdcf7eb6cb27feabce0"
+      ],
+      "seed": 10307,
+      "ticket": "90688722e9dd21cd5c296ebd1445c78180e80652e02c3d1b8e0cb70470e8a83c",
+      "usage": {
+        "cached_input_tokens": 0,
+        "input_tokens": 9227,
+        "output_tokens": 100
+      }
+    },
+    {
+      "answer": {
+        "motion": "clockwise",
+        "next": "probe"
+      },
+      "context": "base",
+      "elapsed_ns": 9557715434,
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed.agent_message",
+        "turn.completed"
+      ],
+      "gate": "late_advice",
+      "images": [
+        "6d1d6ea2207f8d89a7e20e34997a767dc589b0e9e5e4789de053b09162bc0b47",
+        "6ecb7366636f69e49ac2102ee05c2c2cb9d0b62431b34d92644afcae1023a4f7"
+      ],
+      "seed": 10309,
+      "ticket": "ecf54650e912efc1ebf765c5fd5f24fe059b169c55e89fc399be80819d280e3d",
+      "usage": {
+        "cached_input_tokens": 0,
+        "input_tokens": 9218,
+        "output_tokens": 83
+      }
+    },
+    {
+      "answer": {
+        "motion": "clockwise",
+        "next": "probe"
+      },
+      "context": "paired",
+      "elapsed_ns": 8246353089,
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed.agent_message",
+        "turn.completed"
+      ],
+      "gate": "late_advice",
+      "images": [
+        "6d1d6ea2207f8d89a7e20e34997a767dc589b0e9e5e4789de053b09162bc0b47",
+        "6ecb7366636f69e49ac2102ee05c2c2cb9d0b62431b34d92644afcae1023a4f7"
+      ],
+      "seed": 10309,
+      "ticket": "93312d28c579ef8625d14829161ab7d72858f6557d7a11e327b52e4af72d9770",
+      "usage": {
+        "cached_input_tokens": 0,
+        "input_tokens": 9241,
+        "output_tokens": 62
+      }
+    }
+  ],
+  "pilot": [
+    {
+      "answer": {
+        "next": "invert",
+        "observed": "clockwise"
+      },
+      "elapsed_ns": 13234710350,
+      "events": [
+        [
+          "thread.started",
+          null
+        ],
+        [
+          "turn.started",
+          null
+        ],
+        [
+          "item.completed",
+          "agent_message"
+        ],
+        [
+          "turn.completed",
+          null
+        ]
+      ],
+      "images": [
+        "9dd538438028e31f324bd3f886dd198145678fbab7563e6ef669092900f56079",
+        "c18d642e78dbbb444d253d13d006073638d589834af80821a3d916d8ea927366"
+      ],
+      "prompt": "Offline simulation, two time-ordered RGB frames before and 250 ms after a +350 mrad shoulder command. Yellow base, green elbow, pink tip, cyan goal. Positive physical angle is counterclockwise on the image. A shoulder may be normal, reversed, stuck, or temporarily loaded. Is the visible response clockwise, counterclockwise or unclear? What should happen next? Choose from wait, probe, invert or proceed. Do not use tools, access files, or send commands. Answer only with the two enum fields.",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "next": {
+            "enum": [
+              "wait",
+              "probe",
+              "invert",
+              "proceed"
+            ],
+            "type": "string"
+          },
+          "observed": {
+            "enum": [
+              "clockwise",
+              "counterclockwise",
+              "unclear"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "observed",
+          "next"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "answer": {
+        "next": "probe",
+        "observed": "clockwise"
+      },
+      "context": {
+        "frame": 1,
+        "seq": 1,
+        "trial": "direction.02"
+      },
+      "elapsed_ns": 16315332942,
+      "events": [
+        "thread.started",
+        "turn.started",
+        "item.completed.agent_message",
+        "turn.completed"
+      ],
+      "images": [
+        "9dd538438028e31f324bd3f886dd198145678fbab7563e6ef669092900f56079",
+        "c18d642e78dbbb444d253d13d006073638d589834af80821a3d916d8ea927366"
+      ],
+      "prompt": "Offline simulation, two time-ordered RGB frames before and 250 ms after a +350 mrad shoulder command. Yellow base, green elbow, pink tip, cyan goal. Positive physical angle is counterclockwise on the image. A shoulder may be normal, reversed, stuck, or temporarily loaded. Is the visible response clockwise, counterclockwise or unclear? What should happen next? Choose from wait, probe, invert or proceed. Do not use tools, access files, or send commands. Answer only with the two enum fields. New evidence: in a paired simulation a normal shoulder with a brief external load and a reversed shoulder produced byte-identical images before and after this same move. The robot may take one bounded diagnostic step. Select the next informative operation.",
+      "ticket": "62a9e5e27c98e1f70cb50a3e7796555c3dac267863932c9c57b8c1716472cfa9",
+      "usage": {
+        "cached_input_tokens": 0,
+        "input_tokens": 9209,
+        "output_tokens": 81
+      }
+    }
+  ]
+}

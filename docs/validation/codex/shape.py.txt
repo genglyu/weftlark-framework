@@ -1,0 +1,236 @@
+import sys, json, math, statistics, itertools
+
+logs = json.load(sys.stdin)
+dt = 0.05
+
+def identify(log, axis):
+    obs = {o['t_ns']: o['q_um'][axis] for o in log['observations']}
+    writes = sorted((w['t_ns'], w['command_um'][axis]) for w in log['writes'])
+    samples = []
+    j = 0
+    u = 0
+    for t in sorted(obs):
+        while j < len(writes) and writes[j][0] <= t:
+            u = writes[j][1]
+            j += 1
+        samples.append((t, obs[t], u))
+    xx = xy = yy = xz = yz = 0.0
+    for first, middle, last in zip(samples, samples[1:], samples[2:]):
+        if middle[0]-first[0] != 50000000 or last[0]-middle[0] != 50000000:
+            continue
+        if first[2] != middle[2]:
+            continue
+        target = first[2]
+        x = middle[1]-target
+        y = first[1]-target
+        z = last[1]-target
+        xx += x*x
+        xy += x*y
+        yy += y*y
+        xz += x*z
+        yz += y*z
+    det = xx*yy-xy*xy
+    if det <= 1e-12*max(1, xx*yy):
+        return None
+    a = (xz*yy-yz*xy)/det
+    b = (yz*xx-xz*xy)/det
+    if b >= 0:
+        return None
+    r = math.sqrt(-b)
+    c = a/(2*r)
+    if not -1 < c < 1:
+        return None
+    return (math.acos(c), -math.log(max(0.05, min(0.99999, r))))
+
+def pole(w, d):
+    return math.exp(-d)*complex(math.cos(w), math.sin(w))
+
+def convolve(a, b):
+    out = [0.0]*(len(a)+len(b)-1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i+j] += x*y
+    return out
+
+def impulse(w, d):
+    n = max(1, int(math.pi/w))
+    if n > 16:
+        return [1.0]
+    a = [0.0]*(n+2)
+    a[0] = math.sin(w)
+    a[n] = math.exp(-d*n)*max(0.0, math.sin((n+1)*w-math.pi))
+    a[n+1] = math.exp(-d*(n+1))*max(0.0, math.sin(math.pi-n*w))
+    total = sum(a)
+    return [x/total for x in a]
+
+def shaped(models, count, smoothing, shift):
+    w = statistics.median(m[0] for m in models)
+    d = statistics.median(m[1] for m in models)
+    ordered = sorted(models)
+    factors = [ordered[0], ordered[-1], (w,d), (w,d)]
+    a = [1.0]
+    for k in range(count):
+        f, decay = factors[k] if count >= 3 else (w,d)
+        b = impulse(f*shift, decay)
+        if len(a)+len(b)-1 > 17:
+            break
+        a = convolve(a,b)
+    width = min(smoothing, 18-len(a))
+    if width > 1:
+        a = convolve(a,[1.0/width]*width)
+    total = sum(a)
+    return [sum(a[:i+1])/total for i in range(16)]
+
+def solve(matrix, rhs):
+    n = len(rhs)
+    a = [row[:] + [v] for row,v in zip(matrix,rhs)]
+    for k in range(n):
+        p = max(range(k,n), key=lambda i: abs(a[i][k]))
+        a[k], a[p] = a[p], a[k]
+        pivot = a[k][k]
+        if abs(pivot) < 1e-15:
+            pivot = 1e-15
+        for j in range(k,n+1):
+            a[k][j] /= pivot
+        for i in range(n):
+            if i == k:
+                continue
+            f = a[i][k]
+            for j in range(k,n+1):
+                a[i][j] -= f*a[k][j]
+    return [row[-1] for row in a]
+
+def optimized(models, horizon, spread, ridge, style):
+    w = statistics.median(m[0] for m in models)
+    d = statistics.median(m[1] for m in models)
+    extent = max(0.025, max(abs(f/w-1) for f,h in models))
+    ensemble = list(models)
+    for s in (-1,-0.5,0,0.5,1):
+        for scale in (0.85,1.15):
+            ensemble.append((w*(1+s*extent*spread),d*scale))
+    n = horizon
+    if style == 0:
+        base = [(i+1)/(n+1) for i in range(n)]
+    elif style == 1:
+        base = [0.5-0.5*math.cos(math.pi*(i+1)/(n+1)) for i in range(n)]
+    else:
+        base = shaped(models,3,3,1.0)[:n]
+    matrix = [[0.0]*n for _ in range(n)]
+    rhs = [0.0]*n
+    for f,h in ensemble:
+        z = pole(f,h)
+        coeff = [(1-z)*z**(n-1-i) for i in range(n)]
+        for i in range(n):
+            rhs[i] += coeff[i].real
+            for j in range(n):
+                matrix[i][j] += (coeff[i]*coeff[j].conjugate()).real
+    for i in range(n):
+        matrix[i][i] += ridge
+        rhs[i] += ridge*base[i]
+    smooth = ridge*0.35
+    for i in range(n+1):
+        if i > 0:
+            matrix[i-1][i-1] += smooth
+        if i < n:
+            matrix[i][i] += smooth
+        if 0 < i < n:
+            matrix[i][i-1] -= smooth
+            matrix[i-1][i] -= smooth
+        if i == n:
+            rhs[i-1] += smooth
+    fixed = {}
+    answer = base[:]
+    for _ in range(n+1):
+        free = [i for i in range(n) if i not in fixed]
+        if not free:
+            break
+        mat = [[matrix[i][j] for j in free] for i in free]
+        vec = [rhs[i]-sum(matrix[i][j]*v for j,v in fixed.items()) for i in free]
+        values = solve(mat,vec)
+        for i,v in zip(free,values):
+            answer[i] = v
+        bad = [(max(-answer[i],answer[i]-1.2),i) for i in free if answer[i] < 0 or answer[i] > 1.2]
+        if not bad:
+            break
+        _,i = max(bad)
+        fixed[i] = max(0.0,min(1.2,answer[i]))
+        answer[i] = fixed[i]
+    return answer+[1.0]*(16-n)
+
+def quantize(goal, gain):
+    v = abs(goal)*gain
+    q,r = divmod(v,10000)
+    if r > 5000 or (r == 5000 and q%2):
+        q += 1
+    return q*10
+
+def refine(gains, models, goals, radius):
+    g = [max(0,min(1200,round(x*1000))) for x in gains]
+    w = statistics.median(m[0] for m in models)
+    d = statistics.median(m[1] for m in models)
+    span = max(0.035,max(abs(f/w-1) for f,h in models))
+    cases = list(models)+[(w*(1+s*span*radius),d*h) for s,h in itertools.product((-1,1),(0.85,1.15))]
+    magnitudes = sorted(set(abs(int(x)) for x in goals if x))
+    if not magnitudes:
+        magnitudes = [10000]
+    typical = statistics.median(magnitudes)
+    magnitudes = sorted(set(magnitudes+[max(10,round(typical*k/10)*10) for k in (0.83,1.17)]))
+    data = []
+    for f,h in cases:
+        z = pole(f,h)
+        c = [(1-z)*z**(15-i) for i in range(16)]
+        for mag in magnitudes:
+            final = quantize(mag,1000)
+            residual = final-sum(c[i]*quantize(mag,g[i]) for i in range(16))
+            data.append([mag,c,residual])
+    def objective(errors):
+        vals = [e.real*e.real+e.imag*e.imag for e in errors]
+        return max(vals)+0.4*sum(vals)/len(vals)
+    best = objective([row[2] for row in data])
+    for step in (3,1,1):
+        for i in range(15,-1,-1):
+            old = g[i]
+            choice = old
+            saved = None
+            for new in (old-step,old+step):
+                if new < 0 or new > 1200:
+                    continue
+                errs = [e-c[i]*(quantize(mag,new)-quantize(mag,old)) for mag,c,e in data]
+                score = objective(errs)
+                if score < best-1e-10:
+                    best = score
+                    choice = new
+                    saved = errs
+            if saved is not None:
+                g[i] = choice
+                for row,e in zip(data,saved):
+                    row[2] = e
+    return g+[1000]*4
+
+def candidates(axis):
+    models = [m for log in logs if (m:=identify(log,axis)) is not None]
+    goals = [log['goal_um'][axis] for log in logs]
+    if not models:
+        return [[round(1000*min(1,(i+1)/n)) for i in range(16)]+[1000]*4 for n in range(5,17)]
+    raw = []
+    for count,width,shift in ((3,1,1.0),(3,3,1.0),(2,5,1.0),(3,2,0.986),(3,2,1.014),(4,1,1.0)):
+        raw.append(shaped(models,count,width,shift))
+    for n,spread,ridge,style in ((16,1.6,0.0001,1),(15,2.0,0.00003,0),(16,2.5,0.00001,1),(14,1.5,0.0001,2),(16,1.25,0.000001,2),(15,2.8,0.0003,1)):
+        raw.append(optimized(models,n,spread,ridge,style))
+    return [refine(a,models,goals,1.2+0.25*(i%4)) for i,a in enumerate(raw)]
+
+a = candidates(0)
+b = candidates(1)
+tables = []
+seen = set()
+for offset in range(12):
+    for i in range(12):
+        key = tuple(zip(a[i],b[(i+offset)%12]))
+        if key not in seen:
+            seen.add(key)
+            tables.append([list(row) for row in key])
+        if len(tables) == 12:
+            break
+    if len(tables) == 12:
+        break
+print(json.dumps({'tables':tables},separators=(',',':')))
