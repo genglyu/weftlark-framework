@@ -6,6 +6,8 @@ Weftlark studies how a robot delegates a bounded task to a local skill, requests
 
 The [native runtime](include/weftlark/runtime.hpp) has no third-party dependencies. A local skill owns its procedure or parameters. A supervisor can supply advice. Only the resource's final writer can submit a candidate. Successful dispatch, device acknowledgement, independent evidence and acceptance are separate events.
 
+The optional [Scope 1 profile](protocol/SCOPE.md) isolates runs and evidence sources. Use the [C++ scope check](include/weftlark/scope.hpp) before the resource clock. Both offline adapters support `--scope RUN` with a simulation-only receiver.
+
 ## Build and run
 
 Both private repositories require read access. The submodule pins the tested protocol commit. Existing checkouts can start at the submodule update.
@@ -42,6 +44,8 @@ cmake --build build/full --parallel
 ctest --test-dir build/full --output-on-failure
 python3 -B protocol/conformance.py -- build/full/weftlark-replay
 python3 -B protocol/conformance.py -- python3 -B examples/python_peer.py
+python3 -B protocol/conformance.py --scope -- build/full/weftlark-replay --scope trial.1
+python3 -B protocol/conformance.py --scope -- python3 -B examples/python_peer.py --scope trial.1
 python3 -B -m examples.bridge build/full/weftlark-replay
 build/full/weftlark-bench
 ```

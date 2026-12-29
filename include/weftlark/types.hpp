@@ -38,7 +38,7 @@ class Id {
         : Id(std::string_view(literal, literal[N - 1] == '\0' ? N - 1 : N)) {}
     constexpr bool valid() const noexcept { return length_ != 0; }
     constexpr std::string_view view() const noexcept { return {data_.data(), length_}; }
-    bool operator==(const Id&) const noexcept = default;
+    constexpr bool operator==(const Id&) const noexcept = default;
 };
 
 template <typename T> class Axes {

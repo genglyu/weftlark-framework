@@ -30,6 +30,12 @@
 
 ## 接入一个技能
 
+### 在接收端绑定来源
+
+需要区分预测、历史回放、仿真执行和实际设备时，在可信适配器内预先绑定[运行与来源](../protocol/SCOPE.md)。如 `weftlark::Scope scope{"simulation", "trial.1"}`。外部输入由通道提供 `Origin`，先调用 `scope.check(origin, event)`，仅当返回空字符串时再进入 `receive`。初始化对应 `Role::issuer`。所有回复和归档都要保留接收端环境与运行标识。基础 `Runtime` 可以单独使用，只有显式接入此检查的入口才提供跨运行隔离。设备接入还需验证通道身份及其他写入路径。
+
+### 在局部执行程序
+
 实现 `LocalSkill::identity` 和 `decide`。`Frame` 提供当前委托、最新有效观测、上次已提交指令、序号和复核中的建议。回调只能在调用期间使用这些引用。未观测或过期时指针为空，收到测量还要检查 `clear`。回调返回 `Propose`、`Ask`、`Resume`、`Finish` 或 `std::monostate`。最后一项表示本次无新事件，不会主动取消已有候选。
 
 ```cpp

@@ -320,7 +320,56 @@ class Peer:
             self.conclusive = True
 
 
+class ScopedPeer:
+    """Simulation-only receiver with the run chosen out of band."""
+
+    def __init__(self, run):
+        self.config = json.loads(
+            (Path(__file__).resolve().parents[1] / "protocol/scope.json").read_text()
+        )
+        self.address = dict(
+            scope=self.config["scope"], world="simulation", run=decode("token", run)
+        )
+        self.peer = Peer()
+
+    def process(self, line):
+        reply = dict(self.address, error=None, result=None)
+        try:
+            p = json.loads(line, object_pairs_hook=unique)
+            require(
+                isinstance(p, dict) and set(p) == set(self.config["input"]), "invalid_scope"
+            )
+            require(isinstance(p["event"], dict) and type(p["scope"]) is str, "invalid_scope")
+            for field in ("world", "run", "source"):
+                decode("token", p[field])
+            require(p["scope"] == self.address["scope"], "unsupported_scope")
+            require(
+                p["world"] in self.config["worlds"] and p["source"] in self.config["sources"],
+                "invalid_scope",
+            )
+            require(p["world"] == self.address["world"], "wrong_world")
+            require(p["run"] == self.address["run"], "wrong_run")
+            raw = json.dumps(p["event"], separators=(",", ":"))
+            try:
+                event = parse(raw)
+            except Refusal:
+                event = None  # Delegate the precise shape or version refusal to the base peer.
+            if event:
+                require(event["op"] in self.config["sources"][p["source"]], "wrong_source")
+            reply["result"] = self.peer.process(raw)
+        except Refusal as err:
+            reply["error"] = str(err) if str(err) in self.config["errors"] else "invalid_scope"
+        except (ValueError, RecursionError):
+            reply["error"] = "invalid_scope"
+        return reply
+
+
 if __name__ == "__main__":
-    peer = Peer()
+    if len(sys.argv) == 1:
+        peer = Peer()
+    elif len(sys.argv) == 3 and sys.argv[1] == "--scope":
+        peer = ScopedPeer(sys.argv[2])
+    else:
+        sys.exit("usage: python_peer.py [--scope RUN]")
     for line in sys.stdin:
         print(json.dumps(peer.process(line), separators=(",", ":")), flush=True)

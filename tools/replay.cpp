@@ -1,6 +1,7 @@
 // JSON Lines is an offline conformance transport. Nothing here is needed by the control loop.
 #include <nlohmann/json.hpp>
 #include <weftlark/runtime.hpp>
+#include <weftlark/scope.hpp>
 
 #include <charconv>
 #include <iostream>
@@ -170,10 +171,11 @@ class Adapter {
     Recorder device_;
     Runtime<1> runtime_;
     Resource* lane_{};
+    std::optional<Scope> scope_;
 
     Result reply(Code code) const { return {code, lane_ ? lane_->status() : Status{}, {}}; }
 
-    Result dispatch(const Json& obj) {
+    Result dispatch(const Json& obj, const Origin& origin) {
         Fields f{obj};
         if (f.text("v") != protocol_version) throw Code::unsupported_version;
         const auto op = f.text("op");
@@ -181,6 +183,9 @@ class Adapter {
         if (op == "configure") {
             const auto profile = f.profile(resource);
             f.complete();
+            if (scope_) {
+                if (auto error = scope_->check(origin, Role::issuer); !error.empty()) throw error;
+            }
             if (lane_) return reply(Code::already_configured);
             lane_ = runtime_.bind(profile, device_);
             return reply(lane_ ? Code::ok : Code::invalid_profile);
@@ -192,21 +197,14 @@ class Adapter {
         }
         auto event = f.event(op);
         f.complete();
+        if (scope_) {
+            if (auto error = scope_->check(origin, event); !error.empty()) throw error;
+        }
         if (!lane_) return reply(Code::unconfigured);
         return lane_->receive(in, event);
     }
 
-  public:
-    Json process(const std::string& line) {
-        device_.sent.reset();
-        Result result;
-        try {
-            result = dispatch(parse(line));
-        } catch (Code code) {
-            result = reply(code);
-        } catch (const Json::exception&) {
-            result = reply(Code::invalid_event);
-        }
+    Json encode(const Result& result) const {
         const auto& state = result.status;
         Json response{{"ok", result.ok()},
                       {"code", name(result.code)},
@@ -227,11 +225,65 @@ class Adapter {
         }
         return response;
     }
+
+  public:
+    explicit Adapter(std::optional<Scope> scope) : scope_(scope) {}
+
+    Json process(const std::string& line) {
+        device_.sent.reset();
+        Json response;
+        if (scope_)
+            response = {{"scope", "1"},
+                        {"world", scope_->world_id().view()},
+                        {"run", scope_->run().view()},
+                        {"error", nullptr},
+                        {"result", nullptr}};
+        bool envelope = scope_.has_value();
+        Result result;
+        try {
+            const auto packet = parse(line);
+            if (scope_) {
+                Fields f{packet};
+                const auto version = f.text("scope");
+                const Origin source{f.id("world"), f.id("run"), f.id("source")};
+                const auto& event = f.get("event");
+                f.complete();
+                require(event.is_object());
+                if (version != "1") throw std::string_view{"unsupported_scope"};
+                // Reject foreign traffic even if the inner header or timestamp is invalid.
+                if (auto err = scope_->validate(source); !err.empty()) throw err;
+                envelope = false;
+                result = dispatch(event, source);
+            } else {
+                result = dispatch(packet, {});
+            }
+        } catch (std::string_view reason) {
+            response["error"] = reason;
+            return response;
+        } catch (Code code) {
+            result = reply(code);
+        } catch (const Json::exception&) {
+            result = reply(Code::invalid_event);
+        }
+        if (!scope_) return encode(result);
+        if (envelope)
+            response["error"] = "invalid_scope";
+        else
+            response["result"] = encode(result);
+        return response;
+    }
 };
 } // namespace
 
-int main() {
-    Adapter peer;
+int main(int argc, char** argv) {
+    std::optional<Scope> scope;
+    if (argc == 3 && std::string_view(argv[1]) == "--scope")
+        scope.emplace("simulation", Id{std::string_view(argv[2])});
+    if (argc != 1 && (!scope || !scope->valid())) {
+        std::cerr << "usage: weftlark-replay [--scope RUN]\n";
+        return 2;
+    }
+    Adapter peer(scope);
     std::string line;
     while (std::getline(std::cin, line))
         std::cout << peer.process(line).dump() << std::endl;

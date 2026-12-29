@@ -13,6 +13,8 @@
 
 `protocol/` 是固定提交的 Git 子模块。第三方可只依赖协议。协议 0.1 目前是离线互操作草案，相同版本还需要匹配技能、控制模式、轴序、单位、时钟和证据条件。私有仓库的访问权分别管理。
 
+使用[来源约束 Scope 1](protocol/SCOPE.md)可在进入基础时钟前隔离不同实验、仿真与物理来源。C++ 提供[类型化检查](include/weftlark/scope.hpp)，回放适配器的 `--scope RUN` 只接收指定的仿真运行。它不会生成物理执行凭据。
+
 ## 运行推荐框架
 
 需要 CMake 3.21+、支持 C++20 的编译器。默认测试使用 Python 3.10+ 标准库。只使用控制核心可以关闭测试和示例。
@@ -47,6 +49,8 @@ cmake --build build/full --parallel
 ctest --test-dir build/full --output-on-failure
 python3 -B protocol/conformance.py -- build/full/weftlark-replay
 python3 -B protocol/conformance.py -- python3 -B examples/python_peer.py
+python3 -B protocol/conformance.py --scope -- build/full/weftlark-replay --scope trial.1
+python3 -B protocol/conformance.py --scope -- python3 -B examples/python_peer.py --scope trial.1
 python3 -B -m examples.bridge build/full/weftlark-replay
 build/full/weftlark-bench
 ```

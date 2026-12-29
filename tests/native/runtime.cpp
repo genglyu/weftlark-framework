@@ -1,4 +1,5 @@
 #include <weftlark/runtime.hpp>
+#include <weftlark/scope.hpp>
 
 #include <cstdio>
 #include <cstdlib>
@@ -127,6 +128,22 @@ void registration() {
     CHECK(!Id{"too_long_012345678901234567890123456"}.valid());
     CHECK(!Id{"hidden\0suffix"}.valid());
     CHECK(!Profile{}.valid());
+}
+
+void scope_checks() {
+    // No physical adapter is created. Check both directions with otherwise identical IDs.
+    constexpr Scope physical{"physical", "r1"};
+    constexpr Scope simulation{"simulation", "r1"};
+    constexpr Origin reading{"simulation", "r1", "measurement"};
+    CHECK(physical.check(reading, obs) == "wrong_world");
+    CHECK(physical.check({"simulation", "r1", "assessment"}, Verify{}) == "wrong_world");
+    CHECK(physical.check({"simulation", "r1", "receipt"}, Ack{}) == "wrong_world");
+    CHECK(simulation.check(reading, obs).empty());
+    CHECK(simulation.check({"physical", "r1", "receipt"}, Ack{}) == "wrong_world");
+    CHECK(simulation.check({"simulation", "r2", "local"}, Commit{}) == "wrong_run");
+    CHECK(simulation.check({"simulation", "r1", "truth"}, obs) == "wrong_source");
+    CHECK(simulation.check({"simulation", "r1", "forecast"}, Advise{}).empty());
+    CHECK(simulation.check({"simulation", "r1", "forecast"}, Commit{}) == "wrong_source");
 }
 
 void final_writer() {
@@ -295,6 +312,7 @@ void full_width_loop() {
 
 int main() {
     registration();
+    scope_checks();
     final_writer();
     refused_device_write();
     guards();

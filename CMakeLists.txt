@@ -55,11 +55,15 @@ if(PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
   add_test(NAME protocol.python COMMAND ${py} "${spec}/conformance.py" --
            ${py} "${CMAKE_CURRENT_SOURCE_DIR}/examples/python_peer.py")
+  add_test(NAME scope.python COMMAND ${py} "${spec}/conformance.py" --scope --
+           ${py} "${CMAKE_CURRENT_SOURCE_DIR}/examples/python_peer.py" --scope trial.1)
   if(WEFTLARK_TEST_REPL)
     add_test(NAME repl COMMAND ${py} "${CMAKE_CURRENT_SOURCE_DIR}/tests/native/repl.py")
   endif()
   if(TARGET weftlark-replay)
     add_test(NAME protocol.cpp COMMAND ${py} "${spec}/conformance.py" -- $<TARGET_FILE:weftlark-replay>)
+    add_test(NAME scope.cpp COMMAND ${py} "${spec}/conformance.py" --scope --
+             $<TARGET_FILE:weftlark-replay> --scope trial.1)
     add_test(NAME legacy.bridge COMMAND ${py} -m examples.bridge $<TARGET_FILE:weftlark-replay>
              WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
     add_test(NAME protocol.differential COMMAND ${py} -m tests.native.differential
