@@ -29,6 +29,7 @@ In the [two-resource example](examples/skills.rs) a hand and a mobile base reque
 | --- | --- |
 | [weftlark](src/lib.rs) | `no_std` library with no external dependencies. Choose allocation-free `Inline<OUTPUTS, INPUTS>` or opt in to `alloc` for dynamic buffers and resource tables. Implements delegation, local feedback, attention, commit, revocation, auditing, evidence checks and optional [Scope 1](src/scope.rs). |
 | [weftlark-wire](crates/wire/src/lock.rs) | Shared offline codec and [Lock 1](protocol/LOCK.md) installer. Use `weftlark-lock` for preflight, [Endpoint](src/binding.rs) for typed delivery, and the [Python archive](weftlark/lock.py) for local version history. |
+| [Sampling 1](protocol/SAMPLING.md) | [Allocation-free checks](src/sampling.rs) of measurement readiness and time left to intervene. [Python](weftlark/sampling.py) can audit multiple snapshots of the same exposure. |
 | [Forecast 1](protocol/FORECAST.md) | [Rust receiver](crates/wire/src/forecast.rs) and [Python orchestration](weftlark/forecast.py) for optional, bounded model rollouts with no authority to write. |
 | [Learning 1](protocol/LEARNING.md) | [Review, select and roll back](weftlark/learning.py) a local behavior. Require evidence of applicability for reuse. Export the small history records as Git branches if needed. |
 | [Collective 1](protocol/COLLECTIVE.md) | [Transfer and merge](docs/validation/collective/README.md) portable skills, fit each body separately and qualify groups against joint evidence. |

@@ -1,23 +1,14 @@
 //! Forecast 1. The receiver supplies the active question and arrival time.
 //! Accepted hints still need an ordinary request, review and commit.
 use crate::lock::{digest, fields, hex, manifest_id};
+use crate::parse::{time, token};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
-use weftlark::{Id, MAX_TIME};
+use weftlark::MAX_TIME;
 
 pub const VERSION: &str = "1";
 const INVALID: &str = "invalid_forecast";
 
-fn token(v: &Value) -> bool {
-    v.as_str().is_some_and(Id::is_token)
-}
-fn time(v: &Value) -> Option<u64> {
-    let s = v.as_str()?;
-    if (s.len() > 1 && s.starts_with('0')) || !s.bytes().all(|c| c.is_ascii_digit()) {
-        return None;
-    }
-    s.parse().ok().filter(|&t| t <= MAX_TIME)
-}
 fn job(v: &Value) -> bool {
     let names = ["branch", "candidate", "condition"];
     fields(v, &names) && names.iter().all(|&k| token(&v[k]))

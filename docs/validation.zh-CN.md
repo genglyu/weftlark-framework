@@ -6,6 +6,10 @@
 
 [跨机体试验与逐对结果](validation/collective/README.md)包含 15 条复测分支、60 对合成比较和 15 次练习。直接复制两种本体参数的分支均被拒绝。目标标定、镜像映射、双向学习及协作组合另行比较。Rust 通过 [Collective 1](../protocol/COLLECTIVE.md) 的 62 项检查。[工业审核与历史复核测试](../tests/native/collective.py)覆盖拒批、撤回、回退和成员变化。全部为隔离试验，未产生人员批准或设备权限。
 
+## 局部采样与干预时限
+
+[Sampling 1](../protocol/SAMPLING.md) 的 62 份记录在 Rust 和独立 Python 分别通过。另有 [3 项 Rust 时间检查](../tests/sampling.rs)与 [5 项跨记录审计](../tests/test_sampling.py)。同一帧反复轮询只计一次，超时后不能再记为已使用。上述检查采用合成输入。
+
 ## 感知和动作的共同记忆
 
 [接球程序](validation/catch/README.md)的 628 场 MuJoCo 和 52 场 Kit / PhysX 验证了局部光学触发、独立证据、求助、范围检查和回退。包含 30 对未用于选择的范围外挑战。结合测距后两组都出现过物理接稳而未确认的情况。
@@ -36,7 +40,7 @@
 
 ## 版本锁和通信边界
 
-[ROS 2 替换验证](validation/transport/README.md)用 Jazzy 与 Lyrical 分别回放 992 对请求和回复。保留无效原文、长数组和时间差异，检查实际收到的字节与重新执行的回复。
+[ROS 2 替换验证](validation/transport/README.md)用 Jazzy 与 Lyrical 分别回放 1,054 对请求和回复。保留无效原文、长数组和时间差异，检查实际收到的字节与重新执行的回复。
 
 [协议 f99f9b5](https://github.com/genglyu/weftlark-protocol/tree/f99f9b5c50c2e0e47ebd9b457a9e0834f9284af1) 的 30 个 Lock 1 离线案例，Rust 和独立 Python 各通过 30 个。另有 [4 个入口测试](../crates/wire/tests/installation.rs)和 [5 个本地历史测试](../tests/test_locking.py)。迟到的提交按执行端时间拒绝。改变绑定、来源或运行的输入没有读取设备时钟或消费候选。改回原环境不能重新激活旧入口。更换传输、版本切换、回滚和进程重启使用合成输入与模拟写入。复现见[装载检查](framework.zh-CN.md#在执行前核对锁定的版本)。
 

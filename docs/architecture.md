@@ -72,6 +72,10 @@ A hand, a robot or a swarm can each own a task, memory, skills and a selection h
 
 Use a fixed, deterministic behavior tree by default. Preserve feedback, pre-commit checks, independent acceptance and the approved cycle. Repetition cannot silently speed up operations or remove checks. Consider a simplified component only after measuring a resource constraint on the target. Every iteration, including calibration changes, transfers and group policies, requires independent evaluation and explicit human approval before use. Recheck approval at loading. The [industrial policy](../protocol/INDUSTRIAL.md) applies to these deployments.
 
+## Optional sensing
+
+A local skill can request an image without asking a planner for help. [Sampling 1](../protocol/SAMPLING.md) separates predicted sensor quality, timely arrival and remaining opportunities to affect the result. Record exposure, arrival, processing and actual use separately. Check both the decision cutoff and the time left for an action to have an effect. An agent may skip images because it already knows enough, because a correction is no longer possible or because it misjudged the risk. Compare paired gains and losses alongside independent acceptance.
+
 ## Skill learning
 
 A testable interpretation of muscle memory is that a practiced skill could retain success and recovery on unfamiliar cases while requiring fewer high-level interventions and fewer live images.

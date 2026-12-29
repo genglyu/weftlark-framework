@@ -32,6 +32,19 @@
 3. `accept` 核对引用和分支归属，在接收端重新读时钟并串行消费问题。模型和评分函数是应用信任的程序。内容摘要可发现字节变化，不能证明推演可信或提供进程隔离。评估证据后仍由应用决定是否使用建议。
 4. [Rust](../crates/wire/src/forecast.rs) 的 `forecast::check` 和 `weftlark-forecast` 处理离线案例。联机复核可在控制线程外用 `PendingReview::issue` 从已装载的 `Endpoint` 核对问题，替换时销毁旧值。`receive` 消费问题，核对当前求助，最多返回一条 `Advice`。交由原建议通道按实际时间送达，还要经过 `observe / resume / propose / commit`。撤销、重连或上下文切换不得重贴标签。
 
+### 接入可选的按需观测
+
+[Sampling 1](../protocol/SAMPLING.md)针对一次请求最多一份新采样的任务。局部请求不会使资源进入 `waiting`。高层另有复核需求时发送 `ask`，继续遵循 `advise` 之后重新观测的要求。
+
+1. 在受信接收端核对本次绑定、观察来源、时钟和标定。按本次技能版本冻结选择、备用策略及时间预算。可在实时侧调用 [`sampling::Window::assess`](../src/sampling.rs)。它无须分配内存，输入为已经核对归属的时间和质量。无帧时传 `None`，时钟到期也要评估。只在 `Available` 时允许将这一份测量用于本次选择。先前检查合格的帧在使用时仍需复核。
+2. 应用在使用、跳过、回退、撤销或换代时关闭本机会。各路传感器及并发机会分别保留身份。`Fallback` 只说明无法依赖本次补充观测。备用技能的授权、观测和提交条件另查。原控制快照若依赖该帧，必须纳入 `Stamp::cover` 和最终写入时效检查。
+3. 在控制线程以外调用 [`weftlark-sampling`](../crates/wire/src/sampling.rs) 或 `python3 -B -m weftlark.sampling` 检查单行。用 [`SamplingLog`](../weftlark/sampling.py) 对一个已核对的装载与委托按接收顺序追加记录。检查跨帧改写、延后补记和机会复用。`counts()` 中 `help_links` 统计已关联的不同求助编号，总求助数以原执行事件为准。审核端仍需核对原始内容和事件来源。
+
+```sh
+python3 -B protocol/conformance.py --sampling --case SAMP-01 --emit | target/release/weftlark-sampling
+python3 -B protocol/conformance.py --sampling -- python3 -B -m weftlark.sampling
+```
+
 ## 在其他工程里使用
 
 将框架与应用并排检出，应用的 `Cargo.toml` 只依赖库。按本地目录名修改路径。

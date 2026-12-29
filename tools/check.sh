@@ -23,6 +23,8 @@ cargo run --locked --release --example skills
 "$PYTHON" -B protocol/conformance.py --collective -- "${CARGO_TARGET_DIR:-target}/release/weftlark-collective"
 "$PYTHON" -B protocol/conformance.py --forecast -- "${CARGO_TARGET_DIR:-target}/release/weftlark-forecast"
 "$PYTHON" -B protocol/conformance.py --forecast -- "$PYTHON" -B -m weftlark.forecast
+"$PYTHON" -B protocol/conformance.py --sampling -- "${CARGO_TARGET_DIR:-target}/release/weftlark-sampling"
+"$PYTHON" -B protocol/conformance.py --sampling -- "$PYTHON" -B -m weftlark.sampling
 
 "$PYTHON" -B -m tests.native.dimensions "${CARGO_TARGET_DIR:-target}/release/weftlark-replay"
 "$PYTHON" -B -m tests.native.learning "${CARGO_TARGET_DIR:-target}/release/weftlark-learn"

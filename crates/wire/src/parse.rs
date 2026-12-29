@@ -3,6 +3,19 @@
 use serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
 use serde_json::{Map, Value};
 use std::fmt;
+use weftlark::{Id, MAX_TIME};
+
+pub(crate) fn token(v: &Value) -> bool {
+    v.as_str().is_some_and(Id::is_token)
+}
+pub(crate) fn time(v: &Value) -> Option<u64> {
+    let s = v.as_str()?;
+    if (s.len() > 1 && s.starts_with('0')) || !s.bytes().all(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    s.parse().ok().filter(|&t| t <= MAX_TIME)
+}
+
 struct Unique(Value);
 impl<'de> Deserialize<'de> for Unique {
     fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {

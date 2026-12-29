@@ -11,6 +11,12 @@
 | [Blood](https://github.com/anomalyco/blood) | 试验可替换的观测服务、差分验证和独立技能。自带 `blood pkg` 和锁文件 | 官方标为 early pre-alpha，1.0 前不承诺向后兼容，所有权检查仍有已知缺口。当前只用于可复验的独立试验 |
 | C++ | 保留[独立控制权与最终写入对照](../../../include/weftlark/runtime.hpp)和现有厂商 SDK 接入方式。可用 FTLC 加快独立示例迭代 | 目标工具链、标准库与部署平台需要配套。保持公开头文件的最低要求，避免把库内部对象当成跨语言协议 |
 
+## Rust 在机器人中的使用
+
+[Pollen Robotics 的 Orbita3D](https://pollen-robotics.github.io/orbita3d_control/)用 Rust 实现正逆运动学、串行或 EtherCAT 通信以及执行器控制，另提供 C 接口。[HULKs](https://hulks.de/code/)用 Rust 开发人形足球机器人的框架。这些项目提供了两种部署范围的参考，未在本机重建，也不能由此估算行业占比。
+
+[ROS 2 客户端说明](https://github.com/ros2/ros2_documentation/blob/rolling/source/ROS-Framework/About-Client-Libraries.rst)列出主要客户端 C++、Python 和社区维护的 Rust 等接口。[rclrs](https://github.com/ros2-rust/ros2_rust)支持发布订阅、服务及动作。已有驱动可以继续使用原生接口。织翎的 [ROS 2 替换试验](../transport/README.md)以 `rclpy` 传递字节，在主机上独立运行 Rust 检查器。它没有测试 `rclrs` 或设备端时限。
+
 以下是离线选型实验。四份短程序都**没有写设备的能力**。对照只覆盖一个局部规则，未实现新的协议适配器。常规框架构建不依赖本目录的工具。
 
 ## 同一个技能，换一种实现

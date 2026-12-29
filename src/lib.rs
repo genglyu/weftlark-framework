@@ -25,6 +25,7 @@ mod runtime;
 pub use runtime::*;
 mod registry;
 pub use registry::*;
+pub mod sampling;
 mod scope;
 pub use scope::*;
 mod binding;

@@ -38,14 +38,7 @@ impl<'a, 't> Fields<'a, 't> {
         self.names.intern(text)
     }
     fn time(&mut self, k: &str) -> Check<u64> {
-        let s = self.text(k)?;
-        if (s.len() > 1 && s.starts_with('0')) || !s.bytes().all(|b| b.is_ascii_digit()) {
-            return Err(INVALID);
-        }
-        s.parse::<u64>()
-            .ok()
-            .filter(|t| *t <= MAX_TIME)
-            .ok_or(INVALID)
+        crate::parse::time(self.get(k)?).ok_or(INVALID)
     }
     fn bool(&mut self, k: &str) -> Check<bool> {
         self.get(k)?.as_bool().ok_or(INVALID)

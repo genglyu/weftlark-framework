@@ -78,6 +78,7 @@ def trials(release, wide):
         ("lock", c.lock_traces, "lock", []),
         ("learning", c.learning_traces, "learn", []),
         ("forecast", c.forecast_traces, "forecast", []),
+        ("sampling", c.sampling_traces, "sampling", []),
         ("collective", c.collective_traces, "collective", []),
     ]
     for label, source, bin_name, args in suites:

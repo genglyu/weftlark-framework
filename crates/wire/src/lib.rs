@@ -7,6 +7,7 @@ pub mod decode;
 pub mod forecast;
 pub mod lock;
 pub mod parse;
+pub mod sampling;
 
 pub mod learning;
 
