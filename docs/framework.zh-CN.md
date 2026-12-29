@@ -104,6 +104,8 @@ target_link_libraries(my_controller PRIVATE weftlark::runtime)
 
 ## 自行实现协议
 
+[协议参考文献与设计对照](../protocol/REFERENCES.md)按具体决策列出相关协议、研究和框架。接入现有系统时，可先查[谁能写入](../protocol/REFERENCES.md#c3)，再查[哪些证据能支持结束任务](../protocol/REFERENCES.md#c4)。例如，任务系统已经返回取消成功，执行端仍需要核实未生效的候选已失效，设备是否退出也要有独立证据。
+
 [字段表](../protocol/wire.json)和[行为规则](../protocol/SPEC.md)独立于 C++。可先运行 `python3 -B protocol/conformance.py --case C2-01 --emit` 取得输入，用 `--expect` 取得预期结果。让自己的适配器逐行返回决定，最后运行 `python3 -B protocol/conformance.py -- ./my-adapter`。协议只规定可核实的外部行为，允许第三方保留自己的框架、状态机和模型。
 
 正常同步使用 `git submodule update --init --recursive`。要升级协议，先在协议仓提交、验证、推送并回读，再在框架仓更新 `protocol` 的引用，重跑完整测试后提交。不要让构建时自动跟随上游分支。
