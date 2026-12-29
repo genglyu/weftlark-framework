@@ -11,8 +11,10 @@ from examples.codex_lab.guard import (
     audit,
     backup,
     brief,
+    deadline,
     decisions,
     design,
+    gentle,
     latency,
     mixed,
     motion,
@@ -141,6 +143,29 @@ class Eligibility(unittest.TestCase):
 
 
 class Study(unittest.TestCase):
+    def test_opportunity_depends_on_handover_time_not_alarm_severity(self):
+        for delay in (1, 2, 4):
+            last = 17 - 2 - delay
+            self.assertTrue(deadline.adjudicate(dict(reason="monitor", tick=last), delay))
+            self.assertFalse(deadline.adjudicate(dict(reason="monitor", tick=last + 1), delay))
+            for why in ("unsettled", "no_state", "travel"):
+                self.assertTrue(deadline.adjudicate(dict(reason=why, tick=17), delay))
+        with self.assertRaises(Refusal):
+            deadline.adjudicate(dict(reason="monitor", tick=0), 0)
+        extra = [c for sdk in design.SDKS for c in deadline.cases(sdk)]
+        self.assertEqual(len(set(extra)), 1560)
+        self.assertEqual(sum(c.force is not None for c in extra), 1440)
+        used = (*mixed.GOALS, *design.FIRST, *design.LATER)
+        self.assertTrue(set(deadline.GOALS).isdisjoint(used))
+
+    def test_failed_small_check_leaves_three_tasks_unexecuted(self):
+        c = next(design.cases())
+        rows = [(c, {"exits": {"c": dict(practice=True, tick=20)}})]
+        result = gentle.assess(rows, {}, {c.block: None}, "c", "on_practice")
+        self.assertEqual(result["not_run"], 3)
+        self.assertEqual(result["total_cost"], 1)
+        self.assertEqual(result["success"], 0)
+
     def test_diagnostic_cost_and_observation(self):
         c = next(design.cases())
         accepted = dict(

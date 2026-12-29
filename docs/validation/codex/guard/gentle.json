@@ -1,0 +1,378 @@
+{
+  "diagnostics": {
+    "compatible": 20,
+    "compatible_after_shift": 0,
+    "incompatible_at_center": 0,
+    "success": 220
+  },
+  "load": {
+    "always": {
+      "failure": 0,
+      "missed_blocks": 0,
+      "n": 660,
+      "not_run": 0,
+      "probes": 660,
+      "success": 1980,
+      "tasks": 1980,
+      "total_cost": 4860,
+      "triggered": 600,
+      "unknown": 0,
+      "unneeded": 438
+    },
+    "on_either": {
+      "a1": {
+        "failure": 72,
+        "missed_blocks": 35,
+        "n": 660,
+        "not_run": 0,
+        "probes": 128,
+        "success": 1908,
+        "tasks": 1980,
+        "total_cost": 1024,
+        "triggered": 128,
+        "unknown": 0,
+        "unneeded": 1
+      },
+      "b": {
+        "failure": 77,
+        "missed_blocks": 37,
+        "n": 660,
+        "not_run": 0,
+        "probes": 126,
+        "success": 1903,
+        "tasks": 1980,
+        "total_cost": 1008,
+        "triggered": 126,
+        "unknown": 0,
+        "unneeded": 1
+      },
+      "c": {
+        "failure": 51,
+        "missed_blocks": 27,
+        "n": 660,
+        "not_run": 0,
+        "probes": 136,
+        "success": 1929,
+        "tasks": 1980,
+        "total_cost": 1088,
+        "triggered": 136,
+        "unknown": 0,
+        "unneeded": 1
+      },
+      "separate": {
+        "failure": 159,
+        "missed_blocks": 64,
+        "n": 660,
+        "not_run": 0,
+        "probes": 100,
+        "success": 1821,
+        "tasks": 1980,
+        "total_cost": 800,
+        "triggered": 100,
+        "unknown": 0,
+        "unneeded": 2
+      }
+    },
+    "on_practice": {
+      "a1": {
+        "failure": 77,
+        "missed_blocks": 39,
+        "n": 660,
+        "not_run": 0,
+        "probes": 123,
+        "success": 1903,
+        "tasks": 1980,
+        "total_cost": 984,
+        "triggered": 123,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "b": {
+        "failure": 84,
+        "missed_blocks": 42,
+        "n": 660,
+        "not_run": 0,
+        "probes": 120,
+        "success": 1896,
+        "tasks": 1980,
+        "total_cost": 960,
+        "triggered": 120,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "c": {
+        "failure": 81,
+        "missed_blocks": 39,
+        "n": 660,
+        "not_run": 0,
+        "probes": 124,
+        "success": 1899,
+        "tasks": 1980,
+        "total_cost": 992,
+        "triggered": 124,
+        "unknown": 0,
+        "unneeded": 1
+      },
+      "separate": {
+        "failure": 159,
+        "missed_blocks": 64,
+        "n": 660,
+        "not_run": 0,
+        "probes": 100,
+        "success": 1821,
+        "tasks": 1980,
+        "total_cost": 800,
+        "triggered": 100,
+        "unknown": 0,
+        "unneeded": 2
+      }
+    }
+  },
+  "pulse": {
+    "always": {
+      "failure": 0,
+      "missed_blocks": 0,
+      "n": 360,
+      "not_run": 0,
+      "probes": 360,
+      "success": 1080,
+      "tasks": 1080,
+      "total_cost": 360,
+      "triggered": 0,
+      "unknown": 0,
+      "unneeded": 0
+    },
+    "on_either": {
+      "a1": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 360,
+        "not_run": 0,
+        "probes": 360,
+        "success": 1080,
+        "tasks": 1080,
+        "total_cost": 360,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "b": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 360,
+        "not_run": 0,
+        "probes": 360,
+        "success": 1080,
+        "tasks": 1080,
+        "total_cost": 360,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "c": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 360,
+        "not_run": 0,
+        "probes": 360,
+        "success": 1080,
+        "tasks": 1080,
+        "total_cost": 360,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "separate": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 360,
+        "not_run": 0,
+        "probes": 360,
+        "success": 1080,
+        "tasks": 1080,
+        "total_cost": 360,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      }
+    },
+    "on_practice": {
+      "a1": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 360,
+        "not_run": 0,
+        "probes": 0,
+        "success": 1080,
+        "tasks": 1080,
+        "total_cost": 0,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "b": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 360,
+        "not_run": 0,
+        "probes": 0,
+        "success": 1080,
+        "tasks": 1080,
+        "total_cost": 0,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "c": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 360,
+        "not_run": 0,
+        "probes": 0,
+        "success": 1080,
+        "tasks": 1080,
+        "total_cost": 0,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "separate": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 360,
+        "not_run": 0,
+        "probes": 360,
+        "success": 1080,
+        "tasks": 1080,
+        "total_cost": 360,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      }
+    }
+  },
+  "returned": {
+    "always": {
+      "failure": 0,
+      "missed_blocks": 0,
+      "n": 600,
+      "not_run": 0,
+      "probes": 600,
+      "success": 1800,
+      "tasks": 1800,
+      "total_cost": 600,
+      "triggered": 0,
+      "unknown": 0,
+      "unneeded": 0
+    },
+    "on_either": {
+      "a1": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 600,
+        "not_run": 0,
+        "probes": 128,
+        "success": 1800,
+        "tasks": 1800,
+        "total_cost": 128,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "b": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 600,
+        "not_run": 0,
+        "probes": 126,
+        "success": 1800,
+        "tasks": 1800,
+        "total_cost": 126,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "c": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 600,
+        "not_run": 0,
+        "probes": 136,
+        "success": 1800,
+        "tasks": 1800,
+        "total_cost": 136,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "separate": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 600,
+        "not_run": 0,
+        "probes": 100,
+        "success": 1800,
+        "tasks": 1800,
+        "total_cost": 100,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      }
+    },
+    "on_practice": {
+      "a1": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 600,
+        "not_run": 0,
+        "probes": 123,
+        "success": 1800,
+        "tasks": 1800,
+        "total_cost": 123,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "b": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 600,
+        "not_run": 0,
+        "probes": 120,
+        "success": 1800,
+        "tasks": 1800,
+        "total_cost": 120,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "c": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 600,
+        "not_run": 0,
+        "probes": 124,
+        "success": 1800,
+        "tasks": 1800,
+        "total_cost": 124,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      },
+      "separate": {
+        "failure": 0,
+        "missed_blocks": 0,
+        "n": 600,
+        "not_run": 0,
+        "probes": 100,
+        "success": 1800,
+        "tasks": 1800,
+        "total_cost": 100,
+        "triggered": 0,
+        "unknown": 0,
+        "unneeded": 0
+      }
+    }
+  },
+  "signature": "80de503c6778144a28093fbd9cc5d916454c6d97ccacd8314a4fa1b0ac4d614b"
+}
