@@ -2,12 +2,22 @@
 
 import tempfile
 import unittest
+from pathlib import Path
 
 import _weftlark
 
 from tests.test_locking import SAMPLE
-from weftlark.lock import BEHAVIOR, ENVIRONMENT, OPTIONAL, Archive, canonical
-from weftlark.sim.native import Action, Assessment, Attention, MuJoCo, Reading, Run
+from weftlark.lock import BEHAVIOR, ENVIRONMENT, OPTIONAL, Archive, canonical, digest, parse
+from weftlark.sim.native import (
+    Action,
+    Assessment,
+    Attention,
+    DeadlineExpired,
+    MuJoCo,
+    Reading,
+    Run,
+)
+from weftlark.sim.residual import Monitor
 
 
 class Simulation(unittest.TestCase):
@@ -122,6 +132,31 @@ class Simulation(unittest.TestCase):
         self.assertEqual(self.writes, [])
         self.assertFalse(driver.uncertain)
 
+    def test_predicting_a_different_action_stops_before_the_setter(self):
+        watch = Monitor(self.a, self.log.append)
+        example = parse(Path("protocol/residual-cases.json").read_bytes())["sample"][
+            "prediction"
+        ]
+
+        def decide(now, reading):
+            watch.register(
+                example
+                | watch.owner
+                | dict(
+                    seq=1, issued_ns="0", at_ns="0", ends_ns="2", action=digest(canonical([9]))
+                ),
+                now,
+            )
+            return Action((10,), 8)
+
+        driver = self.new(audit=watch, decide=decide)
+        with self.assertRaisesRegex(ValueError, "wrong_write"):
+            driver.step(0, 2e-9)
+        self.assertEqual(self.writes, [])
+        self.assertEqual(driver.dispatched, 0)
+        self.assertEqual([x["op"] for x in self.log[-2:]], ["discard_prediction", "veto"])
+        self.assertIsNone(watch.current)
+
     def test_boolean_is_not_an_axis_integer(self):
         driver = self.new(decide=lambda t, r: Action((True,), t + 8))
         with self.assertRaisesRegex(ValueError, "invalid_event"):
@@ -204,6 +239,68 @@ class Simulation(unittest.TestCase):
             driver.step(2, 2e-9)
         self.assertFalse(self.writes)
         self.assertEqual(driver.status, ("retiring", "help_expired", "unknown"))
+        with self.assertRaisesRegex(ValueError, "no_exit_proof"):
+            driver.exit_expired(2, sampled_ns=4, exited=False)
+        with self.assertRaisesRegex(RuntimeError, "not_expired"):
+            driver.exit_expired(3, sampled_ns=4, exited=True)
+        with self.assertRaisesRegex(ValueError, "not_at_barrier"):
+            driver.exit_expired(2, sampled_ns=3, exited=True)
+        self.assertEqual(driver.exit_expired(2, sampled_ns=4, exited=True), "unknown")
+        self.assertEqual(driver.status, ("closed", "help_expired", "unknown"))
+        self.assertEqual([x["op"] for x in self.log[-3:]], ["deadline", "effect", "exit"])
+        self.assertEqual(self.stops, ["inspect", "help_expired"])
+        with self.assertRaisesRegex(RuntimeError, "not_expired"):
+            driver.exit_expired(2, sampled_ns=4, exited=True)
+
+    def test_offer_on_expiry_cannot_reopen_or_verify(self):
+        driver = self.new(
+            decide=lambda t, r: Action((10,), 8) if not t else Attention("check", 6),
+            review=lambda t, r, hint: True,
+        )
+        for i in range(3):
+            driver.step(i, 2e-9)
+        driver.offer(driver.pin, 1, "continue")
+        with self.assertRaisesRegex(ValueError, "help_expired"):
+            driver.step(3, 2e-9)
+        self.assertEqual(driver.exit_expired(3, sampled_ns=6, exited=True), "unknown")
+        self.assertFalse(any(x["op"] in ("advise", "resume", "verify") for x in self.log))
+        self.assertEqual(len(self.writes), 1)
+
+    def test_ordinary_shutdown_is_not_a_timeout(self):
+        driver = self.new()
+        with self.assertRaisesRegex(RuntimeError, "not_expired"):
+            driver.exit_expired(0, sampled_ns=0, exited=True)
+        driver.cancel("fault")
+        with self.assertRaisesRegex(RuntimeError, "not_expired"):
+            driver.exit_expired(0, sampled_ns=0, exited=True)
+
+    def test_completion_at_grant_deadline_has_no_task_verdict(self):
+        driver = self.new(
+            deadline_ns=4, decide=lambda t, r: Action((10,), 3) if t == 0 else None
+        )
+        driver.step(0, 2e-9)
+        driver.step(1, 2e-9)
+        with self.assertRaisesRegex(DeadlineExpired, "expired"):
+            driver.complete(2, Assessment(4, True, "pass", "pass", "pass"))
+        self.assertEqual(driver.status, ("retiring", "expired", "unknown"))
+        with self.assertRaisesRegex(ValueError, "not_at_barrier"):
+            driver.exit_expired(2, sampled_ns=4, error_ns=1, exited=True)
+        self.assertEqual(driver.exit_expired(2, sampled_ns=4, exited=True), "unknown")
+        self.assertNotIn("verify", [x["op"] for x in self.log])
+
+    def test_broken_stop_callback_cannot_claim_exit(self):
+        def barrier(reason):
+            if reason == "help_expired":
+                raise RuntimeError("stop_failed")
+
+        driver = self.new(decide=lambda t, r: Attention("inspect", 4), barrier=barrier)
+        driver.step(0, 2e-9)
+        driver.step(1, 2e-9)
+        with self.assertRaisesRegex(RuntimeError, "stop_failed"):
+            driver.step(2, 2e-9)
+        with self.assertRaisesRegex(RuntimeError, "not_expired"):
+            driver.exit_expired(2, sampled_ns=4, exited=True)
+        self.assertNotIn("effect", [x["op"] for x in self.log])
 
 
 if __name__ == "__main__":

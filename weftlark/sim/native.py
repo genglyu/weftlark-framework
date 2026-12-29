@@ -10,6 +10,10 @@ from dataclasses import dataclass
 from weftlark.lock import canonical
 
 
+class DeadlineExpired(ValueError):
+    """The execution clock retired the grant before another step could start."""
+
+
 @dataclass(frozen=True)
 class Reading:
     values: tuple[int, ...]
@@ -80,6 +84,7 @@ class Run:
         self.index = self.now = self.samples = self.dispatched = self.receipts = 0
         self.requests = []
         self._asked_at = None
+        self._expired_at = None
         self.review = review
         self._suggestion = None
         self.fault = None
@@ -120,7 +125,49 @@ class Run:
         self.now = self.index * self.period_ns
         self._gate.tick(self.now)
         if self.status[0] == "retiring":
-            raise ValueError(self.status[1])
+            reason = self.status[1]
+            if reason in ("help_expired", "expired"):
+                # Rust has already retired this grant. A second, artificial veto
+                # would move the exit barrier and obscure why this run stopped.
+                self.fault = reason
+                self._suggestion = None
+                self.barrier(reason)
+                self._record("deadline", reason=reason)
+                self._expired_at = self.now
+                raise DeadlineExpired(reason)
+            raise ValueError(reason)
+
+    def exit_expired(self, index, *, sampled_ns, exited, error_ns=0):
+        """Record actual simulator shutdown at the deadline barrier.
+
+        Only the failed pre-step tick can close here. Never use this for an
+        uncertain write, a callback fault or an engine that is still advancing.
+        There is no task verification after expiry.
+        """
+        if (
+            self._busy
+            or self._expired_at is None
+            or self.status[0] != "retiring"
+            or self.uncertain
+            or type(index) is not int
+            or index != self.index
+            or index * self.period_ns != self._expired_at
+        ):
+            raise RuntimeError("not_expired")
+        if exited is not True:
+            raise ValueError("no_exit_proof")
+        if (
+            type(sampled_ns) is not int
+            or sampled_ns != self.now
+            or type(error_ns) is not int
+            or error_ns != 0
+        ):
+            raise ValueError("not_at_barrier")
+        self._gate.effect(self.now, 1, sampled_ns, error_ns, exited)
+        self._record("effect", proof=1, sampled_ns=sampled_ns, error_ns=error_ns, exited=exited)
+        self._gate.exit(self.now, 1)
+        self._record("exit", outcome=self.status[2])
+        return self.status[2]
 
     def offer(self, pin, request, hint):
         """Queue one hint. Only the next trusted step may deliver it."""
