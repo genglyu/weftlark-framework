@@ -45,6 +45,14 @@ python3 -B protocol/conformance.py --residual -- target/release/weftlark-residua
 python3 -B protocol/conformance.py --residual -- python3 -B -m weftlark.residual
 ```
 
+### 在仿真时触发求助
+
+[监测器](../weftlark/sim/residual.py)作为 `Run` 的 `audit` 回调，每个实例只绑定一个运行。局部程序在返回 `Action` 前用 `register` 冻结预测。回调核对实际提案、写入和回执。收到下一帧后，`compare` 要使用当前摘要、实际测量及执行时刻。没有图像时传 `None`。求助、否决、截止或结束会作废未完成的比较。求助期间不能另登记预测。该适配器选择每次普通写入都作预测，协议允许应用自行确定监测范围。
+
+在[双关节臂示例](validation/attention/README.md)中，`offer` 先将建议排队。`step` 先检查时限，下一次有效观测由 `review` 判断。即使通过，仍要等后续运行回调重新观测才能写入。等待时保持上一个位置设定值只是这个模拟器的选择。平台需按任务决定如何维持状态，持续反馈场合参见下文。
+
+若 `step` 或 `complete` 在时钟检查时抛出 `DeadlineExpired`，原委托已退出执行态。仿真宿主先停止推进，确认无未决写入，再用 `exit_expired` 提交对应步号和同一边界的独立退出证据。只能得到 `unknown`。没有同期证据时保留未关闭状态。该方法不处理设备断线、写入结果不明或一般回调故障。
+
 ### 接入可选的按需观测
 
 [Sampling 1](../protocol/SAMPLING.md)针对一次请求最多一份新采样的任务。局部请求不会使资源进入 `waiting`。高层另有复核需求时发送 `ask`，继续遵循 `advise` 之后重新观测的要求。

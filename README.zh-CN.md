@@ -14,6 +14,8 @@
 
 [双关节臂的视觉反馈](docs/validation/visual/README.md)比较模型直接给控制量、运行中编写工具和局部程序独立执行。先用一次试动分辨关节方向，再看目标是否到达。交互时仿真停表，控制时限需另测。
 
+[动作预测与注意力中断](docs/validation/attention/README.md)让物理仿真在求助时继续推进。反装关节与短时外力能产生完全相同的首步图像。局部技能从复核过的经验估计纠正办法的适用范围，并在获准时用小幅试动检验解释。
+
 [组件选择](docs/architecture.zh-CN.md#优先复用已有组件) · [ROS 2 通信替换验证](docs/validation/transport/README.md) · [RoboHarness 接入实测](docs/validation/roboharness/README.md)
 
 ## 两个仓库，各自发版

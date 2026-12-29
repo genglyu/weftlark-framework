@@ -14,6 +14,8 @@ A [robot workspace](docs/harness.zh-CN.md) lets a coding harness such as Codex c
 
 The [visual arm experiment](docs/validation/visual/README.md) separates direct numerical advice, feedback code written mid-task and a local probe for an unknown joint direction. Simulation pauses while waiting for a reply. Task acceptance and the accuracy of the predicted motion are scored separately.
 
+In a [follow-up with advancing physics](docs/validation/attention/README.md), an inverted joint and an external load produce identical first images. A [pre-action prediction](protocol/RESIDUAL.md) can trigger a request for help. A local provider can learn when a previous correction may apply and test it with a permitted motion before reuse.
+
 ## Build and run
 
 Use a stable Rust toolchain with the 2024 edition and Python 3.10+ for workspace conformance tests. Both private repositories require read access. Existing checkouts can start at the submodule update.
