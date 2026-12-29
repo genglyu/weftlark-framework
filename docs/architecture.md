@@ -54,6 +54,10 @@ The [four-language rail replay](validation/languages/README.md) compares the sam
 
 The [Rust framework](../src/lib.rs) preserves authority across sessions on each resource. When several skills request help, the default policy selects the earliest deadline. A custom policy may change their ranking. Advice still requires a new observation and local review, and the platform retains veto authority. Independent Python and C++ peers passed [synthetic replay checks](validation.zh-CN.md). Hardware integration, timing and recovery require further validation on each platform.
 
+## Reuse existing components
+
+Prefer established tools for clearly defined roles. Examples include [MuJoCo or Omniverse Kit / PhysX](validation/rehearsal/README.md) for physics, [ROS 2](validation/transport/README.md) for delivery, [RoboHarness](validation/roboharness/README.md) for a development workspace and Git for small revision records. Choose each independently. The integration supplies explicit units, time bounds, sources, capability checks and failure behavior. Weftlark keeps authority, evidence and version selection consistent across those choices. A fixed local skill may require none of these external services.
+
 ## Optional internal simulation
 
 An execution environment supplies measurements for its own run. An internal model explores alternatives from an authorized snapshot. Both roles can use existing engines such as MuJoCo or PhysX with separate state, clocks and evidence. [Forecast 1](../protocol/FORECAST.md) records the question, model, conditions, trajectories and expiry. Its result can inform planning or answer a live request. Resumption requires observation and local review. Only actions actually taken can be compared with later measurements. Persisting a revised model or a learned shortcut requires a separate [learning review](../protocol/LEARNING.md).

@@ -10,6 +10,8 @@
 
 [接球实例](docs/validation/catch/README.md)把看哪里、看几次、何时闭合存成同一份局部记忆。另用独立传感器判定结果。
 
+[组件选择](docs/architecture.zh-CN.md#优先复用已有组件) · [ROS 2 通信替换验证](docs/validation/transport/README.md) · [RoboHarness 接入实测](docs/validation/roboharness/README.md)
+
 ## 两个仓库，各自发版
 
 [协议仓](https://github.com/genglyu/weftlark-protocol)规定对外行为，提供案例和[检查器](protocol/conformance.py)。第三方可以独立实现。当前 0.2 是离线互操作草案，部署还需匹配技能、控制模式、轴序、单位、时钟和证据条件。[框架仓](https://github.com/genglyu/weftlark-framework)通过 `protocol/` 子模块锁定协议提交。两个私有仓库分别管理访问权。

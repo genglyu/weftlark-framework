@@ -18,6 +18,8 @@
 
 ## 原生仿真与接入
 
+[RoboHarness 接口复核](validation/roboharness/README.md)直接使用两个客户端与 Dex 评估器，测试台动作轴数和反馈维度独立配置。完成一次接口交付不产生任务成功证据。
+
 [进程内接口](engines.zh-CN.md)的 12 项测试和 Kit 的 5 项生命周期试验通过。另取 AMBAC [20fa5f9](https://github.com/genglyu/AMBAC/tree/20fa5f9) 的独立代码快照，依次把 `WEFTLARK_REPLAY` 指向 Rust、C++ 和独立 Python 接收器，运行 `python -B -m pytest -q tests/test_weftlark*.py`，三组各 54/54 通过。铁球复合转姿样例为 56 路输入、34 路输出和 30 次提交，原滑行判据通过。灵巧手 [7b683d9](https://github.com/genglyu/Astra-hand/tree/7b683d9) 的 22 路编码器与关节动作接入通过 3 项纯接口测试。未重跑手部研究批次。
 
 在 AMBAC [585a400](https://github.com/genglyu/AMBAC/tree/585a400d59cd51c8d3e60618c07e84df7a041ed2) 快照复测同组命令，新增关节程序交接等检查后，三种接收器各通过 64/64。球形机体样例的输入、输出、写入次数与验收结果保持一致。快照与结果保存在 `build/v02-verification/consumer-585a400/`，测试只读取领域项目的已有数据。
