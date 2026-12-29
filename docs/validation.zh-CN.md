@@ -47,9 +47,15 @@ Linux 7.0.0-48-generic，x86_64，Intel Core Ultra 9 285K，CPU 2，系统调频
 
 在独立原生测试中，32 轴连续 10,000 轮 `observe / propose / commit` 未触发测试程序监视的普通 C++ `operator new` 和 `new[]`。该检查不覆盖任意插件、其他分配接口和外部设备。
 
+## 构建模式复核
+
+[快速编译的测量与复现](validation/iteration/README.md)单独报告 FTLC、GCC、Clang 的编译反馈时间。可选的 `-DWEFTLARK_TEST_FTLC=ON` 增加一项修改、诊断与修复检查。协议的[参考文献与设计对照](../protocol/REFERENCES.md)随 `7938efe` 纳入子模块，字段、预期轨迹和协议版本保持不变。
+
+本机 CMake 4.2.3 在 GCC 15.2 和 Clang 21.1.8 上默认选择 `-std=c++26`。两个构建、GCC 的 ASan/UBSan 构建，以及显式指定 C++23、C++20 的 GCC 构建，各通过 13 项 CTest 检查，包含交互示例和 MuJoCo 离线测试。此处只验证用到的特性。[GCC](https://gcc.gnu.org/projects/cxx-status.html) 和 [Clang](https://clang.llvm.org/cxx_status.html) 各自列出 C++26 支持范围。复测上表历史开销时请显式选择 `-DCMAKE_CXX_STANDARD=20`。
+
 ## 复核
 
-以下完整构建需要 Python 3.10+、CMake 3.21+、C++20 编译器、`nlohmann_json` 3.11+ 和 `clang-repl`。JSON 依赖在 Ubuntu 可由 `nlohmann-json3-dev` 提供。本机使用解包到工作树忽略目录的工具，无需全局安装。其他平台可设 `CMAKE_PREFIX_PATH` 和 `CLANG_REPL`，或关闭相应选项。
+以下完整构建需要 Python 3.10+、CMake 3.21+、支持 C++20 或更高版本的编译器、`nlohmann_json` 3.11+ 和 `clang-repl`。JSON 依赖在 Ubuntu 可由 `nlohmann-json3-dev` 提供。本机使用解包到工作树忽略目录的工具，无需全局安装。其他平台可设 `CMAKE_PREFIX_PATH` 和 `CLANG_REPL`，或关闭相应选项。
 
 本工作树的可选依赖位于 `build/deps/usr` 和 `build/toolchain/usr`，没有提交到仓库。若在此处换构建目录，可向 CMake 传入 `-DCMAKE_PREFIX_PATH="$PWD/build/deps/usr"`。`tools/repl.sh` 会在找不到系统命令时尝试本地的 `build/toolchain/usr/bin/clang-repl-21`。
 

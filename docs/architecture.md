@@ -48,7 +48,7 @@ These responsibilities can share a network, run at different rates or sit in dif
 
 **The protocol and the recommended framework have separate releases.** [Protocol 0.1](../protocol/README.md) defines bounded delegation, assistance and revalidation, a final authority check and evidence-based acceptance. The task board is external. Implementations can use fixed state machines, local controllers or optional high-level solvers. No specific layer count, language, connection or learning algorithm is required.
 
-The [C++20 framework](../include/weftlark/runtime.hpp) preserves authority across sessions on each resource. When several skills request help, the default policy selects the earliest deadline. A custom policy may change their ranking. Advice still requires a new observation and local review, and the platform retains veto authority. Independent Python and C++ peers passed [synthetic replay checks](validation.zh-CN.md). Hardware integration, timing and recovery require further validation on each platform.
+The [C++ framework](../include/weftlark/runtime.hpp) preserves authority across sessions on each resource. When several skills request help, the default policy selects the earliest deadline. A custom policy may change their ranking. Advice still requires a new observation and local review, and the platform retains veto authority. Independent Python and C++ peers passed [synthetic replay checks](validation.zh-CN.md). Hardware integration, timing and recovery require further validation on each platform.
 
 ## Skill learning
 

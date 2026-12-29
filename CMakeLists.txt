@@ -1,6 +1,19 @@
 cmake_minimum_required(VERSION 3.21)
 project(Weftlark VERSION 0.1.0 LANGUAGES CXX)
 
+# Prefer the newest mode known to both CMake and this toolchain. Keep the
+# public header requirement separate so SDK users can still build in C++20.
+if(NOT DEFINED CMAKE_CXX_STANDARD)
+  foreach(standard IN ITEMS 26 23 20)
+    if("cxx_std_${standard}" IN_LIST CMAKE_CXX_COMPILE_FEATURES)
+      set(CMAKE_CXX_STANDARD ${standard})
+      break()
+    endif()
+  endforeach()
+endif()
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 if(PROJECT_IS_TOP_LEVEL)
@@ -11,11 +24,12 @@ option(WEFTLARK_BUILD_EXAMPLES "Build the offline C++ skill example" ${PROJECT_I
 option(WEFTLARK_BUILD_REPLAY "Build the JSON Lines adapter (requires nlohmann_json 3.11+)" OFF)
 option(WEFTLARK_BUILD_BENCHMARK "Measure the native loop on this host" OFF)
 option(WEFTLARK_TEST_REPL "Run the optional clang-repl development probes" OFF)
+option(WEFTLARK_TEST_FTLC "Check the optional FTLC edit and diagnostic loop" OFF)
 set(WEFTLARK_SIM_PYTHON "" CACHE FILEPATH "Optional Python with MuJoCo for offline rail tests")
 
 add_library(weftlark src/runtime.cpp src/types.cpp)
 add_library(weftlark::runtime ALIAS weftlark)
-set_target_properties(weftlark PROPERTIES EXPORT_NAME runtime CXX_EXTENSIONS OFF)
+set_target_properties(weftlark PROPERTIES EXPORT_NAME runtime)
 target_compile_features(weftlark PUBLIC cxx_std_20)
 target_include_directories(weftlark PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -63,6 +77,14 @@ if(PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
            ${py} "${CMAKE_CURRENT_SOURCE_DIR}/examples/python_peer.py" --scope trial.1)
   if(WEFTLARK_TEST_REPL)
     add_test(NAME repl COMMAND ${py} "${CMAKE_CURRENT_SOURCE_DIR}/tests/native/repl.py")
+    set_tests_properties(repl PROPERTIES ENVIRONMENT
+      "WEFTLARK_CXX_STANDARD=$<TARGET_PROPERTY:weftlark,CXX_STANDARD>")
+  endif()
+  if(WEFTLARK_TEST_FTLC)
+    find_program(FTLC_EXECUTABLE NAMES ftlc ftlc-x64-linux
+                 PATHS "${CMAKE_CURRENT_SOURCE_DIR}/build/toolchain/bin" REQUIRED)
+    add_test(NAME ftlc.edit COMMAND ${py} "${CMAKE_CURRENT_SOURCE_DIR}/tools/measure_edit.py"
+             --ftlc "${FTLC_EXECUTABLE}")
   endif()
   if(TARGET weftlark-replay)
     if(WEFTLARK_SIM_PYTHON)

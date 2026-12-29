@@ -1,8 +1,8 @@
 # 织翎 · Weftlark
 
-[English](README.md) · [织翎协议](protocol/SPEC.md) · [框架接入](docs/framework.zh-CN.md) · [体系设计](docs/architecture.zh-CN.md) · [验证记录](docs/validation.zh-CN.md)
+[English](README.md) · [织翎协议](protocol/SPEC.md) · [参考文献](protocol/REFERENCES.md) · [框架接入](docs/framework.zh-CN.md) · [体系设计](docs/architecture.zh-CN.md) · [验证记录](docs/validation.zh-CN.md)
 
-**织翎研究机器人如何把任务交给局部技能，在异常时集中注意力，并凭独立证据判断任务结果。** 本仓库提供官方推荐框架。控制核心使用 C++20，支持用 `clang-repl` 交互试验。任务板、求解器、技能内部算法和厂商驱动可以独立选择。
+**织翎研究机器人如何把任务交给局部技能，在异常时集中注意力，并凭独立证据判断任务结果。** 本仓库提供官方推荐框架。控制核心使用 C++，支持用 `clang-repl` 交互试验。任务板、求解器、技能内部算法和厂商驱动可以独立选择。
 
 ## 两个仓库，各自发版
 
@@ -17,7 +17,7 @@
 
 ## 运行推荐框架
 
-需要 CMake 3.21+、支持 C++20 的编译器。默认测试使用 Python 3.10+ 标准库。只使用控制核心可以关闭测试和示例。
+需要 CMake 3.21+ 和至少支持 C++20 的编译器。构建默认使用工具链和 CMake 共同识别的最高模式，依次尝试 C++26、23、20。C++26 支持仍在完善，可用 `-DCMAKE_CXX_STANDARD=23` 固定版本。公开头文件保持 C++20 兼容。默认测试使用 Python 3.10+ 标准库。只使用控制核心可以关闭测试和示例。
 
 ```sh
 git clone --recurse-submodules git@github.com:genglyu/weftlark-framework.git
@@ -33,7 +33,9 @@ build/local/weftlark-demo
 
 ## 快速修改和完整验证
 
-使用可选的 `clang-repl`，可修改 [局部技能](tools/follow.hpp) 后直接运行下一条轨迹。交互环境只使用内存中的模拟设备。
+推荐 AI Agent 用可选的 [FTLC](docs/validation/iteration/README.md) 快速编译能独立运行的 C++ 示例。将 `FTLC` 设为编译器路径，运行 `tools/ftlc.sh`。若已在 `PATH` 中提供 `ftlc`，可直接运行。脚本输出结构化编译诊断，只访问模拟设备。需要预编译厂商库或特定 C++26 特性时，直接使用目标平台的工具链。正式回归继续使用 CMake。
+
+使用可选的 `clang-repl`，可修改 [局部技能](tools/follow.hpp) 后直接运行下一条轨迹。交互环境只使用内存中的模拟设备。独立启动默认使用 C++26，可设 `WEFTLARK_CXX_STANDARD=23` 或 `20`。CTest 会传入本次构建所选的模式。
 
 ```sh
 tools/repl.sh < tools/skill.repl

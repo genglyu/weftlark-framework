@@ -1,8 +1,8 @@
 # Weftlark · 织翎
 
-[简体中文](README.zh-CN.md) · [Protocol](protocol/README.md) · [System design](docs/architecture.md) · [Integration guide in Chinese](docs/framework.zh-CN.md) · [Validation](docs/validation.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Protocol](protocol/README.md) · [References](protocol/REFERENCES.md) · [System design](docs/architecture.md) · [Integration guide in Chinese](docs/framework.zh-CN.md) · [Validation](docs/validation.zh-CN.md)
 
-Weftlark studies how a robot delegates a bounded task to a local skill, requests help, transfers control and verifies the result. This repository provides the **recommended C++20 framework**. The [protocol](https://github.com/genglyu/weftlark-protocol) has its own repository and release cycle. Other frameworks can implement it directly.
+Weftlark studies how a robot delegates a bounded task to a local skill, requests help, transfers control and verifies the result. This repository provides the **recommended C++ framework**. The [protocol](https://github.com/genglyu/weftlark-protocol) has its own repository and release cycle. Other frameworks can implement it directly.
 
 The [native runtime](include/weftlark/runtime.hpp) has no third-party dependencies. A local skill owns its procedure or parameters. A supervisor can supply advice. Only the resource's final writer can submit a candidate. Successful dispatch, device acknowledgement, independent evidence and acceptance are separate events.
 
@@ -22,13 +22,17 @@ ctest --test-dir build/local --output-on-failure
 build/local/weftlark-demo
 ```
 
-Use CMake 3.21+, a C++20 compiler and Python 3.10+ for testing. The [synthetic example](examples/skills.cpp) gives a hand and a mobile base one shared attention slot. The hand has the earlier deadline. Both providers must check a new observation before resuming. The base has positive outcome evidence. The grip remains unknown even after the resource is released.
+Use CMake 3.21+, a compiler supporting at least C++20 and Python 3.10+ for tests. By default, the build selects the newest mode recognized by both CMake and the compiler from C++26, C++23 and C++20. C++26 support is partial. Set `-DCMAKE_CXX_STANDARD=23` to pin the mode. Public headers remain compatible with C++20.
+
+The [synthetic example](examples/skills.cpp) gives a hand and a mobile base one shared attention slot. The hand has the earlier deadline. Both providers must check a new observation before resuming. The base has positive outcome evidence. The grip remains unknown even after the resource is released.
 
 To use only the core, configure with `-DBUILD_TESTING=OFF -DWEFTLARK_BUILD_EXAMPLES=OFF`. Install using `cmake --install build/local --prefix /your/prefix`. A separate project can use `find_package(weftlark 0.1 CONFIG REQUIRED)` and `target_link_libraries(my_app PRIVATE weftlark::runtime)`.
 
 ## Iterate and compare
 
-With optional `clang-repl`, try a [small local policy](tools/follow.hpp) directly against the same runtime sources. Set `CLANG_REPL` to the executable if necessary.
+For quick agent edits to the self-contained example, set `FTLC` to the compiler path or put `ftlc` on `PATH` and run [tools/ftlc.sh](tools/ftlc.sh). This optional path emits JSON diagnostics and runs a simulated device. See the [measurements and limitations](docs/validation/iteration/README.md). Use the target toolchain for vendor binaries or specific C++26 features, and CMake for regression checks.
+
+With optional `clang-repl`, try a [small local policy](tools/follow.hpp) directly against the same runtime sources. Set `CLANG_REPL` to the executable if necessary. The standalone script defaults to C++26 and accepts `WEFTLARK_CXX_STANDARD=23` or `20`. CTest passes the selected build mode.
 
 ```sh
 tools/repl.sh < tools/skill.repl

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Launch an optional C++20 workbench. No CMake build or device connection required.
+# Launch the optional workbench. No CMake build or device connection required.
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 if [ -z "${CLANG_REPL:-}" ]; then
@@ -12,4 +12,5 @@ if [ -z "${CLANG_REPL:-}" ]; then
     done
 fi
 : "${CLANG_REPL:?Set CLANG_REPL to the path of clang-repl (tested with 21)}"
-exec "$CLANG_REPL" --Xcc=-std=c++20 --Xcc="-I$root/include" --Xcc="-I$root/tools" "$@"
+exec "$CLANG_REPL" "--Xcc=-std=c++${WEFTLARK_CXX_STANDARD:-26}" \
+    --Xcc="-I$root/include" --Xcc="-I$root/tools" "$@"

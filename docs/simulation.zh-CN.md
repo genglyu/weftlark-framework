@@ -13,7 +13,7 @@
 | 外部任务与委托 | 指定资源 `rail`、目标 `station.160` 和 3.2 s 委托。每场使用独立的运行号、配置与委托，时间从 0 开始。 |
 | [局部技能](../weftlark/sim/skill.py) | 只有上次设定值、编码器和本地程序可用。每 10 ms 提议一次，接近终点逐渐缩小步幅。跟踪误差大于 9.5 mm 时主动求助。 |
 | [推演](../weftlark/sim/forecast.py) | 单独的 MuJoCo 模型回放已执行前缀，评估后续候选。只返回可供复核的建议，无法提交执行。 |
-| [最终写入](../weftlark/sim/gate.py) | C++20 运行时接收 `Scope 1` 事件，检查角色、时效、代次和范围。Python 独立实现对每条响应作对照。只有 C++ 成功提交产生的写入可以更改仿真伺服目标。 |
+| [最终写入](../weftlark/sim/gate.py) | C++ 运行时接收 `Scope 1` 事件，检查角色、时效、代次和范围。Python 独立实现对每条响应作对照。只有 C++ 成功提交产生的写入可以更改仿真伺服目标。 |
 | [平台与反馈](../weftlark/sim/episode.py) | 每拍同步推进动力学，再产生回执和测量。等待、复核和退出期间，平台保持上一设定值且不接受普通写入。机械体仍能运动。 |
 | [独立验收](../weftlark/sim/evidence.py) | 只使用带量化与偏差的仪表记录和已生效的设定值。另在执行结束后用仿真原值复算同一采样判据。 |
 | [局部记忆](../weftlark/sim/qualification.py) | 从成功恢复的已执行轨迹提取一个本地切换条件。三次复验后才允许在新任务加载它。 |
@@ -47,7 +47,7 @@
 
 ## 复现
 
-需要 C++20、CMake 3.21+、`nlohmann_json` 3.11+、Python 3.10+ 和 MuJoCo 3.10.0。先按[框架说明](../README.zh-CN.md)递归取得两个私有仓库，在框架根目录执行。可直接使用已有的 MuJoCo 环境，或在独立虚拟环境运行 `python3 -m pip install '.[simulation]'`。
+需要 C++20 或更高版本、CMake 3.21+、`nlohmann_json` 3.11+、Python 3.10+ 和 MuJoCo 3.10.0。先按[框架说明](../README.zh-CN.md)递归取得两个私有仓库，在框架根目录执行。可直接使用已有的 MuJoCo 环境，或在独立虚拟环境运行 `python3 -m pip install '.[simulation]'`。
 
 ```sh
 cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release \

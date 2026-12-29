@@ -1,5 +1,6 @@
 """Check the interpreted examples, including front-end diagnostics and timeouts."""
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -7,9 +8,15 @@ TOOLS = Path(__file__).resolve().parents[2] / "tools"
 
 
 def run(script, expected):
+    mode = os.environ.get("WEFTLARK_CXX_STANDARD") or "26"
+    check = {
+        "20": "__cplusplus == 202002L",
+        "23": "__cplusplus > 202002L && __cplusplus <= 202302L",
+        "26": "__cplusplus > 202302L",
+    }[mode]
     result = subprocess.run(
         [str(TOOLS / "repl.sh")],
-        input=(TOOLS / script).read_text(),
+        input=f"static_assert({check});\n" + (TOOLS / script).read_text(),
         text=True,
         capture_output=True,
         timeout=15,

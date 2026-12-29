@@ -48,7 +48,7 @@ class Program final : public LocalSkill {
     }
 };
 
-template <typename E> void send(Resource& r, const Key& key, Time at, const E& event) {
+template <typename E> void send_event(Resource& r, const Key& key, Time at, const E& event) {
     const auto reply = r.receive({at, E::role, key}, event);
     if (!reply.ok()) {
         std::fprintf(stderr, "event refused (%s)\n", name(reply.code).data());
@@ -63,22 +63,23 @@ struct Job {
     Values observation;
     void sense(Time now, Counter id, bool clear) {
         const auto& p = r.profile();
-        send(r, key, now, Observe{{p.clock, p.context, now, 0}, id, clear, observation});
+        send_event(r, key, now, Observe{{p.clock, p.context, now, 0}, id, clear, observation});
     }
     void plan(Time now) { expect(r.step(now, key, local).ok()); }
     void write(Time now) {
         const auto candidate = r.pending();
         expect(candidate.has_value());
-        send(r, key, now, Commit{candidate->seq});
-        send(r, key, now, Ack{candidate->seq});
+        send_event(r, key, now, Commit{candidate->seq});
+        send_event(r, key, now, Ack{candidate->seq});
     }
     void conclude(Id goal, Finding measured) {
-        send(r, key, 30, Finish{});
+        send_event(r, key, 30, Finish{});
         // A separate synthetic observation and grade, independent of the command count.
-        send(r, key, 31, Effect{{"mono", r.profile().context, 31, 0}, 1, true});
-        send(r, key, 31,
-             Verify{1, r.profile().skill.criterion, goal, measured, Finding::pass, Finding::pass});
-        send(r, key, 31, Exit{1});
+        send_event(r, key, 31, Effect{{"mono", r.profile().context, 31, 0}, 1, true});
+        send_event(
+            r, key, 31,
+            Verify{1, r.profile().skill.criterion, goal, measured, Finding::pass, Finding::pass});
+        send_event(r, key, 31, Exit{1});
         const auto s = r.status();
         std::printf("%.*s %s %s\n", static_cast<int>(key.resource.view().size()),
                     key.resource.view().data(), name(s.phase).data(), name(s.outcome).data());
@@ -91,7 +92,7 @@ void assist(Runtime<2>& runtime, Job& expected, Time now) {
     const auto& h = *slot;
     std::printf("advisor selected %.*s\n", static_cast<int>(h.key.resource.view().size()),
                 h.key.resource.view().data());
-    send(expected.r, h.key, now, Advise{h.request.request, h.context, h.goal, "recheck"});
+    send_event(expected.r, h.key, now, Advise{h.request.request, h.context, h.goal, "recheck"});
     expect(!expected.r.pending());
     expected.sense(now + 1, 3, true);
     expected.plan(now + 1); // Review only.
@@ -137,9 +138,9 @@ int main() {
              {"hand", "T21", 7},
              Program{pinch, 18, {Values{30, 40}, {70, 80}, {75, 85}}},
              {0, 0}};
-    send(cart.r, cart.key, 0, Delegate{"base.1", 3, "M12", dock, "K", 120, {-50}, {50}});
-    send(grip.r, grip.key, 0,
-         Delegate{"hand.1", 3, "cal.5", pinch, "grip", 120, {0, 0}, {500, 500}});
+    send_event(cart.r, cart.key, 0, Delegate{"base.1", 3, "M12", dock, "K", 120, {-50}, {50}});
+    send_event(grip.r, grip.key, 0,
+               Delegate{"hand.1", 3, "cal.5", pinch, "grip", 120, {0, 0}, {500, 500}});
 
     for (auto* job : {&cart, &grip}) {
         job->sense(1, 1, true);
