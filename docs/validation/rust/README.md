@@ -41,6 +41,28 @@ python3 -B -m examples.check_rail build/rail-recovery/993c99a5a0f24170ae43 --nat
 
 命令假设已构建 [C++ 回放程序](../../../README.zh-CN.md#c-对照构建)，并保有原始压缩记录。单独的 `--native` 选取 Cargo 发布构建，带路径的 `--native` 增加指定的实现。新检出环境可以按[仿真复现](../../simulation.zh-CN.md#复现)生成新批次。首次用默认 Rust 入口运行 MuJoCo 冒烟组，种子 424242、物理步长 1 ms，4 场筛选和 21 场评估共 14,948 个事件，2,803 次模拟写入，2 次拒绝。独立轨迹评分未发现错误放行。
 
+### 迁移后重新运行 MuJoCo
+
+重新克隆 [e87f957](https://github.com/genglyu/weftlark-framework/commit/e87f957a7a68a437a9240cd2724e3cfccb0a4bda) 及子模块，用空 Cargo 缓存完成 `cargo fetch --locked` 后断开 Cargo 的联网功能。`tools/check.sh` 包含的 Rust、Python 及可选 MuJoCo 检查均通过。另在原工作树的同一干净提交上，以默认 Rust 执行端重新运行以下两批。仿真步长为 0.5、1 和 2 ms，Python 3.14.4，MuJoCo 3.10.0。输入版本、环境、判据及可执行文件 SHA-256 见各批清单。
+
+| 运行清单 | 种子 | 场数 | 事件 | 模拟写入 | 协议拒绝 | 误放行 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [常规 2d96de6b8cad4acabd1a](full.json) | 2026122901–2026122912 | 4 筛选 + 756 评估 | 420,115 | 78,209 | 72 | 0 |
+| [恢复 04934729aa424eb9b369](recovery.json) | 846001–846008 | 168 评估 | 138,608 | 25,768 | 0 | 0 |
+
+新批次的 928 场、558,723 个事件逐条通过独立 Python 与两个原生回放程序的复核。[比较脚本](compare.py)再核对原 C++ 记录中的 MuJoCo 子集。先检查批次归属及每次输入、回复的运行号，再移除各自生成的运行号。常规组的旧推演日志少两个字段，新记录必须满足 `expanded == false` 且 `initial_rmse_um == fit_rmse_um` 后才可按旧格式对照。其余记录字段、逐场表和汇总表一致，包含初态、控制观测、写入、动力学轨迹和结论。分别改变一条动作、将布尔回复替换为整数或改动两个新增字段的任一个，均触发比较失败。
+
+```sh
+python3 -B -m examples.rail --matrix full --output build/rust-migration
+python3 -B -m examples.rail --matrix recovery --output build/rust-migration
+python3 -B -m examples.check_rail FULL_BATCH --native --native build/full/weftlark-replay
+python3 -B -m examples.check_rail RECOVERY_BATCH --native --native build/full/weftlark-replay
+python3 -B docs/validation/rust/compare.py FULL_BATCH --raw build/rail-verification/a683ce89a2584aac80a6
+python3 -B docs/validation/rust/compare.py RECOVERY_BATCH --raw build/rail-recovery/993c99a5a0f24170ae43
+```
+
+将 `FULL_BATCH` 和 `RECOVERY_BATCH` 换成各自打印的目录。原始压缩轨迹仅保存在实验机，省略 `--raw` 和其路径可与入库的 MuJoCo 表比较。新批次重复了既有条件，检验迁移一致性，不能推断新任务表现。PhysX 本次只复核已有记录。
+
 ## 依赖和跨目标执行
 
 - 独立 Cargo 工程用路径依赖和空的离线缓存运行双资源示例，依赖树仅含应用与 `weftlark`。用同一方式交叉编译无标准库的写入调用方。工作区另一个成员负责 JSON，Linux CLI 动态依赖系统运行库。控制核心不依赖该程序。

@@ -1,0 +1,166 @@
+{
+  "experiment": "rail.2",
+  "world": "simulation",
+  "batch": "04934729aa424eb9b369",
+  "framework": {
+    "commit": "e87f957a7a68a437a9240cd2724e3cfccb0a4bda",
+    "dirty": false
+  },
+  "protocol": {
+    "commit": "7938efe357ac33b02d4d4cd5c306b0e215548f0d",
+    "dirty": false
+  },
+  "native_sha256": "25e663c9a407037437d23127ddd6f7de478a21794c504b1ff514e3cb5a80333e",
+  "python": "3.14.4",
+  "host": "Linux x86_64",
+  "twin_mujoco": "3.10.0",
+  "engines": [
+    "mujoco"
+  ],
+  "calibration": null,
+  "matrix": "recovery",
+  "steps_ns": [
+    500000,
+    1000000,
+    2000000
+  ],
+  "seeds": [
+    846001,
+    846002,
+    846003,
+    846004,
+    846005,
+    846006,
+    846007,
+    846008
+  ],
+  "cases": [
+    "base",
+    "model",
+    "step",
+    "both",
+    "unchecked",
+    "fixed",
+    "no_gauge"
+  ],
+  "binding": {
+    "profile": "rail.1",
+    "skill": "push",
+    "revision": "2",
+    "mode": "position",
+    "criterion": "station.160.v1",
+    "context": "gauge.1",
+    "epoch": 1
+  },
+  "clock": "simulation.ns",
+  "tick_ns": 10000000,
+  "deadline_ns": 3200000000,
+  "sources": {
+    "configure": [
+      "local",
+      null
+    ],
+    "delegate": [
+      "local",
+      "issuer"
+    ],
+    "revoke": [
+      "local",
+      "issuer"
+    ],
+    "veto": [
+      "local",
+      "platform"
+    ],
+    "tick": [
+      "local",
+      "platform"
+    ],
+    "observe": [
+      "measurement",
+      "observer"
+    ],
+    "ask": [
+      "local",
+      "provider"
+    ],
+    "advise": [
+      "forecast",
+      "advisor"
+    ],
+    "resume": [
+      "local",
+      "provider"
+    ],
+    "propose": [
+      "local",
+      "provider"
+    ],
+    "commit": [
+      "local",
+      "writer"
+    ],
+    "ack": [
+      "receipt",
+      "device"
+    ],
+    "finish": [
+      "local",
+      "provider"
+    ],
+    "effect": [
+      "measurement",
+      "observer"
+    ],
+    "violation": [
+      "assessment",
+      "verifier"
+    ],
+    "verify": [
+      "assessment",
+      "verifier"
+    ],
+    "exit": [
+      "local",
+      "platform"
+    ]
+  },
+  "channels": [
+    "encoder",
+    "station",
+    "tool_rate",
+    "load_rate"
+  ],
+  "programs_um": {
+    "quick": 2400,
+    "normal": 1600,
+    "gentle": 700,
+    "fine": 500
+  },
+  "drag_bank": [
+    8,
+    28,
+    44,
+    56
+  ],
+  "extra_drag": [
+    68,
+    80,
+    92,
+    96,
+    100
+  ],
+  "fit_limit_um": 1000,
+  "warning_um": 9500,
+  "station_um": 160000,
+  "position_um": 1500,
+  "dwell_samples": 11,
+  "speed_um_s": 4000,
+  "lag_um": 12000,
+  "peak_um_s": 220000,
+  "complete": true,
+  "runs": 168,
+  "events": 138608,
+  "writes": 25768,
+  "false_accept": 0
+}
