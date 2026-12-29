@@ -1,0 +1,64 @@
+# 织翎推荐框架 · 离线验证记录
+
+**2026-12-29**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [逐轮统计](validation/2026-12-29-native.csv)
+
+验证范围是协议 0.1 的离线配置。框架源代码与本记录同一提交，协议固定为 [9f8bfa3](https://github.com/genglyu/weftlark-protocol/commit/9f8bfa3b453586acf249c99203efce72dab65d56)。输入为合成事件，最终写入由内存对象记录。未启动设备、训练、SLAM、灵巧手或全身系统实验。
+
+## 行为与互操作
+
+| 检查 | 本次结果 | 复核重点 |
+| --- | --- | --- |
+| [协议检查器](../protocol/test_conformance.py) | 7 项通过 | 拒绝全部请求、漏报和多报写入、输出类型错误、行数不足，都会被发现 |
+| [C++ 适配器](../tools/replay.cpp) | 67/67 案例，560 个事件 | 逐行比较代码、当前代次、阶段、退出原因、目标结果和模拟设备收到的写入 |
+| [独立 Python 实现](../examples/python_peer.py) | 同一组 67/67 案例 | 读取字段表，没有调用 C++ 或原有 Python 控制器 |
+| [额外扰动](../tests/native/differential.py) | 21,514 条逐行一致，11,789 次拒绝，632 次写入 | Python 3.14.4，种子 20261229 至 20261252。每个种子构造 40 代输入，扰动字段、重复、角色、截止、撤销和重连。两套实现一致仍可能共同出错 |
+| [原生检查](../tests/native/runtime.cpp) | 通过 | 拒绝重复注册、时钟域混用、过时代次和回调重入。验证设备拒写、单次提交、记录器、技能替换边界和有限注意力 |
+| [两个交互脚本](../tests/native/repl.py) | 通过 | 直接解释运行时源码，比较完整输出和错误流，设置超时 |
+| [Python 原型](../tests/)与[桥接](../examples/bridge.py) | 原有 19 项通过，两个示例分别保留 6 份观测、7 次模拟写入、2 次局部拒绝 | 手和底盘的浮点设定按 10⁶ 比例舍入为整数。候选按决策编号重新编号。没有独立物理证据，两者保持未知 |
+
+**重要反例。** `C2-01` 正常求助，`C3-01` 在同一答复到达前撤销，`C3-02` 在提议与提交之间撤销。`T-31` 验证与撤销同一时刻但先到的证明不能释放资源。`T-32` 和 `T-33` 分开检查正式环境版本变化和重连。`W-06` 固定字节顺序标记、原始空字节和整数负零的解析行为。
+
+默认构建检查 6 组。启用 JSON 回放后增加 C++ 符合性、桥接和扰动对照。再启用 `WEFTLARK_TEST_REPL` 共 10 组。GCC 15.2.0 Release、Clang 21.1.8 Debug、GCC 15.2.0 AddressSanitizer 与 UndefinedBehaviorSanitizer 各通过 10/10 组。另用独立 CMake 项目加载安装后的 `weftlark::runtime` 并编译执行双资源示例。只构建核心及原生检查时也验证过关闭异常和 RTTI 的配置。
+
+## 本机原生开销
+
+Linux 7.0.0-48-generic，x86_64，Intel Core Ultra 9 285K，CPU 2，系统调频策略 `powersave`，未隔离系统任务。GCC 15.2.0，C++20，`-O3 -DNDEBUG`。使用 [benchmark.cpp](../tools/benchmark.cpp) 和 `std::chrono::steady_clock`。每轮每种轴数先预热 10,000 次，再测 100,000 次，独立运行五轮。表内分位数取五个逐轮分位数的中位数，最大值取五轮全部观测的最大值。单位均为纳秒。
+
+| 轴数及路径 | p50 | p95 | p99 | p99.9 | 最大观测 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 轴完整循环 | 192 | 198 | 200 | 213 | 16,162 |
+| 22 轴观测 | 34 | 36 | 38 | 43 | 1,661 |
+| 22 轴局部决策和提议 | 106 | 107 | 108 | 112 | 12,908 |
+| 22 轴提交 | 68 | 71 | 74 | 76 | 4,063 |
+| 22 轴完整循环 | 211 | 215 | 224 | 229 | 13,027 |
+| 32 轴完整循环 | 225 | 234 | 241 | 251 | 58,212 |
+
+完整循环包括观测接纳、简单回显策略、候选范围和时效检查、最终提交及内存回调，也包含阶段间读时钟的开销。控制逻辑使用合成时间，测量使用主机单调时钟。未包含采集、时钟同步、网络、日志落盘、JSON、模型推理、驱动或执行器延迟。分位数不能逐项相加。最大观测只能描述本次样本，无法给出未来的时限上界。
+
+在独立原生测试中，32 轴连续 10,000 轮 `observe / propose / commit` 未触发测试程序监视的普通 C++ `operator new` 和 `new[]`。该检查不覆盖任意插件、其他分配接口和外部设备。
+
+## 复核
+
+以下完整构建需要 Python 3.10+、CMake 3.21+、C++20 编译器、`nlohmann_json` 3.11+ 和 `clang-repl`。JSON 依赖在 Ubuntu 可由 `nlohmann-json3-dev` 提供。本机使用解包到工作树忽略目录的工具，无需全局安装。其他平台可设 `CMAKE_PREFIX_PATH` 和 `CLANG_REPL`，或关闭相应选项。
+
+本工作树的可选依赖位于 `build/deps/usr` 和 `build/toolchain/usr`，没有提交到仓库。若在此处换构建目录，可向 CMake 传入 `-DCMAKE_PREFIX_PATH="$PWD/build/deps/usr"`。`tools/repl.sh` 会在找不到系统命令时尝试本地的 `build/toolchain/usr/bin/clang-repl-21`。
+
+```sh
+git submodule update --init --recursive
+git submodule status
+cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release \
+  -DWEFTLARK_BUILD_REPLAY=ON -DWEFTLARK_BUILD_BENCHMARK=ON \
+  -DWEFTLARK_TEST_REPL=ON
+cmake --build build/release --parallel
+ctest --test-dir build/release --output-on-failure
+python3 -B -m tests.native.differential build/release/weftlark-replay
+python3 -B protocol/conformance.py --case C3-02 --emit | build/release/weftlark-replay
+for n in 1 2 3 4 5
+do
+  taskset --cpu-list 2 build/release/weftlark-bench > "build/bench-$n.csv"
+done
+```
+
+内存及未定义行为检查另建 Debug 构建目录，在 GCC 配置上添加 `-DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -fno-sanitize-recover=all"` 与 `-DCMAKE_EXE_LINKER_FLAGS=-no-pie`。Clang 对照使用另一构建目录和 `-DCMAKE_CXX_COMPILER=clang++-21`。
+
+**仍需验证的部分**包括故障后的代次持久化、平台最终写入位置、并发通道隔离、不可中断段、传感器时效与误差、独立验收来源、硬件退出和端到端延迟。现有成绩不能外推为工控安全认证、真机技能成功率或学习效果。

@@ -1,6 +1,8 @@
-# Weftlark · Motion and local feedback
+# Weftlark · Python motion and local feedback
 
 [Weftlark](../README.md) · [System design](architecture.md)
+
+This document describes the original single-generation Python experiment. The [C++ runtime](../include/weftlark/runtime.hpp) applies the [protocol](../protocol/README.md) at the resource boundary. The [bridge](../examples/bridge.py) maps Python candidates to the native final writer, assigns one sequence per proposal and checks each simulated write. The runtime measures step limits from the last committed setpoint. The Python Session below uses its last candidate as a planning reference.
 
 The control module converts a selected skill and current observation into a bounded candidate setpoint. It does not assign missions or infer task success. Local time, permission and axis checks remain in force when feedback policies change.
 

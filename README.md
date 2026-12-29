@@ -1,54 +1,64 @@
 # Weftlark · 织翎
 
-[简体中文](README.zh-CN.md) · [System design](docs/architecture.md) · [Devices and languages](docs/architecture.md#device-abstraction-and-implementation-languages) · [Control example](docs/control.md#replace-the-local-policy)
+[简体中文](README.zh-CN.md) · [Protocol](protocol/README.md) · [System design](docs/architecture.md) · [Integration guide in Chinese](docs/framework.zh-CN.md) · [Validation](docs/validation.zh-CN.md)
 
-**Can a robot learn a few stitches and use them to knit a pattern it has never seen?**
+Weftlark studies how a robot delegates a bounded task to a local skill, requests help, transfers control and verifies the result. This repository provides the **recommended C++20 framework**. The [protocol](https://github.com/genglyu/weftlark-protocol) has its own repository and release cycle. Other frameworks can implement it directly.
 
-Weftlark takes its name from *weft*, the yarn running across a fabric, and *lark*, a bird. The two images behind the project are a bird building a nest and a person combining familiar stitches into a new sweater.
+The [native runtime](include/weftlark/runtime.hpp) has no third-party dependencies. A local skill owns its procedure or parameters. A supervisor can supply advice. Only the resource's final writer can submit a candidate. Successful dispatch, device acknowledgement, independent evidence and acceptance are separate events.
 
-We study how robots learn from demonstrations, practice with less supervision and reuse skills when goals or materials change. The framework connects perception, world models, planning, action and learning.
+## Build and run
 
-**Reference implementation** · Python 3.10+ · Standard library at runtime · Offline only
-
-The design allows multiple languages and existing vendor drivers. Adapters declare what each device can actually provide. Cross-language conformance and hardware integration remain untested.
-
-The first executable example follows an order through resource assignment, skill selection, motion and local feedback. A recorded episode preserves the observation, reference and decision at each tick. Hand and mobile-base examples use the same interfaces with different units and clocks.
-
-## Run locally
-
-Cloning this private repository requires an authorized GitHub account with SSH access.
+Both private repositories require read access. The submodule pins the tested protocol commit. Existing checkouts can start at the submodule update.
 
 ```sh
-git clone git@github.com:genglyu/weftlark.git
+git clone --recurse-submodules git@github.com:genglyu/weftlark.git
 cd weftlark
-python3 -m weftlark hand
-python3 -m weftlark base --jsonl
-python3 -m weftlark both --summary
-python3 -m unittest -v
+git submodule update --init --recursive
+cmake -S . -B build/local -DCMAKE_BUILD_TYPE=Release
+cmake --build build/local --parallel
+ctest --test-dir build/local --output-on-failure
+build/local/weftlark-demo
 ```
 
-Install with `python3 -m pip install .` to use `weftlark hand --summary` outside the checkout.
+Use CMake 3.21+, a C++20 compiler and Python 3.10+ for testing. The [synthetic example](examples/skills.cpp) gives a hand and a mobile base one shared attention slot. The hand has the earlier deadline. Both providers must check a new observation before resuming. The base has positive outcome evidence. The grip remains unknown even after the resource is released.
 
-## What the example tells us
+To use only the core, configure with `-DBUILD_TESTING=OFF -DWEFTLARK_BUILD_EXAMPLES=OFF`. Install using `cmake --install build/local --prefix /your/prefix`. A separate project can use `find_package(weftlark 0.1 CONFIG REQUIRED)` and `target_link_libraries(my_app PRIVATE weftlark::runtime)`.
 
-A virtual hand receives a fresh encoder sample at 0 ms. The controller reuses that reading for several ticks. At 6 ms, the next 2 ms command would reach the observation's expiry. The session rejects it. At 8 ms a new sample and reference restore local computation. At 16 ms the reference itself expires.
+## Iterate and compare
 
-| Example | Local tick | Distinct observations | Candidate setpoints | Rejections | Task outcome |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Two finger joints | 2 ms | 6 | 7 | 2 | Unknown |
-| Forward speed and yaw rate | 20 ms | 6 | 7 | 2 | Unknown |
+With optional `clang-repl`, try a [small local policy](tools/follow.hpp) directly against the same runtime sources. Set `CLANG_REPL` to the executable if necessary.
 
-Nine decisions can share six observations. A candidate records a proposed command. Only independent outcome evidence could establish that the robot accomplished its task.
+```sh
+tools/repl.sh < tools/skill.repl
+tools/repl.sh < tools/revoke.repl
+```
 
-## Research scope
+The JSON Lines adapter needs the CMake package for `nlohmann_json` 3.11+. All JSON handling runs outside the native loop. Add `-DWEFTLARK_TEST_REPL=ON` to include the two interpreted examples in CTest.
 
-| Area | Available now | Open research |
-| --- | --- | --- |
-| Perception and state | [Timestamped synthetic samples](weftlark/contracts.py) | Sensor fusion, occlusion, uncertain state |
-| Body and world models | [A simple synthetic response](weftlark/demo.py) | Predict body motion, contacts and object state |
-| Cognition and planning | [Resource assignment and skill lookup](weftlark/planning/) | Infer intent, decompose tasks, recover and replan |
-| Skills and control | [References, feedback and local checks](weftlark/control/) | Transfer learned skills across tasks and embodiments |
-| Experience and memory | [Single-episode records](weftlark/experience.py) | Retrieve comparable attempts and remember failures |
-| Learning | [Evaluation questions](docs/architecture.md#skill-learning) | Acquisition, consolidation, composition and retention |
+```sh
+cmake -S . -B build/full -DCMAKE_BUILD_TYPE=Release \
+  -DWEFTLARK_BUILD_REPLAY=ON -DWEFTLARK_BUILD_BENCHMARK=ON
+cmake --build build/full --parallel
+ctest --test-dir build/full --output-on-failure
+python3 -B protocol/conformance.py -- build/full/weftlark-replay
+python3 -B protocol/conformance.py -- python3 -B examples/python_peer.py
+python3 -B -m examples.bridge build/full/weftlark-replay
+build/full/weftlark-bench
+```
 
-The examples use synthetic data and fixed policies. No learned model, physical driver, real-time scheduler or hardware safety controller is included. See [system boundaries](docs/architecture.md) and [offline tests](tests/).
+Each trace runs in a new process. The [independent Python peer](examples/python_peer.py) uses the wire definitions and Python standard library. The [checker](protocol/conformance.py) compares prescribed decisions and simulated writes. It cannot detect a hidden hardware path.
+
+## Original Python experiments
+
+Weftlark takes its name from *weft* and *lark*. Can a robot learn a few stitches, then knit a pattern it has never seen? Our [research design](docs/architecture.md) describes this longer-term objective. The original Python package explores motion and feedback within one skill generation.
+
+```sh
+python3 -B -m weftlark hand
+python3 -B -m weftlark base --jsonl
+python3 -B -m weftlark both --summary
+python3 -B -m unittest
+```
+
+Install this package with `python3 -m pip install .` to use the `weftlark` command outside the checkout. Each example records nine decisions, six observations, seven candidates, two refusals and an unknown result. The [bridge](examples/bridge.py) passes those candidates through the native writer check. See [local control](docs/control.md) for timing and feedback rules.
+
+**Scope** · Protocol 0.1 is an offline draft. Its tests cover bounded delegation, advice, expiry, revocation, generation changes and evidence accounting. They do not establish device compatibility, trained skill transfer, real-time operating bounds or physical safety. A deployment must independently validate its clock, authorization, single hardware write path, physical exit strategy and evidence.

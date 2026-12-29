@@ -1,6 +1,6 @@
 # Weftlark · Embodied intelligence system design
 
-[Overview](../README.md) · [简体中文](architecture.zh-CN.md) · [Motion and local feedback](control.md)
+[Overview](../README.md) · [简体中文](architecture.zh-CN.md) · [Protocol](../protocol/README.md) · [C++ runtime](../include/weftlark/runtime.hpp) · [Python local feedback](control.md)
 
 Suppose a robot watches someone knit a sweater. To make the same pattern in a different size it needs to infer which loops connect, check each new stitch and recover a dropped loop. The observed finger trajectories describe a particular pair of needles, yarn and grip.
 
@@ -46,13 +46,15 @@ These responsibilities can share a network, run at different rates or sit in dif
 3. Local supervision retains veto authority. Give each resource one writer. Recheck capabilities and generations on reconnect and invalidate old permissions. The platform defines task-specific expiry behavior.
 4. Record a proposal, dispatch, acknowledgment, observed effect and task verification separately. Closed fingers alone cannot prove a secure grasp. A stop acknowledgment still needs evidence of a stationary base.
 
-**Status on 2026-12-29.** Python types and the interpreter serve as an offline reference. Cross-language formats, driver integration, scheduling and hardware acceptance remain open. No language, middleware or process layout is mandatory. Evaluate implementations on the target platform with sample-to-execution delays, jitter, missed deadlines and recovery. Function timings describe only local costs.
+**The protocol and the recommended framework have separate releases.** [Protocol 0.1](../protocol/README.md) defines bounded delegation, assistance and revalidation, a final authority check and evidence-based acceptance. The task board is external. Implementations can use fixed state machines, local controllers or optional high-level solvers. No specific layer count, language, connection or learning algorithm is required.
 
-A future conformance check would compare decisions and rejection reasons from two independent implementations on identical inputs. With the same policy, also compare proposed values and clipping. Include unsupported modes, unknown capture times, pre-reconnect data and strict expiry. This check is still a proposal.
+The [C++20 framework](../include/weftlark/runtime.hpp) preserves authority across sessions on each resource. When several skills request help, the default policy selects the earliest deadline. A custom policy may change their ranking. Advice still requires a new observation and local review, and the platform retains veto authority. Independent Python and C++ peers passed [synthetic replay checks](validation.zh-CN.md). Hardware integration, timing and recovery require further validation on each platform.
 
 ## Skill learning
 
 A testable interpretation of muscle memory is that a practiced skill could retain success and recovery on unfamiliar cases while requiring fewer high-level interventions and fewer live images.
+
+The local provider retains its versioned procedure or parameters. A high-level teacher can guide discovery, simulation or training. After qualification, the local skill should remain usable within its declared conditions after a change of planner. Revoking a delegation leaves the procedure intact.
 
 1. **Interpret a few demonstrations.** Infer possible goals and skill boundaries. Vary incidental initial conditions to test which relationships matter. Report prior training, demonstrations and practice separately.
 2. **Practice with guidance.** Allow frequent observations and corrections. Keep the timing, reason and action for each intervention, including failed attempts and recovery.
@@ -65,7 +67,7 @@ For example, compare two visually identical pens with opposite mass offsets. The
 
 ## Runnable subset
 
-The current prototype assigns a resource and selects a skill using fixed rules. It generates motion references, applies local feedback, checks timing and limits, and records a decision history. Each synthetic hand or base episode uses one observation stream. Run this in the repository root.
+The [C++ example](../examples/skills.cpp) exercises delegation, assistance, review, dispatch and acceptance. The original Python prototype assigns a resource and selects a skill using fixed rules. It generates motion references, applies local feedback, checks timing and limits, and records a decision history. Each synthetic hand or base episode uses one observation stream. Run this in the repository root.
 
 ```python
 from weftlark.demo import episode

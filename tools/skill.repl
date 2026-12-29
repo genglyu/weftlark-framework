@@ -1,0 +1,15 @@
+#include "follow.hpp"
+using namespace lab;
+Rig r;
+Follow local;
+r.send(0, r.grant);
+r.send(1, Observe{{"mono","M12",1,0},1,true,{0}});
+r.step(2, local);
+r.send(3, Commit{1});
+r.step(11, local);
+r.send(50, Advise{1,"M12","K","pose.9"});
+r.send(51, Observe{{"mono","M12",51,0},2,true,{10}});
+r.step(51, local);
+r.step(52, local);
+r.send(53, Commit{2});
+%quit

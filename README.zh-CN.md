@@ -1,47 +1,67 @@
 # 织翎 · Weftlark
 
-[English](README.md) · [体系设计](docs/architecture.zh-CN.md) · [设备抽象与语言](docs/architecture.zh-CN.md#设备抽象与实现语言) · [控制模块与示例](docs/control.md)
+[English](README.md) · [织翎协议](protocol/SPEC.md) · [框架接入](docs/framework.zh-CN.md) · [体系设计](docs/architecture.zh-CN.md) · [验证记录](docs/validation.zh-CN.md)
 
-**机器人学会几种针法后，能否看懂新花样，自己织出一件从未见过的毛衣？**
+**织翎研究机器人如何把任务交给局部技能，在异常时集中注意力，并凭独立证据判断任务结果。** 本仓库提供官方推荐框架。控制核心使用 C++20，支持用 `clang-repl` 交互试验。任务板、求解器、技能内部算法和厂商驱动可以独立选择。
 
-“织翎”这个名字来自两个画面。鸟衔枝筑巢，人把熟悉的针法组合成新的花样。英文名 Weftlark 取自 weft（纬线）和 lark（百灵鸟）。
+## 两个仓库，各自发版
 
-织翎是一套具身智能研究框架。我们研究机器人如何从示范中理解意图，通过练习掌握技能，在目标或环境变化后重新组合已有技能。灵巧手和移动底盘是首批验证场景。
+| 入口 | 用途 |
+| --- | --- |
+| [weftlark-protocol](https://github.com/genglyu/weftlark-protocol) | 规定委托、求助与恢复、最终写入和验收。提供字段、预期轨迹和第三方检查工具。 |
+| [weftlark](https://github.com/genglyu/weftlark) | 提供 [C++ 运行时](include/weftlark/runtime.hpp)、[双资源示例](examples/skills.cpp)、[独立 Python 对照](examples/python_peer.py) 和原有研究原型。 |
 
-**阶段记录 · 2026-12-29**　框架允许多语言实现。设备方保留原有驱动，适配层负责如实声明能力。当前 Python 原型用于离线验证，尚未接入真实设备或完成跨语言验证。
+`protocol/` 是固定提交的 Git 子模块。第三方可只依赖协议。协议 0.1 目前是离线互操作草案，相同版本还需要匹配技能、控制模式、轴序、单位、时钟和证据条件。私有仓库的访问权分别管理。
 
-## 从一次操作看整个体系
+## 运行推荐框架
 
-以织毛衣为例。机器人需要理解成品和花纹，把它们拆解成针法，观察针尖和线圈，预测毛线的运动，再协调双手执行。完成一针后，还要检查新线圈是否真正建立。漏针时需要保留失败现场，决定局部补救还是退回上一步。
-
-这个例子描述研究目标。当前可以运行的是手指屈曲和底盘转弯两个合成示例。
-
-| 领域 | 已有实现 | 后续研究 |
-| --- | --- | --- |
-| 感知与状态估计 | [带采样和到达时刻的观测](weftlark/contracts.py) | 视觉、本体感觉、触觉融合及遮挡下的不确定性 |
-| 身体与世界模型 | [合成环境中的简化运动响应](weftlark/demo.py) | 预测身体响应、接触变化和物体运动 |
-| 认知与规划 | [资源分配与技能选择](weftlark/planning/) | 从示范理解意图、拆解任务、处理异常 |
-| 技能与控制 | [运动参考、局部反馈、动作约束](weftlark/control/) | 跨任务复用技能，减少对持续高层干预的依赖 |
-| 经验与记忆 | [单次操作记录和摘要](weftlark/experience.py) | 检索相似情境，保留失败原因和恢复经验 |
-| 学习与评估 | [研究问题与评估设计](docs/architecture.zh-CN.md#技能如何学成) | 技能习得、巩固、组合、迁移和抗遗忘 |
-
-## 运行示例
-
-使用 Python 3.10 或以上版本。运行只依赖标准库。克隆需要有私有仓库读取权限的 GitHub 账号和 SSH 配置。
+需要 CMake 3.21+、支持 C++20 的编译器。默认测试使用 Python 3.10+ 标准库。只使用控制核心可以关闭测试和示例。
 
 ```sh
-git clone git@github.com:genglyu/weftlark.git
+git clone --recurse-submodules git@github.com:genglyu/weftlark.git
 cd weftlark
-python3 -m weftlark hand
-python3 -m weftlark base --jsonl
-python3 -m weftlark both --summary
-python3 -m unittest -v
+git submodule update --init --recursive
+cmake -S . -B build/local -DCMAKE_BUILD_TYPE=Release
+cmake --build build/local --parallel
+ctest --test-dir build/local --output-on-failure
+build/local/weftlark-demo
 ```
 
-执行 `python3 -m pip install .` 安装后，可在任意目录使用 `weftlark hand --summary`。
+已有工作树从更新子模块那行开始。示例中手部和底盘同时求助，只有一个注意力名额。手部截止更早，先获得建议。两者都要重新观察、经本地技能确认后才能继续。独立合成验收给出底盘成功、手部未知。两个设备都已交还资源。
 
-手部每 2 ms 计算一次。0 ms 的编码器读数有效期为 8 ms。到 6 ms 时，下一拍恰好触及失效时刻，系统拒绝该拍。8 ms 收到新观测和新参考后恢复计算。16 ms 时即使观测正常，参考本身也已无法覆盖下一拍。底盘周期为 20 ms，对应的两次拒绝发生在 60 ms 和 160 ms。
+## 快速修改和完整验证
 
-两个示例各有 9 次决策、6 份独立观测、7 次候选输出和 2 次拒绝。经验记录将任务结果标为未知，因为尚无独立的完成证据。重复读取一帧只算一次观测。
+使用可选的 `clang-repl`，可修改 [局部技能](tools/follow.hpp) 后直接运行下一条轨迹。交互环境只使用内存中的模拟设备。
 
-目前是离线研究原型。尚未实现真实传感器接入、学习式世界模型、技能训练和硬件执行。拒绝某一拍的请求不能证明实体机器人已经停稳。
+```sh
+tools/repl.sh < tools/skill.repl
+tools/repl.sh < tools/revoke.repl
+```
+
+跨语言回放工具另需 `nlohmann_json` 3.11+ 的 CMake 配置。JSON 解析只用于回放。若已安装 `clang-repl`，可额外打开 `-DWEFTLARK_TEST_REPL=ON`。
+
+```sh
+cmake -S . -B build/full -DCMAKE_BUILD_TYPE=Release \
+  -DWEFTLARK_BUILD_REPLAY=ON -DWEFTLARK_BUILD_BENCHMARK=ON
+cmake --build build/full --parallel
+ctest --test-dir build/full --output-on-failure
+python3 -B protocol/conformance.py -- build/full/weftlark-replay
+python3 -B protocol/conformance.py -- python3 -B examples/python_peer.py
+python3 -B -m examples.bridge build/full/weftlark-replay
+build/full/weftlark-bench
+```
+
+## 保留的 Python 研究原型
+
+```sh
+python3 -B -m weftlark hand
+python3 -B -m weftlark base --jsonl
+python3 -B -m weftlark both --summary
+python3 -B -m unittest
+```
+
+[运动参考和局部反馈](docs/control.md)研究单项技能如何根据可用观测生成候选。手部每 2 ms、底盘每 20 ms 计算一次。两者各有 9 次决策、6 份独立观测、7 个候选和 2 次拒绝。[桥接示例](examples/bridge.py)将候选送往 C++ 最终写入检查，保留拒绝和未知结果。`python3 -m pip install .` 只安装原有 Python 包与 `weftlark` 命令。
+
+## 研究边界
+
+织翎的名字取自鸟衔枝筑巢和人用熟悉针法织出新花纹这两个画面。长期目标是从少量示范理解意图，通过练习减少指导，在条件变化时重新观察或求助。当前使用固定程序和合成输入，尚无通用训练、真机验收、分布式互锁或端到端实时保证。平台须自行验证最终写入、物理退出和测量可信度。
