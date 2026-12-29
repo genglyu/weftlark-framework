@@ -1,0 +1,39 @@
+namespace railblood
+
+// Only for a previously normal move at command 22400 um.
+fn expected(gap: i32) -> i32 {
+    if gap < -9500 || gap > 9500 { return -1 }
+    if gap < 8580 { 48000 } else { 46201 }
+}
+
+test "compare local decision with fixed outcomes on sampled lags" {
+    let result = verify.check_compare<i32, i32>(
+        .{ name: "rail_step", seed: 20261229, trials: 4096 },
+        |mut t: std.Tape| -> i32 { t.int_span(-11000, 11000).to_i32() },
+        |lag: i32| -> i32 { step(22400, 22400 - lag, 0, 8580) },
+        |lag: i32| -> i32 { expected(lag) },
+    )
+    assert result is verify.Proof.Sampled { accepted: 4096, rejected: 0, masked: 0 }
+}
+
+test "identify the smallest late switch in a deliberately wrong policy" {
+    let mutant = verify.check_compare<i32, i32>(
+        .{ name: "delayed", seed: 20261229, trials: 4096, shrink_replays: 512 },
+        |mut t: std.Tape| -> i32 { t.int_span(0, 11000).to_i32() },
+        |lag: i32| -> i32 { step(22400, 22400 - lag, 0, 9500) },
+        |lag: i32| -> i32 { expected(lag) },
+    )
+    assert match mutant {
+        verify.Proof.Violated { id, witness: verify.Witness.Tape { witness: w }, .. } => {
+            assert id.kind is verify.FailureKind.DiffDiverge
+            match w.rendered {
+                .Some(verify.RenderedInput.Diff { input, fast, oracle }) => {
+                    assert input == "8580" && fast == "48000" && oracle == "46201"
+                    true
+                },
+                _ => false,
+            }
+        },
+        _ => false,
+    }
+}

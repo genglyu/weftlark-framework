@@ -15,6 +15,8 @@
 
 使用[来源约束 Scope 1](protocol/SCOPE.md)可在进入基础时钟前隔离不同实验、仿真与物理来源。C++ 提供[类型化检查](include/weftlark/scope.hpp)，回放适配器的 `--scope RUN` 只接收指定的仿真运行。它不会生成物理执行凭据。
 
+[实现语言与设备依赖](docs/validation/languages/README.md)比较 Python、C++、Rust 和 Blood 的局部决策，包含可单独运行的 Blood 测试和跨目标验证。常规构建无需安装这些实验工具。
+
 ## 运行推荐框架
 
 需要 CMake 3.21+ 和至少支持 C++20 的编译器。构建默认使用工具链和 CMake 共同识别的最高模式，依次尝试 C++26、23、20。C++26 支持仍在完善，可用 `-DCMAKE_CXX_STANDARD=23` 固定版本。公开头文件保持 C++20 兼容。默认测试使用 Python 3.10+ 标准库。只使用控制核心可以关闭测试和示例。

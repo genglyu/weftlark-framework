@@ -33,6 +33,8 @@ These responsibilities can share a network, run at different rates or sit in dif
 
 **Weftlark defines shared behavior above the device abstraction. Implementations may use different languages.** The framework can specify how to request an action and verify its outcome. Actual capabilities depend on the device.
 
+The [four-language rail replay](validation/languages/README.md) compares the same decision at each sample. For a short rule the call overhead can exceed the computation. Keep dense feedback near its observations and exchange goals, parameters and requests for review across boundaries. Preserve the original sample time and check freshness again at the device.
+
 | Boundary | Owner | Responsibility |
 | --- | --- | --- |
 | Devices, firmware and drivers | Device provider | Existing languages, SDKs, control modes, inner loops, clocks and fault behavior |

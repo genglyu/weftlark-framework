@@ -1,0 +1,22 @@
+namespace railblood
+
+service Encoder {
+    fn read_um() -> i32;
+}
+
+layer Before: Encoder {
+    fn read_um() -> i32 { 13821 }
+}
+
+layer AtThreshold: Encoder {
+    fn read_um() -> i32 { 13820 }
+}
+
+fn decide(cmd: i32) -> i32 needs { Encoder } {
+    step(cmd, Encoder.read_um(), 0, 8580)
+}
+
+test "swap encoder at the composition root" {
+    provide { Before } { assert decide(22400) == 48000 }
+    provide { AtThreshold } { assert decide(22400) == 46201 }
+}

@@ -8,6 +8,8 @@ The [native runtime](include/weftlark/runtime.hpp) has no third-party dependenci
 
 The optional [Scope 1 profile](protocol/SCOPE.md) isolates runs and evidence sources. Use the [C++ scope check](include/weftlark/scope.hpp) before the resource clock. Both offline adapters support `--scope RUN` with a simulation-only receiver.
 
+The [portability experiments](docs/validation/languages/README.md) compare Python, C++, Rust and Blood on the same local decisions. The Blood tests and cross-target probes are independent of the standard build.
+
 ## Build and run
 
 Both private repositories require read access. The submodule pins the tested protocol commit. Existing checkouts can start at the submodule update.
