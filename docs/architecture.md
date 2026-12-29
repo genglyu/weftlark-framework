@@ -67,6 +67,8 @@ For example, compare two visually identical pens with opposite mass offsets. The
 
 ## Runnable subset
 
+The [simulated rail experiment](simulation.zh-CN.md) closes a single-resource loop across a separate rehearsal model and either MuJoCo or PhysX. The local skill extracts an early slowdown rule from its own applied commands and encoder history. A new run needs fresh authority and evidence. [Paired trials](validation/rail/README.md) include cases where the model declines to propose a continuation.
+
 The [C++ example](../examples/skills.cpp) exercises delegation, assistance, review, dispatch and acceptance. The original Python prototype assigns a resource and selects a skill using fixed rules. It generates motion references, applies local feedback, checks timing and limits, and records a decision history. Each synthetic hand or base episode uses one observation stream. Run this in the repository root.
 
 ```python

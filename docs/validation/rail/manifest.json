@@ -1,0 +1,191 @@
+{
+  "experiment": "rail.1",
+  "world": "simulation",
+  "batch": "a683ce89a2584aac80a6",
+  "framework": {
+    "commit": "f6fc3ce42a618f71a84f6c6cff20f0d0ec65b8dc",
+    "dirty": false
+  },
+  "protocol": {
+    "commit": "f7673b97f4d9e0529d51606ed5af93c71cf13679",
+    "dirty": false
+  },
+  "native_sha256": "d8f042a59c5707efc10ebfc6cfdccf7ce7690da37e67d67cbb7b214dd27a34e8",
+  "python": "3.14.4",
+  "host": "Linux x86_64",
+  "twin_mujoco": "3.10.0",
+  "engines": [
+    "mujoco",
+    "physx"
+  ],
+  "calibration": {
+    "engine": "mujoco",
+    "drag": 45,
+    "checks": [
+      41,
+      45,
+      49
+    ],
+    "seed": null
+  },
+  "matrix": "full",
+  "steps_ns": [
+    500000,
+    1000000,
+    2000000
+  ],
+  "seeds": [
+    2026122901,
+    2026122902,
+    2026122903,
+    2026122904,
+    2026122905,
+    2026122906,
+    2026122907,
+    2026122908,
+    2026122909,
+    2026122910,
+    2026122911,
+    2026122912
+  ],
+  "cases": [
+    "nominal",
+    "nominal.slow",
+    "nominal.retained",
+    "heavy.fixed",
+    "heavy.review",
+    "heavy.slow",
+    "heavy.retained",
+    "medium.quality",
+    "medium.guarded",
+    "medium.retained",
+    "shift.unchecked",
+    "shift.checked",
+    "shift.retained",
+    "miss",
+    "slip",
+    "no_gauge",
+    "silent",
+    "late",
+    "cancel",
+    "veto",
+    "missing_exit"
+  ],
+  "binding": {
+    "profile": "rail.1",
+    "skill": "push",
+    "revision": "1",
+    "mode": "position",
+    "criterion": "station.160.v1",
+    "context": "gauge.1",
+    "epoch": 1
+  },
+  "clock": "simulation.ns",
+  "tick_ns": 10000000,
+  "deadline_ns": 3200000000,
+  "sources": {
+    "configure": [
+      "local",
+      null
+    ],
+    "delegate": [
+      "local",
+      "issuer"
+    ],
+    "revoke": [
+      "local",
+      "issuer"
+    ],
+    "veto": [
+      "local",
+      "platform"
+    ],
+    "tick": [
+      "local",
+      "platform"
+    ],
+    "observe": [
+      "measurement",
+      "observer"
+    ],
+    "ask": [
+      "local",
+      "provider"
+    ],
+    "advise": [
+      "forecast",
+      "advisor"
+    ],
+    "resume": [
+      "local",
+      "provider"
+    ],
+    "propose": [
+      "local",
+      "provider"
+    ],
+    "commit": [
+      "local",
+      "writer"
+    ],
+    "ack": [
+      "receipt",
+      "device"
+    ],
+    "finish": [
+      "local",
+      "provider"
+    ],
+    "effect": [
+      "measurement",
+      "observer"
+    ],
+    "violation": [
+      "assessment",
+      "verifier"
+    ],
+    "verify": [
+      "assessment",
+      "verifier"
+    ],
+    "exit": [
+      "local",
+      "platform"
+    ]
+  },
+  "channels": [
+    "encoder",
+    "station",
+    "tool_rate",
+    "load_rate"
+  ],
+  "programs_um": {
+    "quick": 2400,
+    "normal": 1600,
+    "gentle": 700
+  },
+  "drag_bank": [
+    8,
+    28,
+    44,
+    56
+  ],
+  "fit_limit_um": 1000,
+  "warning_um": 9500,
+  "station_um": 160000,
+  "position_um": 1500,
+  "dwell_samples": 11,
+  "speed_um_s": 4000,
+  "lag_um": 12000,
+  "peak_um_s": 220000,
+  "complete": true,
+  "physx": {
+    "image": "nvcr.io/nvidia/isaac-sim:6.3.0",
+    "id": "sha256:7c1caf570b36406db126cf1ba1627b4cd22d43607dc66e59cdb8cda8b65aa94a",
+    "version": "6.3.0-rc.22+release.62219.24a273b0.gl"
+  },
+  "runs": 1516,
+  "events": 836464,
+  "writes": 155697,
+  "false_accept": 0
+}

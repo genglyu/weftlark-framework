@@ -2,7 +2,15 @@
 
 **2026-12-29**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [逐轮统计](validation/2026-12-29-native.csv)
 
-验证范围是协议 0.1 的离线配置。框架源代码与本记录同一提交，协议固定为 [9f8bfa3](https://github.com/genglyu/weftlark-protocol/commit/9f8bfa3b453586acf249c99203efce72dab65d56)。输入为合成事件，最终写入由内存对象记录。未启动设备、训练、SLAM、灵巧手或全身系统实验。
+## 补充验证 · 仿真闭环与来源约束
+
+[推送实验及复现](simulation.zh-CN.md) · [逐场结果](validation/rail/README.md) · [来源规范](../protocol/SCOPE.md)
+
+在框架 `f6fc3ce` 与协议 `f7673b9` 上，基础 67 个案例、560 条事件继续通过。新增 12 个来源案例、168 条事件在 C++ 和独立 Python 端均通过。协议检查器 8 项测试通过。启用回放、`clang-repl` 和 MuJoCo 后，GCC Release、Clang Debug 及 GCC ASan/UBSan 构建分别通过 13 组 CTest。新增的 [MuJoCo 集成测试](../tests/native/simulation.py)含 12 项检查。双引擎批次独立运行，不要求常规构建安装 Isaac Sim。
+
+## 早期基线 · 原生框架
+
+以下记录对应框架 `dd49876` 的协议 0.1 离线配置，协议固定为 [9f8bfa3](https://github.com/genglyu/weftlark-protocol/commit/9f8bfa3b453586acf249c99203efce72dab65d56)。输入为合成事件，最终写入由内存对象记录。未启动设备、训练、SLAM、灵巧手或全身系统实验。
 
 ## 行为与互操作
 

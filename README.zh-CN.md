@@ -57,6 +57,8 @@ build/full/weftlark-bench
 
 ## 全仿真推送实验
 
+[实验设计与复现](docs/simulation.zh-CN.md) · [双引擎结果](docs/validation/rail/README.md)
+
 [推送示例](examples/rail.py)将 C++ 最终写入接到接触仿真上。另一个 MuJoCo 模型负责推演，局部技能根据自己的下发与编码器历史形成减速规则，独立工位测量负责验收。每条事件另由 Python 对照实现复核。在上述回放适配器构建完成后，从仓库根目录用独立 Python 环境运行。
 
 ```sh
