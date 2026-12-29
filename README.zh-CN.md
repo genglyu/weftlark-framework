@@ -6,6 +6,8 @@
 
 **协议 0.2 的[感知与执行维度](protocol/DIMENSIONS.md)分别声明。** 一条信号可以触发双手，许多传感器也可以控制一个关节。轴数、通道数和名称长度由能力表给出。部署前核对本机资源和时限。见[跨规模试验](docs/validation/dimensions/README.md)。
 
+[脑内推演实验](docs/validation/rehearsal/README.md)直接复用 MuJoCo 和 Omniverse Kit 中的 PhysX。任务前选解法，执行中按偏差重估和求助，练习后由局部技能保留经验。
+
 ## 两个仓库，各自发版
 
 [协议仓](https://github.com/genglyu/weftlark-protocol)规定对外行为，提供案例和[检查器](protocol/conformance.py)。第三方可以独立实现。当前 0.2 是离线互操作草案，部署还需匹配技能、控制模式、轴序、单位、时钟和证据条件。[框架仓](https://github.com/genglyu/weftlark-framework)通过 `protocol/` 子模块锁定协议提交。两个私有仓库分别管理访问权。

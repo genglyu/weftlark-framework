@@ -141,7 +141,16 @@ def operate(gate, platform, initial, monitor=True, fault="none", advisor=plan, h
                 gate.send("revoke")
                 break
             if gate.now == ask_time + 3 * TICK_NS and fault not in ("silent", "late"):
-                decision = advisor(tuple(platform.feedback))
+                history = tuple(platform.feedback)
+                if hasattr(advisor, "respond"):
+                    decision = advisor.respond(
+                        history,
+                        request=request,
+                        now_ns=gate.now,
+                        until_ns=min(ask_time + 12 * TICK_NS, DEADLINE_NS),
+                    )
+                else:
+                    decision = advisor(history)
                 decisions.append(decision)
                 if decision["selected"] is not None:
                     suggestion = type(initial)(decision["selected"])

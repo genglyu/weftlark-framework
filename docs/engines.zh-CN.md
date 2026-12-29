@@ -2,6 +2,8 @@
 
 [控制接口](framework.zh-CN.md) · [运行绑定](../protocol/LOCK.md) · [Rust 扩展](../bindings/python/src/lib.rs) · [步进入口](../weftlark/sim/native.py) · [Kit 扩展](../bindings/kit/weftlark.sim/weftlark_kit/__init__.py) · [原有推送试验](simulation.zh-CN.md)
 
+引擎也能承担[内部推演](validation/rehearsal/README.md)。内部模型独立运行，使用自己的时间和状态。以下入口介绍任务执行场景。
+
 ## 运行方式
 
 这是可选的、同步的仿真入口。装载时用独立的 [PyO3 工作区](../bindings/python/Cargo.toml)把 Rust 编译成 Python 模块。构建和测试使用 Linux x86_64，扩展采用 [CPython 的稳定 ABI](https://pyo3.rs/v0.30.1/building-and-distribution.html)。控制周期内由同一进程的仿真适配器调 Rust。普通 Rust 核心、JSON Lines 工具和可选仿真绑定分别构建。

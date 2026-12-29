@@ -117,6 +117,10 @@ def serve():
                 state = bench.reset(Fixture(**req["reset"]))
             elif "advance" in req:
                 state = bench.advance(req["advance"])
+            elif "predict" in req:
+                path = [bench.advance(value) for value in req["predict"]]
+                reply({"id": req["id"], "states": path})
+                continue
             else:
                 raise ValueError("invalid operation")
             reply({"id": req["id"], "state": state})

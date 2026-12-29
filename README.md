@@ -8,6 +8,8 @@ The [language-independent protocol](https://github.com/genglyu/weftlark-protocol
 
 **Protocol 0.2** derives the size and order of observations and actions from independent [input and output tables](protocol/DIMENSIONS.md). A single signal can drive a whole hand. Multiple sensors can guide one joint. Drivers must admit the complete resource before execution. Old 0.1 traces require the corresponding historical checkout.
 
+[Internal simulation](docs/validation/rehearsal/README.md) uses existing MuJoCo and Omniverse Kit / PhysX environments in separate execution and prediction roles. The same example covers a wrong prior, repeated assistance, abstention and local memory with a reviewable rollback.
+
 ## Build and run
 
 Use a stable Rust toolchain with the 2024 edition and Python 3.10+ for workspace conformance tests. Both private repositories require read access. Existing checkouts can start at the submodule update.

@@ -1,0 +1,28 @@
+run,request,issued_ns,budget_ns,wall_us,charged_error,prior_rmse_um,fit_rmse_um,estimated_drag,program,grades,expected_steps,compared_steps,encoder_rmse_um,batch
+MuJoCo.MuJoCo.nominal,0,0,3200000000,27867,,,,8,normal,gentle=pass normal=pass quick=fail,96,96,5,abea5f0f6dc47fd5a0f86a739bd75f22b22380e1d6a677d91bcd17da0ccbb1bd
+MuJoCo.MuJoCo.heavy,0,0,3200000000,26625,,,,8,normal,gentle=pass normal=pass quick=fail,96,16,1026,3c3b4489f4cdea322f91e1c474af1d5534910abe52c7a953e27beb75f10083d2
+MuJoCo.MuJoCo.heavy,1,190000000,90000000,34645,,1665,35,44,gentle,gentle=pass normal=fail quick=fail,151,151,78,2c6d04d9055509231f2d4bc4fa575946e16774ba376c1000c1e5ba0cbffd50c2
+MuJoCo.MuJoCo.shift,0,0,3200000000,27422,,,,8,normal,gentle=pass normal=pass quick=fail,96,14,995,7e4d707f6f3eee554187aa5d89cdc2482c119f7387b2e54d99424d2264e59028
+MuJoCo.MuJoCo.shift,1,170000000,90000000,33287,,2017,578,56,gentle,gentle=pass normal=fail quick=fail,156,31,2380,37e370893929b63359c61199dd0bff1120570bf081ef9e4184709fad2a1adad7
+MuJoCo.MuJoCo.shift,2,510000000,90000000,13192,,5071,2008,56,,gentle=unknown normal=unknown quick=unknown,0,0,,d8b20a343483804a109cb72c227b55f50c90f8a5f669b15813f92d60ab0e351a
+MuJoCo.MuJoCo.replan,0,0,3200000000,42999,,,,8,normal,fine=pass gentle=pass normal=pass quick=fail,96,14,995,1bf968b2528ef640e625317c894adb1bb47895a6735b737d87990a7a8ccae42b
+MuJoCo.MuJoCo.replan,1,170000000,90000000,48629,,2017,578,56,gentle,fine=pass gentle=pass normal=fail quick=fail,156,31,2380,0d0af8387f13b7fa59eb5c17577457874db128a46a5295b8d8bb47b0725060b8
+MuJoCo.MuJoCo.replan,2,510000000,90000000,75270,,5071,6,96,fine,fine=pass gentle=fail normal=fail quick=fail,167,167,5,929848e36dd3a2ccec79fe085257ce1431fa911b7e345697875467efdad18742
+MuJoCo.PhysX.nominal,0,0,3200000000,442752,,,,8,normal,gentle=pass normal=pass quick=fail,96,96,12,a3d597d60f74672ad56b14090dab26e4fdf06b231fa95f535b1d4fd4f5e3d4fd
+MuJoCo.PhysX.heavy,0,0,3200000000,335686,,,,8,normal,gentle=pass normal=pass quick=fail,96,16,1042,5d696a8760cc004a2dbecfccfbd7226a9f9d4131253f254af9c1e3826d85cb0b
+MuJoCo.PhysX.heavy,1,190000000,90000000,495168,expired_forecast,1677,41,44,gentle,gentle=pass normal=fail quick=fail,151,151,78,57c47daaa3eb0bd63aeb872ab25c92f67938121dc876aeab74047fc1537d796c
+MuJoCo.PhysX.shift,0,0,3200000000,335137,,,,8,normal,gentle=pass normal=pass quick=fail,96,14,1012,8e85e9e8bed2861a41dc0ab7009fde78f1f129ca83660e814762f1e8bdeb8180
+MuJoCo.PhysX.shift,1,170000000,90000000,472885,expired_forecast,2033,571,56,gentle,gentle=pass normal=fail quick=fail,156,31,2379,86936588fb40a3e2ec622f9762d0003c97b151f738bac7d8553941ba88f9152b
+MuJoCo.PhysX.shift,2,510000000,90000000,126797,expired_forecast,5073,2007,56,,gentle=unknown normal=unknown quick=unknown,0,0,,982e143e96effde8b840c588dd4e3e680e526f16a65a4e13854c8e75b19e05e4
+MuJoCo.PhysX.replan,0,0,3200000000,582849,,,,8,normal,fine=pass gentle=pass normal=pass quick=fail,96,14,1012,67fd03c3bb3757d00cbb253eaf538513ada772b5ded67e7c4e075e75bcfe9a8b
+MuJoCo.PhysX.replan,1,170000000,90000000,720406,expired_forecast,2033,571,56,gentle,fine=pass gentle=pass normal=fail quick=fail,156,31,2379,2bf85e092ed5f0811ade2bd5c9671d4844d338a3af019c548e7dbffc65c7b3f8
+MuJoCo.PhysX.replan,2,510000000,90000000,1022347,expired_forecast,5073,28,96,fine,fine=pass gentle=fail normal=fail quick=fail,167,167,5,29223d3ee57f16d5d7fc303cef3ec59616fb9622d92856f1e1a059342a4d5c8a
+PhysX.MuJoCo.nominal,0,0,3200000000,15856,,,,8,normal,gentle=pass normal=pass quick=fail,96,96,13,f8109157d69ad944c434e60d6665d69c2f03fd46f9275149d5ead6583dbadf83
+PhysX.MuJoCo.heavy,0,0,3200000000,15441,,,,8,normal,gentle=pass normal=pass quick=fail,96,16,1028,ff12308ab5b9bc37be037bbab04f60ef88f7947e1884787cbb9c0433e0a0ed8e
+PhysX.MuJoCo.heavy,1,190000000,90000000,20218,,1666,46,44,gentle,gentle=pass normal=fail quick=fail,151,151,78,644a32b3546ca638bca0a723c2a54bc6cb7ea9be0a28798f9dc069532c3eb2c7
+PhysX.MuJoCo.shift,0,0,3200000000,15938,,,,8,normal,gentle=pass normal=pass quick=fail,96,14,1017,10920269077b2baedda7b985fcf82fea7dfdcbae12c77b4d745c4ca53120b5a2
+PhysX.MuJoCo.shift,1,170000000,90000000,19897,,2036,598,56,gentle,gentle=pass normal=fail quick=fail,156,31,2389,c4020b1aac051cdc78342b3315e93f2b5a662cea89e4a56008b784bf8bd2653f
+PhysX.MuJoCo.shift,2,510000000,90000000,7857,,5080,2017,56,,gentle=unknown normal=unknown quick=unknown,0,0,,d6f0a3d6b297c33370e490602eb6103cacfcc9613f8299847cfd51ee5fb43710
+PhysX.MuJoCo.replan,0,0,3200000000,24424,,,,8,normal,fine=pass gentle=pass normal=pass quick=fail,96,14,1017,2d0dda88cb9dace29e136b14d58f0af4cb085f551fbbfaeb863fd436d0f8eaba
+PhysX.MuJoCo.replan,1,170000000,90000000,30280,,2036,598,56,gentle,fine=pass gentle=pass normal=fail quick=fail,156,31,2389,f0eb2a639f4c1d8a71a6803e0136ab7d5a69b1853eef2c82f21868035f0125fb
+PhysX.MuJoCo.replan,2,510000000,90000000,42681,,5080,28,96,fine,fine=pass gentle=fail normal=fail quick=fail,167,167,5,7418505c2e1db5def03240157225646731a90cf919a3306d3a4c15e4e1d48ed1

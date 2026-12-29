@@ -37,6 +37,23 @@ CLOCK = "simulation.ns"
 DEADLINE_NS = 3_200_000_000
 
 
+def profile(revision):
+    return BINDING | dict(
+        revision=revision,
+        frame="rail",
+        clock=CLOCK,
+        floor=0,
+        tick_ns=str(TICK_NS),
+        ttl_ns=str(3 * TICK_NS),
+        inputs=[dict(name="tool.encoder", unit="um")],
+        axes=[dict(name="x", unit="um", min=0, max=150_000, max_step=2500, initial=0)],
+    )
+
+
+def configuration(revision):
+    return dict(v="0.2", op="configure", resource="rail", **profile(revision))
+
+
 class Gate:
     def __init__(self, io, run, peer, revision):
         self.io = io
@@ -47,17 +64,7 @@ class Gate:
         self.proof = 0
         self.state = None
         binding = BINDING | {"revision": revision}
-        self.send(
-            "configure",
-            **binding,
-            frame="rail",
-            clock=CLOCK,
-            floor=0,
-            tick_ns=str(TICK_NS),
-            ttl_ns=str(3 * TICK_NS),
-            inputs=[dict(name="tool.encoder", unit="um")],
-            axes=[dict(name="x", unit="um", min=0, max=150_000, max_step=2500, initial=0)],
-        )
+        self.send("configure", **profile(revision))
         self.send(
             "delegate",
             **binding,

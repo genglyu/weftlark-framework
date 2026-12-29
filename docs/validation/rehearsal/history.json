@@ -1,0 +1,92 @@
+{
+    "after": {
+        "activations": 8,
+        "n": 16,
+        "queries": 0,
+        "requests": 0,
+        "success": 16,
+        "unknown": 0,
+        "writes": 2112
+    },
+    "base": "895652551d7272c1cf7afdabd759088e65978c1f496b6000472bfde331a42f45",
+    "before": {
+        "activations": 0,
+        "n": 16,
+        "queries": 8,
+        "requests": 8,
+        "success": 16,
+        "unknown": 0,
+        "writes": 2094
+    },
+    "candidate": "6997952f13e223933f471bf743d210030730abc3c4856e1b9609d01d85e4b366",
+    "card": {
+        "context": "gauge.1",
+        "criterion": "station.160.v1",
+        "format": "rail.habit.1",
+        "goal": "station.160",
+        "period_ns": 10000000,
+        "profile": "rail.1",
+        "qualified_by": [
+            "practice.discover",
+            "practice.test.41",
+            "practice.test.45",
+            "practice.test.49"
+        ],
+        "revision": "1",
+        "skill": "push",
+        "step_um": 700,
+        "transition": {
+            "initial": "normal",
+            "program": "gentle",
+            "trigger_um": 8580
+        },
+        "warning_um": 9500,
+        "world": "simulation"
+    },
+    "excluded": "other loads, engines and devices",
+    "promote": "779a0225c9ddf0ab2dbb0482d612cf81b5e3780fa6b9cdc9253b355fdb7b1b79",
+    "refusals": {
+        "domain_unknown": true,
+        "outside_domain": true
+    },
+    "restart": {
+        "advice": 0,
+        "cause": "finished",
+        "drag": 46,
+        "evidence": "803091dad63430318bcca4f4514528f40b679c31641106653e9798f621885a8c",
+        "final": "gentle",
+        "initial": "normal",
+        "local": true,
+        "model": "MuJoCo",
+        "physical": true,
+        "plans": 0,
+        "plant": "MuJoCo",
+        "queries": 0,
+        "requests": 0,
+        "result": "success",
+        "revision": "1",
+        "run": "new",
+        "writes": 169
+    },
+    "restored": {
+        "advice": 1,
+        "cause": "finished",
+        "drag": 46,
+        "evidence": "92cf53c3634488329e6c439c60e2885015aa5fa332ca5f620af0346de4c5c389",
+        "final": "gentle",
+        "initial": "normal",
+        "local": false,
+        "model": "MuJoCo",
+        "physical": true,
+        "plans": 0,
+        "plant": "MuJoCo",
+        "queries": 1,
+        "requests": 1,
+        "result": "success",
+        "revision": "1",
+        "run": "restored",
+        "writes": 166
+    },
+    "review": "acc0d6a54e728571196eecc92bc3a926fcf4e01170358b25619882d63815f7fe",
+    "rollback": "d9911b62ef0d7fb0a34a53291a0421d83865c70e357853d6eae7b7aa6cca22a8"
+}

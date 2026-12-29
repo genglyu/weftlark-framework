@@ -4,6 +4,8 @@
 
 ## 推演接收与适用范围
 
+[内部推演与技能记忆](validation/rehearsal/README.md)比较了 3 种执行与预测引擎组合，另做了 38 场学习及回退试验。保留分支明细、留出条件、实际执行前缀误差和按本机耗时复核的过期结果。
+
 [Forecast 1](../protocol/FORECAST.md) 的 38 项检查在 Rust 和独立 Python 各通过一次。[联机接口测试](../crates/wire/tests/installation.rs)复核了运行、窗口、撤销和无写入。[编排测试](../tests/test_forecast.py)覆盖 1,025 条稀疏分支、并发消费、替换问题、证据缺失、取消及跨重启答复。[学习历史](../tests/native/learning.py)补测适用范围缺失、范围外和评估期间改选。上述测试是合成输入。
 
 ## 原生仿真与接入

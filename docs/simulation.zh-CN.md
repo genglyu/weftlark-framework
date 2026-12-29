@@ -1,6 +1,6 @@
 # 织翎的全仿真验证 · 直线推送
 
-[实验结果](validation/rail/README.md) · [补充恢复试验](validation/recovery/README.md) · [体系设计](architecture.zh-CN.md) · [来源约束](../protocol/SCOPE.md) · [执行入口](../examples/rail.py) · [逐场复核](../examples/check_rail.py)
+[两种内部推演引擎与版本化学习](validation/rehearsal/README.md) · [实验结果](validation/rail/README.md) · [补充恢复试验](validation/recovery/README.md) · [体系设计](architecture.zh-CN.md) · [来源约束](../protocol/SCOPE.md) · [执行入口](../examples/rail.py) · [逐场复核](../examples/check_rail.py)
 
 **问题**　一次高层协助结束后，局部技能能否凭自己的观测提前调整，在熟悉条件下减少求助，同时在失败或证据不足时保留求助与拒绝的能力？
 

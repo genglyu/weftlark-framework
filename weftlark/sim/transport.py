@@ -155,10 +155,17 @@ class PhysX:
         response = self.io.request(dict(id=self.number, **message))
         if response["id"] != self.number:
             raise ValueError("out of order PhysX response")
-        return State(*response["state"]).checked()
+        return response
 
     def reset(self, fixture):
-        return self._query(reset=asdict(fixture))
+        return State(*self._query(reset=asdict(fixture))["state"]).checked()
 
     def advance(self, target_um):
-        return self._query(advance=target_um)
+        return State(*self._query(advance=target_um)["state"]).checked()
+
+    def advance_many(self, targets_um):
+        """Batch a precomputed prediction only. Execution remains one gate write per step."""
+        states = self._query(predict=targets_um)["states"]
+        if len(states) != len(targets_um):
+            raise ValueError("incomplete prediction")
+        return [State(*s).checked() for s in states]
