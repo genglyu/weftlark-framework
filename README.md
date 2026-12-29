@@ -10,6 +10,8 @@ The [language-independent protocol](https://github.com/genglyu/weftlark-protocol
 
 [Internal simulation](docs/validation/rehearsal/README.md) uses existing MuJoCo and Omniverse Kit / PhysX environments in separate execution and prediction roles. The same example covers a wrong prior, repeated assistance, abstention and local memory with a reviewable rollback.
 
+A [robot workspace](docs/harness.zh-CN.md) lets a coding harness such as Codex create new diagnostic tools and motion strategies. In a [two-slide simulation study](docs/validation/authoring/README.md), local providers practiced with the resulting motion tables, passed separate checks and ran after removal of the authoring workspace.
+
 ## Build and run
 
 Use a stable Rust toolchain with the 2024 edition and Python 3.10+ for workspace conformance tests. Both private repositories require read access. Existing checkouts can start at the submodule update.
@@ -32,6 +34,7 @@ In the [two-resource example](examples/skills.rs) a hand and a mobile base reque
 | [Sampling 1](protocol/SAMPLING.md) | [Allocation-free checks](src/sampling.rs) of measurement readiness and time left to intervene. [Python](weftlark/sampling.py) can audit multiple snapshots of the same exposure. See [hand experiments](docs/validation/sampling/README.md). |
 | [Transition 1](protocol/TRANSITION.md) | [Supervise local feedback](src/transition/guard.rs) while awaiting advice. Reserve time for recovery and require measured takeover within one grant. [MuJoCo and PhysX study](docs/validation/transition/README.md). |
 | [Forecast 1](protocol/FORECAST.md) | [Rust receiver](crates/wire/src/forecast.rs) and [Python orchestration](weftlark/forecast.py) for optional, bounded model rollouts with no authority to write. |
+| [Authoring 1](protocol/AUTHORING.md) | [Export a workspace](weftlark/authoring.py) and check returned artifacts with the [Rust receiver](crates/wire/src/authoring.rs). A receipt grants no execution or promotion rights. |
 | [Learning 1](protocol/LEARNING.md) | [Review, select and roll back](weftlark/learning.py) a local behavior. Require evidence of applicability for reuse. Export the small history records as Git branches if needed. |
 | [Collective 1](protocol/COLLECTIVE.md) | [Transfer and merge](docs/validation/collective/README.md) portable skills, fit each body separately and qualify groups against joint evidence. |
 | [Industrial AGVs](protocol/INDUSTRIAL.md) | [Deterministic behavior tree and review gate](weftlark/industrial.py). Every change requires independent human approval before use. |

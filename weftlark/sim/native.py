@@ -79,6 +79,7 @@ class Run:
         self.barrier, self.audit = barrier, audit
         self.index = self.now = self.samples = self.dispatched = self.receipts = 0
         self.requests = []
+        self._asked_at = None
         self.review = review
         self._suggestion = None
         self.fault = None
@@ -192,6 +193,7 @@ class Run:
         if isinstance(proposal, Attention):
             request = len(self.requests) + 1
             self._gate.ask(self.now, request, proposal.reason, proposal.until_ns)
+            self._asked_at = self.now
             self.requests.append(proposal.reason)
             self.barrier(proposal.reason)
             self._record(
@@ -220,12 +222,27 @@ class Run:
         self.receipts = seq
         self._record("ack", seq=seq)
 
-    def complete(self, index, evidence):
-        """After the final fetch, with independent effect and exit evidence."""
+    def complete(self, index, evidence, *, paused_on_ask=False):
+        """Close on the actual simulator clock with independent exit evidence.
+
+        An action-driven host can stop at an ask without advancing physics.
+        Only that same callback's tick is eligible for paused completion.
+        Free-running simulators use the regular post-step clock.
+        """
         if self.fault is not None or self._busy or self.status[0] == "closed":
             raise RuntimeError("retired_run")
         try:
-            self._clock(index, self.period_ns / 1e9)
+            if paused_on_ask:
+                if (
+                    type(index) is not int
+                    or index != self.index - 1
+                    or self.status[0] != "waiting"
+                    or self._asked_at != self.now
+                    or self.now != index * self.period_ns
+                ):
+                    raise ValueError("not_paused_on_ask")
+            else:
+                self._clock(index, self.period_ns / 1e9)
             self._gate.finish(self.now)
             self.barrier("finished")
             self._record("finish")

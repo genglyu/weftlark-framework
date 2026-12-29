@@ -71,6 +71,38 @@ class Simulation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "run_already_used"):
             self.a.claim_simulation(driver.pin, self.loaded)
 
+    def paused(self):
+        driver = self.new(decide=lambda t, r: Attention("lost", 30) if t else Action((10,), 8))
+        driver.step(0, 2e-9)
+        driver.step(1, 2e-9)
+        return driver
+
+    def test_action_driven_host_can_exit_at_the_ask_tick(self):
+        driver = self.paused()
+        proof = Assessment(2, True, "unknown", "unknown", "unknown")
+        self.assertEqual(driver.complete(1, proof, paused_on_ask=True), "unknown")
+        self.assertEqual(driver.now, 2)
+        self.assertEqual(self.log[-1]["now"], 2)
+        self.assertEqual(self.writes, [((10,), 1)])
+
+    def test_paused_exit_cannot_backdate_proof(self):
+        driver = self.paused()
+        proof = Assessment(1, True, "pass", "pass", "pass")
+        with self.assertRaisesRegex(ValueError, "early_proof"):
+            driver.complete(1, proof, paused_on_ask=True)
+
+    def test_paused_exit_cannot_hide_a_write(self):
+        driver = self.new()
+        driver.step(0, 2e-9)
+        with self.assertRaisesRegex(ValueError, "not_paused_on_ask"):
+            driver.complete(0, Assessment(0, True, "pass", "pass", "pass"), paused_on_ask=True)
+
+    def test_pause_must_be_immediate(self):
+        driver = self.paused()
+        driver.step(2, 2e-9)
+        with self.assertRaisesRegex(ValueError, "not_paused_on_ask"):
+            driver.complete(2, Assessment(4, True, "pass", "pass", "pass"), paused_on_ask=True)
+
     def test_lost_receipt_is_not_retried(self):
         driver = self.new(apply=lambda values, seq: self.writes.append(seq))
         with self.assertRaisesRegex(RuntimeError, "unconfirmed_dispatch"):

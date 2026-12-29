@@ -2,6 +2,10 @@
 
 **2026-12-29**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [逐轮统计](validation/2026-12-29-native.csv)
 
+## 工作区、知识与局部技能
+
+[Authoring 1](../protocol/AUTHORING.md) 在 Rust 和 Python 中各通过 30 个交付案例。[RoboHarness 双滑台](validation/authoring/README.md)用 591 场 MuJoCo 仿真检查工具制作、局部练习、独立验收和再设计。固定选择三张表中成绩最好的一张通过 37/64。每个负载组先做三次标定再选表，通过 60/64。剩余四组条件中三张表都失效，局部没有求助。复测方据此重新发起工作，新表在另一批重载条件下通过 24/24。记录区分当前 Codex 会话制作工具和保存后的离线重跑。
+
 ## 等待、过渡和恢复
 
 [Transition 1](../protocol/TRANSITION.md) 的 114 条案例及 3,403 条组合输入在 Rust 和独立 Python 中一致。[双引擎逐项复核](validation/transition/README.md)含 256 对滑台试验。任务结果和退出阶段逐对相同，过渡开始时刻有 2 对不同，确认接手时刻有 3 对不同。PhysX 的两场制动失效反例越过原定位置残差界限，文中另列 192 场无驱动检查。三个领域项目只读复核各自已有记录。

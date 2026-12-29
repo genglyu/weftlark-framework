@@ -1,0 +1,453 @@
+{
+  "episodes": 591,
+  "fixtures": [
+    {
+      "sdk": "SharpaWave",
+      "producer": "codex.interactive",
+      "tool": "75a93f475fa2ab335be0300ef9ac58a4b92398ee4790eaa3855f339b878bf878",
+      "references": false,
+      "candidate_count": 10,
+      "eligible": 9,
+      "chosen": 8,
+      "memory": "9c6042cd7bcada9c0719c5bb6fca0ba1f30918ad06234caa9d0a2bb41504a9e1",
+      "bytes": 211,
+      "practice": {
+        "episodes": 33,
+        "outcomes": {
+          "failure": 6,
+          "success": 27
+        },
+        "asks": {
+          "unsettled": 6
+        },
+        "commands": 642,
+        "receipts": 642
+      },
+      "episodes": 151,
+      "baseline": {
+        "episodes": 18,
+        "outcomes": {
+          "failure": 18
+        },
+        "asks": {
+          "unsettled": 18
+        },
+        "commands": 306,
+        "receipts": 306,
+        "failure_without_request": 0,
+        "speed_only_without_request": 0
+      },
+      "local": {
+        "episodes": 18,
+        "outcomes": {
+          "success": 18
+        },
+        "asks": {},
+        "commands": 360,
+        "receipts": 360,
+        "failure_without_request": 0,
+        "speed_only_without_request": 0
+      },
+      "worst_error_um": 8.23357061320894,
+      "worst_speed_um_s": 106.21366416886488,
+      "faults": {
+        "episodes": 2,
+        "outcomes": {
+          "failure": 1,
+          "unknown": 1
+        },
+        "asks": {
+          "unsettled": 1,
+          "no_state": 1
+        },
+        "commands": 21,
+        "receipts": 21,
+        "failure_without_request": 0,
+        "speed_only_without_request": 0
+      },
+      "controls": {
+        "local": {
+          "episodes": 18,
+          "outcomes": {
+            "success": 18
+          },
+          "asks": {},
+          "commands": 360,
+          "receipts": 360,
+          "failure_without_request": 0,
+          "speed_only_without_request": 0
+        },
+        "minimum_jerk": {
+          "episodes": 18,
+          "outcomes": {
+            "success": 5,
+            "failure": 13
+          },
+          "asks": {
+            "unsettled": 6
+          },
+          "commands": 348,
+          "receipts": 348,
+          "failure_without_request": 7,
+          "speed_only_without_request": 7
+        },
+        "ramp": {
+          "episodes": 18,
+          "outcomes": {
+            "failure": 18
+          },
+          "asks": {
+            "unsettled": 18
+          },
+          "commands": 310,
+          "receipts": 310,
+          "failure_without_request": 0,
+          "speed_only_without_request": 0
+        },
+        "swapped": {
+          "episodes": 18,
+          "outcomes": {
+            "failure": 18
+          },
+          "asks": {
+            "unsettled": 18
+          },
+          "commands": 306,
+          "receipts": 306,
+          "failure_without_request": 0,
+          "speed_only_without_request": 0
+        }
+      },
+      "restart": {
+        "episodes": 3,
+        "outcomes": {
+          "success": 3
+        },
+        "asks": {},
+        "commands": 60,
+        "receipts": 60
+      },
+      "rollback": {
+        "episodes": 3,
+        "outcomes": {
+          "failure": 3
+        },
+        "asks": {
+          "unsettled": 3
+        },
+        "commands": 51,
+        "receipts": 51
+      }
+    },
+    {
+      "sdk": "ShadowHand",
+      "producer": "codex.interactive",
+      "tool": "75a93f475fa2ab335be0300ef9ac58a4b92398ee4790eaa3855f339b878bf878",
+      "references": false,
+      "candidate_count": 8,
+      "eligible": 7,
+      "chosen": 7,
+      "memory": "75551613e2b875323450b5d747c0896bcf5e3de0220ffffd0f99460d756426c7",
+      "bytes": 211,
+      "practice": {
+        "episodes": 27,
+        "outcomes": {
+          "failure": 6,
+          "success": 21
+        },
+        "asks": {
+          "unsettled": 6
+        },
+        "commands": 526,
+        "receipts": 526
+      },
+      "episodes": 145,
+      "baseline": {
+        "episodes": 18,
+        "outcomes": {
+          "failure": 18
+        },
+        "asks": {
+          "unsettled": 18
+        },
+        "commands": 306,
+        "receipts": 306,
+        "failure_without_request": 0,
+        "speed_only_without_request": 0
+      },
+      "local": {
+        "episodes": 18,
+        "outcomes": {
+          "success": 18
+        },
+        "asks": {},
+        "commands": 360,
+        "receipts": 360,
+        "failure_without_request": 0,
+        "speed_only_without_request": 0
+      },
+      "worst_error_um": 16.847083650856803,
+      "worst_speed_um_s": 145.0728088988558,
+      "faults": {
+        "episodes": 2,
+        "outcomes": {
+          "failure": 1,
+          "unknown": 1
+        },
+        "asks": {
+          "unsettled": 1,
+          "no_state": 1
+        },
+        "commands": 21,
+        "receipts": 21,
+        "failure_without_request": 0,
+        "speed_only_without_request": 0
+      },
+      "controls": {
+        "local": {
+          "episodes": 18,
+          "outcomes": {
+            "success": 18
+          },
+          "asks": {},
+          "commands": 360,
+          "receipts": 360,
+          "failure_without_request": 0,
+          "speed_only_without_request": 0
+        },
+        "minimum_jerk": {
+          "episodes": 18,
+          "outcomes": {
+            "failure": 18
+          },
+          "asks": {
+            "unsettled": 18
+          },
+          "commands": 321,
+          "receipts": 321,
+          "failure_without_request": 0,
+          "speed_only_without_request": 0
+        },
+        "ramp": {
+          "episodes": 18,
+          "outcomes": {
+            "failure": 18
+          },
+          "asks": {
+            "unsettled": 12
+          },
+          "commands": 344,
+          "receipts": 344,
+          "failure_without_request": 6,
+          "speed_only_without_request": 0
+        },
+        "swapped": {
+          "episodes": 18,
+          "outcomes": {
+            "failure": 15,
+            "success": 3
+          },
+          "asks": {
+            "unsettled": 15
+          },
+          "commands": 316,
+          "receipts": 316,
+          "failure_without_request": 0,
+          "speed_only_without_request": 0
+        }
+      },
+      "restart": {
+        "episodes": 3,
+        "outcomes": {
+          "success": 3
+        },
+        "asks": {},
+        "commands": 60,
+        "receipts": 60
+      },
+      "rollback": {
+        "episodes": 3,
+        "outcomes": {
+          "failure": 3
+        },
+        "asks": {
+          "unsettled": 3
+        },
+        "commands": 51,
+        "receipts": 51
+      }
+    }
+  ],
+  "calibration": {
+    "total": 64,
+    "fixed": {
+      "light": 37,
+      "heavy": 30,
+      "combined": 36
+    },
+    "local": 60,
+    "abstained": 0,
+    "groups": [
+      {
+        "load": 800,
+        "total": 8,
+        "fixed": [
+          8,
+          0,
+          0
+        ],
+        "choice": "light",
+        "local": 8
+      },
+      {
+        "load": 1000,
+        "total": 8,
+        "fixed": [
+          8,
+          0,
+          8
+        ],
+        "choice": "combined",
+        "local": 8
+      },
+      {
+        "load": 1200,
+        "total": 8,
+        "fixed": [
+          8,
+          0,
+          8
+        ],
+        "choice": "light",
+        "local": 8
+      },
+      {
+        "load": 1400,
+        "total": 8,
+        "fixed": [
+          8,
+          2,
+          4
+        ],
+        "choice": "light",
+        "local": 8
+      },
+      {
+        "load": 1600,
+        "total": 8,
+        "fixed": [
+          5,
+          8,
+          6
+        ],
+        "choice": "heavy",
+        "local": 8
+      },
+      {
+        "load": 1800,
+        "total": 8,
+        "fixed": [
+          0,
+          8,
+          8
+        ],
+        "choice": "heavy",
+        "local": 8
+      },
+      {
+        "load": 2000,
+        "total": 8,
+        "fixed": [
+          0,
+          8,
+          2
+        ],
+        "choice": "heavy",
+        "local": 8
+      },
+      {
+        "load": 2200,
+        "total": 8,
+        "fixed": [
+          0,
+          4,
+          0
+        ],
+        "choice": "heavy",
+        "local": 4
+      }
+    ],
+    "episodes": 216,
+    "oracle": 60,
+    "tool": "4ab8160d47d25ee7d5ede2dc9fd36fb7d4bd2dd852615f4b4771683364797590",
+    "calibration": 24
+  },
+  "redesign": {
+    "sdk": "SharpaWave",
+    "producer": "codex.interactive",
+    "tool": "75a93f475fa2ab335be0300ef9ac58a4b92398ee4790eaa3855f339b878bf878",
+    "references": true,
+    "candidate_count": 8,
+    "eligible": 7,
+    "chosen": 6,
+    "memory": "3e482a2d2ec9ebd4f88712142d0ca064a444ce446d0bece2cf28467ae1141d5f",
+    "bytes": 207,
+    "practice": {
+      "episodes": 27,
+      "outcomes": {
+        "failure": 6,
+        "success": 21
+      },
+      "asks": {
+        "unsettled": 6
+      },
+      "commands": 525,
+      "receipts": 525
+    },
+    "episodes": 79,
+    "baseline": {
+      "episodes": 24,
+      "outcomes": {
+        "failure": 12,
+        "success": 12
+      },
+      "asks": {
+        "unsettled": 2
+      },
+      "commands": 478,
+      "receipts": 478,
+      "failure_without_request": 10,
+      "speed_only_without_request": 0
+    },
+    "local": {
+      "episodes": 24,
+      "outcomes": {
+        "success": 24
+      },
+      "asks": {},
+      "commands": 480,
+      "receipts": 480,
+      "failure_without_request": 0,
+      "speed_only_without_request": 0
+    },
+    "worst_error_um": 15.803188547040918,
+    "worst_speed_um_s": 179.87250518834682,
+    "faults": {
+      "episodes": 2,
+      "outcomes": {
+        "unknown": 1,
+        "failure": 1
+      },
+      "asks": {
+        "no_state": 1,
+        "unsettled": 1
+      },
+      "commands": 21,
+      "receipts": 21,
+      "failure_without_request": 0,
+      "speed_only_without_request": 0
+    },
+    "gaps": 4,
+    "without_request": 4
+  }
+}

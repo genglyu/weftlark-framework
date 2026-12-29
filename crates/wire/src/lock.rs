@@ -78,7 +78,7 @@ pub fn hex(id: &Digest) -> String {
     s
 }
 
-/// Only use for a validated Lock 1 manifest, whose strings are restricted to ASCII tokens.
+/// Hash a validated record with Lock 1's restricted ASCII vocabulary.
 pub fn manifest_id(manifest: &Value) -> Digest {
     let mut sorted = manifest.clone();
     sorted.sort_all_objects();

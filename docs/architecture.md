@@ -19,6 +19,12 @@ Weftlark organizes research around three questions. What does the robot believe 
 
 These responsibilities can run concurrently. As the fingers track a reference, vision updates the loop position and the planner waits for the stitch outcome. If a practiced skill can manage the wrap independently, the planner can check milestones and intervene on exceptions. Unfamiliar materials may call for more frequent observation and guidance again.
 
+## Coding harnesses and skill formation
+
+A single model can help plan the current task, invent a diagnostic tool, propose a causal explanation and write a controller. Each contribution has a different lifetime. A current suggestion must arrive in time for revalidation. A reusable tool stays available for another workspace. A hypothesis needs evidence and a way to disprove it. The local provider decides how to practice and which candidate to submit. Independent review and a scoped selection determine what can be loaded for a future run.
+
+Use an existing coding harness such as Codex at the center of the editable workspace. [Authoring 1](../protocol/AUTHORING.md) standardizes the handoff to the receiving provider. It leaves tool design, programming language and model choice open. The [simulation study](validation/authoring/README.md) separates reusing a design tool from copying the resulting motion. A verifier can initiate another design task even when the local monitor never asked for help.
+
 ## System boundaries
 
 - **Perception and state estimation** maintain estimates of the body, objects, space and contacts. Keep capture and arrival times. During an occlusion, retain the age of the last measurement and label predictions separately.

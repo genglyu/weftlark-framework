@@ -10,6 +10,8 @@
 
 [按需观测](protocol/SAMPLING.md)区分局部采样和高层求助，见[灵巧手历史复核](docs/validation/sampling/README.md)。观测及时到达时，还要检查有没有时间让动作生效。[接球实例](docs/validation/catch/README.md)把看哪里、看几次、何时闭合存成同一份局部记忆。另用独立传感器判定结果。
 
+[机器人工作区](docs/harness.zh-CN.md)推荐以 Codex 等成熟 coding harness 承担工具制作和技能发现。用同一份分析工具为不同机体生成解法，局部练习、独立复测和重新装载各有记录。见 [591 场仿真及复现入口](docs/validation/authoring/README.md)。
+
 [组件选择](docs/architecture.zh-CN.md#优先复用已有组件) · [ROS 2 通信替换验证](docs/validation/transport/README.md) · [RoboHarness 接入实测](docs/validation/roboharness/README.md)
 
 ## 两个仓库，各自发版
@@ -23,6 +25,7 @@
 | [版本锁 Lock 1](protocol/LOCK.md) | [离线装载检查](crates/wire/src/lock.rs)和[运行入口](src/binding.rs)分开。可用 [Python 归档](weftlark/lock.py)保留旧行为、独立核对安装内容和准备回滚 |
 | [连续控制与技能切换 Transition 1](protocol/TRANSITION.md) | [Rust 写入端](src/transition/guard.rs)在同一委托内维持局部反馈，等待建议、预留恢复时间并确认接手。见[双引擎对照和三个项目的反例](docs/validation/transition/README.md) |
 | [脑内推演 Forecast 1](protocol/FORECAST.md) | [Rust 接收器](crates/wire/src/forecast.rs)与[Python 编排](weftlark/forecast.py)核对分支、当前请求与时限。预测只能供选择和复核 |
+| [工作区交付 Authoring 1](protocol/AUTHORING.md) | [工作区与归档](weftlark/authoring.py)按需共享工具、知识和方案。[Rust 检查器](crates/wire/src/authoring.rs)只确认交付，不改变默认行为 |
 | [学习记录 Learning 1](protocol/LEARNING.md) | [版本选择和回退](weftlark/learning.py)将练习、独立复测和装载分开，可把选择历史导出到 Git |
 | [集合学习 Collective 1](protocol/COLLECTIVE.md) | [跨机体试验](docs/validation/collective/README.md)展示独立分支、镜像、目标标定、冲突裁决与群体复测 |
 | [工业 AGV](protocol/INDUSTRIAL.md) | [固定行为树与审批检查](weftlark/industrial.py)保留核准的执行顺序，任何迭代能力使用前需独立人工审核 |

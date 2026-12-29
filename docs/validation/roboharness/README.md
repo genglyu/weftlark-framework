@@ -1,5 +1,7 @@
 # RoboHarness 的关节位置接口复核
 
+本页记录初次接口检查。后续[工作区与技能形成试验](../authoring/README.md)增加了可编辑工作区、原版客户端驱动的动作反例、暂停时钟收尾和独立任务验收。
+
 2026-12-29 · [接入职责](../../harness.zh-CN.md) · [适配器](../../../weftlark/sim/roboharness.py) · [本地探针](../../../examples/roboharness_probe.py) · [逐场结果](runs.json) · [拒绝测试](../../../tests/test_harness.py)
 
 使用 BinceQu 团队 [RoboHarness 提交 932a6b1](https://github.com/BinceQu/RoboHarness/tree/932a6b11c04e432518743d6cabb0488d68804829)。复用了原版 [SharpaWave 客户端](https://github.com/BinceQu/RoboHarness/blob/932a6b11c04e432518743d6cabb0488d68804829/harness/SharpaWave/robot_config/robot_sdk/client.py)、[ShadowHand 客户端](https://github.com/BinceQu/RoboHarness/blob/932a6b11c04e432518743d6cabb0488d68804829/harness/ShadowHand/robot_config/robot_sdk/client.py) 和 [DexEpisodeEvaluator](https://github.com/BinceQu/RoboHarness/blob/932a6b11c04e432518743d6cabb0488d68804829/eval/dex/sim/base.py)。在新的临时目录运行自己的三方法测试服务，连接原客户端与评估器。两个客户端独立进程运行，各次实验使用独立绑定。未启动官方任务服务器、灵巧手训练或排行榜评测。

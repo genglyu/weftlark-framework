@@ -20,6 +20,8 @@ cargo run --locked --release --example skills
 "$PYTHON" -B protocol/conformance.py --lock -- "$PYTHON" -B -m weftlark.lock
 
 "$PYTHON" -B protocol/conformance.py --learning -- "${CARGO_TARGET_DIR:-target}/release/weftlark-learn"
+"$PYTHON" -B protocol/conformance.py --authoring -- "${CARGO_TARGET_DIR:-target}/release/weftlark-author"
+"$PYTHON" -B protocol/conformance.py --authoring -- "$PYTHON" -B -m weftlark.authoring
 "$PYTHON" -B protocol/conformance.py --collective -- "${CARGO_TARGET_DIR:-target}/release/weftlark-collective"
 "$PYTHON" -B protocol/conformance.py --forecast -- "${CARGO_TARGET_DIR:-target}/release/weftlark-forecast"
 "$PYTHON" -B protocol/conformance.py --forecast -- "$PYTHON" -B -m weftlark.forecast
@@ -31,6 +33,7 @@ cargo run --locked --release --example skills
 "$PYTHON" -B -m tests.native.dimensions "${CARGO_TARGET_DIR:-target}/release/weftlark-replay"
 "$PYTHON" -B -m tests.native.transition "${CARGO_TARGET_DIR:-target}/release/weftlark-transition"
 "$PYTHON" -B -m tests.native.learning "${CARGO_TARGET_DIR:-target}/release/weftlark-learn"
+"$PYTHON" -B -m tests.native.authoring "${CARGO_TARGET_DIR:-target}/release"
 "$PYTHON" -B -m tests.native.collective "${CARGO_TARGET_DIR:-target}/release"
 if [ -n "${WEFTLARK_SIM_PYTHON:-}" ]; then
     cargo build --locked --release -p weftlark-wire --example transition_lab
