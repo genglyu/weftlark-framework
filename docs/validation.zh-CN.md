@@ -24,6 +24,8 @@
 
 在 AMBAC [585a400](https://github.com/genglyu/AMBAC/tree/585a400d59cd51c8d3e60618c07e84df7a041ed2) 快照复测同组命令，新增关节程序交接等检查后，三种接收器各通过 64/64。球形机体样例的输入、输出、写入次数与验收结果保持一致。快照与结果保存在 `build/v02-verification/consumer-585a400/`，测试只读取领域项目的已有数据。
 
+在 AMBAC [db8e0f3](https://github.com/genglyu/AMBAC/tree/db8e0f343fb43593b8665cd987b0feb0f2086eca) 快照复测，三种执行接收器各通过 85/85。新增 [21 项辨识与推演测试](https://github.com/genglyu/AMBAC/blob/db8e0f343fb43593b8665cd987b0feb0f2086eca/tests/test_weftlark_adaptive.py)，包含隐藏条件、候选筛选、请求到期及重新观测。三次都使用相同的 Rust 装载、推演与学习检查器，动力学计算由 AMBAC 负责。记录保存在 `build/v02-verification/consumer-db8e0f3/`。这是独立项目的仿真集成验证，未连接设备。
+
 ## 协议 0.2 与资源规模
 
 [维度、时间和注意力](validation/dimensions/README.md)记录三种实现的基础 73 案例、独立输入与输出、两个 65,537 项反例组、513 个资源和无分配器探针。0.2 的装载与学习检查一并复跑。下文保留历史提交和当时版本的测量。

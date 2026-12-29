@@ -8,7 +8,7 @@
         "unknown": 0,
         "writes": 2112
     },
-    "base": "895652551d7272c1cf7afdabd759088e65978c1f496b6000472bfde331a42f45",
+    "base": "fd366e3b7b49bda2c83e68702d1ae7b6a749a693c382fcf14346e558b80eb8c2",
     "before": {
         "activations": 0,
         "n": 16,
@@ -18,7 +18,7 @@
         "unknown": 0,
         "writes": 2094
     },
-    "candidate": "6997952f13e223933f471bf743d210030730abc3c4856e1b9609d01d85e4b366",
+    "candidate": "a9eef98186772db17048555549bfa338a64bb9bbb8ea2e3c93d538f50b480ece",
     "card": {
         "context": "gauge.1",
         "criterion": "station.160.v1",
@@ -44,7 +44,7 @@
         "world": "simulation"
     },
     "excluded": "other loads, engines and devices",
-    "promote": "779a0225c9ddf0ab2dbb0482d612cf81b5e3780fa6b9cdc9253b355fdb7b1b79",
+    "promote": "4fd0087c576df9a795a7aaecaa4c8641c703a3c3a0f971b07f2877ca504fe325",
     "refusals": {
         "domain_unknown": true,
         "outside_domain": true
@@ -53,7 +53,7 @@
         "advice": 0,
         "cause": "finished",
         "drag": 46,
-        "evidence": "803091dad63430318bcca4f4514528f40b679c31641106653e9798f621885a8c",
+        "evidence": "d5d54cb93edb2e1d56bff6a706df155533dd5f3d0bb118d1aacdc99b72797748",
         "final": "gentle",
         "initial": "normal",
         "local": true,
@@ -72,7 +72,7 @@
         "advice": 1,
         "cause": "finished",
         "drag": 46,
-        "evidence": "92cf53c3634488329e6c439c60e2885015aa5fa332ca5f620af0346de4c5c389",
+        "evidence": "bd959be57efd28399f7a378038e79a960253c9fd568d14c1ecdc455dfac1f87b",
         "final": "gentle",
         "initial": "normal",
         "local": false,
@@ -87,6 +87,6 @@
         "run": "restored",
         "writes": 166
     },
-    "review": "acc0d6a54e728571196eecc92bc3a926fcf4e01170358b25619882d63815f7fe",
-    "rollback": "d9911b62ef0d7fb0a34a53291a0421d83865c70e357853d6eae7b7aa6cca22a8"
+    "review": "4db93f80b2e3a101f49ea53efff08c2503149b71d2b4728bbbff3436ad6d0c0f",
+    "rollback": "4354d8ef5e79770832d4ccea8f1089550f2f19155716c1a9eff16f21df2f082f"
 }

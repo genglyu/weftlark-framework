@@ -169,16 +169,37 @@ class Bench:
         self.lock = stack.enter_context(Lines([str(native.with_name("weftlark-lock"))]))
         self.checker = stack.enter_context(Lines([str(native.with_name("weftlark-forecast"))]))
         self.rows, self.batches = [], []
-        self.sources = {p.name: self.archive.put(p.read_bytes()) for p in SOURCE.glob("*.py")}
-        self.runtime = native.read_bytes()
+        self.runtime = canonical(
+            {
+                p.name: self.archive.put(p.read_bytes())
+                for p in (
+                    native,
+                    native.with_name("weftlark-lock"),
+                    native.with_name("weftlark-forecast"),
+                )
+            }
+        )
+
+    def engine_sources(self, engine):
+        names = ["mechanics.py"]
+        if isinstance(engine, PhysX):
+            names.append("physx_worker.py")
+        return {n: self.archive.put((SOURCE / n).read_bytes()) for n in names}
 
     def artifacts(self, engine, catalog, memory=None):
-        spec = method(engine, catalog, self.sources)
+        sources = self.engine_sources(engine)
+        sources["forecast.py"] = self.archive.put(Path(forecast.__file__).read_bytes())
+        spec = method(engine, catalog, sources)
         return dict(
             skill=Path(skill.__file__).read_bytes(),
             monitor=(SOURCE / "episode.py").read_bytes(),
             verifier=(SOURCE / "evidence.py").read_bytes(),
-            planner=Path(rehearsal.__file__).read_bytes(),
+            planner=canonical(
+                {
+                    "policy": self.archive.put(Path(rehearsal.__file__).read_bytes()),
+                    "receiver": self.archive.put((SOURCE.parent / "forecast.py").read_bytes()),
+                }
+            ),
             model=canonical(spec),
             arbiter=None,
             memory=memory,
@@ -196,7 +217,15 @@ class Bench:
         behavior = self.artifacts(engine, catalog, memory)
         if release is None:
             release = self.archive.publish(config, behavior)
-        scenario = dict(fixture=asdict(setup.fixture), fault=setup.fault, monitor=setup.monitor)
+        scenario = dict(
+            fixture=asdict(setup.fixture),
+            fault=setup.fault,
+            monitor=setup.monitor,
+            plan=plan,
+            initial=None if plan else setup.initial.name,
+            goal=gate.GOAL,
+            deadline_ns=gate.DEADLINE_NS,
+        )
         environment = dict(
             runtime=self.runtime,
             adapter=Path(gate.__file__).read_bytes(),
@@ -204,8 +233,7 @@ class Bench:
             plant=canonical(
                 dict(
                     implementation=describe(plant),
-                    source=self.sources["mechanics.py"],
-                    worker=self.sources["physx_worker.py"],
+                    source=self.engine_sources(plant),
                 )
             ),
             calibration=canonical(asdict(setup.instruments)),

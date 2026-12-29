@@ -120,7 +120,7 @@ def select(bench, plant, model):
         method=canonical(
             dict(
                 card=card,
-                code=bench.sources["qualification.py"],
+                code=bench.archive.put(Path(qualification.__file__).read_bytes()),
                 input="executed steps and measured encoder",
             )
         ),

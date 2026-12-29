@@ -50,6 +50,24 @@ class Rehearsal(unittest.TestCase):
                     Experiment("same", Fixture(), Sensors(0, 0), Program("normal")),
                 )
 
+    def test_model_excludes_other_adapters_and_freezes_the_launch(self):
+        with ExitStack() as stack:
+            bench = Bench(self.folder, stack, NATIVE)
+            plant, model = MuJoCo(), MuJoCo()
+            spec = parse(bench.artifacts(model, Program)["model"])
+            self.assertEqual(set(spec["source"]), {"mechanics.py", "forecast.py"})
+            record, _ = bench.trial(
+                plant,
+                model,
+                Experiment("direct", Fixture(), Sensors(0, 0), Program("gentle")),
+                plan=False,
+            )
+            binding = parse(bench.archive.read(record["pin"]))
+            initial = parse(bench.archive.read(binding["artifacts"]["scenario"]))
+            self.assertFalse(initial["plan"])
+            self.assertEqual(initial["initial"], "gentle")
+            self.assertFalse(record["batches"])
+
     def test_compare_only_realized_inputs(self):
         actual = [dict(command=j, readings=dict(encoder=2)) for j in (10, 10, 30)]
         self.assertEqual(measurement_error([(10, 1), (20, 2), (30, 2)], actual), (1, 1))

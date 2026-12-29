@@ -7,6 +7,7 @@ from pathlib import Path
 
 from weftlark.lock import Archive, canonical, parse, require
 from weftlark.sim.audit import audit
+from weftlark.sim.gate import DEADLINE_NS, GOAL
 
 from . import default_adapter
 from .check_rail import replay
@@ -43,16 +44,30 @@ def inspect(path, native):
             and binding["configure"] == record["events"][0][0]["event"],
             "wrong_binding",
         )
+        planned = record["planning"] is not None
+        scenario = {k: s[k] for k in ("fixture", "fault", "monitor")}
+        scenario.update(
+            plan=planned,
+            initial=None if planned else s["initial"]["name"],
+            goal=GOAL,
+            deadline_ns=DEADLINE_NS,
+        )
         require(
-            parse(installed["scenario"]) == {k: s[k] for k in ("fixture", "fault", "monitor")}
+            parse(installed["scenario"]) == scenario
             and parse(installed["calibration"]) == s["instruments"],
             "wrong_fixture",
         )
         memory = installed["memory"]
         require((parse(memory) if memory else None) == s["habit"], "wrong_memory")
         model = parse(installed["model"])
-        for digest in model["source"].values():
-            archive.read(digest)
+        for manifest in (
+            model["source"],
+            parse(installed["plant"])["source"],
+            parse(installed["runtime"]),
+            parse(installed["planner"]),
+        ):
+            for ref in manifest.values():
+                archive.read(ref)
         audit(record)
         replay(native, s["run"], record["events"])
         queries.extend(inspect_forecasts(archive, pin, record))
