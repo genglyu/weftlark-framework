@@ -10,6 +10,8 @@
 
 [Sampling 1](../protocol/SAMPLING.md) 的 62 份记录在 Rust 和独立 Python 分别通过。另有 [3 项 Rust 时间检查](../tests/sampling.rs)与 [5 项跨记录审计](../tests/test_sampling.py)。同一帧反复轮询只计一次，超时后不能再记为已使用。上述检查采用合成输入。
 
+[灵巧手实践复核](validation/sampling/README.md)读取 Astra-hand `6a95ac8` 的 13 张仿真表。按需择时组 1,152 场里，至少 203 场已在决定接法前违规，均未拍摄。原有接法库在 10、15、25 ms 的离线延迟对照下分别通过 545、529、521 场。另核对 224 场历史交接，未追认协议成功。
+
 ## 感知和动作的共同记忆
 
 [接球程序](validation/catch/README.md)的 628 场 MuJoCo 和 52 场 Kit / PhysX 验证了局部光学触发、独立证据、求助、范围检查和回退。包含 30 对未用于选择的范围外挑战。结合测距后两组都出现过物理接稳而未确认的情况。

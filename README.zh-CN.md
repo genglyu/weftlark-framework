@@ -8,7 +8,7 @@
 
 [脑内推演实验](docs/validation/rehearsal/README.md)直接复用 MuJoCo 和 Omniverse Kit 中的 PhysX。任务前选解法，执行中按偏差重估和求助，练习后由局部技能保留经验。
 
-[按需观测](protocol/SAMPLING.md)区分局部采样和高层求助。观测及时到达时，还要检查有没有时间让动作生效。[接球实例](docs/validation/catch/README.md)把看哪里、看几次、何时闭合存成同一份局部记忆。另用独立传感器判定结果。
+[按需观测](protocol/SAMPLING.md)区分局部采样和高层求助，见[灵巧手历史复核](docs/validation/sampling/README.md)。观测及时到达时，还要检查有没有时间让动作生效。[接球实例](docs/validation/catch/README.md)把看哪里、看几次、何时闭合存成同一份局部记忆。另用独立传感器判定结果。
 
 [组件选择](docs/architecture.zh-CN.md#优先复用已有组件) · [ROS 2 通信替换验证](docs/validation/transport/README.md) · [RoboHarness 接入实测](docs/validation/roboharness/README.md)
 
