@@ -1,6 +1,6 @@
-"""L6 / S3 example: assign an external order to an available resource."""
+"""Assign an external order to an available resource."""
 
-from .contracts import Mission, Order
+from ..contracts import Mission, Order
 
 
 def assign(order: Order, available: frozenset[str]) -> Mission:

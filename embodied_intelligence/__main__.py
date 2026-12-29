@@ -3,17 +3,24 @@
 import argparse
 import json
 
-from .demo import trace
+from .demo import episode
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("resource", choices=("hand", "base", "both"), nargs="?", default="both")
-    parser.add_argument("--jsonl", action="store_true", help="emit one JSON event per line")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--summary", action="store_true", help="summarize the observed episode")
+    mode.add_argument("--jsonl", action="store_true", help="emit one JSON event per line")
     args = parser.parse_args()
     resources = ("hand", "base") if args.resource == "both" else (args.resource,)
     for resource in resources:
-        for event in trace(resource):
+        run = episode(resource)
+        if args.summary:
+            print(json.dumps(run.summary(), allow_nan=False))
+            continue
+        for decision in run.decisions:
+            event = decision.trace_row()
             if args.jsonl:
                 print(json.dumps(event, allow_nan=False))
                 continue

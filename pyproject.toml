@@ -3,18 +3,18 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "layered-robot-control"
+name = "embodied-intelligence-framework"
 version = "0.1.0"
-description = "Offline experiments in layered robot control with bounded local feedback"
+description = "An offline framework for embodied intelligence, from observations and planning to local control and experience"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-lrc = "layered_robot_control.__main__:main"
+eif = "embodied_intelligence.__main__:main"
 
-[tool.setuptools]
-packages = ["layered_robot_control"]
+[tool.setuptools.packages.find]
+include = ["embodied_intelligence", "embodied_intelligence.*"]
 
 [tool.ruff]
 target-version = "py310"

@@ -1,17 +1,9 @@
 import unittest
 from dataclasses import replace
 
-from layered_robot_control import (
-    Axis,
-    Mission,
-    Profile,
-    Reference,
-    Rejected,
-    Sample,
-    Session,
-    Skill,
-)
-from layered_robot_control.demo import trace
+from embodied_intelligence.contracts import Axis, Mission, Profile, Reference, Sample, Skill
+from embodied_intelligence.control import Rejected, Session
+from embodied_intelligence.demo import trace
 
 PROFILE = Profile("arm", (Axis("q", "rad", -1, 1, 0.125, 0.25),), 10, (("q", 30),))
 SKILL = Skill(Mission("m", "arm", "align", 250), "reach", 7, 220)

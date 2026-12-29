@@ -1,100 +1,57 @@
-# Control architecture
+# Embodied intelligence system design
 
-[Overview](../README.md) · [中文说明](../README.zh-CN.md)
+[Overview](../README.md) · [简体中文](architecture.zh-CN.md) · [Motion and local feedback](control.md)
 
-## Separate decisions from implementation
+Suppose a robot watches someone knit a sweater. To make the same pattern in a different size it needs to infer which loops connect, check each new stitch and recover a dropped loop. The observed finger trajectories describe a particular pair of needles, yarn and grip.
 
-An S number identifies a decision. An L number identifies its engineering owner. Each decision has one owner, and several owners can share the same transport, clocks and observations. Sublevels preserve the existing L0–L7 numbering. They describe code boundaries within the same process.
+EIF organizes research around three questions. What does the robot believe about the current situation? What should it do next to reach the goal? What can it learn from this attempt?
 
-| Engineering boundary | Decision | Owns | Example implementation |
-| --- | --- | --- | --- |
-| L7 · Task source | — | External goal and time budget | Synthetic `Order` |
-| L6 · Mission planning | S3 | Choose a resource and commit to a mission | [assign](../layered_robot_control/mission.py) |
-| L5.2 · Skill orchestration | S2 | Choose a skill and bind its generation | [select_skill](../layered_robot_control/skills.py) |
-| L5.1 · Motion planning | S1 | Generate short-lived targets and correction allowances from observations | [reference](../layered_robot_control/motion.py) |
-| L4 · Interfaces | — | Typed requests, feedback and results | [Contracts](../layered_robot_control/contracts.py) |
-| L3 · Adapters | — | Transport, clock alignment and units | Synthetic local events |
-| L2.1 · Feedback policy | S0 | Compute normalized per-axis corrections | [feedback](../layered_robot_control/feedback.py) |
-| L2.0 · Platform constraints | — | Axis limits, time checks and projection | [Profile and Session](../layered_robot_control/runtime.py) |
-| L1 · Execution | — | Drivers, acknowledgments and watchdogs | Outside this prototype |
-| L0 · Physical system | — | Sensors, actuators and independent protection | Synthetic response only |
+## From demonstration to independent performance
 
-### Decision boundaries
+| Responsibility | Knitting example | Information to share |
+| --- | --- | --- |
+| Interpret intent | Infer the pattern and size. Identify incidental pauses. | Goals, constraints, completion conditions and ambiguities |
+| Organize the task | Break rows into knit and purl stitches. Check existing skills against the current materials. | Subgoals, dependencies, prerequisites and missing skills |
+| Estimate and predict | Combine images of needles and loops with joint readings. Predict relative positions through a brief occlusion. | State, time, evidence and uncertainty |
+| Execute a skill | Coordinate both hands to insert a needle, wrap yarn and pull a loop through | Short-lived motion targets, permitted deviations and feedback |
+| Verify and recover | Check that the new loop passes through the old one. Change viewpoint if unsure. Recover a dropped stitch. | Success, failure or insufficient evidence, recovery options and costs |
+| Practice and remember | Vary yarn, initial grasp and needle size. Evaluate on held-out conditions. | Skill versions, operating conditions, failure cases and test results |
 
-```text
-L7    Order
-       ↓
-L6    S3   choose a resource                   → Mission
-L5.2  S2   select a skill for this generation   → SkillRequest
-L5.1  S1   turn observations into motion        → Reference
-       ↓   local session checks time and authority
-L2.1  S0   respond to current feedback         → correction
-L2.0       intersect platform and skill limits  → Candidate or rejection
-```
+These responsibilities can run concurrently. As the fingers track a reference, vision updates the loop position and the planner waits for the stitch outcome. If a practiced skill can manage the wrap independently, the planner can check milestones and intervene on exceptions. Unfamiliar materials may call for more frequent observation and guidance again.
 
-The arrows show data flow. L4 defines the messages and L3 supplies the observations. They carry no policy decisions. The session validates inputs before calling S0 and checks its result afterwards. It emits a candidate only. A physical system would still require independent supervision and execution evidence.
+## System boundaries
 
-**Example.** An external order requests a hand shape. S3 assigns the available hand. S2 selects flexion once. Its handoff, `Skill.request()`, exposes only the resource, skill name, generation and deadline. S1 owns the mapping from flexion to actual angles, including hardware-specific scaling. S0 sees the reference, local samples, previous candidate and time. Neither the goal text nor the skill name is in its frame.
+- **Perception and state estimation** maintain estimates of the body, objects, space and contacts. Keep capture and arrival times. During an occlusion, retain the age of the last measurement and label predictions separately.
+- **Body and world models** predict how an action changes the robot and its surroundings. A finger can track its target while a pen slips. Compare short action alternatives and revise predictions as observations arrive.
+- **Cognition, planning and skills** share goals and observable completion criteria. The planner selects skills, allocates resources and handles exceptions. A skill owns a local objective and termination conditions. Multimodal models, search and rules can each contribute.
+- **Motion and local feedback** propose actions within a defined range. The platform owns adaptation to drivers, clock alignment, resource arbitration, execution acknowledgments and independent protection. A rejected request leaves the actual physical state to be measured.
+- **Experience, memory and learning** preserve available evidence, predictions, actions, acknowledgments and later outcomes. Simulator truth may score an attempt. Deployment policies receive only information available at decision time. Episodes support retrieval, offline training and regression testing.
 
-The [demo](../layered_robot_control/demo.py) wires policies together. Its S1 updates can be slower than S0 ticks. A caller with an existing mission can start at S2, and an application with an existing skill can still construct `Session` directly. In this prototype S3 assigns a fixed goal, S2 picks one skill and the caller supplies the generation. Retrying, switching skills and coordinating resources are future extensions.
+These responsibilities can share a network, run at different rates or sit in different processes. For a mobile robot, the passage through a doorway takes the place of a stitch, and the traversable region replaces loop geometry. Both can share observation timing, outcome checks and recovery principles while defining their own state variables and motion limits.
 
-### Change one policy at a time
+## Skill learning
 
-- Change which available device takes an order in S3. Change which skill to use in S2.
-- Change the path of a flexion or turn in S1. Change how to correct local tracking error in S0.
-- Change actuator limits or time checks in the platform profile and session. No policy may enlarge its own authority.
-- Keep planning, feedback, rejection and task completion distinct. For example, a stale observation can reject one tick without deciding that an entire task has failed.
+A testable interpretation of muscle memory is that a practiced skill could retain success and recovery on unfamiliar cases while requiring fewer high-level interventions and fewer live images.
 
-The [boundary tests](../tests/test_layers.py) check direct imports, data fields, observation timing and S0 substitution. They guard code organization. They do not sandbox Python, isolate threads or certify hardware behavior.
+1. **Interpret a few demonstrations.** Infer possible goals and skill boundaries. Vary incidental initial conditions to test which relationships matter. Report prior training, demonstrations and practice separately.
+2. **Practice with guidance.** Allow frequent observations and corrections. Keep the timing, reason and action for each intervention, including failed attempts and recovery.
+3. **Consolidate a local skill.** Train a smaller closed-loop policy on stable segments. Restore observation, request help or replan when evidence is insufficient or operating conditions change.
+4. **Evaluate independently.** Hold out objects, poses and environments. Compare continuous guidance, reduced guidance, fixed trajectories and feedback with recovery. Report success, unknown outcomes, interventions per success, observation rate, recovery time and energy. Retest earlier skills after learning new ones.
 
-## One skill generation
+For example, compare two visually identical pens with opposite mass offsets. The policy receives monocular images and joint feedback. An independent evaluator checks five consecutive turns, drops, autonomous retrieval and success within three attempts. Report results separately by offset direction and vary occlusion and delay. This is an experimental proposal.
 
-1. Bind a mission, skill and local profile to one resource. The caller starts a fresh session and resets any policy memory when the generation changes.
-2. Submit monotonically increasing S1 references. One accepted reference may span several S0 ticks. A rejected replacement leaves the existing reference subject to its original expiry.
-3. Provide exactly one sample per required stream in the same monotonic nanosecond clock. Each stream in this version supplies one value per axis in profile order. Feedback can repeat while valid. A changed reading at an already consumed sample time is rejected.
-4. Require the entire proposed tick to fit strictly inside the relevant lifetimes. For tick end `e = now + tick_ns`, require `e < reference.expires_ns` and `e < sample.sampled_ns + lifetime_ns` for every stream. A sample must arrive by the decision time. Delayed delivery never extends its lifetime.
-5. Run the policy on validated observations. Only a successful tick advances the candidate and consumed sample history. The observed event clock remains monotonic across rejections.
+## Runnable subset
 
-For each axis, S1 supplies target `r` and signed allowances `lo ≤ 0 ≤ hi`. The profile caps their magnitude. Given the previous candidate `p` and normalized local action `a`, evaluate the following.
-
-```text
-requested = r + a * (hi if a >= 0 else -lo)
-allowed   = [r + lo, r + hi] ∩ [axis.minimum, axis.maximum]
-                              ∩ [p - max_step, p + max_step]
-candidate = clamp(requested, allowed)
-```
-
-An empty intersection rejects the whole tick. The per-axis `limited` flags record clipping. A missed tick does not accumulate extra step allowance. The profile expresses step limits per update, with physical units determined by each axis.
-
-## Replace the local policy
-
-This one-axis example deliberately disables learned corrections. Run it in the repository root or after installation.
+The current prototype assigns a resource and selects a skill using fixed rules. It generates motion references, applies local feedback, checks timing and limits, and records a decision history. Each synthetic hand or base episode uses one observation stream. Run this in the repository root.
 
 ```python
-from layered_robot_control import Axis, Mission, Profile, Reference, Sample, Session, Skill
+from embodied_intelligence.demo import episode
 
-profile = Profile(
-    resource="wrist",
-    axes=(Axis("flexion", "rad", -1.0, 1.0, 0.02, 0.01),),
-    tick_ns=2_000_000,
-    freshness_ns=(("encoder", 8_000_000),),
-)
-mission = Mission("example", "wrist", "align", 100_000_000)
-skill = Skill(mission, "track", generation=1, deadline_ns=80_000_000)
-
-def follow_reference(frame):
-    return tuple(0.0 for _ in frame.previous)
-
-session = Session(profile, skill, initial=(0.0,), policy=follow_reference)
-reference = Reference("wrist", 1, 0, 0, 10_000_000, (0.015,), (-0.01,), (0.01,))
-session.submit(reference, now_ns=0)
-sample = Sample("wrist", 1, "encoder", 0, 0, (0.0,))
-candidate = session.step(now_ns=0, samples=(sample,))
-assert candidate.values == (0.015,)
+run = episode("hand")
+assert run.decisions[3].rejection == "stale_sample"
+assert run.decisions[3].observation.sampled_ns == 0
+assert run.decisions[4].candidate is not None
+assert run.summary()["task_outcome"] == "unknown"
 ```
 
-Try replacing the function with a bounded tracking-error correction. Keep training-only labels outside the policy input. Check rates of rejection, clipping, tracking error and recovery on unseen episodes before comparing policies.
-
-## Deployment questions left open
-
-The interpreter assumes one caller, one clock, trusted typed values, a pure policy and a fixed skill. It neither measures inference latency nor isolates untrusted code. A platform integration would need clock error bounds, authorization, cancellation, resource arbitration, collision checks, actuator acknowledgments, independent supervision and a validated response to expired inputs. A dropped setpoint can have different consequences for a hand carrying an object and a moving base.
+This example shows rejection of a stale observation and recovery on a fresh one. Independent task verification, physical sensors, a learned world model, training and hardware execution remain open. See the [control rules](control.md) and [episode tests](../tests/test_experience.py).

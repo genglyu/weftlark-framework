@@ -13,7 +13,7 @@ class Axis:
     minimum: float
     maximum: float
     max_step: float  # Maximum setpoint change per local tick.
-    max_correction: float  # Local cap on the S1 correction allowance.
+    max_correction: float  # Local cap on requested corrections.
 
 
 @dataclass(frozen=True)
@@ -26,7 +26,7 @@ class Profile:
 
 @dataclass(frozen=True)
 class Order:
-    """External task source. Resource assignment belongs to S3."""
+    """External goal and time budget before resource assignment."""
 
     task_id: str
     goal: str
@@ -35,7 +35,7 @@ class Order:
 
 @dataclass(frozen=True)
 class Mission:
-    """S3 selects a goal, a resource and a deadline."""
+    """Goal assigned to an available resource with a deadline."""
 
     task_id: str
     resource: str
@@ -45,7 +45,7 @@ class Mission:
 
 @dataclass(frozen=True)
 class Skill:
-    """S2 selects a skill and binds it to one resource generation."""
+    """The selected skill binds to one resource generation."""
 
     mission: Mission
     name: str
@@ -59,7 +59,7 @@ class Skill:
 
 @dataclass(frozen=True)
 class SkillRequest:
-    """The S2 to S1 boundary carries no mission, axis targets or observations."""
+    """A motion request omits the original mission, axis targets and observations."""
 
     resource: str
     name: str
@@ -69,7 +69,7 @@ class SkillRequest:
 
 @dataclass(frozen=True)
 class Reference:
-    """S1 specifies an axis target and the authorized deviation on either side."""
+    """A short-term axis target and its authorized deviations."""
 
     resource: str
     generation: int
@@ -93,7 +93,7 @@ class Sample:
 
 @dataclass(frozen=True)
 class Frame:
-    """Read-only S0 input assembled from the active reference and local feedback."""
+    """Read-only policy input with the active reference and local observations."""
 
     reference: Reference
     samples: tuple[Sample, ...]

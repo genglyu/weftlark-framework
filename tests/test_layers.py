@@ -3,17 +3,10 @@ import inspect
 import unittest
 from dataclasses import fields, replace
 
-from layered_robot_control import (
-    Frame,
-    Order,
-    Sample,
-    SkillRequest,
-    feedback,
-    mission,
-    motion,
-    skills,
-)
-from layered_robot_control.demo import HAND, MS, trace
+from embodied_intelligence.contracts import Frame, Order, Sample, SkillRequest
+from embodied_intelligence.control import feedback, motion
+from embodied_intelligence.demo import HAND, MS, trace
+from embodied_intelligence.planning import mission, skills
 
 
 class LayerTests(unittest.TestCase):
@@ -54,7 +47,7 @@ class LayerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unavailable_observation"):
             motion.reference(HAND, self.skill.request(), self.sample, 8 * MS, 0)
 
-    def test_replace_only_s0(self):
+    def test_replace_only_local_feedback(self):
         calls = []
 
         def no_correction(frame):
@@ -87,12 +80,12 @@ class LayerTests(unittest.TestCase):
                     if isinstance(node, ast.Import):
                         for alias in node.names:
                             self.assertNotEqual(
-                                alias.name.split(".")[0], "layered_robot_control"
+                                alias.name.split(".")[0], "embodied_intelligence"
                             )
                     if isinstance(node, ast.ImportFrom):
                         if (
                             node.level
-                            or (node.module or "").split(".")[0] == "layered_robot_control"
+                            or (node.module or "").split(".")[0] == "embodied_intelligence"
                         ):
-                            self.assertEqual((node.level, node.module), (1, "contracts"))
+                            self.assertEqual((node.level, node.module), (2, "contracts"))
                             self.assertLessEqual({a.name for a in node.names}, allowed)

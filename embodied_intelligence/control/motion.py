@@ -1,6 +1,6 @@
-"""L5.1 / S1 example: synthesize a short reference from a skill and a sample."""
+"""Synthesize a short reference from a skill and a sample."""
 
-from .contracts import Profile, Reference, Sample, SkillRequest
+from ..contracts import Profile, Reference, Sample, SkillRequest
 
 
 def reference(

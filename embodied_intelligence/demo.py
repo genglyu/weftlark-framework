@@ -1,13 +1,13 @@
 """Two small synthetic examples with deliberately late inputs."""
 
-from dataclasses import asdict
+from collections.abc import Iterator
 
 from .contracts import Axis, LocalPolicy, Order, Profile, Sample
-from .feedback import feedback
-from .mission import assign
-from .motion import reference
-from .runtime import Rejected, Session
-from .skills import select_skill
+from .control import Rejected, Session
+from .control.feedback import feedback
+from .control.motion import reference
+from .experience import Decision, Episode
+from .planning import assign, select_skill
 
 MS = 1_000_000
 
@@ -25,7 +25,7 @@ BASE = Profile(
 )
 
 
-def trace(resource: str, *, policy: LocalPolicy = feedback):
+def episode(resource: str, *, policy: LocalPolicy = feedback) -> Episode:
     """Exercise the layer boundaries with a synthetic first-order response."""
     profile, goal = {"hand": (HAND, "shape"), "base": (BASE, "turn")}[resource]
     tick = profile.tick_ns
@@ -35,6 +35,7 @@ def trace(resource: str, *, policy: LocalPolicy = feedback):
     request = skill.request()
     measured = (0.0, 0.0)
     session = Session(profile, skill, measured, policy)
+    decisions = []
     for i in range(9):
         now = i * tick
         # Repeat the last sample on ticks 1–3. At tick 3 its lifetime
@@ -46,19 +47,20 @@ def trace(resource: str, *, policy: LocalPolicy = feedback):
         if i in (0, 4):  # Deliberately miss the third update at tick 8.
             ref = reference(profile, request, sample, now, i // 4)
             session.submit(ref, now)
-        row = {
-            "tick": i,
-            "now_ns": now,
-            "resource": resource,
-            "sample_ns": sample.sampled_ns,
-            "observed": sample.values,
-        }
         try:
             candidate = session.step(now, (sample,))
         except Rejected as exc:
-            yield {**row, "status": "rejected", "reason": str(exc)}
+            decisions.append(Decision(i, now, sample, ref, rejection=str(exc)))
             continue
-        yield {**row, "status": "candidate", "candidate": asdict(candidate)}
+        decisions.append(Decision(i, now, sample, ref, candidate=candidate))
         measured = tuple(
             q + 0.5 * (u - q) for q, u in zip(measured, candidate.values, strict=True)
         )
+
+    return Episode(skill, tuple(decisions))
+
+
+def trace(resource: str, *, policy: LocalPolicy = feedback) -> Iterator[dict]:
+    """Render the compact trace of a short offline episode."""
+    for decision in episode(resource, policy=policy).decisions:
+        yield decision.trace_row()

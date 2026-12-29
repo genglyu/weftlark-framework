@@ -2,7 +2,7 @@
 
 from sys import float_info
 
-from .contracts import Candidate, Frame, LocalPolicy, Profile, Reference, Sample, Skill, Vector
+from ..contracts import Candidate, Frame, LocalPolicy, Profile, Reference, Sample, Skill, Vector
 
 
 class Rejected(ValueError):
@@ -96,7 +96,7 @@ class Session:
         self._last_event = now_ns
 
     def submit(self, ref: Reference, now_ns: int) -> None:
-        """Install a fresh S1 reference. Rejection leaves the prior reference intact."""
+        """Install a fresh motion reference. Rejection leaves the prior reference intact."""
         self._clock(now_ns)
         _require(ref.resource == self._profile.resource, "wrong_resource")
         _require(

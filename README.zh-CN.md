@@ -1,54 +1,41 @@
-# Layered Robot Control (LRC)
+# 具身智能框架 · Embodied Intelligence Framework（EIF）
 
-[English](README.md) · [架构与扩展示例](docs/architecture.md)
+[English](README.md) · [体系设计](docs/architecture.zh-CN.md) · [控制模块与示例](docs/control.md)
 
-一个用于研究机器人分层闭环控制的 Python 框架。用同一套时效和动作约束，观察灵巧手与移动底盘在传感器迟到、上层未及时更新时如何响应。
+机器人看过示范后，怎样理解目标、调用已有技能、练习缺失的部分，并在遇到异常时重新规划？我们希望用同一套体系研究这整个过程。灵巧手和移动底盘是首批验证场景。
 
-首版是离线研究原型，使用 Python 3.10 及以上版本，运行只需要标准库。
+## 从一次操作看整个体系
 
-## 快速体验
+以织毛衣为例。机器人需要理解成品和花纹，把它们拆解成针法，观察针尖和线圈，预测毛线的运动，再协调双手执行。完成一针后，还要检查新线圈是否真正建立。漏针时需要保留失败现场，决定局部补救还是退回上一步。
 
-以下命令适用于已配置 SSH 且拥有私有仓库读取权限的 GitHub 账号。
+这个例子描述研究目标。当前可以运行的是手指屈曲和底盘转弯两个合成示例。
+
+| 领域 | 已有实现 | 后续研究 |
+| --- | --- | --- |
+| 感知与状态估计 | [带采样和到达时刻的观测](embodied_intelligence/contracts.py) | 视觉、本体感觉、触觉融合及遮挡下的不确定性 |
+| 身体与世界模型 | [合成环境中的简化运动响应](embodied_intelligence/demo.py) | 预测身体响应、接触变化和物体运动 |
+| 认知与规划 | [资源分配与技能选择](embodied_intelligence/planning/) | 从示范理解意图、拆解任务、处理异常 |
+| 技能与控制 | [运动参考、局部反馈、动作约束](embodied_intelligence/control/) | 跨任务复用技能，减少对持续高层干预的依赖 |
+| 经验与记忆 | [单次操作记录和摘要](embodied_intelligence/experience.py) | 检索相似情境，保留失败原因和恢复经验 |
+| 学习与评估 | [研究问题与评估设计](docs/architecture.zh-CN.md#技能如何学成) | 技能习得、巩固、组合、迁移和抗遗忘 |
+
+## 运行示例
+
+使用 Python 3.10 或以上版本。运行只依赖标准库。克隆需要有私有仓库读取权限的 GitHub 账号和 SSH 配置。
 
 ```sh
-git clone git@github.com:genglyu/layered-robot-control.git
-cd layered-robot-control
-python3 -m layered_robot_control hand
-python3 -m layered_robot_control base --jsonl
+git clone git@github.com:genglyu/embodied-intelligence-framework.git
+cd embodied-intelligence-framework
+python3 -m embodied_intelligence hand
+python3 -m embodied_intelligence base --jsonl
+python3 -m embodied_intelligence both --summary
 python3 -m unittest -v
 ```
 
-示例使用虚拟时钟和合成反馈。省略设备名称可同时查看两组记录。运行 `python3 -m pip install .` 安装后，也可以在任意目录运行 `lrc both`。
+执行 `python3 -m pip install .` 安装后，可在任意目录使用 `eif hand --summary`。
 
-## 决策与工程边界
+手部每 2 ms 计算一次。0 ms 的编码器读数有效期为 8 ms。到 6 ms 时，下一拍恰好触及失效时刻，系统拒绝该拍。8 ms 收到新观测和新参考后恢复计算。16 ms 时即使观测正常，参考本身也已无法覆盖下一拍。底盘周期为 20 ms，对应的两次拒绝发生在 60 ms 和 160 ms。
 
-S0–S3 定义谁做哪类决定。L0–L7 定义工程模块和接口。每类决定有一个负责模块。时钟、传输、能力声明和日志供各层共用。
+两个示例各有 9 次决策、6 份独立观测、7 次候选输出和 2 次拒绝。经验记录将任务结果标为未知，因为尚无独立的完成证据。重复读取一帧只算一次观测。
 
-| 工程层 | 决策 | 职责 | 示例输出 |
-| --- | --- | --- | --- |
-| L7 外部任务 | — | 给出目标和时限 | 形成指定手势 |
-| [L6 任务规划](layered_robot_control/mission.py) | S3 | 选择可用资源 | 将任务分配给手 |
-| [L5.2 技能编排](layered_robot_control/skills.py) | S2 | 选择技能和执行代次 | 本次执行屈指技能 |
-| [L5.1 运动生成](layered_robot_control/motion.py) | S1 | 根据观测生成短时参考和允许偏差 | 两个关节的目标角和修正区间 |
-| L4 接口与 L3 适配 | — | 定义消息、统一单位和时间 | 带时间戳的观测 |
-| [L2.1 局部反馈](layered_robot_control/feedback.py) | S0 | 根据本地观测提出修正 | 各轴归一化修正量 |
-| [L2.0 平台约束](layered_robot_control/runtime.py) | — | 独立核验候选值 | 受限的候选目标或拒绝原因 |
-| L1 驱动与 L0 物理 | — | 执行指令并提供独立回读 | 原型只提供合成反馈 |
-
-例如换一只手时，S2 仍可选择“屈指”。具体关节角由 S1 针对该手生成。S0 只读短时参考、局部反馈、上一拍候选和当前时间，拿不到任务原文或技能名称。更换 S0 后仍经过相同的本地检查。
-
-四个策略模块通过[数据契约](layered_robot_control/contracts.py)交互，由[示例程序](layered_robot_control/demo.py)组装。调用者已有任务分配时可从 S2 开始。这些边界可以在同一进程内实现。当前示例只选择一次技能，尚未实现自动重试或多设备协调。
-
-本地控制器独立核对设备、代次、顺序和时效。每轴的候选值必须同时满足设备范围、单步变化限制和 S1 允许的修正区间。区间没有交集时拒绝整拍。
-
-## 看懂两次拒绝
-
-手部示例每 2 ms 更新一次。第一份编码器观测在 0 ms 采样，有效期 8 ms。到 6 ms 时，本次控制要持续到 8 ms，恰好触及失效边界。程序拒绝该拍并返回 `stale_sample`。8 ms 时收到新观测和参考，恢复计算。16 ms 时即使编码器正常，上层参考也无法覆盖下一拍，程序返回 `expired_reference`。
-
-底盘示例使用线速度、角速度和里程计，周期改为 20 ms，两次拒绝分别发生在 60 ms 和 160 ms。两组示例都在本机即时生成，不需要机器人、仿真引擎、数据集或模型权重。
-
-可从[接口](layered_robot_control/contracts.py)、[控制循环](layered_robot_control/runtime.py)、[策略示例](layered_robot_control/demo.py)和[边界测试](tests/test_runtime.py)开始阅读。四层是项目内部的职责约定，各层可选用规则、优化算法或学习策略。
-
-## 边界
-
-当前实现只生成候选值。没有驱动、硬件急停、避碰或实时调度器。拒绝某拍只表示这一拍未生成新候选，无法证明实际设备已停止。示例参数仅用于解释机制，不能直接用于真机。
+目前是离线研究原型。尚未实现真实传感器接入、学习式世界模型、技能训练和硬件执行。拒绝某一拍的请求不能证明实体机器人已经停稳。
