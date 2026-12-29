@@ -1,9 +1,9 @@
 import unittest
 from dataclasses import replace
 
-from embodied_intelligence.contracts import Axis, Mission, Profile, Reference, Sample, Skill
-from embodied_intelligence.control import Rejected, Session
-from embodied_intelligence.demo import trace
+from weftlark.contracts import Axis, Mission, Profile, Reference, Sample, Skill
+from weftlark.control import Rejected, Session
+from weftlark.demo import trace
 
 PROFILE = Profile("arm", (Axis("q", "rad", -1, 1, 0.125, 0.25),), 10, (("q", 30),))
 SKILL = Skill(Mission("m", "arm", "align", 250), "reach", 7, 220)

@@ -3,10 +3,10 @@ import inspect
 import unittest
 from dataclasses import fields, replace
 
-from embodied_intelligence.contracts import Frame, Order, Sample, SkillRequest
-from embodied_intelligence.control import feedback, motion
-from embodied_intelligence.demo import HAND, MS, trace
-from embodied_intelligence.planning import mission, skills
+from weftlark.contracts import Frame, Order, Sample, SkillRequest
+from weftlark.control import feedback, motion
+from weftlark.demo import HAND, MS, trace
+from weftlark.planning import mission, skills
 
 
 class LayerTests(unittest.TestCase):
@@ -79,13 +79,8 @@ class LayerTests(unittest.TestCase):
                 for node in ast.walk(ast.parse(inspect.getsource(module))):
                     if isinstance(node, ast.Import):
                         for alias in node.names:
-                            self.assertNotEqual(
-                                alias.name.split(".")[0], "embodied_intelligence"
-                            )
+                            self.assertNotEqual(alias.name.split(".")[0], "weftlark")
                     if isinstance(node, ast.ImportFrom):
-                        if (
-                            node.level
-                            or (node.module or "").split(".")[0] == "embodied_intelligence"
-                        ):
+                        if node.level or (node.module or "").split(".")[0] == "weftlark":
                             self.assertEqual((node.level, node.module), (2, "contracts"))
                             self.assertLessEqual({a.name for a in node.names}, allowed)

@@ -1,21 +1,21 @@
-# Motion and local feedback
+# Weftlark · Motion and local feedback
 
-[Framework](../README.md) · [System design](architecture.md)
+[Weftlark](../README.md) · [System design](architecture.md)
 
 The control module converts a selected skill and current observation into a bounded candidate setpoint. It does not assign missions or infer task success. Local time, permission and axis checks remain in force when feedback policies change.
 
 | Responsibility | Owner | Interface |
 | --- | --- | --- |
-| Resource assignment | [Mission planning](../embodied_intelligence/planning/mission.py) | Order → Mission |
-| Skill selection | [Skill planning](../embodied_intelligence/planning/skills.py) | Mission → Skill |
-| Motion generation | [Motion policy](../embodied_intelligence/control/motion.py) | SkillRequest + Sample + Profile → Reference |
-| Local response | [Feedback policy](../embodied_intelligence/control/feedback.py) | Frame → normalized correction |
-| Input checks and projection | [Session](../embodied_intelligence/control/runtime.py) | Profile + Reference + samples + policy → Candidate or rejection |
-| Episode history | [Experience](../embodied_intelligence/experience.py) | Skill + ordered decisions → Episode |
+| Resource assignment | [Mission planning](../weftlark/planning/mission.py) | Order → Mission |
+| Skill selection | [Skill planning](../weftlark/planning/skills.py) | Mission → Skill |
+| Motion generation | [Motion policy](../weftlark/control/motion.py) | SkillRequest + Sample + Profile → Reference |
+| Local response | [Feedback policy](../weftlark/control/feedback.py) | Frame → normalized correction |
+| Input checks and projection | [Session](../weftlark/control/runtime.py) | Profile + Reference + samples + policy → Candidate or rejection |
+| Episode history | [Experience](../weftlark/experience.py) | Skill + ordered decisions → Episode |
 
 For example, a hand mission can select flexion once. Motion generation knows the name of that skill and the local resource. Its request omits the original goal text. It can update the target as the fingers move. The feedback policy sees only the reference, current samples, previous candidate and time.
 
-The [example](../embodied_intelligence/demo.py) uses one skill generation. It updates references every four local ticks, with one deliberately missing update. A caller with an existing skill can construct a session directly. The [boundary tests](../tests/test_layers.py) check direct imports, observation timing and policy substitution. A Python module boundary does not isolate untrusted code.
+The [example](../weftlark/demo.py) uses one skill generation. It updates references every four local ticks, with one deliberately missing update. A caller with an existing skill can construct a session directly. The [boundary tests](../tests/test_layers.py) check direct imports, observation timing and policy substitution. A Python module boundary does not isolate untrusted code.
 
 ## One skill generation
 
@@ -41,8 +41,8 @@ An empty intersection rejects the whole tick. The per-axis `limited` flags recor
 This one-axis example sets the local correction to zero. Run it in the repository root or after installation.
 
 ```python
-from embodied_intelligence.contracts import Axis, Mission, Profile, Reference, Sample, Skill
-from embodied_intelligence.control import Session
+from weftlark.contracts import Axis, Mission, Profile, Reference, Sample, Skill
+from weftlark.control import Session
 
 profile = Profile(
     resource="wrist",

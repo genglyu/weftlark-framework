@@ -3,18 +3,18 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "embodied-intelligence-framework"
+name = "weftlark"
 version = "0.1.0"
-description = "An offline framework for embodied intelligence, from observations and planning to local control and experience"
+description = "Weftlark — an offline framework for studying embodied intelligence and skill reuse"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-eif = "embodied_intelligence.__main__:main"
+weftlark = "weftlark.__main__:main"
 
 [tool.setuptools.packages.find]
-include = ["embodied_intelligence", "embodied_intelligence.*"]
+include = ["weftlark", "weftlark.*"]
 
 [tool.ruff]
 target-version = "py310"

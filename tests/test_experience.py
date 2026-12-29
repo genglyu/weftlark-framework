@@ -1,8 +1,8 @@
 import unittest
 from dataclasses import replace
 
-from embodied_intelligence.demo import episode
-from embodied_intelligence.experience import Episode
+from weftlark.demo import episode
+from weftlark.experience import Episode
 
 
 class ExperienceTests(unittest.TestCase):

@@ -1,10 +1,10 @@
-# Embodied intelligence system design
+# Weftlark · Embodied intelligence system design
 
 [Overview](../README.md) · [简体中文](architecture.zh-CN.md) · [Motion and local feedback](control.md)
 
 Suppose a robot watches someone knit a sweater. To make the same pattern in a different size it needs to infer which loops connect, check each new stitch and recover a dropped loop. The observed finger trajectories describe a particular pair of needles, yarn and grip.
 
-EIF organizes research around three questions. What does the robot believe about the current situation? What should it do next to reach the goal? What can it learn from this attempt?
+Weftlark organizes research around three questions. What does the robot believe about the current situation? What should it do next to reach the goal? What can it learn from this attempt?
 
 ## From demonstration to independent performance
 
@@ -45,7 +45,7 @@ For example, compare two visually identical pens with opposite mass offsets. The
 The current prototype assigns a resource and selects a skill using fixed rules. It generates motion references, applies local feedback, checks timing and limits, and records a decision history. Each synthetic hand or base episode uses one observation stream. Run this in the repository root.
 
 ```python
-from embodied_intelligence.demo import episode
+from weftlark.demo import episode
 
 run = episode("hand")
 assert run.decisions[3].rejection == "stale_sample"

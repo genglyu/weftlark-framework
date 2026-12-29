@@ -1,4 +1,4 @@
-"""Run a deterministic trace locally."""
+"""Run a deterministic Weftlark episode locally."""
 
 import argparse
 import json
