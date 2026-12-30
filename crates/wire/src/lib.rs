@@ -17,6 +17,7 @@ pub mod residual;
 pub mod sampling;
 pub mod transition;
 pub mod usage;
+pub mod visibility;
 
 pub mod learning;
 

@@ -1,4 +1,6 @@
 //! Use 2 on the selected Capability / Membership path. All ports are passive.
+#[path = "visibility/host.rs"]
+mod starts;
 #[path = "guarded_host/writer.rs"]
 mod writer;
 

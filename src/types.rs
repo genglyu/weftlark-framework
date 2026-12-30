@@ -380,6 +380,19 @@ pub enum Grade {
     Unknown,
 }
 
+impl Grade {
+    /// Conjunction of independent requirements. A known failure survives
+    /// missing evidence. Only two positive findings yield a pass.
+    #[must_use]
+    pub const fn and(self, other: Self) -> Self {
+        match (self, other) {
+            (Self::Fail, _) | (_, Self::Fail) => Self::Fail,
+            (Self::Pass, Self::Pass) => Self::Pass,
+            _ => Self::Unknown,
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Role {
     Issuer,

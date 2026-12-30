@@ -36,6 +36,7 @@ pub mod sampling;
 mod scope;
 pub mod transition;
 pub mod usage;
+pub mod visibility;
 pub use scope::*;
 mod binding;
 pub use binding::*;

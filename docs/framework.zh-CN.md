@@ -42,6 +42,8 @@ python3 -B -m tests.native.capability target/release/weftlark-capability
 
 **多资源共同询问。** [两个视角的接入示例](inquiry.zh-CN.md)用 `inquiry::allocate` 按同一次序暂留发送名额。在 `weftlark-wire` 中，`review_series` 追踪每名请求者的暂留、等待和漏单，`review_station` 复核原工位的独立退出。应用可替换排序和传输方式。
 
+**主动互助。** [帮对方重新看见](visibility.zh-CN.md)用 `Passage` 记录领单与退出，`DataUse` 限定匹配副本的用途。`review_with_origins` 依照接收方档案核对派生关系。`prepare_use_with_starts` 在安装时另查每项条件的最早依赖时刻。
+
 [`weftlark::usage`](../src/usage.rs) 可在 `no_std` 中使用。把入口条件与需持续成立的条件列成 `Requirement` 数组，安装时用 `Requirements::prepare` 核对一次。每个新候选用 `start` 或 `Attempt::new` 开始。`first` 计入源采样下界、到达时间和检查到使用的耗时上界。`record` 单独保存实际写入、确未写入或未知。确认启动后才按 `watch` 检查后续持续条件。监督失效时执行平台已规定的处置。它们只能缩小原有许可。
 
 持续依赖不能只比对两次 `Live`。可在绑定时创建 `Continuity`，让独立监视者提供截至当前的 `Coverage`。摘要覆盖完整许可、成员、时钟映射代次和监视失效计数。`check` 对中断、缺证、时间空窗和身份变化锁存失败或未知。恢复后要重新绑定。框架无法凭两端快照生成中间时段的事实。单一共同触发与先收齐再分别发送的区别见[联合工位接入](../protocol/JOINT.md)。

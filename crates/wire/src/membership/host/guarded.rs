@@ -62,6 +62,33 @@ impl<H> Host<H> {
         lease: &Lease<T>,
         approved: Digest,
         intent: &Value,
+        classify: impl FnMut(SelectedPort<'_>) -> Option<PortUse>,
+    ) -> Result<PreparedUse, Refusal> {
+        self.prepare_guarded(lease, approved, intent, None, classify)
+    }
+
+    /// Add an independent task-side start requirement to [`Self::prepare_use`].
+    /// Load `starts` from the approved local job and original capture history,
+    /// never from the candidate itself. Unknown or conflicting evidence vetoes
+    /// installation. The host clock must already cover the required starts.
+    /// Keep monitor evidence separate at first use and throughout supervision.
+    pub fn prepare_use_with_starts<T>(
+        &self,
+        lease: &Lease<T>,
+        approved: Digest,
+        intent: &Value,
+        starts: &Value,
+        classify: impl FnMut(SelectedPort<'_>) -> Option<PortUse>,
+    ) -> Result<PreparedUse, Refusal> {
+        self.prepare_guarded(lease, approved, intent, Some(starts), classify)
+    }
+
+    fn prepare_guarded<T>(
+        &self,
+        lease: &Lease<T>,
+        approved: Digest,
+        intent: &Value,
+        starts: Option<&Value>,
         mut classify: impl FnMut(SelectedPort<'_>) -> Option<PortUse>,
     ) -> Result<PreparedUse, Refusal> {
         self.horizon(lease, self.now())?;
@@ -88,6 +115,13 @@ impl<H> Host<H> {
         }
         GuardedAttempt::new(window, &mut installation.rules, &installation.guards)
             .ok_or(Refusal::Invalid)?;
+        if let Some(starts) = starts {
+            let (verdict, _) =
+                usage::check_starts(intent, starts, self.now(), None).ok_or(Refusal::Invalid)?;
+            if verdict != Grade::Pass {
+                return Err(Refusal::Changed);
+            }
+        }
 
         let mut assigned = BTreeMap::new();
         let steps = lease.candidate.plan().record()["steps"]

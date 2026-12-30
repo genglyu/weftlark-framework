@@ -50,6 +50,7 @@ ports=docs/validation/peripherals
 "$PYTHON" -B -m tests.native.peer "${CARGO_TARGET_DIR:-target}/release/weftlark-peer"
 "$PYTHON" -B -m tests.native.assistance "${CARGO_TARGET_DIR:-target}/release/weftlark-assistance"
 "$PYTHON" -B -m tests.native.inquiry "${CARGO_TARGET_DIR:-target}/release/weftlark-inquiry"
+"$PYTHON" -B -m tests.native.visibility "${CARGO_TARGET_DIR:-target}/release/weftlark-use" "${CARGO_TARGET_DIR:-target}/release/weftlark-visibility"
 "$PYTHON" -B -m tests.native.hotplug
 # The downstream build above supplies both examples, even outside this checkout.
 "$PYTHON" -B -m examples.shared_dependencies "${CARGO_TARGET_DIR:-target}/release/shared-dependencies"

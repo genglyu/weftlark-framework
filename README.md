@@ -12,6 +12,8 @@ The [asynchronous assistance example](docs/assistance.zh-CN.md) follows a tray f
 
 The [multi-port inquiry example](docs/inquiry.zh-CN.md) pairs partial observations, checks visibility and uniqueness separately, and tracks the original station reservation. In the [offline comparison](docs/validation/inquiry/README.md), fixed and rotating priorities serve the same number of requests. Only one of them leaves a member waiting in every batch.
 
+[Restoring a peer's view](docs/visibility.zh-CN.md) tracks when a helper accepts a job, when an independent witness verifies its exit and when the requester can use fresh local observations. The [offline replay](docs/validation/visibility/README.md) shows how a matching copy can hide an obstacle and how to check a Use 2 start time against the original task.
+
 The optional [Use 2 profile](protocol/USE2.md) separates continuous evidence through the last cancellable check, protection up to irreversible use and the actual writer record. The [Rust host](crates/wire/src/membership/host/guarded.rs) checks each selected port, including shared upstream dependencies. The [guarded writer](crates/wire/src/membership/host/guarded/writer.rs) binds this decision to the pending C3 action and checks C4 evidence against the device's action interval. See the [integration guide](docs/use2.zh-CN.md) and [offline cases](docs/validation/usage/README.md).
 
 [Code-based skill evolution](protocol/PROGRAMS.md) connects program synthesis to local validation and version selection. See [research sources](protocol/PROGRAM_SOURCES.md) and the [offline audit of two 365-byte programs](docs/validation/programs/README.md).

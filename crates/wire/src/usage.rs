@@ -11,6 +11,10 @@ use weftlark::usage::{
 };
 use weftlark::{Digest, Grade, Id};
 
+mod starts;
+pub(crate) use starts::check_starts;
+pub use starts::{candidate_id, reply_starts, review_starts};
+
 pub const VERSION: &str = "1";
 pub const GUARDED_VERSION: &str = "2";
 
