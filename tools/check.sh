@@ -20,6 +20,10 @@ cargo run --locked --release --example skills
 "$PYTHON" -B protocol/conformance.py --lock -- "$PYTHON" -B -m weftlark.lock
 "$PYTHON" -B protocol/conformance.py --capability -- "${CARGO_TARGET_DIR:-target}/release/weftlark-capability"
 "$PYTHON" -B protocol/conformance.py --capability -- "$PYTHON" -B -m weftlark.capability
+for extension in membership use; do
+    "$PYTHON" -B protocol/conformance.py "--$extension" -- "${CARGO_TARGET_DIR:-target}/release/weftlark-$extension"
+    "$PYTHON" -B protocol/conformance.py "--$extension" -- "$PYTHON" -B examples/lifecycle_peer.py "$extension"
+done
 ports=docs/validation/peripherals
 "${CARGO_TARGET_DIR:-target}/release/weftlark-capability" < "$ports/catalog.json" | cmp - "$ports/answer.json"
 "$PYTHON" -B -m weftlark.capability < "$ports/catalog.json" | cmp - "$ports/answer.json"
@@ -39,6 +43,9 @@ ports=docs/validation/peripherals
 
 "$PYTHON" -B -m tests.native.dimensions "${CARGO_TARGET_DIR:-target}/release/weftlark-replay"
 "$PYTHON" -B -m tests.native.capability "${CARGO_TARGET_DIR:-target}/release/weftlark-capability"
+"$PYTHON" -B -m tests.native.lifecycle "${CARGO_TARGET_DIR:-target}/release"
+"$PYTHON" -B -m tests.native.hotplug
+"$PYTHON" -B -m examples.station "${CARGO_TARGET_DIR:-target}/release"
 "$PYTHON" -B -m tests.native.residual "${CARGO_TARGET_DIR:-target}/release/weftlark-residual"
 "$PYTHON" -B -m tests.native.transition "${CARGO_TARGET_DIR:-target}/release/weftlark-transition"
 "$PYTHON" -B -m tests.native.learning "${CARGO_TARGET_DIR:-target}/release/weftlark-learn"

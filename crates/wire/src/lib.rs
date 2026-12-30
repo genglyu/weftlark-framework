@@ -8,10 +8,12 @@ pub mod collective;
 pub mod decode;
 pub mod forecast;
 pub mod lock;
+pub mod membership;
 pub mod parse;
 pub mod residual;
 pub mod sampling;
 pub mod transition;
+pub mod usage;
 
 pub mod learning;
 

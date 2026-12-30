@@ -16,10 +16,10 @@ const assert = require("node:assert/strict");
 const mod = new WebAssembly.Module(require("node:fs").readFileSync(process.argv[2]));
 assert.deepEqual(WebAssembly.Module.imports(mod), []);
 const e = new WebAssembly.Instance(mod, {}).exports;
-const expected=[1,0,0,3,64,52,2,32,20,4,19];
+const expected=[1,0,0,3,64,52,2,32,20,4,19,41666667];
 const order=Array.from(expected.keys());
 for (const flag of [...order, ...order.reverse()]) assert.equal(e.probe(flag), expected[flag]);
-console.log("WebAssembly: no imports, all eleven probes passed");
+console.log("WebAssembly: no imports, all", expected.length, "probes passed");
 JS
                ;;
         thumb*) rustc "$@" -C link-arg=--entry=probe -C link-arg=-Ttext=0x10000 \

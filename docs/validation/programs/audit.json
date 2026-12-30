@@ -1,0 +1,96 @@
+{
+  "cohorts": {
+    "default": {
+      "diameter": {
+        "both_fail": 10,
+        "both_pass": 106,
+        "exact_two_sided_p": 0.7744141,
+        "gained": 7,
+        "lost": 5,
+        "net": 2
+      },
+      "first": 845230,
+      "n": 128,
+      "passed": {
+        "adjusted": 118,
+        "base": 111,
+        "thick": 113
+      },
+      "retuning": {
+        "both_fail": 5,
+        "both_pass": 108,
+        "exact_two_sided_p": 0.3017578,
+        "gained": 10,
+        "lost": 5,
+        "net": 5
+      }
+    },
+    "new": {
+      "diameter": {
+        "both_fail": 99,
+        "both_pass": 812,
+        "exact_two_sided_p": 0.0012776,
+        "gained": 39,
+        "lost": 74,
+        "net": -35
+      },
+      "first": 900000,
+      "n": 1024,
+      "passed": {
+        "adjusted": 880,
+        "base": 886,
+        "thick": 851
+      },
+      "retuning": {
+        "both_fail": 88,
+        "both_pass": 795,
+        "exact_two_sided_p": 0.0180561,
+        "gained": 85,
+        "lost": 56,
+        "net": 29
+      }
+    }
+  },
+  "diff": {
+    "changed_axes": 21,
+    "changed_targets": 62,
+    "max_change_mrad": 42
+  },
+  "input_bytes": [
+    365,
+    365
+  ],
+  "integer_schedule": {
+    "adjusted": {
+      "axes": 22,
+      "checks": 2304,
+      "cycle_ms": 960,
+      "distinct_start_schedules": 48,
+      "max_cyclic_step_mrad": 1302,
+      "max_initial_from_zero_mrad": 1778,
+      "max_mrad": 1372,
+      "min_mrad": -1778,
+      "poses": 8,
+      "tick_ms": 20
+    },
+    "base": {
+      "axes": 22,
+      "checks": 2304,
+      "cycle_ms": 960,
+      "distinct_start_schedules": 48,
+      "max_cyclic_step_mrad": 1288,
+      "max_initial_from_zero_mrad": 1778,
+      "max_mrad": 1372,
+      "min_mrad": -1778,
+      "poses": 8,
+      "tick_ms": 20
+    }
+  },
+  "same_ast_outside_table": true,
+  "sha256": {
+    "365b-thick.py": "856e02999b8ace66e52a9cb970f21fcc03d5f7cbc7e811b0c8d4696e3ff6c19e",
+    "365b.py": "03f54aafa3c4c2de609832a572a0e46242929403bbbad74af00d6ce09f8cab3b",
+    "dex5s.csv": "064374a3fd439ea8b6a69cacbb3dc51a7e918ed4e24503c395ae9cd61ee58cdc",
+    "eval.py": "9130a1f182bdc7e12cc4635c536236ebbe925ad14209e1d6a874ff2af6d86205"
+  }
+}

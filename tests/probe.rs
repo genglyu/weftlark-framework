@@ -22,6 +22,9 @@ fn panic(_: &core::panic::PanicInfo<'_>) -> ! {
 mod common;
 #[path = "../examples/codex_lab/replay.rs"]
 mod slides;
+#[cfg(any(target_arch = "wasm32", target_os = "none"))]
+#[path = "usage.rs"]
+mod use_boundary;
 use common::{id, setup};
 
 #[derive(Default)]
@@ -561,7 +564,9 @@ fn slide_memory_without_allocator() {
 #[cfg(any(target_arch = "wasm32", target_os = "none"))]
 #[unsafe(no_mangle)]
 pub extern "C" fn probe(mode: i32) -> i32 {
-    if (8..=10).contains(&mode) {
+    if mode == 11 {
+        use_boundary::boundary()
+    } else if (8..=10).contains(&mode) {
         slide_memory(mode - 8)
     } else if mode == 7 {
         compare_prediction()

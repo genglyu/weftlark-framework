@@ -1,0 +1,40 @@
+{
+  "actual_writes_observed": null,
+  "pose_boundary_rows": 256,
+  "rows": [
+    {
+      "consumed": 70,
+      "n": 96,
+      "possible_by_bound_ns": {
+        "0": 33,
+        "1000000": 32,
+        "2000000": 23,
+        "unknown": 0
+      },
+      "recheck_disagrees": 37
+    },
+    {
+      "consumed": 72,
+      "n": 96,
+      "possible_by_bound_ns": {
+        "0": 36,
+        "1000000": 36,
+        "2000000": 24,
+        "unknown": 0
+      },
+      "recheck_disagrees": 36
+    }
+  ],
+  "sha256": {
+    "diagnostics/delivery/boundary.csv": "3e1d88209a7a6e12af4312fac6dea3e493b48485dd896dd83bc80d0343b57bd6",
+    "diagnostics/delivery/delivery.csv": "d80aebcf8b97e8ea48ea8d617d7205ef70b4491dfaaaac26d31b09d0c1d983ea",
+    "logs/rebuilt.log": "e023b411b2881eb53c7d12b2d3b24ce4216354e29f2f6d8ddc6c405fbc34454d",
+    "logs/timing-rerun/delivery-delivery.csv": "ff5692e60ebd1e22d62475aa72c32022c1db0663eafd6b43821e75686828f305"
+  },
+  "summary_only": {
+    "consumed": 72,
+    "n": 96,
+    "recheck_disagrees": 37
+  },
+  "synthetic_cases": 568
+}

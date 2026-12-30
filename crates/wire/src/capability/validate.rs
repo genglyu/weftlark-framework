@@ -58,7 +58,7 @@ fn need(v: &Value) -> bool {
         && map(&v["limits"], interval)
 }
 
-fn offer(v: &Value) -> bool {
+pub(crate) fn offer(v: &Value) -> bool {
     if !(fields(
         v,
         &[

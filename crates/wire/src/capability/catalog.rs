@@ -74,6 +74,11 @@ impl<H> Catalog<H> {
         &self.packet
     }
 
+    /// Move the snapshot to the archive without retaining the local handles.
+    pub fn into_packet(self) -> Value {
+        self.packet
+    }
+
     pub fn resolve(&self) -> Result<Plan, Failure> {
         resolve(&self.packet)
     }

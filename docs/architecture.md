@@ -35,6 +35,12 @@ Use an existing coding harness such as Codex at the center of the editable works
 
 These responsibilities can share a network, run at different rates or sit in different processes. For a mobile robot, the passage through a doorway takes the place of a stitch, and the traversable region replaces loop geometry. Both can share observation timing, outcome checks and recovery principles while defining their own state variables and motion limits.
 
+## How information reaches a writer
+
+The [information flow diagrams](../protocol/FLOW.md) trace the request from an external task board through capability selection, observations, proposals, writes and independent acceptance. [Membership](../protocol/MEMBERSHIP.md) ties each active selection to specific provider instances. On removal, the affected selection retains its claims until the host can account for each dependency. [Use](../protocol/USE.md) checks whether the evidence still covers the actual point of use. The [downstream example](../examples/hotplug/README.md) changes providers while the Rust application stays up.
+
+A coding agent can inspect trajectories, build tools and propose executable policies or monitors. The recipient evaluates the candidate and decides whether to adopt it. The [program guidance](../protocol/PROGRAMS.md) separates reproducible decisions from timing assumptions and physical outcomes. The [pen audit](validation/programs/README.md) traces changed setpoints to individual transitions and to paired regressions in an archived simulation.
+
 ## Device abstraction and implementation languages
 
 Before installation, [Capability 1](../protocol/CAPABILITY.md) separates a skill's needs from advertised operating ranges and independently checked host evidence. A local registry can supply native functions, explicit converters and selected memories. Resolve the complete dependency tree with its shared resource and timing constraints before committing to a device. A tie or incomplete search leaves the request unbound. Losing a selected dependency invalidates the old route. A replacement needs new checks, a new binding and a fresh grant.

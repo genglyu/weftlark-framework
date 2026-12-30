@@ -2,7 +2,11 @@
 
 [English](README.md) · [织翎协议](protocol/SPEC.md) · [参考文献](protocol/REFERENCES.md) · [框架接入](docs/framework.zh-CN.md) · [体系设计](docs/architecture.zh-CN.md) · [验证记录](docs/validation.zh-CN.md)
 
-**官方框架采用 Rust，协议保持语言无关。** 机器人把有范围和期限的任务交给局部技能，遇到异常时请求帮助。只有最终写入方可以提交动作。设备回执、物理效果和独立验收分别记录。
+**织翎首先是语言无关的协议。本仓提供官方推荐的 Rust 实现。** 机器人把有范围和期限的任务交给局部技能，遇到异常时请求帮助。只有最终写入方可以提交普通动作。设备回执、物理效果和独立验收分别记录。
+
+- 从[信息流与控制权](protocol/FLOW.md)看谁能提议、撤销、写入和验收。第三方可以单独实现[协议](protocol/README.md)，选用自己的语言、通信和调度框架。
+- 按[第三方扩展指南](protocol/EXTENSIONS.md)发布端口。用[独立应用](examples/hotplug/README.md)在运行时增加、移除或更换成员，无须修改框架。参见[交接回放与车队反例](docs/validation/hotplug/README.md)。
+- [用代码演进技能](protocol/PROGRAMS.md)让人或编程智能体交付可复测程序。见[研究资料](protocol/PROGRAM_SOURCES.md)及[两版 365 字节转笔策略的离线复核](docs/validation/programs/README.md)。
 
 [外设发现与能力组合](protocol/CAPABILITY.md)把驱动契约、实证范围、基础操作和已选记忆匹配到应用需要的端口。[框架接入](docs/framework.zh-CN.md#先选设备和能力再锁定运行)说明怎样装配、重新核验和在失联时阻断旧路径。
 
@@ -35,6 +39,8 @@
 | [Rust 控制核心](src/lib.rs) | `weftlark` 是 `no_std` 库，可按设备预分配或启用 `alloc` 动态装载，无第三方依赖，禁止不安全代码。包含授权、技能、注意力、最终写入、审计、证据和可选[来源检查](src/scope.rs) |
 | [Rust 回放程序](crates/replay/src/main.rs) | `weftlark-replay` 使用标准库和 serde 处理 JSON Lines，仅写入模拟设备。`--scope RUN` 绑定指定仿真运行 |
 | [能力接入 Capability 1](protocol/CAPABILITY.md) | [枚举和激活](crates/wire/src/capability/catalog.rs)、[组合求解](crates/wire/src/capability.rs)与[运行保护](src/capability.rs)分开。提供[七份接口示例](protocol/optical-ports.json)及[独立 Python 复核](weftlark/capability.py) |
+| [成员变化 Membership 1](protocol/MEMBERSHIP.md) | [扩展宿主](crates/wire/src/membership/host.rs)接受自定义句柄。原任务只依赖已绑定的成员，离开后保留未清占用 |
+| [启动与监督 Use 1](protocol/USE.md) | [本地检查](src/usage.rs)区分允许启动、实际写入及后续监督。另有[联合触发与退出](protocol/JOINT.md)的[工位示例](examples/station.py) |
 | [版本锁 Lock 1](protocol/LOCK.md) | [离线装载检查](crates/wire/src/lock.rs)和[运行入口](src/binding.rs)分开。可用 [Python 归档](weftlark/lock.py)保留旧行为、独立核对安装内容和准备回滚 |
 | [连续控制与技能切换 Transition 1](protocol/TRANSITION.md) | [Rust 写入端](src/transition/guard.rs)在同一委托内维持局部反馈，等待建议、预留恢复时间并确认接手。见[双引擎对照和三个项目的反例](docs/validation/transition/README.md) |
 | [脑内推演 Forecast 1](protocol/FORECAST.md) | [Rust 接收器](crates/wire/src/forecast.rs)与[Python 编排](weftlark/forecast.py)核对分支、当前请求与时限。预测只能供选择和复核 |

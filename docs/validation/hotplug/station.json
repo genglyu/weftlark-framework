@@ -1,0 +1,101 @@
+{
+  "chain": {
+    "catalogs": 290,
+    "linked": {
+      "confirmed": 20,
+      "counterfactual_release": 16,
+      "drained": 16,
+      "fully_released": 0,
+      "matched": 72,
+      "process_commit": 24,
+      "pulses": 28,
+      "retained": 72,
+      "trials": 76
+    },
+    "membership": 216,
+    "use": 380
+  },
+  "continuity": {
+    "observations": {
+      "continuity": {
+        "admitted": 0,
+        "n": 7080,
+        "unjustified": 0
+      },
+      "continuous_veto": {
+        "admitted": 0,
+        "n": 2360,
+        "unjustified": 0
+      },
+      "just_endpoints": {
+        "admitted": 1158,
+        "n": 7080,
+        "unjustified": 1158
+      },
+      "unchanged_contract": {
+        "admitted": 420,
+        "n": 2360,
+        "unjustified": 102
+      },
+      "usual": {
+        "admitted": 390,
+        "n": 2360,
+        "unjustified": 0
+      },
+      "with_step_bound": {
+        "admitted": 390,
+        "n": 2360,
+        "unjustified": 0
+      }
+    },
+    "step_ns": 5000000
+  },
+  "equipment_writes_observed": null,
+  "pairs": {
+    "barrier": {
+      "joint": 0,
+      "n": 304,
+      "permitted": 80,
+      "single": 64,
+      "single_after_ready": 64
+    },
+    "independent": {
+      "joint": 0,
+      "n": 304,
+      "permitted": 128,
+      "single": 128,
+      "single_after_ready": 0
+    },
+    "latched": {
+      "joint": 112,
+      "n": 304,
+      "permitted": 96,
+      "single": 0,
+      "single_after_ready": 0
+    }
+  },
+  "point": {
+    "fail": 2950,
+    "pass": 1276,
+    "unknown": 1084
+  },
+  "sha256": {
+    "data/chain/capability-inputs.jsonl": "d46f10a856a1c7411a4d676d6c3a3de52a37a7a80db7b0ed1ffa6a79f16306ae",
+    "data/chain/capability-outputs.jsonl": "19e3f370a7cdf9d3cd7635c7e65d211f6827b96f8b691ebfee785eb28eae2d4c",
+    "data/chain/links.csv": "112e9c148b1033b4381ea4c10aef27499c3c3dc131ec0a622fa71cd6f8c51bcb",
+    "data/chain/membership-inputs.jsonl": "a2c7c241bbe651c10f533568a77eb29bdd9b1a5145ae04634ff047ade86062f6",
+    "data/chain/membership-outputs.jsonl": "4acb420cf6b0c4a13cde2615e42f647e796b5c181d4394f837f6796d440d42fe",
+    "data/chain/payloads.json": "83ba2fc5739da07a4ad1f103f84df8e29fcc0b8caebc7e49385241de90fa75eb",
+    "data/chain/perturbations.csv": "98b0552a9ae6f0d5550677b01b9ec78a4b91d954afd6a359c7efccb663804687",
+    "data/chain/use-inputs.jsonl": "ad30fe56e90e3fd2066af676b275793b872fde3a1b2155f1feb1a2e8d34fdff9",
+    "data/chain/use-outputs.jsonl": "0ad0c9d78fa47e92772173c560f780b1712c76773b4bac1d637cf358bfac04f0",
+    "data/falsify/checks.csv": "45839ecd78cf36862ca22b26e633feb1c3503b731be124c2d055e1b91336771c",
+    "data/links/events.jsonl": "87b35c6b64a1b3e6bc4cb0540e4e96b6322dbaa7f4f69afd1a4d5e9858753aa3",
+    "data/point_use/cases.csv": "c6eb393945673b0959ad4208d2ac6fce9e7e6423cbf456704d226bf59affb239",
+    "data/point_use/use-inputs.jsonl": "abba946f67a88f5748cac2c60ea88f320184fba18c30ddb2935d4cf7c8cc64cf",
+    "data/point_use/use-outputs.jsonl": "3f4bf9d7c003bd43f064a57c2904328a8f1047215012cd0f55c6b8d52ba7cff0",
+    "data/ports/comparisons.csv": "d23fe14082e3fae38da101544520eef361dc3eb819de3fda4c16a88839c45a13",
+    "data/signals_audit/summary.csv": "86330fa21112494c5a90bd5d81113e8b01e26afcf475a946caa8776c9e4be4f8",
+    "inputs/falsify.json": "edb0248d4ad2edef4571f198e24d59e3de3a96f5fe71687672356a36f28c5dc7"
+  }
+}

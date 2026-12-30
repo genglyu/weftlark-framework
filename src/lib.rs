@@ -6,6 +6,8 @@
 //! [`Registry`] shares attention between resources on the same clock.
 //! [`Scope`] checks the optional world, run and channel binding before delivery.
 //! [`Endpoint`] also enforces an immutable Lock 1 installation at ingress.
+//! [`usage::Attempt`] and [`usage::Continuity`] can veto a stale first use
+//! or a gap in independently observed authority. Neither grants a write.
 //!
 //! The default uses caller-sized [`Inline`] buffers and no allocator. The
 //! optional `alloc` feature adds shared vectors and a growable registry.
@@ -30,6 +32,7 @@ pub mod residual;
 pub mod sampling;
 mod scope;
 pub mod transition;
+pub mod usage;
 pub use scope::*;
 mod binding;
 pub use binding::*;

@@ -34,7 +34,8 @@ def check(path, flag, expected):
 
 
 if __name__ == "__main__":
-    for flag, expected in enumerate((1, 0, 0, 3, 64, 52, 2, 32, 20, 4, 19)):
+    probes = (1, 0, 0, 3, 64, 52, 2, 32, 20, 4, 19, 41_666_667)
+    for flag, expected in enumerate(probes):
         touched = check(Path(sys.argv[1]), flag, expected)
         print(f"Thumb probe {flag} touched ~{touched} stack bytes")
-    print("Thumb Cortex-M4: all eleven probes passed")
+    print(f"Thumb Cortex-M4: all {len(probes)} probes passed")

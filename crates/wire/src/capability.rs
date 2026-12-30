@@ -7,6 +7,7 @@ use crate::parse::time;
 pub use catalog::{AttachError, Catalog, Registration, Request};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
+pub(crate) use validate::offer as valid_offer;
 use weftlark::capability::{Guard, Live, Loss};
 use weftlark::{Digest, MAX_TIME};
 
