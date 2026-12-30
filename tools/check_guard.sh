@@ -13,12 +13,14 @@ review=no
 windows=no
 history=no
 mixed=no
+corroboration=no
 latency=no
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --review) review=yes ;;
         --windows) windows=yes ;;
         --mixed) mixed=yes ;;
+        --corroboration) mixed=yes; corroboration=yes ;;
         --latency) latency=yes ;;
         --history)
             history=yes
@@ -26,7 +28,7 @@ while [ "$#" -gt 0 ]; do
             pairs=${3:?Previous watch directory}
             blocks=${4:?Previous relearn directory}
             shift 3 ;;
-        *) echo "usage: $0 directory [--review] [--windows] [--mixed] [--latency] [--history stopping watch relearn]" >&2; exit 2 ;;
+        *) echo "usage: $0 directory [--review] [--windows] [--mixed] [--corroboration] [--latency] [--history stopping watch relearn]" >&2; exit 2 ;;
     esac
     shift
 done
@@ -41,7 +43,7 @@ export PYTHONPATH="$PWD/build/sim/exts/weftlark.sim"
 export MUJOCO_GL=${MUJOCO_GL:-egl}
 export OPENBLAS_NUM_THREADS=1
 if [ "$review" = no ]; then tools/build_sim.sh; fi
-"$python" -B -m unittest tests.native.guard tests.native.relearn tests.test_codex
+"$python" -B -m unittest tests.native.guard tests.native.corroboration tests.native.relearn tests.test_codex
 record=docs/validation/codex/guard
 guard() {
     module=$1
@@ -104,6 +106,9 @@ if [ "$mixed" = yes ]; then
     verify_report mixed mixed "$out/mixed" --primary "$out"
     paired_test deadline "$out"
     paired_test transient "$out"
+    if [ "$corroboration" = yes ]; then
+        paired_test corroboration "$out"
+    fi
 fi
 if [ "$latency" = yes ]; then
     if [ "$review" = yes ]; then

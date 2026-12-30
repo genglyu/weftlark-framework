@@ -20,6 +20,7 @@ tools/check_guard.sh build/guard-new --windows --mixed --latency
 | 默认 | 先封存两台的逐拍决定，再核对执行、中断、配对接管、练习、留出目标和交付自带的预测 | [主比较](results.json) · [预测](claims.json) |
 | `--windows` | 16 个固定交接时刻，共 20,160 场 | [时刻扫描](windows.json) |
 | `--mixed` | 轻微受力与持续变化叠加，改变交接延迟，再用同一帧读数对照真实受力和测量异常 | [扰动](mixed.json) · [接管](deadline.json) · [读数](transient.json) |
+| `--corroboration` | 包含 `--mixed`，再比较复核历史范围、延迟、两路共因错误和复核路漏看冲击 | [复核路](corroboration.json) |
 | `--history` 及三个目录 | 回放之前的 1,280 对中断与 140 组复练，取回旧标定记录，复核阶跃及小动作 | [旧记录](replay.json) · [阶跃](probe.json) · [小动作](gentle.json) |
 | `--latency` | 在同长前缀及实际执行的前缀上分别测量包含进程通信的墙钟时间 | 本地 `latency.json`，不参与确定性比较 |
 
@@ -39,6 +40,60 @@ python3 -ISB examples/codex_lab/guard/inspection.py build/guard-all build/paths.
 ```
 
 `comparison.csv` 按台架、从零起的记录号、方案定位，表号和受力轴从 1 起。每个首轮有 7 个选择，共 8,820 行。时间留空表示相应事件没有发生。`separate` 为手写主对照，`original` 用原硬性退出同时决定复练，`motion` 加上位置余量与位移，`projection` 再加末拍外推。`a1`、`b`、`c` 是三份可运行程序。
+
+## 复核路试验
+
+[预设条件](corroborate.zh-CN.md) · [解读](evidence.zh-CN.md) · [重算程序](../../../../examples/codex_lab/guard/corroboration.py)
+
+在相同的离线环境中，可以一次生成并核对，或在完成后只回放。复核需要 Linux Bubblewrap。没有新增模型请求。
+
+```sh
+tools/check_guard.sh build/guard-with-review --corroboration
+tools/check_guard.sh build/guard-with-review --corroboration --review
+```
+
+已经有 `--mixed` 的原始归档时，也可单独建立新目录。在框架根目录运行，仍用已核过清单的同一份 RoboHarness 和仿真环境。
+
+```sh
+export PYTHONPATH="$PWD/build/sim/exts/weftlark.sim"
+primary=build/guard-all
+second=build/guard-corroboration
+mkdir "$second"
+for sdk in SharpaWave ShadowHand
+do
+    "$WEFTLARK_SIM_PYTHON" -B -m examples.codex_lab.guard.corroboration \
+        "$second" "$primary" --source "$ROBOHARNESS_ROOT" --sdk "$sdk"
+done
+"$WEFTLARK_SIM_PYTHON" -B -m examples.codex_lab.guard.corroboration \
+    "$second" "$primary" --compare docs/validation/codex/guard/corroboration.json \
+    > "$second/results.json"
+```
+
+每次重建使用 660 场持续负载、360 对单帧试验和新增的 520 条原动作记录，合计 1,900 条。新增记录包括 40 场对照、240 场受力和 240 场只有两帧读数不同的重放。生成时另做 788 场新记录对应的原交接试验、1,014 场相对各自首轮归档额外需要的交接试验，含重新模拟的连续报警时刻。相同读数和交接时刻的结果在各个复核条件之间共享。复核时逐场复算物理积分与评分，倒序重算原程序各拍回答，核对每个方案的选择与归档摘要。
+
+- 每台 `.jsonl.gz` 各 950 行。`trial` 为新增首轮记录，已有的沿用主归档和 `transient` 对应记录。`source` 是原记录的摘要。`decisions` 按信息条件、程序、复核方法索引，`extras` 存原记录缺少的交接时刻。`opened`、`tick` 是首次预警和实际退出拍号，每拍 50 ms，无预警时前者为空，完整执行时后者为 20。
+- 汇总中 `single`、`double` 分别代表单帧与双帧设计。`force` 是真受力且两路正确，`masked` 是复核路漏看受力，`sensor` 只有主路读错，`shared` 两路同错。`immediate`、`repeat` 为首报和主路连续两次报警，`last2_50` 表示首次报警时覆盖最近两拍、审查晚一拍到达。`hand` 是手写主对照。`attention` 只计有可选预测性预警的场次，主机强制退出计入 `stops`。`queries` 是提出复核的总次数，`read` 与 `acquired` 分别按每场不同的双轴观测计读取与采样。
+- 本机 `build/corroborate-01` 和 `build/corroborate-02` 分别取 `build/codex-guard-02` 和 `build/codex-guard-01` 的原归档。逐行解压与汇总结果一致。`build/corroborate-recheck-01` 复用第二份主归档并重新生成复核试验。逐场数据留在本机。
+
+核对单帧错误到报警的间隔时，每条读错的记录紧随对应的受力记录。第一次可见差异在受力开始后的下一拍。下面只数复核后仍误中断的场次，键是从读错到首次预警相隔的拍数。A1 当拍复核为 `{1: 120}`，B 六拍复核为 `{6: 1}`。
+
+```sh
+python3 -ISB - "$second" <<'PY'
+import collections, gzip, json, pathlib, sys
+for slot, mode in (("a1", "last1_0"), ("b", "last6_0")):
+    lags = collections.Counter()
+    for path in sorted(pathlib.Path(sys.argv[1]).glob("*.jsonl.gz")):
+        with gzip.open(path) as f:
+            for r in map(json.loads, f):
+                if "single_force" in r["decisions"]:
+                    visible = r["case"]["force"][0] + 1
+                if "single_sensor" in r["decisions"]:
+                    d = r["decisions"]["single_sensor"][slot][mode]
+                    if d["tick"] < 20:
+                        lags[d["opened"] - visible] += 1
+    print(slot, mode, dict(lags))
+PY
+```
 
 ## 数据边界
 

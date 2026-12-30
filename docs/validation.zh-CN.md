@@ -10,6 +10,8 @@
 
 [让 Codex 自行设计监测程序](validation/codex/guard/README.md)用了三次生成和一次接口修正。新负载组 660 场中，原表通过 570。手写主对照对 90 次失败均未在首次违规前报警。三份可执行程序都提前报出了这 90 次，另有 2、2、4 次误中断。同一备用控制器等待 50 ms 后接管，三者最终通过 644、641、651 场。旧复练组仍是手写规则的后续通过数较高。[补充试验](validation/codex/guard/stress.zh-CN.md)核对了交接延迟、单帧错误和复练前的再观察。
 
+[先唤起注意力再复核](validation/codex/guard/evidence.zh-CN.md)比较了 360 对单帧和 240 对双帧模拟异常。复核路正确且即时可用时，两拍历史把 A1 的 232 和 139 次误中断都降到零。复核路漏看两帧真实冲击时，B 从挽回 115 次降至 63 次。两路读数由配对仿真构造，尚无两路真实传感器的证据。
+
 [原始回放](validation/codex/native.json)和[追加回放](validation/codex/additional.json)共核对 11,130 场滑台记录中的 216,084 次写入与 2,312 次求助。[独立模块](../tools/check_freestanding.sh)在 WebAssembly 和模拟 Cortex-M4 上各通过 11 项检查，其中 3 项使用本次选出的动作表。
 
 ## 动作前登记与执行后复核
