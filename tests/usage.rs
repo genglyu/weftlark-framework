@@ -56,6 +56,42 @@ fn written(at_ns: u64) -> Option<Actual> {
     })
 }
 
+/// Exercise a Use 2 guard on the same allocator-free targets as Use 1.
+#[inline(never)]
+fn guarded_boundary() {
+    let guards = [Guard {
+        name: Id::new("authority").unwrap(),
+        intent: window().intent,
+        seal: [8; 32],
+        since_ns: 0,
+        mode: GuardMode::Interlock,
+    }];
+    let mut c = check(40_000_000);
+    c.bound_ns = Some(1);
+    for (end, expected) in [(40_000_001, Grade::Unknown), (40_000_002, Grade::Pass)] {
+        let mut slots = rules();
+        let mut trial = GuardedAttempt::new(window(), &mut slots, &guards).unwrap();
+        let decision = trial.first(
+            c,
+            |_| {
+                Some(GuardEvidence {
+                    basis: GuardBasis::Monitor,
+                    coverage: Coverage {
+                        seal: [8; 32],
+                        from_ns: 0,
+                        through_ns: c.at_ns,
+                        intact: Grade::Pass,
+                    },
+                    protected_until_ns: Some(end),
+                })
+            },
+            frame,
+        );
+        assert_eq!(decision.verdict, expected);
+        assert_eq!(trial.record(None).state, "unknown");
+    }
+}
+
 /// Shared with the standalone embedded link test.
 #[inline(never)]
 pub fn boundary() -> i32 {
@@ -86,6 +122,7 @@ pub fn boundary() -> i32 {
     let untrusted = fresh.watch(next(50_000_000), |_| None);
     assert_eq!(untrusted.verdict, Grade::Unknown);
     assert_eq!(fresh.watch(next(50_000_001), frame).reason, "inactive");
+    guarded_boundary();
     41_666_667
 }
 

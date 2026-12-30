@@ -8,6 +8,8 @@
 //! [`Endpoint`] also enforces an immutable Lock 1 installation at ingress.
 //! [`usage::Attempt`] and [`usage::Continuity`] can veto a stale first use
 //! or a gap in independently observed authority. Neither grants a write.
+//! [`usage::GuardedAttempt`] also checks the observation history and the
+//! protection up to the irreversible point for every installed Use 2 guard.
 //!
 //! The default uses caller-sized [`Inline`] buffers and no allocator. The
 //! optional `alloc` feature adds shared vectors and a growable registry.

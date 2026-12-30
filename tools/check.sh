@@ -24,6 +24,8 @@ for extension in membership use; do
     "$PYTHON" -B protocol/conformance.py "--$extension" -- "${CARGO_TARGET_DIR:-target}/release/weftlark-$extension"
     "$PYTHON" -B protocol/conformance.py "--$extension" -- "$PYTHON" -B examples/lifecycle_peer.py "$extension"
 done
+"$PYTHON" -B protocol/conformance.py --use2 -- "${CARGO_TARGET_DIR:-target}/release/weftlark-use" --use2
+"$PYTHON" -B protocol/conformance.py --use2 -- "$PYTHON" -B examples/lifecycle_peer.py use2
 ports=docs/validation/peripherals
 "${CARGO_TARGET_DIR:-target}/release/weftlark-capability" < "$ports/catalog.json" | cmp - "$ports/answer.json"
 "$PYTHON" -B -m weftlark.capability < "$ports/catalog.json" | cmp - "$ports/answer.json"
@@ -44,9 +46,11 @@ ports=docs/validation/peripherals
 "$PYTHON" -B -m tests.native.dimensions "${CARGO_TARGET_DIR:-target}/release/weftlark-replay"
 "$PYTHON" -B -m tests.native.capability "${CARGO_TARGET_DIR:-target}/release/weftlark-capability"
 "$PYTHON" -B -m tests.native.lifecycle "${CARGO_TARGET_DIR:-target}/release"
+"$PYTHON" -B -m tests.native.use2 "${CARGO_TARGET_DIR:-target}/release/weftlark-use"
 "$PYTHON" -B -m tests.native.hotplug
 # The downstream build above supplies both examples, even outside this checkout.
 "$PYTHON" -B -m examples.shared_dependencies "${CARGO_TARGET_DIR:-target}/release/shared-dependencies"
+"$PYTHON" -B -m examples.write_gap "${CARGO_TARGET_DIR:-target}/release/shared-dependencies"
 "$PYTHON" -B -m examples.station "${CARGO_TARGET_DIR:-target}/release"
 "$PYTHON" -B -m tests.native.residual "${CARGO_TARGET_DIR:-target}/release/weftlark-residual"
 "$PYTHON" -B -m tests.native.transition "${CARGO_TARGET_DIR:-target}/release/weftlark-transition"

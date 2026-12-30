@@ -9,7 +9,7 @@ use std::collections::{BTreeMap as Map, BTreeSet as Set};
 use std::io::{self, BufRead};
 use weftlark::{
     Grade, MAX_TIME,
-    usage::{Continuity, Coverage},
+    usage::{Continuity, Coverage, GuardMode},
 };
 use weftlark_wire::{
     capability::{Registration, Request},
@@ -141,10 +141,12 @@ fn coverage(report: &Value) -> Option<Coverage> {
     })
 }
 
-// Last preventable point of this *model*. No queue or later use of a pass.
+// Assess one candidate location for a final veto. Even a healthy reading
+// here cannot attest to a later irreversible write. No write is performed.
 // A missing input must never disappear from the test by iterating over reports.
-fn check(host: &Host<Handle>, lease: &mut Lease<Route>, reports: &Value) -> Value {
+fn check(host: &Host<Handle>, lease: &mut Lease<Route>, event: &Value) -> Value {
     let now = host.now();
+    let reports = &event["reports"];
     let mut veto = Map::new();
     let access = host.access(lease, now, |route, _| {
         for input in route {
@@ -161,16 +163,30 @@ fn check(host: &Host<Handle>, lease: &mut Lease<Route>, reports: &Value) -> Valu
         Err(Refusal::Membership(reason)) => reason,
         Err(e) => panic!("unexpected access error: {e:?}"),
     };
-    let decision = if directory != "ok" || veto.values().any(|v| *v == "fail") {
+    let current = if directory != "ok" || veto.values().any(|v| *v == "fail") {
         "fail"
     } else if veto.is_empty() {
         "pass"
     } else {
         "unknown"
     };
-    let health = (directory == "ok").then_some(decision);
-    json!({"last_block_ns":now.to_string(),"job":lease.job(),"access":directory,
-           "health":health,"decision":decision,"veto":veto,"actual":null})
+    let health = (directory == "ok").then_some(current);
+    let mut result = json!({"last_block_ns":now.to_string(),"job":lease.job(),"access":directory,
+           "health":health,"decision":current,"veto":veto,"actual":null});
+    // The original inspection-only fixtures ask about now. In the write-gap
+    // experiment the proposed time is a hypothesis, never an actual receipt.
+    // Coverage ends at now. This adapter has no way to guarantee a future gap.
+    if let Some(proposed) = event.get("hypothetical_write_ns") {
+        let at = ns(proposed);
+        result["hypothetical_write_ns"] = json!(at.map(|t| t.to_string()));
+        let protected = at
+            .and_then(|t| t.checked_sub(now))
+            .is_some_and(|cost| GuardMode::Atomic.covers(now, cost, None));
+        if current == "pass" && !protected {
+            result["decision"] = json!("unknown");
+        }
+    }
+    result
 }
 
 fn run(site: &Value) -> Value {
@@ -214,7 +230,7 @@ fn run(site: &Value) -> Value {
             }
             "check" => {
                 let lease = jobs.get_mut(text(e, "job")).unwrap();
-                let result = check(&host, lease, &e["reports"]);
+                let result = check(&host, lease, e);
                 if retired.contains(lease.job()) {
                     assert_ne!(result["access"], "ok");
                 }

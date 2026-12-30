@@ -49,6 +49,21 @@ printf '%s\n' "$out/flow.html"
 
 这是[合成接入与归档复核](../../docs/validation/hotplug/dependencies.md)。本例的 `pass` 只通过了目录和独立监视两项检查。没有执行许可或设备写入。真实写入端仍须核实平台约束、委托、撤销、时限与检查到使用的间隔。
 
+## 最后检查与不可撤回之间的空窗
+
+如果工位完成检查后还要排队，先区分初查、最后能阻止写入的位置和假定的不可撤回时刻。沿用上面编译的 `shared-dependencies`，无需机群归档。
+
+```sh
+out=$(mktemp -d)
+python3 -B -m examples.write_gap target/release/shared-dependencies --save "$out/five.jsonl"
+python3 -B tools/write_gap_view.py "$out/five.jsonl" "$out/gap.html"
+printf '%s\n' "$out/gap.html"
+```
+
+看工位 1 的默认情景。初查在 7 ms，假定 8 ms 写入，共用源恰在 8 ms 失效，通知晚 1 ns。此时重读目录仍能访问，即时互锁已经否决。选择故障提前或推迟 1 ns 的相邻情景，分别看同拍登记和写后失效。所有 `actual` 均为 `null`。详见[判断条件和机群对照](../../docs/validation/hotplug/write-gap.md)。
+
+五工位和机群对照仅在成员与当前连续性核对之外，调用 [`GuardMode::Atomic.covers`](../../src/usage/guard.rs) 判断读写间隔是否为零。回放里的“即时互锁”只能否决当拍，不承诺在后续时段持续保护。样例没有执行完整的 Use 2 `GuardedAttempt` 检查，没有发出许可或写入指令。
+
 ## 写自己的控制程序
 
 下面的完整例子复用已编译的程序。只在临时目录创建一个新策略和一段接入配置。`300_000` 是合成时钟中的申报时延，单位为 ns。该值未经实测。`Bench.bind` 的第二个参数是测试期待的选择，传给解析器的需求由 `Bench.need` 构造。

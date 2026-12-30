@@ -7,6 +7,9 @@ use serde_json::{Value, json};
 use std::sync::Arc;
 use weftlark::{Digest, Id, MAX_TIME};
 
+mod guarded;
+pub use guarded::{BoundUse, PortUse, PreparedUse, SelectedPort};
+
 #[derive(Debug, PartialEq, Eq)]
 pub enum Refusal {
     Invalid,
@@ -315,6 +318,11 @@ impl<H> Host<H> {
         now: u64,
         invoke: impl FnOnce(&mut T, u64) -> R,
     ) -> Result<R, Refusal> {
+        let until = self.horizon(lease, now)?;
+        Ok(invoke(&mut lease.ports, until))
+    }
+
+    fn horizon<T>(&self, lease: &Lease<T>, now: u64) -> Result<u64, Refusal> {
         let d = &self.directory;
         if now != d.now {
             return Err(Refusal::Clock);
@@ -331,6 +339,6 @@ impl<H> Host<H> {
         if now + lease.candidate.delay >= until {
             return Err(Refusal::Membership("expired"));
         }
-        Ok(invoke(&mut lease.ports, until))
+        Ok(until)
     }
 }

@@ -1,13 +1,25 @@
-//! Strict Use 1 review at the offline boundary. No writer or ability to arm devices.
+//! Strict Use 1 and Use 2 reviews. Choose the expected profile before
+//! reading any data. No writer or ability to arm devices.
 use crate::Names;
-use crate::lock::{digest, fields, manifest_id};
+use crate::lock::{digest, fields, hex, manifest_id};
 use crate::parse::{grade, parse, positive, time, token};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
-use weftlark::usage::{Actual, Attempt, Check, Decision, Fact, Requirement, Window};
+use weftlark::usage::{
+    Actual, Attempt, Check, Coverage, Decision, Fact, Guard, GuardBasis, GuardEvidence, GuardMode,
+    GuardedAttempt, Requirement, Window,
+};
 use weftlark::{Digest, Grade, Id};
 
 pub const VERSION: &str = "1";
+pub const GUARDED_VERSION: &str = "2";
+
+/// Link one guard to the entire approved intent using the original wire key.
+/// Authentication and verifying the evidence referred to by `proof` are
+/// responsibilities of the platform, not properties of this identifier.
+pub fn guard_seal(intent: &Digest, name: &str) -> Digest {
+    manifest_id(&json!({"guard":name,"intent":hex(intent)}))
+}
 
 fn hash(v: &Value) -> Option<Digest> {
     if !digest(v) {
@@ -29,33 +41,41 @@ fn optional<T>(v: &Value, f: fn(&Value) -> Option<T>) -> Option<Option<T>> {
     }
 }
 
-fn intent(v: &Value, names: &mut Names) -> Option<(Window, Vec<Requirement>)> {
-    if !fields(
-        v,
-        &[
-            "use",
-            "pin",
-            "plan",
-            "membership",
-            "run",
-            "member",
-            "resource",
-            "task",
-            "generation",
-            "seq",
-            "action",
-            "epoch",
-            "clock",
-            "clock_epoch",
-            "accepted_ns",
-            "expires_ns",
-            "deadline_ns",
-            "plan_until_ns",
-            "tick_ns",
-            "watch_ns",
-            "requirements",
-        ],
-    ) || v["use"] != VERSION
+pub(crate) struct Installation {
+    pub(crate) window: Window,
+    pub(crate) rules: Vec<Requirement>,
+    pub(crate) guards: Vec<Guard>,
+}
+
+pub(crate) fn intent(v: &Value, names: &mut Names, version: &str) -> Option<Installation> {
+    let mut keys = vec![
+        "use",
+        "pin",
+        "plan",
+        "membership",
+        "run",
+        "member",
+        "resource",
+        "task",
+        "generation",
+        "seq",
+        "action",
+        "epoch",
+        "clock",
+        "clock_epoch",
+        "accepted_ns",
+        "expires_ns",
+        "deadline_ns",
+        "plan_until_ns",
+        "tick_ns",
+        "watch_ns",
+        "requirements",
+    ];
+    if version == GUARDED_VERSION {
+        keys.push("guards");
+    }
+    if !fields(v, &keys)
+        || v["use"] != version
         || !["run", "member", "resource", "task", "clock"]
             .iter()
             .all(|k| token(&v[k]))
@@ -103,7 +123,68 @@ fn intent(v: &Value, names: &mut Names) -> Option<(Window, Vec<Requirement>)> {
             time(&r["ttl_ns"])?,
         ));
     }
-    Some((window, rules))
+    let mut guards = Vec::new();
+    if version == GUARDED_VERSION {
+        // Sort by original names, before long names are replaced with handles.
+        let installed = v["guards"].as_object()?.iter().collect::<BTreeMap<_, _>>();
+        for (name, g) in installed {
+            if !fields(g, &["source", "contract", "since_ns", "mode"])
+                || !token(&g["source"])
+                || !digest(&g["contract"])
+            {
+                return None;
+            }
+            guards.push(Guard {
+                name: names.intern(name).ok()?,
+                intent: window.intent,
+                seal: guard_seal(&window.intent, name),
+                since_ns: time(&g["since_ns"])?,
+                mode: match g["mode"].as_str()? {
+                    "atomic" => GuardMode::Atomic,
+                    "interlock" => GuardMode::Interlock,
+                    "invariant" => GuardMode::Invariant,
+                    _ => return None,
+                },
+            });
+        }
+    }
+    Some(Installation {
+        window,
+        rules,
+        guards,
+    })
+}
+
+fn observation(v: &Value) -> Option<GuardEvidence> {
+    if !fields(
+        v,
+        &[
+            "seal",
+            "proof",
+            "basis",
+            "from_ns",
+            "through_ns",
+            "intact",
+            "protected_until_ns",
+        ],
+    ) || !digest(&v["proof"])
+    {
+        return None;
+    }
+    Some(GuardEvidence {
+        basis: match v["basis"].as_str()? {
+            "monitor" => GuardBasis::Monitor,
+            "directory" => GuardBasis::Directory,
+            _ => return None,
+        },
+        coverage: Coverage {
+            seal: hash(&v["seal"])?,
+            from_ns: time(&v["from_ns"])?,
+            through_ns: time(&v["through_ns"])?,
+            intact: grade(&v["intact"])?,
+        },
+        protected_until_ns: optional(&v["protected_until_ns"], time)?,
+    })
 }
 
 fn fact(v: &Value) -> Option<Fact> {
@@ -153,15 +234,26 @@ fn actual(v: &Value) -> Option<Actual> {
     })
 }
 
-fn read_check(
-    v: &Value,
-    names: &mut Names,
-    req: &Value,
-    first: bool,
-) -> Option<(Check, BTreeMap<Id, Fact>)> {
-    if !fields(v, &["at_ns", "current", "authority", "bound_ns", "facts"]) {
+struct Inputs {
+    check: Check,
+    facts: BTreeMap<Id, Fact>,
+    coverage: BTreeMap<Id, GuardEvidence>,
+}
+
+fn read_check(v: &Value, names: &mut Names, intent: &Value, first: bool) -> Option<Inputs> {
+    let guarded = intent["use"] == GUARDED_VERSION;
+    let keys = [
+        "at_ns",
+        "current",
+        "authority",
+        "bound_ns",
+        "facts",
+        "coverage",
+    ];
+    if !fields(v, if guarded { &keys } else { &keys[..5] }) {
         return None;
     }
+    let req = &intent["requirements"];
     let mut facts = BTreeMap::new();
     for (key, f) in v["facts"].as_object()? {
         if req[key].is_null() || (!first && req[key]["phase"] != "continuous") {
@@ -175,7 +267,20 @@ fn read_check(
         authority: grade(&v["authority"])?,
         bound_ns: optional(&v["bound_ns"], time)?,
     };
-    Some((check, facts))
+    let mut coverage = BTreeMap::new();
+    if guarded {
+        for (name, report) in v["coverage"].as_object()? {
+            if intent["guards"][name].is_null() {
+                return None;
+            }
+            coverage.insert(names.intern(name).ok()?, observation(report)?);
+        }
+    }
+    Some(Inputs {
+        check,
+        facts,
+        coverage,
+    })
 }
 
 fn decision(d: Decision, names: &Names) -> Value {
@@ -189,33 +294,79 @@ fn decision(d: Decision, names: &Names) -> Value {
         "next_ns":d.next_ns.map(|t|t.to_string())})
 }
 
-/// Review a strictly decoded history. `None` denotes an invalid record.
-pub fn review(input: &Value) -> Option<Value> {
+enum Candidate<'a> {
+    Basic(Attempt<'a>),
+    Guarded(GuardedAttempt<'a>),
+}
+
+impl Candidate<'_> {
+    fn decide(&mut self, input: Inputs, first: bool) -> Decision {
+        let facts = |k| input.facts.get(&k).copied();
+        let guards = |k| input.coverage.get(&k).copied();
+        match self {
+            Self::Basic(a) if first => a.first(input.check, facts),
+            Self::Basic(a) => a.watch(input.check, facts),
+            Self::Guarded(a) if first => a.first(input.check, guards, facts),
+            Self::Guarded(a) => a.watch(input.check, guards, facts),
+        }
+    }
+}
+
+fn evaluate(input: &Value, version: &str) -> Option<Value> {
     if !fields(input, &["intent", "first", "actual", "watch"]) {
         return None;
     }
     let mut names = Names::default();
-    let (window, mut rules) = intent(&input["intent"], &mut names)?;
-    let mut attempt = Attempt::new(window, &mut rules)?;
-    let req = &input["intent"]["requirements"];
-    let (check, facts) = read_check(&input["first"], &mut names, req, true)?;
-    let first = decision(attempt.first(check, |k| facts.get(&k).copied()), &names);
-    let report = attempt.record(optional(&input["actual"], actual)?);
+    let record = &input["intent"];
+    let Installation {
+        window,
+        mut rules,
+        guards,
+    } = intent(record, &mut names, version)?;
+    let mut attempt = match version {
+        VERSION => Candidate::Basic(Attempt::new(window, &mut rules)?),
+        GUARDED_VERSION => Candidate::Guarded(GuardedAttempt::new(window, &mut rules, &guards)?),
+        _ => return None,
+    };
+    let observed = read_check(&input["first"], &mut names, record, true)?;
+    let first = decision(attempt.decide(observed, true), &names);
+    let event = optional(&input["actual"], actual)?;
+    let report = match &mut attempt {
+        Candidate::Basic(a) => a.record(event),
+        Candidate::Guarded(a) => a.record(event),
+    };
     let mut watch = Vec::new();
     for c in input["watch"].as_array()? {
-        let (check, facts) = read_check(c, &mut names, req, false)?;
-        watch.push(decision(
-            attempt.watch(check, |k| facts.get(&k).copied()),
-            &names,
-        ));
+        let observed = read_check(c, &mut names, record, false)?;
+        watch.push(decision(attempt.decide(observed, false), &names));
     }
     Some(
         json!({"error":null,"first":first,"actual":{"state":report.state,"reason":report.reason},"watch":watch}),
     )
 }
 
+/// Review a strictly decoded Use 1 history. `None` denotes an invalid record.
+pub fn review(input: &Value) -> Option<Value> {
+    evaluate(input, VERSION)
+}
+
+/// Review a strictly decoded Use 2 history. Use 1 inputs cannot satisfy it.
+pub fn review_v2(input: &Value) -> Option<Value> {
+    evaluate(input, GUARDED_VERSION)
+}
+
+fn invalid() -> Value {
+    json!({"error":"invalid_use","first":null,"actual":null,"watch":null})
+}
+
+/// Strict JSON entry point for Use 1.
 pub fn reply(line: &mut [u8]) -> Value {
+    parse(line).and_then(|v| review(&v)).unwrap_or_else(invalid)
+}
+
+/// Strict JSON entry point for Use 2. Does not fall back to Use 1.
+pub fn reply_v2(line: &mut [u8]) -> Value {
     parse(line)
-        .and_then(|v| review(&v))
-        .unwrap_or_else(|| json!({"error":"invalid_use","first":null,"actual":null,"watch":null}))
+        .and_then(|v| review_v2(&v))
+        .unwrap_or_else(invalid)
 }

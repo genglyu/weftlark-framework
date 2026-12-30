@@ -1,4 +1,4 @@
-"""Independent offline Use 1 and Membership 1 peer. Python 3.10+ and protocol files only."""
+"""Independent Use 1, Use 2 and Membership 1 peer. Python 3.10+ and protocol files only."""
 
 import hashlib
 import json
@@ -7,7 +7,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "protocol"
-USE, MEMBERS = (json.loads((ROOT / (k + ".json")).read_text()) for k in ("use", "membership"))
+USE, USE2, MEMBERS = (
+    json.loads((ROOT / (k + ".json")).read_text()) for k in ("use", "use2", "membership")
+)
 
 
 def require(ok):
@@ -73,7 +75,40 @@ def validate(spec, kind, x):
 
 
 def use(data):
-    validate(USE, "input", data)
+    return _use(data, USE)
+
+
+def use2(data):
+    return _use(data, USE2)
+
+
+def _guard_reason(rule, seal, report, now, latest):
+    if report is None:
+        return "guard_missing"
+    if report["seal"] != seal:
+        return "guard_changed"
+    if report["intact"] == "fail":
+        return "guard_lost"
+    if report["basis"] == "directory":
+        return "guard_indirect"
+    if not (
+        rule["since_ns"] == report["from_ns"]
+        and int(report["from_ns"]) <= now == int(report["through_ns"])
+    ):
+        return "guard_gap"
+    if report["intact"] != "pass":
+        return "guard_unknown"
+    end = report["protected_until_ns"]
+    if rule["mode"] == "atomic":
+        if latest != now or end is not None:
+            return "guard_uncovered"
+    elif end is None or int(end) <= latest:
+        return "guard_uncovered"
+    return None
+
+
+def _use(data, schema):
+    validate(schema, "input", data)
     intent = data["intent"]
     start, expiry = int(intent["accepted_ns"]), int(intent["expires_ns"])
     bound = min(expiry, int(intent["plan_until_ns"]))
@@ -82,12 +117,21 @@ def use(data):
     running = {key for key, r in keys.items() if r["phase"] == "continuous"}
     require(start < expiry <= int(intent["deadline_ns"]) and tick and period and running)
     require(all(int(r["ttl_ns"]) for r in keys.values()))
+    guards = intent.get("guards", {})
+    if schema is USE2:
+        require("authority" in guards)
+        require(int(guards["authority"]["since_ns"]) == start)
+        require(guards["authority"]["mode"] != "invariant")
+        require(all(int(r["since_ns"]) < expiry for r in guards.values()))
     for n, check in enumerate([data["first"], *data["watch"]]):
         require(check["facts"].keys() <= (running if n else keys.keys()))
+        if schema is USE2:
+            require(check["coverage"].keys() <= guards.keys())
         for fact in check["facts"].values():
             require(len({fact[k] is None for k in ("lower_ns", "upper_ns", "mapping")}) == 1)
 
     pin = identity(intent)
+    seals = {name: identity(dict(guard=name, intent=pin)) for name in guards}
     first, actual = data["first"], data["actual"]
 
     def review(check, previous=None, last=None, until=None):
@@ -95,7 +139,7 @@ def use(data):
         opened = start <= now < expiry
 
         def result(reason, condition=None, next_ns=None):
-            grade = next(k for k, rs in USE["reasons"].items() if reason in rs)
+            grade = next(k for k, rs in schema["reasons"].items() if reason in rs)
             return dict(
                 open=opened, verdict=grade, reason=reason, condition=condition, next_ns=next_ns
             )
@@ -125,6 +169,14 @@ def use(data):
             return result("expired")
         if cost >= period:
             return result("gap")
+        refusals = []
+        for name, rule in guards.items():
+            issue = _guard_reason(rule, seals[name], check["coverage"].get(name), now, latest)
+            if issue is not None:
+                refusals.append((issue not in schema["reasons"]["fail"], name, issue))
+        if refusals:
+            _, name, issue = min(refusals)
+            return result(issue, name)
         horizons = [bound, now + period]
         for name in sorted(keys if initial else running):
             r = keys[name]
@@ -182,7 +234,7 @@ def use(data):
         why = {"pass": "confirmed", "fail": "interrupted", "unknown": "unverified"}[
             actual["intact"]
         ]
-    state = next(k for k, rs in USE["write_reasons"].items() if why in rs)
+    state = next(k for k, rs in schema["write_reasons"].items() if why in rs)
     last, until = (
         (int(actual["at_ns"]), verdict["next_ns"]) if why == "confirmed" else (0, None)
     )
@@ -331,17 +383,22 @@ def membership(data, *, snapshots=None):
 
 
 def reply(profile, line):
+    review, spec, error = {
+        "use": (use, USE, "invalid_use"),
+        "use2": (use2, USE2, "invalid_use"),
+        "membership": (membership, MEMBERS, "invalid_membership"),
+    }[profile]
     try:
         data = json.loads(line.decode("utf-8"), object_pairs_hook=unique)
-        return (use if profile == "use" else membership)(data)
+        return review(data)
     except (ValueError, RecursionError):
-        response = dict.fromkeys((USE if profile == "use" else MEMBERS)["output"])
-        response["error"] = "invalid_" + profile
+        response = dict.fromkeys(spec["output"])
+        response["error"] = error
         return response
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in (["use"], ["membership"]):
-        raise SystemExit("usage: lifecycle_peer.py use|membership")
+    if sys.argv[1:] not in (["use"], ["use2"], ["membership"]):
+        raise SystemExit("usage: lifecycle_peer.py use|use2|membership")
     for raw in sys.stdin.buffer:
         print(json.dumps(reply(sys.argv[1], raw), separators=(",", ":")), flush=True)

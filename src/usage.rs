@@ -1,7 +1,10 @@
-//! Use 1. An additional veto and an audit of one candidate, never a grant.
+//! Use 1 and Use 2. An additional veto and an audit of one candidate, never a grant.
 //! The host owns the source conversions, domain evidence and interlock at use.
 //! All scratch space is supplied by the installation, outside the control loop.
 use crate::{Digest, Grade, Id, MAX_TIME};
+
+mod guard;
+pub use guard::*;
 
 /// Attestation from an independent, continuously observing platform monitor.
 /// Both endpoints are included. Two matching snapshots cannot produce a span.
@@ -231,7 +234,7 @@ impl<'a> Attempt<'a> {
     /// Invoke only at the last cancellable point. This consumes the one
     /// opportunity to start, even on a refusal. A pass cannot be queued.
     pub fn first(&mut self, check: Check, facts: impl FnMut(Id) -> Option<Fact>) -> Decision {
-        self.review(check, facts, true)
+        self.review(check, facts, true, |_, _| None)
     }
 
     /// Report writer evidence separately. Missing evidence can never be
@@ -284,7 +287,7 @@ impl<'a> Attempt<'a> {
     /// Drive this independently of messages. The previous exclusive bound
     /// also applies to the time needed to respond to this check.
     pub fn watch(&mut self, check: Check, facts: impl FnMut(Id) -> Option<Fact>) -> Decision {
-        self.review(check, facts, false)
+        self.review(check, facts, false, |_, _| None)
     }
 
     fn review(
@@ -292,6 +295,7 @@ impl<'a> Attempt<'a> {
         c: Check,
         mut facts: impl FnMut(Id) -> Option<Fact>,
         first: bool,
+        guards: impl FnOnce(u64, u64) -> Option<(&'static str, Id)>,
     ) -> Decision {
         let phase = core::mem::replace(&mut self.phase, Phase::Closed);
         let w = self.window;
@@ -304,7 +308,8 @@ impl<'a> Attempt<'a> {
             next_ns: None,
             verdict: match reason {
                 "unbound" | "authority_unknown" | "unbounded" | "missing" | "untrusted_time"
-                | "unavailable" | "unproved" => Grade::Unknown,
+                | "unavailable" | "unproved" | "guard_missing" | "guard_indirect" | "guard_gap"
+                | "guard_unknown" | "guard_uncovered" => Grade::Unknown,
                 _ => Grade::Fail,
             },
         };
@@ -348,6 +353,9 @@ impl<'a> Attempt<'a> {
         }
         if cost >= w.watch_ns {
             return stop("gap", None);
+        }
+        if let Some((reason, name)) = guards(now, cost) {
+            return stop(reason, Some(name));
         }
         next = next.min(now + w.watch_ns);
         for r in &mut *self.rules {
