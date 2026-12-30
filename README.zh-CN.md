@@ -36,6 +36,7 @@
 | [工作区交付 Authoring 1](protocol/AUTHORING.md) | [工作区与归档](weftlark/authoring.py)按需共享工具、知识和方案。[Rust 检查器](crates/wire/src/authoring.rs)只确认交付，不改变默认行为 |
 | [学习记录 Learning 1](protocol/LEARNING.md) | [版本选择和回退](weftlark/learning.py)将练习、独立复测和装载分开，可把选择历史导出到 Git |
 | [集合学习 Collective 1](protocol/COLLECTIVE.md) | [跨机体试验](docs/validation/collective/README.md)展示独立分支、镜像、目标标定、冲突裁决与群体复测 |
+| [个体、作业组与机群](docs/mission.zh-CN.md) | [任务组合与邻域互助](docs/validation/swarm/README.md)分别检验成员效果、共同任务、交接位占用和求助范围 |
 | [工业 AGV](protocol/INDUSTRIAL.md) | [固定行为树与审批检查](weftlark/industrial.py)保留核准的执行顺序，任何迭代能力使用前需独立人工审核 |
 | [C++ 对照](docs/cpp.zh-CN.md) | 原有 CMake、头文件、示例、FTLC 和 clang-repl 接入保留 |
 | [独立 Python 实现](examples/python_peer.py) | 用协议字段和标准库复核结果。研究原型、推演和仿真编排仍可用 Python |
