@@ -10,6 +10,8 @@ The [read-only peer example](docs/peer.zh-CN.md) uses `Host::inspect_selection` 
 
 The [asynchronous assistance example](docs/assistance.zh-CN.md) follows a tray from a peer observation through independent custody, a separate local action and order verification. A route has its own release history. The [offline replay](docs/validation/assistance/README.md) compares two schedules with the same number of timely reads and different order totals.
 
+The [multi-port inquiry example](docs/inquiry.zh-CN.md) pairs partial observations, checks visibility and uniqueness separately, and tracks the original station reservation. In the [offline comparison](docs/validation/inquiry/README.md), fixed and rotating priorities serve the same number of requests. Only one of them leaves a member waiting in every batch.
+
 The optional [Use 2 profile](protocol/USE2.md) separates continuous evidence through the last cancellable check, protection up to irreversible use and the actual writer record. The [Rust host](crates/wire/src/membership/host/guarded.rs) checks each selected port, including shared upstream dependencies. The [guarded writer](crates/wire/src/membership/host/guarded/writer.rs) binds this decision to the pending C3 action and checks C4 evidence against the device's action interval. See the [integration guide](docs/use2.zh-CN.md) and [offline cases](docs/validation/usage/README.md).
 
 [Code-based skill evolution](protocol/PROGRAMS.md) connects program synthesis to local validation and version selection. See [research sources](protocol/PROGRAM_SOURCES.md) and the [offline audit of two 365-byte programs](docs/validation/programs/README.md).

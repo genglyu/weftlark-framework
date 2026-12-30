@@ -25,6 +25,14 @@ pub(crate) fn grade(v: &Value) -> Option<Grade> {
     }
 }
 
+pub(crate) fn grade_name(g: Grade) -> &'static str {
+    match g {
+        Grade::Pass => "pass",
+        Grade::Fail => "fail",
+        Grade::Unknown => "unknown",
+    }
+}
+
 pub(crate) fn positive(v: &Value) -> bool {
     v.as_u64().is_some_and(|n| n > 0 && n <= u32::MAX as u64)
 }

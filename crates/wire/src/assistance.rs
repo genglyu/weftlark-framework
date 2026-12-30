@@ -6,7 +6,7 @@ mod execution;
 mod read;
 
 use crate::lock::{digest, fields, hex, manifest_id};
-use crate::parse::{grade, parse, time, token};
+use crate::parse::{grade, grade_name as label, parse, time, token};
 use crate::{membership, usage};
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
@@ -22,14 +22,6 @@ fn id(v: &Value) -> String {
 
 fn optional(v: &Value, valid: fn(&Value) -> bool) -> bool {
     v.is_null() || valid(v)
-}
-
-fn label(g: Grade) -> &'static str {
-    match g {
-        Pass => "pass",
-        Fail => "fail",
-        Unknown => "unknown",
-    }
 }
 
 #[derive(Default)]
