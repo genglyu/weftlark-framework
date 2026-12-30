@@ -304,6 +304,10 @@ impl<H> Host<H> {
     /// Inspect the exact held path at the most recently polled execution time.
     /// The callback receives the exclusive membership horizon. At the final
     /// point also check device health, grant, revocation and use deadlines.
+    /// A successful lookup can precede notification of a real loss. Within
+    /// the callback, independently interlock the entire selected route,
+    /// including live upstream inputs shared by otherwise local adapters.
+    /// If continuity is unproved, withhold ordinary use even on Ok.
     /// Never retain a returned raw handle for use outside this check.
     pub fn access<T, R>(
         &self,

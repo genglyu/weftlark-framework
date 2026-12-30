@@ -25,6 +25,30 @@ printf '%s\n' "$out/bench/flow.html"
 
 在网页里点“拒绝旧回复”，再回到原始请求。两次回复都可以来自名为 B 的成员，绑定的组合和代次不同。拖动时间条可逐步检查独占资源。日志 `trace.jsonl`、`membership.json` 和 `usage.jsonl` 与网页同目录。
 
+## 三层依赖中的共享时钟
+
+同一应用还有一个[独立入口](src/bin/shared-dependencies.rs)。五个工位各有一个读端，0、1、2、4 共用上游，3 单独取时。另有一个合格但较慢的备用源。这里要回答的问题是，目录仍允许访问时，某个工位能否确认自己的依赖一直有效。
+
+从框架根目录运行。只需本仓库和协议子模块。最后输出的网页可离线打开。
+
+```sh
+out=$(mktemp -d)
+cargo build --locked --release --manifest-path examples/hotplug/Cargo.toml --target-dir target --bin shared-dependencies
+python3 -B -m examples.shared_dependencies target/release/shared-dependencies --save "$out/five.json"
+python3 -B tools/dependency_view.py "$out/five.json" "$out/flow.html"
+printf '%s\n' "$out/flow.html"
+```
+
+在“检测晚 0.5 ms，登记晚 1.5 ms”一组，依次点工位 1、2、3、4。前两个工位的目录核对均为 `ok`，独立互锁已否决。工位 3 使用另一时钟，检查通过。工位 4 检查时目录刚好收到撤下消息，旧组合已停用。换到两个“监视缺证”情景，比较上游实际失效和仍健康时，宿主能知道什么。
+
+接入时可参照以下三步。
+
+1. 在 `bind` 的组装回调里按 `requires` 的槽名保留实际选中的边。例如从 `gate.1` 沿 `clock` 到 `watch.1`，再沿 `feed` 到 `ref.live`。记录每个端口所属的成员和代次。未选中的备用源不影响这条路径。
+2. 每次到达还能阻止使用的时刻，先处理同拍的目录变动。进入 `access` 回调后，按已绑定的路径逐项索取连续证据。只遍历已收到的报告会漏掉沉默的端口。这里假设所有选中的端口都要持续有效，实际接入按端口和任务的约定区分持续依赖与历史输入。
+3. 分别保存 `access`、`health`、`veto` 和 `actual`。目录拒绝时 `health=null`，表示未检查。缺少连续证据时 `health=unknown`，原组合不得继续。换代或重新收到健康报告都不能补齐过去的空窗。
+
+这是[合成接入与归档复核](../../docs/validation/hotplug/dependencies.md)。本例的 `pass` 只通过了目录和独立监视两项检查。没有执行许可或设备写入。真实写入端仍须核实平台约束、委托、撤销、时限与检查到使用的间隔。
+
 ## 写自己的控制程序
 
 下面的完整例子复用已编译的程序。只在临时目录创建一个新策略和一段接入配置。`300_000` 是合成时钟中的申报时延，单位为 ns。该值未经实测。`Bench.bind` 的第二个参数是测试期待的选择，传给解析器的需求由 `Bench.need` 构造。

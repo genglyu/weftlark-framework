@@ -45,6 +45,8 @@ ports=docs/validation/peripherals
 "$PYTHON" -B -m tests.native.capability "${CARGO_TARGET_DIR:-target}/release/weftlark-capability"
 "$PYTHON" -B -m tests.native.lifecycle "${CARGO_TARGET_DIR:-target}/release"
 "$PYTHON" -B -m tests.native.hotplug
+# The downstream build above supplies both examples, even outside this checkout.
+"$PYTHON" -B -m examples.shared_dependencies "${CARGO_TARGET_DIR:-target}/release/shared-dependencies"
 "$PYTHON" -B -m examples.station "${CARGO_TARGET_DIR:-target}/release"
 "$PYTHON" -B -m tests.native.residual "${CARGO_TARGET_DIR:-target}/release/weftlark-residual"
 "$PYTHON" -B -m tests.native.transition "${CARGO_TARGET_DIR:-target}/release/weftlark-transition"

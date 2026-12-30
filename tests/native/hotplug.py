@@ -39,7 +39,7 @@ def source():
             *ROOT.glob("src/**/*.rs"),
             *ROOT.glob("crates/**/*.rs"),
             *ROOT.glob("crates/*/Cargo.toml"),
-            *APP.glob("src/*.rs"),
+            *APP.glob("src/**/*.rs"),
             *APP.glob("*.py"),
             APP / "Cargo.toml",
             APP / "Cargo.lock",
@@ -203,6 +203,7 @@ def run(save):
             [
                 "cargo",
                 "build",
+                "--bins",
                 "--locked",
                 "--release",
                 "--manifest-path",
