@@ -1,0 +1,100 @@
+{
+  "evaluation": {
+    "counterexample": {
+      "case": "20300-B",
+      "left_error_m": 0.000649689,
+      "line": 1,
+      "right_error_m": 11.9993595,
+      "selected": "fit.0"
+    },
+    "coverage": {
+      "complete": 180,
+      "no_anchor": 8,
+      "no_prior": 4
+    },
+    "original_scores": {
+      "anchor_and_body": {
+        "correct": 180,
+        "unknown": 12
+      },
+      "both": {
+        "correct": 180,
+        "unknown": 12
+      },
+      "force_left": {
+        "correct": 94,
+        "unknown": 4,
+        "wrong": 94
+      },
+      "identity_and_observer_bay": {
+        "correct": 188,
+        "unknown": 4
+      },
+      "label_swapped": {
+        "unknown": 12,
+        "wrong": 180
+      },
+      "missing_bay": {
+        "unknown": 192
+      },
+      "relative_absent": {
+        "unknown": 192
+      },
+      "self_only": {
+        "unknown": 192
+      },
+      "swap_checked": {
+        "unknown": 192
+      },
+      "swap_same_source": {
+        "unknown": 192
+      },
+      "undeclared_common_error": {
+        "unknown": 12,
+        "wrong": 180
+      }
+    },
+    "paired_answer_scores": {
+      "both": {
+        "correct": 180,
+        "unknown": 12
+      },
+      "undeclared_common_error": {
+        "unknown": 12,
+        "wrong": 180
+      }
+    },
+    "pairs": 96,
+    "worlds": 192
+  },
+  "inputs_sha256": {
+    "bundle_manifest": "d90a13679c1404ec55d9525c4476ab1c3acd30848d2e4345e64537b620eba1b9",
+    "scores": "9f73c961c6ae114b3a89bcd8bbedbee76f86ab5d45a2feca5544413bde3e33f9",
+    "twins_py": "a42f60e50520056b0c6741627e53bcc29b19cc95f21512f17e895e25363c8dc8"
+  },
+  "review": {
+    "answers_sha256": "619a9fcf7562a92a71d1a0a615d32b8e16023349c195baa3c19e493bacabd4a6",
+    "distinct_requests": 752,
+    "first_request_sha256": "fe8cf70369f7f9bd3a2d9f04469995d9a15dfc6a41752060731d21f1020a72cc",
+    "questions_sha256": "89dec17645749ade7b79e209e31462251b228e2cee338d8c8ce2b4e402be894a",
+    "requests": 768,
+    "reverse_identical": 768,
+    "status": {
+      "opposite_disjoint": {
+        "conflict": 184,
+        "unknown": 8
+      },
+      "opposite_shared": {
+        "conflict": 184,
+        "unknown": 8
+      },
+      "paired_disjoint": {
+        "conditional": 180,
+        "unknown": 12
+      },
+      "paired_shared": {
+        "unknown": 192
+      }
+    }
+  }
+}

@@ -82,6 +82,13 @@ impl Plan {
         &self,
         mut connect: impl FnMut(&str, BTreeMap<&str, T>) -> Result<T, E>,
     ) -> Result<T, E> {
+        self.assemble_indexed(|_, id, inputs| connect(id, inputs))
+    }
+
+    pub(crate) fn assemble_indexed<T, E>(
+        &self,
+        mut connect: impl FnMut(usize, &str, BTreeMap<&str, T>) -> Result<T, E>,
+    ) -> Result<T, E> {
         let mut nodes: Vec<Option<T>> = (0..self.wiring.len()).map(|_| None).collect();
         for (i, inputs) in self.wiring.iter().enumerate().rev() {
             let args = inputs
@@ -89,7 +96,7 @@ impl Plan {
                 .map(|(slot, &child)| (slot.as_str(), nodes[child].take().unwrap()))
                 .collect();
             let id = self.record["steps"][i]["provider"].as_str().unwrap();
-            nodes[i] = Some(connect(id, args)?);
+            nodes[i] = Some(connect(i, id, args)?);
         }
         Ok(nodes[0].take().unwrap())
     }

@@ -9,9 +9,17 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use weftlark::{Digest, Id, MAX_TIME};
 
 mod guarded;
-pub use guarded::{
-    BoundUse, GuardedWriter, PortUse, PreparedUse, SelectedPort, WriteAttempt, WriterError,
-};
+pub use guarded::{BoundUse, GuardedWriter, PortUse, PreparedUse, WriteAttempt, WriterError};
+
+/// One occurrence in the chosen plan, including read-only upstream ports.
+/// The same provider can occur at multiple positions in the graph.
+#[derive(Clone, Copy, Debug)]
+pub struct SelectedPort<'a> {
+    pub index: usize,
+    pub provider: &'a str,
+    pub member: &'a str,
+    pub incarnation: u32,
+}
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum Refusal {
@@ -361,6 +369,51 @@ impl<H> Host<H> {
     ) -> Result<R, Refusal> {
         let until = self.horizon(lease, now)?;
         Ok(invoke(&mut lease.ports, until))
+    }
+
+    fn selected_offer<'a>(
+        &'a self,
+        selection: &Value,
+        index: usize,
+        provider: &str,
+    ) -> Result<(SelectedPort<'a>, &'a Value), Refusal> {
+        let member = self.owners.get(provider).ok_or(Refusal::Changed)?;
+        let incarnation = selection["members"][member]["incarnation"]
+            .as_u64()
+            .ok_or(Refusal::Changed)? as u32;
+        let registration = self
+            .providers
+            .get(member)
+            .and_then(|items| items.iter().find(|p| p.name == provider))
+            .ok_or(Refusal::Changed)?;
+        Ok((
+            SelectedPort {
+                index,
+                provider: &registration.name,
+                member,
+                incarnation,
+            },
+            &registration.offer,
+        ))
+    }
+
+    /// Fold the current selection from the leaves to the root (index zero).
+    /// Each occurrence has its own step and named inputs, including shared
+    /// providers reached via different slots. No handles or I/O are exposed.
+    /// Use a side-effect-free inspector: a later branch can reject the fold.
+    /// This checks the lease at `now`, not the health of the physical path.
+    pub fn inspect_selection<'a, T, R>(
+        &'a self,
+        lease: &Lease<T>,
+        now: u64,
+        mut inspect: impl FnMut(SelectedPort<'a>, &'a Value, Map<&str, R>) -> Result<R, Refusal>,
+    ) -> Result<R, Refusal> {
+        self.horizon(lease, now)?;
+        let candidate = lease.candidate();
+        candidate.plan().assemble_indexed(|index, id, children| {
+            let (port, offer) = self.selected_offer(candidate.selection(), index, id)?;
+            inspect(port, offer, children)
+        })
     }
 
     fn horizon<T>(&self, lease: &Lease<T>, now: u64) -> Result<u64, Refusal> {

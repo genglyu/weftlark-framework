@@ -6,6 +6,8 @@
 
 Follow the [information flow](protocol/FLOW.md) from a task to a write and its evidence. [Independent extensions](protocol/EXTENSIONS.md) can join and leave a running host. The [downstream example](examples/hotplug/README.md) loads user-supplied processes without editing the framework. [Results and a replay guide](docs/validation/hotplug/README.md) cover membership loss, first use and outstanding claims.
 
+The [read-only peer example](docs/peer.zh-CN.md) uses `Host::inspect_selection` to check the selected routes without exposing device handles. [Two similar workstations](docs/validation/peer/README.md) show why an independent witness must be checked against the original acquisitions and shared physical dependencies. A conditional hypothesis confers no authority to move.
+
 The optional [Use 2 profile](protocol/USE2.md) separates continuous evidence through the last cancellable check, protection up to irreversible use and the actual writer record. The [Rust host](crates/wire/src/membership/host/guarded.rs) checks each selected port, including shared upstream dependencies. The [guarded writer](crates/wire/src/membership/host/guarded/writer.rs) binds this decision to the pending C3 action and checks C4 evidence against the device's action interval. See the [integration guide](docs/use2.zh-CN.md) and [offline cases](docs/validation/usage/README.md).
 
 [Code-based skill evolution](protocol/PROGRAMS.md) connects program synthesis to local validation and version selection. See [research sources](protocol/PROGRAM_SOURCES.md) and the [offline audit of two 365-byte programs](docs/validation/programs/README.md).

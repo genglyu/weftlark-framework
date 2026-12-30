@@ -1,7 +1,7 @@
 //! Use 2 at the selected Membership / Capability boundary.
 //! Inspect and classify the complete path during installation. Real-time
 //! review uses the typed core and the authenticated monitor projections.
-use super::{Host, Lease, Refusal};
+use super::{Host, Lease, Refusal, SelectedPort};
 use crate::Names;
 use crate::lock::hex;
 use crate::usage::{self, Installation};
@@ -14,15 +14,6 @@ use weftlark::{Digest, Grade};
 
 mod writer;
 pub use writer::{GuardedWriter, WriteAttempt, WriterError};
-
-/// One occurrence in the approved plan, including read-only upstream ports.
-#[derive(Clone, Copy, Debug)]
-pub struct SelectedPort<'a> {
-    pub index: usize,
-    pub provider: &'a str,
-    pub member: &'a str,
-    pub incarnation: u32,
-}
 
 /// The trusted installer's classification, independent of arriving reports.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -104,28 +95,15 @@ impl<H> Host<H> {
             .ok_or(Refusal::Invalid)?;
         for (index, step) in steps.iter().enumerate() {
             let provider = step["provider"].as_str().ok_or(Refusal::Invalid)?;
-            let member = self.owners.get(provider).ok_or(Refusal::Changed)?;
-            let incarnation = selection["members"][member]["incarnation"]
-                .as_u64()
-                .ok_or(Refusal::Changed)? as u32;
-            let registration = self.providers[member]
-                .iter()
-                .find(|p| p.name == provider)
-                .ok_or(Refusal::Changed)?;
-            let claims_resource = registration.offer["resources"]
+            let (port, offer) = self.selected_offer(selection, index, provider)?;
+            let claims_resource = offer["resources"]
                 .as_array()
                 .ok_or(Refusal::Invalid)?
                 .iter()
                 .any(|claim| claim == resource);
-            if claims_resource && member != writer {
+            if claims_resource && port.member != writer {
                 return Err(Refusal::Changed);
             }
-            let port = SelectedPort {
-                index,
-                provider,
-                member,
-                incarnation,
-            };
             let PortUse::Live { guard, contract } = classify(port).ok_or(Refusal::Invalid)? else {
                 if claims_resource {
                     return Err(Refusal::Invalid);
