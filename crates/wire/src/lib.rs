@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 pub mod authoring;
+pub mod capability;
 pub mod collective;
 pub mod decode;
 pub mod forecast;

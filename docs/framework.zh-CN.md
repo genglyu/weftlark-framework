@@ -4,6 +4,24 @@
 
 这套官方推荐框架把**提议动作、最终写入、物理验收**交给不同的接口。它可以全程使用固定程序。模型推演、训练和外部任务板可以单独部署。第三方框架按[协议](../protocol/SPEC.md)实现同一组行为即可参加回放检查。
 
+## 先选设备和能力，再锁定运行
+
+应用只声明需求。平台为每种设备安装一次驱动，发布[端口契约和边界](../protocol/CAPABILITY.md)。原生行为、转换器、学习后保留的局部程序都可以作为具名依赖。通信层负责枚举和交付，协议不需要知道是 ROS 2、厂商 SDK 还是仿真对象。
+
+1. 由可信宿主收集当前目录。每个端点在本地注册构造函数和活性检查，复核者给出含作用域、设备实例、适用区间、证据和有效期的记录。把停机、标定、共用总线和实际时钟等约束先落实在平台侧。样例输入可由 `python3 -B protocol/conformance.py --capability --case CAP-01 --emit` 导出。
+2. 在控制循环外走 [Rust 解析器](../crates/wire/src/capability.rs)。字节入口 `capability::reply` 同时拒绝重复键。已严格解析的值用 `capability::resolve` 获取 `Plan`。`Plan::assemble` 从叶到根调用本地注册表，传入提供者 ID 和按槽名索引的子结果。接线不启动设备。`unavailable` 带失败原因，`ambiguous` 和 `budget_exhausted` 均不给候选。
+3. 核对新鲜目录、实际内容和资源占用，锁定新的运行绑定。仿真侧 [Catalog、Endpoint 和 BoundArchive](../weftlark/sim/capability.py) 通过 [Python 绑定](../bindings/python/src/discovery.rs) 调用同一套 Rust 实现。保留应用行为版本，把现场快照、接线和适配内容编入运行环境。取得许可时再次枚举，只装配当前已核实的句柄。外部任务或学习建议无权跳过此步。
+4. `Plan::watch` 生成同一运行专用的 [Guard](../src/capability.rs)。在观测、静默周期和普通写入前检查。只有平台确认设备、选择、工况和独占权全部仍有效，才传 `Some(Live)`。其余传 `None`。失败锁存，调用方负责立即否决、执行既定失联处置、区分在途与已回执动作并重新申请委托。重插不得复用旧许可。
+
+```sh
+cargo build --locked --release --bin weftlark-capability
+python3 -B protocol/conformance.py --capability -- target/release/weftlark-capability
+python3 -B protocol/conformance.py --capability -- python3 -B -m weftlark.capability
+python3 -B -m tests.native.capability target/release/weftlark-capability
+```
+
+解析器按完整方案的串行最坏耗时排序。穷举代价可能随备选数和依赖分支急剧增长。尝试预算只约束搜索步数，接入方还要限制快照大小、可用内存及墙钟时间。核心的逐次检查无堆分配，传感器轮询、总线仲裁和回调耗时另计。协议通过不能说明实际端点可在时限内完成。
+
 ## 先看一次控制权切换
 
 [双资源示例](../examples/skills.rs)里，手部和底盘各有自己的局部程序。两者在合成时刻 7 发现条件不明，暂停并各自发出求助。手部的求助到 25 过期，底盘到 42 过期。默认仲裁器优先选择手部。唯一的建议方按次处理，之后退出。时刻 22 以后两个程序都能独立提出下一拍。数字只用于验证先后关系。

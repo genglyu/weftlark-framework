@@ -8,6 +8,7 @@ use pyo3::{
 };
 use weftlark::*;
 use weftlark_wire::{Names, lock, parse};
+mod discovery;
 
 // Commit means dispatch into the single Python adapter's mailbox. The adapter
 // must acknowledge separately, after applying the command to the simulator.
@@ -303,5 +304,8 @@ fn check_residual(packet: &[u8]) -> PyResult<weftlark_wire::residual::Verdict> {
 fn _weftlark(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("PROTOCOL", PROTOCOL_VERSION)?;
     m.add_function(wrap_pyfunction!(check_residual, m)?)?;
+    m.add_function(wrap_pyfunction!(discovery::resolve_capability, m)?)?;
+    m.add_class::<discovery::CapabilityPlan>()?;
+    m.add_class::<discovery::DependencyGuard>()?;
     m.add_class::<Simulation>()
 }

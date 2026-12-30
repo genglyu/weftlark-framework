@@ -37,6 +37,8 @@ These responsibilities can share a network, run at different rates or sit in dif
 
 ## Device abstraction and implementation languages
 
+Before installation, [Capability 1](../protocol/CAPABILITY.md) separates a skill's needs from advertised operating ranges and independently checked host evidence. A local registry can supply native functions, explicit converters and selected memories. Resolve the complete dependency tree with its shared resource and timing constraints before committing to a device. A tie or incomplete search leaves the request unbound. Losing a selected dependency invalidates the old route. A replacement needs new checks, a new binding and a fresh grant.
+
 **Weftlark defines shared behavior above the device abstraction. Implementations may use different languages.** The framework can specify how to request an action and verify its outcome. Actual capabilities depend on the device.
 
 The [four-language rail replay](validation/languages/README.md) compares the same decision at each sample. For a short rule the call overhead can exceed the computation. Keep dense feedback near its observations and exchange goals, parameters and requests for review across boundaries. Preserve the original sample time and check freshness again at the device.

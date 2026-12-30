@@ -4,6 +4,8 @@
 
 **官方框架采用 Rust，协议保持语言无关。** 机器人把有范围和期限的任务交给局部技能，遇到异常时请求帮助。只有最终写入方可以提交动作。设备回执、物理效果和独立验收分别记录。
 
+[外设发现与能力组合](protocol/CAPABILITY.md)把驱动契约、实证范围、基础操作和已选记忆匹配到应用需要的端口。[框架接入](docs/framework.zh-CN.md#先选设备和能力再锁定运行)说明怎样装配、重新核验和在失联时阻断旧路径。
+
 **协议 0.2 的[感知与执行维度](protocol/DIMENSIONS.md)分别声明。** 一条信号可以触发双手，许多传感器也可以控制一个关节。轴数、通道数和名称长度由能力表给出。部署前核对本机资源和时限。见[跨规模试验](docs/validation/dimensions/README.md)。
 
 [脑内推演实验](docs/validation/rehearsal/README.md)直接复用 MuJoCo 和 Omniverse Kit 中的 PhysX。任务前选解法，执行中按偏差重估和求助，练习后由局部技能保留经验。

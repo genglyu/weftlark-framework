@@ -20,6 +20,8 @@ The [visual arm experiment](docs/validation/visual/README.md) separates direct n
 
 In a [follow-up with advancing physics](docs/validation/attention/README.md), an inverted joint and an external load produce identical first images. A [pre-action prediction](protocol/RESIDUAL.md) can trigger a request for help. A local provider can learn when a previous correction may apply and test it with a permitted motion before reuse.
 
+The optional [Capability 1 profile](protocol/CAPABILITY.md) resolves installed drivers, verified operating ranges, services and retained skills into one typed wiring plan. The [Rust resolver](crates/wire/src/capability.rs) runs before Lock 1. A [per-use dependency check](src/capability.rs) permanently vetoes a lost or replaced path. The platform supplies discovery, trusted reviews and the physical interlock.
+
 ## Build and run
 
 Use a stable Rust toolchain with the 2024 edition and Python 3.10+ for workspace conformance tests. Both private repositories require read access. Existing checkouts can start at the submodule update.

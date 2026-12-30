@@ -25,6 +25,7 @@ mod runtime;
 pub use runtime::*;
 mod registry;
 pub use registry::*;
+pub mod capability;
 pub mod residual;
 pub mod sampling;
 mod scope;
