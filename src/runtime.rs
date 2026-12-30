@@ -85,6 +85,17 @@ pub struct Help {
     pub request: Ask,
 }
 
+/// Original C3 deadlines for a pending proposal. Inspecting them cannot
+/// refresh the observation or grant. All deadlines are exclusive.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PendingWindow {
+    pub accepted_ns: u64,
+    pub deadline_ns: u64,
+    /// Earliest sampling time plus TTL, before applying the command and
+    /// grant limits. The sum fits u64 and can exceed the clock range.
+    pub sample_until_ns: u64,
+}
+
 #[derive(Default)]
 struct Session<S: Storage> {
     status: Status,
@@ -160,13 +171,27 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
     pub fn pending(&self) -> Option<&Proposal<S>> {
         self.s.pending.as_ref()
     }
+    /// Return the timing evidence attached to the pending proposal. A
+    /// proposal can remain pending beyond its usable window. C3 still
+    /// rechecks the original observation and all limits at commit.
+    pub fn pending_window(&self) -> Option<PendingWindow> {
+        let proposal = self.pending()?;
+        let obs = self.observation().filter(|o| o.sample == proposal.sample)?;
+        Some(PendingWindow {
+            accepted_ns: self.s.start,
+            deadline_ns: self.s.grant.deadline_ns,
+            sample_until_ns: obs.stamp.earliest() + self.profile.ttl_ns,
+        })
+    }
     pub(crate) fn goal(&self) -> Id {
         self.s.grant.goal
     }
     pub(crate) fn observation(&self) -> Option<&Observe<S>> {
         self.s.observation.as_ref()
     }
-    pub(crate) fn last_time(&self) -> u64 {
+    /// Latest execution-side time already applied to this resource.
+    /// A late report may describe an earlier event without rewinding it.
+    pub fn last_time(&self) -> u64 {
         self.now
     }
     pub(crate) fn discard_candidate(&mut self) {
@@ -267,7 +292,7 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
         }
         Ok(())
     }
-    fn evidence(&self, id: u32, final_check: bool) -> Check<&Effect> {
+    fn evidence(&self, id: u32, final_after: Option<u64>) -> Check<&Effect> {
         let e = self
             .s
             .effect
@@ -277,9 +302,9 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
         require(e.stamp.context == self.profile.context, Error::WrongContext)?;
         let lower = e.stamp.earliest();
         require(self.now < lower + self.profile.ttl_ns, Error::StaleProof)?;
-        if final_check {
+        if let Some(end) = final_after {
             require(
-                id > self.s.proof_at_barrier && lower >= self.s.barrier.max(self.s.last_end),
+                id > self.s.proof_at_barrier && lower >= self.s.barrier.max(end),
                 Error::EarlyProof,
             )?;
         }
@@ -376,7 +401,19 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
         key: Key,
         event: &Event<S>,
     ) -> Check<Option<Write<S>>> {
-        let result = self.apply(now, by, key, event);
+        self.receive_after(now, by, key, event, 0)
+    }
+
+    pub(crate) fn receive_after(
+        &mut self,
+        now: u64,
+        by: Role,
+        key: Key,
+        event: &Event<S>,
+        occupied_until_ns: u64,
+    ) -> Check<Option<Write<S>>> {
+        let end = self.s.last_end.max(occupied_until_ns);
+        let result = self.apply(now, by, key, event, end);
         self.audit.record(
             Input {
                 at_ns: now,
@@ -389,7 +426,14 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
         );
         result
     }
-    fn apply(&mut self, now: u64, by: Role, key: Key, event: &Event<S>) -> Check<Option<Write<S>>> {
+    fn apply(
+        &mut self,
+        now: u64,
+        by: Role,
+        key: Key,
+        event: &Event<S>,
+        previous_end: u64,
+    ) -> Check<Option<Write<S>>> {
         use Event::*;
         use Phase::*;
         require(
@@ -499,7 +543,7 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
                     .as_ref()
                     .filter(|p| p.seq == seq)
                     .ok_or(Error::NoCandidate)?;
-                require(now >= self.s.last_end, Error::Overlap)?;
+                require(now >= previous_end, Error::Overlap)?;
                 self.candidate(p)?;
                 let w = Write {
                     key,
@@ -539,7 +583,7 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
                 self.s.effect = Some(e);
             }
             Violation(proof) => {
-                self.evidence(proof, false)?;
+                self.evidence(proof, None)?;
                 self.s.status.outcome = Outcome::Failure;
             }
             Verify(assessment) => {
@@ -564,7 +608,7 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
                 )?;
                 require(goal == self.s.grant.goal, Error::WrongGoal)?;
                 require(self.s.dispatched != 0, Error::NoDispatch)?;
-                self.evidence(proof, true)?;
+                self.evidence(proof, Some(previous_end))?;
                 require(
                     !self.s.conclusive && self.s.verified != proof,
                     Error::AlreadyVerified,
@@ -582,7 +626,10 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
             }
             Exit(proof) => {
                 require(phase == Retiring, Error::WrongPhase)?;
-                require(self.evidence(proof, true)?.exited, Error::NotExited)?;
+                require(
+                    self.evidence(proof, Some(previous_end))?.exited,
+                    Error::NotExited,
+                )?;
                 self.s.status.phase = Closed;
             }
         }

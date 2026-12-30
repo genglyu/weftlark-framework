@@ -123,6 +123,8 @@ pub fn boundary() -> i32 {
     assert_eq!(untrusted.verdict, Grade::Unknown);
     assert_eq!(fresh.watch(next(50_000_001), frame).reason, "inactive");
     guarded_boundary();
+    #[cfg(not(test))]
+    c3::cancel_exact_candidate_once();
     41_666_667
 }
 
@@ -243,4 +245,342 @@ fn apparently_identical_endpoints_cannot_mask_an_interruption() {
     assert_eq!(intact.check(11, Some(span(10, 11))), Grade::Pass);
     assert_eq!(intact.check(12, Some(span(9, 12))), Grade::Pass);
     assert_eq!(intact.check(11, Some(span(9, 11))), Grade::Unknown);
+}
+
+// Standalone builds include this file from tests/probe.rs, which provides common.
+#[cfg(test)]
+mod common;
+
+mod c3 {
+    #[cfg(test)]
+    use crate::common::setup;
+    use crate::common::{dimensions, id};
+    use weftlark::*;
+
+    #[derive(Default)]
+    struct Sink {
+        write: Option<(Key, u32)>,
+        barrier: Option<Cause>,
+    }
+
+    impl<S: Storage> Platform<S> for Sink {
+        fn try_write(&mut self, w: Write<S>) -> bool {
+            assert!(self.write.replace((w.key, w.seq)).is_none());
+            true
+        }
+        fn barrier(&mut self, _: Key, _: u64, _: Phase, cause: Cause) {
+            assert!(self.barrier.replace(cause).is_none());
+        }
+    }
+
+    fn open<S: Storage>(profile: Profile<S>, sink: &mut Sink) -> Endpoint<&mut Sink, (), S> {
+        Installation {
+            binding_id: [1; 32],
+            release_id: [2; 32],
+            scope: Scope::new(World::Simulation, id("trial")).unwrap(),
+            profile,
+        }
+        .open(sink)
+        .unwrap()
+    }
+
+    fn route(binding_id: Digest, by: Role) -> Route {
+        let source = match by {
+            Role::Observer => Source::Measurement,
+            Role::Device => Source::Receipt,
+            Role::Verifier => Source::Assessment,
+            _ => Source::Local,
+        };
+        Route {
+            binding_id,
+            origin: Origin {
+                world: World::Simulation,
+                run: id("trial"),
+                source,
+            },
+            by,
+        }
+    }
+
+    fn send<S: Storage>(
+        e: &mut Endpoint<&mut Sink, (), S>,
+        k: Key,
+        at: u64,
+        event: Event<S>,
+    ) -> Check<Option<Write<S>>> {
+        e.deliver(route(e.binding_id(), event.role()), k, &event, || at)
+    }
+
+    fn stamp<S: Storage>(p: &Profile<S>, sampled_ns: u64, error_ns: u64) -> Stamp {
+        Stamp {
+            clock: p.clock,
+            context: p.context,
+            sampled_ns,
+            error_ns,
+        }
+    }
+
+    fn sample<S: Storage>(stamp: Stamp, sample: u32) -> Event<S> {
+        Event::Observe(Observe {
+            stamp,
+            sample,
+            clear: true,
+            values: S::Inputs::from_slice(&[0]).unwrap(),
+        })
+    }
+
+    fn propose<S: Storage>(seq: u32, sample: u32, expires_ns: u64) -> Event<S> {
+        Event::Propose(Proposal {
+            seq,
+            sample,
+            expires_ns,
+            values: S::Array::from_slice(&[1]).unwrap(),
+        })
+    }
+
+    #[test]
+    fn pending_time_is_original_evidence_even_when_the_sample_is_stale() {
+        let (p, k, g) = setup("arm");
+        let mut sink = Sink::default();
+        let mut e = open(p, &mut sink);
+        assert_eq!(e.resource().pending_window(), None);
+        send(&mut e, k, 10, Event::Delegate(g)).unwrap();
+        send(&mut e, k, 16, sample(stamp(&p, 14, 2), 1)).unwrap();
+        assert_eq!(e.resource().pending_window(), None);
+        send(&mut e, k, 17, propose(1, 1, 60)).unwrap();
+        let initial = PendingWindow {
+            accepted_ns: 10,
+            deadline_ns: 120,
+            sample_until_ns: 22, // 14 - 2 + 10, independent of arrival and proposal times.
+        };
+        assert_eq!(e.resource().pending_window(), Some(initial));
+        assert_eq!(e.resource().pending().unwrap().expires_ns, 60);
+        // The 2 ns action would end at exactly 22 ns. A failed commit cannot extend it.
+        assert_eq!(
+            send(&mut e, k, 20, Event::Commit(1)),
+            Err(Error::StaleSample)
+        );
+        e.tick(22).unwrap();
+        assert_eq!(e.resource().pending_window(), Some(initial));
+        assert_eq!(e.resource().last_time(), 22);
+        send(&mut e, k, 23, sample(stamp(&p, 22, 1), 2)).unwrap();
+        assert_eq!(e.resource().pending_window(), None);
+        send(&mut e, k, 24, propose(2, 2, 29)).unwrap();
+        assert_eq!(
+            e.resource().pending_window(),
+            Some(PendingWindow {
+                sample_until_ns: 31,
+                ..initial
+            })
+        );
+        assert!(!e.cancel_candidate(k, 1));
+        assert!(send(&mut e, k, 26, Event::Commit(2)).unwrap().is_some());
+        assert_eq!(e.resource().pending_window(), None);
+        assert!(!e.cancel_candidate(k, 2));
+        assert_eq!(sink.write, Some((k, 2)));
+        assert!(sink.barrier.is_none());
+    }
+
+    #[test]
+    fn raw_sample_horizon_can_exceed_the_clock_but_never_extend_a_grant() {
+        let (mut p, k, mut g) = setup("arm");
+        p.ttl_ns = MAX_TIME;
+        g.deadline_ns = MAX_TIME;
+        let mut sink = Sink::default();
+        let mut e = open(p, &mut sink);
+        send(&mut e, k, MAX_TIME - 20, Event::Delegate(g)).unwrap();
+        send(
+            &mut e,
+            k,
+            MAX_TIME - 10,
+            sample(stamp(&p, MAX_TIME - 12, 2), 1),
+        )
+        .unwrap();
+        send(&mut e, k, MAX_TIME - 9, propose(1, 1, MAX_TIME)).unwrap();
+        let info = e.resource().pending_window().unwrap();
+        assert_eq!(info.sample_until_ns, u64::MAX - 15);
+        assert_eq!(info.deadline_ns, MAX_TIME);
+        assert_eq!(
+            send(&mut e, k, MAX_TIME - 2, Event::Commit(1)),
+            Err(Error::InvalidWindow)
+        );
+        e.tick(MAX_TIME).unwrap();
+        assert_eq!(e.resource().pending_window(), None);
+        assert!(!e.cancel_candidate(k, 1));
+        assert!(sink.write.is_none());
+        assert_eq!(sink.barrier, Some(Cause::Expired));
+    }
+
+    // Also run in the allocator-free probe.
+    #[cfg_attr(test, test)]
+    #[inline(never)]
+    pub(super) fn cancel_exact_candidate_once() {
+        let (p, k, g) = dimensions::<Inline<1, 1>>(id("arm"), 1, 1).unwrap();
+        let mut sink = Sink::default();
+        let mut e = open(p, &mut sink);
+        send(&mut e, k, 1, Event::Delegate(g)).unwrap();
+        send(&mut e, k, 2, sample(stamp(&p, 2, 0), 1)).unwrap();
+        send(&mut e, k, 3, propose(1, 1, 80)).unwrap();
+        send(&mut e, k, 4, propose(2, 1, 90)).unwrap();
+        let before = e.resource().status();
+        for wrong in [
+            Key {
+                resource: id("base"),
+                ..k
+            },
+            Key {
+                task: id("T2"),
+                ..k
+            },
+            Key {
+                generation: k.generation + 1,
+                ..k
+            },
+        ] {
+            assert!(!e.cancel_candidate(wrong, 2));
+        }
+        for seq in [0, 1, 3] {
+            assert!(!e.cancel_candidate(k, seq));
+        }
+        assert_eq!(e.resource().pending().unwrap().seq, 2);
+        assert_eq!(e.resource().pending_window().unwrap().sample_until_ns, 12);
+        assert!(e.cancel_candidate(k, 2));
+        assert!(!e.cancel_candidate(k, 2));
+        assert_eq!(e.resource().pending_window(), None);
+        assert_eq!(e.resource().status(), before);
+        assert_eq!(e.resource().last_time(), 4);
+        assert_eq!(
+            send(&mut e, k, 5, Event::Commit(2)),
+            Err(Error::NoCandidate)
+        );
+        assert_eq!(
+            send(&mut e, k, 5, propose(2, 1, 90)),
+            Err(Error::SequenceOrder)
+        );
+        send(&mut e, k, 6, propose(3, 1, 90)).unwrap();
+        assert!(!e.cancel_candidate(k, 2));
+        assert!(send(&mut e, k, 7, Event::Commit(3)).unwrap().is_some());
+        // Cancel a successor during the previous write's action interval.
+        send(&mut e, k, 7, propose(4, 1, 90)).unwrap();
+        assert_eq!(send(&mut e, k, 8, Event::Commit(4)), Err(Error::Overlap));
+        assert!(e.cancel_candidate(k, 4));
+        send(&mut e, k, 8, Event::Ack(3)).unwrap();
+        assert_eq!(sink.write, Some((k, 3)));
+        assert!(sink.barrier.is_none());
+    }
+
+    #[test]
+    fn late_cancellation_cannot_discard_the_next_generations_first_proposal() {
+        let (p, old, g) = setup("arm");
+        let mut sink = Sink::default();
+        let mut e = open(p, &mut sink);
+        send(&mut e, old, 1, Event::Delegate(g)).unwrap();
+        send(&mut e, old, 2, sample(stamp(&p, 2, 0), 1)).unwrap();
+        send(&mut e, old, 3, propose(1, 1, 80)).unwrap();
+        send(&mut e, old, 4, Event::Revoke).unwrap();
+        assert_eq!(e.resource().pending_window(), None);
+        let exit = Effect {
+            stamp: stamp(&p, 5, 0),
+            proof: 1,
+            exited: true,
+        };
+        send(&mut e, old, 5, Event::Effect(exit)).unwrap();
+        send(&mut e, old, 5, Event::Exit(1)).unwrap();
+        let new = Key {
+            generation: old.generation + 1,
+            ..old
+        };
+        send(&mut e, new, 6, Event::Delegate(g)).unwrap();
+        send(&mut e, new, 7, sample(stamp(&p, 7, 0), 1)).unwrap();
+        send(&mut e, new, 8, propose(1, 1, 80)).unwrap();
+        assert!(!e.cancel_candidate(old, 1));
+        assert_eq!(e.resource().pending_window().unwrap().accepted_ns, 6);
+        assert!(send(&mut e, new, 9, Event::Commit(1)).unwrap().is_some());
+        assert_eq!(sink.write, Some((new, 1)));
+        assert_eq!(sink.barrier, Some(Cause::Revoked));
+    }
+
+    #[test]
+    fn additional_occupancy_can_only_delay_the_next_dispatch() {
+        let (p, k, g) = setup("arm");
+        let mut sink = Sink::default();
+        let mut e = open(p, &mut sink);
+        send(&mut e, k, 1, Event::Delegate(g)).unwrap();
+        send(&mut e, k, 2, sample(stamp(&p, 2, 0), 1)).unwrap();
+        send(&mut e, k, 3, propose(1, 1, 80)).unwrap();
+        let writer = route(e.binding_id(), Role::Writer);
+        assert_eq!(
+            e.deliver_after(writer, k, &Event::Commit(1), 7, || 6),
+            Err(Error::Overlap)
+        );
+        assert_eq!(e.resource().last_time(), 6);
+        let w = e
+            .deliver_after(writer, k, &Event::Commit(1), 7, || 7)
+            .unwrap()
+            .unwrap();
+        assert_eq!((w.starts_ns, w.ends_ns), (7, 9));
+        send(&mut e, k, 7, propose(2, 1, 80)).unwrap();
+        // A shorter bound must not erase the local end of the first command.
+        for end in [0, 7, 8] {
+            assert_eq!(
+                e.deliver_after(writer, k, &Event::Commit(2), end, || 8),
+                Err(Error::Overlap)
+            );
+        }
+        assert_eq!(e.resource().pending().unwrap().seq, 2);
+        assert_eq!(sink.write, Some((k, 1)));
+    }
+
+    #[test]
+    fn final_evidence_waits_for_occupancy_but_a_violation_can_be_recorded_early() {
+        for (end, sampled, uncertainty, early) in [
+            (0, 5, 0, true), // The local action lasts to 6 ns.
+            (0, 6, 0, false),
+            (7, 7, 1, true),
+            (7, 7, 0, false),
+            (12, 8, 0, true), // Even the arrival at 9 ns precedes the supplied end.
+        ] {
+            let (p, k, g) = setup("arm");
+            let mut sink = Sink::default();
+            let mut e = open(p, &mut sink);
+            send(&mut e, k, 1, Event::Delegate(g)).unwrap();
+            send(&mut e, k, 2, sample(stamp(&p, 2, 0), 1)).unwrap();
+            send(&mut e, k, 3, propose(1, 1, 80)).unwrap();
+            send(&mut e, k, 4, Event::Commit(1)).unwrap();
+            let mut deliver = |event: Event, at| {
+                e.deliver_after(route(e.binding_id(), event.role()), k, &event, end, || at)
+            };
+            deliver(Event::Finish, 4).unwrap();
+            let proof = Effect {
+                stamp: stamp(&p, sampled, uncertainty),
+                proof: 1,
+                exited: true,
+            };
+            deliver(Event::Effect(proof), 9).unwrap();
+            let assessment = Assessment {
+                proof: 1,
+                criterion: p.skill.criterion,
+                goal: g.goal,
+                target: Grade::Pass,
+                constraints: Grade::Pass,
+                history: Grade::Pass,
+            };
+            let expected = if early {
+                Err(Error::EarlyProof)
+            } else {
+                Ok(None)
+            };
+            assert_eq!(deliver(Event::Verify(assessment), 9), expected);
+            assert_eq!(deliver(Event::Exit(1), 9), expected);
+            let expected_status = if early {
+                deliver(Event::Violation(1), 9).unwrap();
+                (Phase::Retiring, Outcome::Failure)
+            } else {
+                (Phase::Closed, Outcome::Success)
+            };
+            let status = e.resource().status();
+            assert_eq!((status.phase, status.outcome), expected_status);
+            assert_eq!(sink.barrier, Some(Cause::Finished));
+        }
+    }
 }

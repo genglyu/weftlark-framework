@@ -12,6 +12,9 @@ use weftlark::usage::{
 };
 use weftlark::{Digest, Grade};
 
+mod writer;
+pub use writer::{GuardedWriter, WriteAttempt, WriterError};
+
 /// One occurrence in the approved plan, including read-only upstream ports.
 #[derive(Clone, Copy, Debug)]
 pub struct SelectedPort<'a> {
@@ -42,6 +45,7 @@ struct Binding {
 /// path. The C3 owner must still consume each action sequence exactly once.
 pub struct PreparedUse {
     binding: Binding,
+    target: writer::Target,
     installation: Installation,
     started: bool,
 }
@@ -139,6 +143,7 @@ impl<H> Host<H> {
         }
 
         Ok(PreparedUse {
+            target: writer::Target::new(intent, selection)?,
             binding: Binding {
                 domain: self.domain.clone(),
                 pin: lease.pin().to_owned(),
@@ -217,19 +222,36 @@ impl BoundUse<'_> {
         host: &Host<H>,
         lease: &mut Lease<T>,
         check: Check,
-        mut evidence: impl FnMut(&str) -> Option<GuardEvidence>,
-        mut facts: impl FnMut(&str) -> Option<Fact>,
+        evidence: impl FnMut(&str) -> Option<GuardEvidence>,
+        facts: impl FnMut(&str) -> Option<Fact>,
         ready: impl FnOnce(&mut T) -> R,
     ) -> Result<(Decision, Option<R>), Refusal> {
+        let decision = self.review_first(host, lease, check, evidence, facts)?;
+        let result = if decision.verdict == Grade::Pass {
+            // Evidence callbacks can surface a late conflict on a shared claim.
+            self.check_lease(host, lease, check, self.binding.tick_ns)?;
+            Some(ready(&mut lease.ports))
+        } else {
+            None
+        };
+        Ok((decision, result))
+    }
+
+    fn review_first<H, T>(
+        &mut self,
+        host: &Host<H>,
+        lease: &Lease<T>,
+        check: Check,
+        mut evidence: impl FnMut(&str) -> Option<GuardEvidence>,
+        mut facts: impl FnMut(&str) -> Option<Fact>,
+    ) -> Result<Decision, Refusal> {
         self.check_lease(host, lease, check, self.binding.tick_ns)?;
         let names = &self.binding.names;
-        let decision = self.attempt.first(
+        Ok(self.attempt.first(
             check,
             |id| names.resolve(&id).and_then(&mut evidence),
             |id| names.resolve(&id).and_then(&mut facts),
-        );
-        let result = (decision.verdict == Grade::Pass).then(|| ready(&mut lease.ports));
-        Ok((decision, result))
+        ))
     }
 
     /// Preserve the writer's evidence even on membership or guard refusal.
@@ -249,10 +271,14 @@ impl BoundUse<'_> {
     ) -> Result<Decision, Refusal> {
         self.check_lease(host, lease, check, 0)?;
         let names = &self.binding.names;
-        Ok(self.attempt.watch(
+        let decision = self.attempt.watch(
             check,
             |id| names.resolve(&id).and_then(&mut evidence),
             |id| names.resolve(&id).and_then(&mut facts),
-        ))
+        );
+        if decision.verdict == Grade::Pass {
+            self.check_lease(host, lease, check, 0)?;
+        }
+        Ok(decision)
     }
 }

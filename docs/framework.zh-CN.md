@@ -40,7 +40,7 @@ python3 -B -m tests.native.capability target/release/weftlark-capability
 
 持续依赖不能只比对两次 `Live`。可在绑定时创建 `Continuity`，让独立监视者提供截至当前的 `Coverage`。摘要覆盖完整许可、成员、时钟映射代次和监视失效计数。`check` 对中断、缺证、时间空窗和身份变化锁存失败或未知。恢复后要重新绑定。框架无法凭两端快照生成中间时段的事实。单一共同触发与先收齐再分别发送的区别见[联合工位接入](../protocol/JOINT.md)。
 
-**端口选用 Use 2 时**，按[持续依赖接入指南](use2.zh-CN.md)调用 `Host::prepare_use`，把每个已选端口标为已读取资料或持续依赖。`BoundUse::first` 同时检查成员、监视覆盖、检查后的保护和当前事实，通过后才同步调用最终提交方。`record` 与 `watch` 分别处理真实写入和后续监督。独立控制器可直接用 [`GuardedAttempt`](../src/usage/guard.rs)。[目录重读反例](validation/hotplug/write-gap.md)解释了为什么更频繁地查看目录仍会漏过故障。
+**端口选用 Use 2 时**，按[持续依赖接入指南](use2.zh-CN.md)调用 `Host::prepare_use`，把每个已选端口标为已读取资料或持续依赖。官方写入端用 [`GuardedWriter`](../crates/wire/src/membership/host/guarded/writer.rs) 绑定原 C3 候选和实际动作，按设备写入时刻核对下一次派发与 C4 证明。自有写入端可接 `BoundUse::first` 的同步回调。两条路径分别用 `record` 和 `watch` 处理真实写入和后续监督。独立控制器可直接用 [`GuardedAttempt`](../src/usage/guard.rs)。[目录重读反例](validation/hotplug/write-gap.md)解释了为什么更频繁地查看目录仍会漏过故障。
 
 [共享时钟示例](../examples/hotplug/src/bin/shared-dependencies.rs)在 `bind` 回调中保存工位端口、读端和上游的实际依赖。`access` 成功只说明按已登记的事件仍可访问。故障可能早于检测，检测还可能早于登记。在最后能阻止写入的位置，逐项核实已选的持续依赖。缺少本地独立互锁或覆盖空窗的证明时保留未知，拒绝继续。不要用一项读端故障推断其他工位也失效。可用[五工位样例与机群回放](validation/hotplug/dependencies.md)检查接线和时序。
 

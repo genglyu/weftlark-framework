@@ -1,4 +1,7 @@
 //! Use 2 on the selected Capability / Membership path. All ports are passive.
+#[path = "guarded_host/writer.rs"]
+mod writer;
+
 use serde_json::{Value, json};
 use weftlark::usage::{Actual, Check, Coverage, Fact, GuardBasis, GuardEvidence};
 use weftlark::{Digest, Grade};
@@ -11,31 +14,41 @@ use weftlark_wire::{
 
 const UPSTREAM: &str = "upstream.camera.calibrated-clock.phase";
 
+fn catalog() -> Value {
+    let mut vectors: Value =
+        serde_json::from_str(include_str!("../../../protocol/capability-cases.json")).unwrap();
+    vectors["sample"].take()
+}
+
+fn port(catalog: &Value, name: &str) -> Registration<Value> {
+    let offer = catalog["offers"][name].clone();
+    let mut handle = catalog["checks"][name].clone();
+    handle["scope"] = json!(hex(&manifest_id(&catalog["scope"])));
+    handle["offer"] = json!(hex(&manifest_id(&json!({"id":name,"offer":offer}))));
+    handle["until_ns"] = json!("200");
+    Registration {
+        name: name.to_owned(),
+        offer,
+        handle,
+    }
+}
+
+fn kit(catalog: &Value) -> Vec<Registration<Value>> {
+    ["catch", "jaw", "memory", "bridge"]
+        .map(|name| port(catalog, name))
+        .into()
+}
+
 // The camera is a read-only upstream of bridge, not a directly claimed resource.
 fn cell(camera_until: u64) -> (Host<Value>, Lease<u32>, Value) {
-    let vectors: Value =
-        serde_json::from_str(include_str!("../../../protocol/capability-cases.json")).unwrap();
-    let catalog = &vectors["sample"];
-    let port = |name: &str| {
-        let offer = catalog["offers"][name].clone();
-        let mut handle = catalog["checks"][name].clone();
-        handle["scope"] = json!(hex(&manifest_id(&catalog["scope"])));
-        handle["offer"] = json!(hex(&manifest_id(&json!({"id":name,"offer":offer}))));
-        handle["until_ns"] = json!("200");
-        Registration {
-            name: name.to_owned(),
-            offer,
-            handle,
-        }
-    };
+    let catalog = catalog();
     let mut host = Host::new(json!({"membership":"1","world":"simulation","run":"demo",
         "owner":"lab","clock":"sim","clock_epoch":8}))
     .unwrap();
     host.tick(100).unwrap();
-    let kit = ["catch", "jaw", "memory", "bridge"].map(port);
-    assert_eq!(host.join("kit", 1, 200, kit.into()).unwrap().code, "ok");
+    assert_eq!(host.join("kit", 1, 200, kit(&catalog)).unwrap().code, "ok");
     assert_eq!(
-        host.join("camera", 4, camera_until, vec![port("beam")])
+        host.join("camera", 4, camera_until, vec![port(&catalog, "beam")])
             .unwrap()
             .code,
         "ok"

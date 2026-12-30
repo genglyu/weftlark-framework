@@ -1,7 +1,10 @@
 //! Membership 1. Serialized management-plane records for one trusted domain.
 //! No network discovery, code loading, physical authority or thread creation.
 mod host;
-pub use host::{BoundUse, Candidate, Host, Lease, PortUse, PreparedUse, Refusal, SelectedPort};
+pub use host::{
+    BoundUse, Candidate, GuardedWriter, Host, Lease, PortUse, PreparedUse, Refusal, SelectedPort,
+    WriteAttempt, WriterError,
+};
 
 use crate::lock::{digest, fields, hex, manifest_id};
 use crate::parse::{grade, parse, positive, time, token};

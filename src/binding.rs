@@ -71,6 +71,17 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Endpoint<P, A, S> {
         self.draining
     }
 
+    /// Abandon just the identified proposal after an additional local veto.
+    /// The sequence remains consumed. This cannot dispatch, revoke an
+    /// in-flight command, clear a resource or remove a successor's proposal.
+    pub fn cancel_candidate(&mut self, key: Key, seq: u32) -> bool {
+        if self.resource.key() != key || !self.resource.pending().is_some_and(|p| p.seq == seq) {
+            return false;
+        }
+        self.resource.discard_candidate();
+        true
+    }
+
     /// A platform veto could not be timestamped. Disable ordinary writes
     /// without inventing a barrier time or a physical result.
     pub(crate) fn disable_writes(&mut self) {
@@ -87,6 +98,22 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Endpoint<P, A, S> {
         event: &Event<S>,
         read_clock: impl FnOnce() -> u64,
     ) -> Check<Option<Write<S>>> {
+        self.deliver_after(route, key, event, 0, read_clock)
+    }
+
+    /// Deliver with an additional, local lower bound on when the previous
+    /// action has ended. Applies to the next dispatch and the earliest
+    /// sample behind final verification and exit. Never weakens C3 or C4.
+    /// The caller supplies the bound on every delivery for the affected
+    /// grant. It is not a timestamp claimed by the sender.
+    pub fn deliver_after(
+        &mut self,
+        route: Route,
+        key: Key,
+        event: &Event<S>,
+        occupied_until_ns: u64,
+        read_clock: impl FnOnce() -> u64,
+    ) -> Check<Option<Write<S>>> {
         require(route.binding_id == self.binding_id, Error::WrongBinding)?;
         self.scope.check(route.origin, event)?;
         require(
@@ -97,13 +124,17 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Endpoint<P, A, S> {
             Error::RetiredBinding,
         )?;
         let context = self.resource.profile().context;
-        let result = self.resource.receive(read_clock(), route.by, key, event)?;
-        // Context and connection changes retire the original Lock 1 binding,
-        // even if the platform later switches back to the original context.
-        if matches!(event, Event::Reconnect(_)) || context != self.resource.profile().context {
-            self.draining = true;
-        }
-        Ok(result)
+        let epoch = self.resource.profile().epoch;
+        // If a clock, platform or audit callback unwinds after a partial
+        // change, never reuse the old binding for ordinary commands.
+        let draining = core::mem::replace(&mut self.draining, true);
+        let result =
+            self.resource
+                .receive_after(read_clock(), route.by, key, event, occupied_until_ns);
+        self.draining = draining
+            || context != self.resource.profile().context
+            || epoch != self.resource.profile().epoch;
+        result
     }
 
     /// Trusted local scheduling only. External inputs must pass through `deliver`.

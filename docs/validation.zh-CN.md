@@ -12,6 +12,8 @@
 
 [Use 2 一致性与宿主接入](validation/usage/README.md)分别检验观测截止、检查后的保护及写入证据。Rust 和独立 Python 均符合 116 项预期。另有 2,048 组多项故障与 8 项宿主测试。[写前重读目录](validation/hotplug/write-gap.md)在初查到假定写入间隔 1 ms、通知延迟 1.5 ms 的 64 工位对照中最多仍漏过 26 个工位。该对照使用合成时序，不含真实写入。
 
+[C3 写入端与 C4 退出](use2.zh-CN.md)在双轴内存设备上按实际动作的起算时刻检查下一次提交、验收和交还。100 ns 派发、110 ns 写入、周期 3 ns 时，112 ns 的证明过早。另有[跨代回执](../crates/wire/tests/guarded_host/writer/late.rs)与[异常回调](../crates/wire/tests/guarded_host/writer/unwind.rs)复核。所有物理效果与回执均为合成输入。
+
 ## 外设发现、匹配与能力组合
 
 2026-12-30 [MuJoCo 接球试验](validation/peripherals/README.md)在不改原应用的条件下更换传感器。每批 42 个场景、336 次配对，逐拍输入、写入、回执、求助、验收和离线真值与原版一致。32 场成功、2 场失败、8 场未知。27 个装机对照、16 个中断和 4 个信号干预单列。两批非计时记录一致。适用于已安装驱动和已复核工况，现场时限与通用硬件接入仍待验证。

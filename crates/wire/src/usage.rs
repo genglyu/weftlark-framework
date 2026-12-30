@@ -21,7 +21,7 @@ pub fn guard_seal(intent: &Digest, name: &str) -> Digest {
     manifest_id(&json!({"guard":name,"intent":hex(intent)}))
 }
 
-fn hash(v: &Value) -> Option<Digest> {
+pub(crate) fn hash(v: &Value) -> Option<Digest> {
     if !digest(v) {
         return None;
     }

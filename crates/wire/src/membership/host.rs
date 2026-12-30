@@ -5,16 +5,21 @@ use crate::lock::{hex, manifest_id};
 use crate::parse::time;
 use serde_json::{Value, json};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use weftlark::{Digest, Id, MAX_TIME};
 
 mod guarded;
-pub use guarded::{BoundUse, PortUse, PreparedUse, SelectedPort};
+pub use guarded::{
+    BoundUse, GuardedWriter, PortUse, PreparedUse, SelectedPort, WriteAttempt, WriterError,
+};
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum Refusal {
     Invalid,
     Clock,
     Collision,
+    /// Evidence contradicts a completed exit on a claimed resource.
+    Isolated,
     Capability(capability::Failure),
     Changed,
     Connect,
@@ -73,6 +78,11 @@ pub struct Host<H> {
     directory: Directory,
     providers: Map<String, Vec<Registration<H>>>,
     owners: Map<String, String>,
+    // Installation is single-use per member instance and canonical resource.
+    writers: Map<String, Set<String>>,
+    // A contradiction discovered after C4 can outlive the old member.
+    // Keep the local veto with the canonical resource, even on rejoin.
+    isolation: Map<String, Arc<AtomicBool>>,
 }
 
 impl<H> Host<H> {
@@ -83,6 +93,8 @@ impl<H> Host<H> {
             directory,
             providers: Map::new(),
             owners: Map::new(),
+            writers: Map::new(),
+            isolation: Map::new(),
         })
     }
 
@@ -92,6 +104,28 @@ impl<H> Host<H> {
     pub fn owner_of(&self, claim: &str) -> Option<&str> {
         self.directory.held.get(claim).map(String::as_str)
     }
+    /// An additional local veto independent of the directory's claim owner.
+    /// Persist this incident and reconcile it with the physical resource
+    /// owner before constructing a replacement domain.
+    pub fn isolated(&self, resource: &str) -> bool {
+        self.isolation
+            .get(resource)
+            .is_some_and(|v| v.load(Ordering::Acquire))
+    }
+
+    /// Import a resource owner's independent veto, including at startup or
+    /// after the original attempt was dropped. Only the trusted management
+    /// plane may call this. Keep the original evidence and incident externally.
+    /// Returns true on the first change. This neither actuates a stop nor
+    /// releases a claim. The platform must also protect in-flight work.
+    pub fn isolate(&mut self, resource: &str) -> Result<bool, Refusal> {
+        if !Id::is_token(resource) {
+            return Err(Refusal::Invalid);
+        }
+        let veto = self.isolation.entry(resource.to_owned()).or_default();
+        Ok(!veto.swap(true, Ordering::AcqRel))
+    }
+
     pub fn now(&self) -> u64 {
         self.directory.now
     }
@@ -110,6 +144,7 @@ impl<H> Host<H> {
     fn update(&mut self, event: &Value) -> Result<Change, Refusal> {
         let change = self.directory.step(event).ok_or(Refusal::Invalid)?;
         for name in &change.departed {
+            self.writers.remove(name);
             if let Some(ports) = self.providers.remove(name) {
                 for p in ports {
                     self.owners.remove(&p.name);
@@ -199,6 +234,12 @@ impl<H> Host<H> {
             return Err(Refusal::Membership("reused"));
         }
         request.busy.extend(d.held.keys().cloned());
+        request.busy.extend(
+            self.isolation
+                .iter()
+                .filter(|(_, loss)| loss.load(Ordering::Acquire))
+                .map(|(resource, _)| resource.clone()),
+        );
         if !extra.is_disjoint(&request.busy) {
             return Err(Refusal::Membership("busy"));
         }
@@ -334,6 +375,9 @@ impl<H> Host<H> {
             .ok_or(Refusal::Membership("unrelated"))?;
         if j.retired.is_some() {
             return Err(Refusal::Membership("retiring"));
+        }
+        if j.claims.iter().any(|claim| self.isolated(claim)) {
+            return Err(Refusal::Isolated);
         }
         let until = d.horizon(j).min(lease.candidate.until);
         if now + lease.candidate.delay >= until {
