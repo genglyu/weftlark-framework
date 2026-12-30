@@ -80,12 +80,19 @@ class BoundArchive(Archive):
     selection (when present) and evidence bytes named by the selected plan.
     """
 
-    def __init__(self, archive: Archive, catalog: Catalog, rescan: Callable[[], Catalog]):
+    def __init__(
+        self,
+        archive: Archive,
+        catalog: Catalog,
+        rescan: Callable[[], Catalog],
+        read_epoch: Callable[[], int],
+    ):
         from _weftlark import CapabilityPlan
 
         super().__init__(archive.root)
         self._resolver = CapabilityPlan(catalog.packet)
         self._scan = rescan
+        self._epoch = read_epoch
         self._snapshot = self.put(catalog.packet)
         self._identity = bytes.fromhex(self._resolver.identity)
         self._pin = self._guard = self._ports = None
@@ -145,10 +152,16 @@ class BoundArchive(Archive):
         resolved = CapabilityPlan(fresh.packet)
         require(resolved.identity == self.plan_id, "plan_changed")
         self.rechecked = self.put(fresh.packet)
-        now = int(parse(fresh.packet)["at_ns"])
+        snapshot = parse(fresh.packet)
+        now = int(snapshot["at_ns"])
         require(now >= int(parse(self.read(self._snapshot))["at_ns"]), "dependency_clock")
         entries = fresh._entries
         selected = tuple(sorted({s["provider"] for s in self.plan["steps"]}))
+        for k in selected:
+            require(
+                canonical(entries[k].offer) == canonical(snapshot["offers"][k]),
+                "registration_changed",
+            )
         self._checks = tuple(entries[k].live for k in selected)
         require(all(check() is True for check in self._checks), "dependency_missing")
         stored = self._artifacts(artifacts)
@@ -157,11 +170,24 @@ class BoundArchive(Archive):
         # enumerated handles, never stale callbacks captured on the first scan.
         ports = resolved.assemble(lambda key, slots: entries[key].connect(slots))
         guard = resolved.watch(bytes.fromhex(pin))
+        epoch = self._epoch()
+        require(type(epoch) is int, "dependency_clock")
+        guard.check(
+            now,
+            bytes.fromhex(pin),
+            self._identity,
+            epoch,
+            all(check() is True for check in self._checks),
+        )
         record = super().claim_simulation(pin, stored)
         self._guard, self._ports = guard, ports
         return record
 
-    def use(self, run, now_ns, epoch):
+    def check_dependencies(self, run):
+        """Run calls this even on silent ticks and immediately before commit."""
+        self.use(run, run.now)
+
+    def use(self, run, now_ns):
         """Check at use, on idle ticks and at the writer. Do not retain the result."""
         try:
             if (
@@ -172,6 +198,8 @@ class BoundArchive(Archive):
             ):
                 raise Refusal("binding_inactive")
             healthy = all(check() is True for check in self._checks)
+            epoch = self._epoch()
+            require(type(epoch) is int and type(now_ns) is int, "dependency_clock")
             self._guard.check(now_ns, bytes.fromhex(run.pin), self._identity, epoch, healthy)
             return self._ports
         except Exception as exc:

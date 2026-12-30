@@ -1,0 +1,17 @@
+phase,fault,at_ns,cause,dispatched,applied,receipts,uncertain,outcome,retry,remaining
+after_receipt,gate,172000000,dependency_missing,1,1,1,False,unknown,retired_run,optical.catch jaw.pair bus.39 local.program range.to.gate select.centre bus.71
+after_receipt,gate,174000000,dependency_missing,2,2,2,False,unknown,retired_run,optical.catch jaw.pair bus.39 local.program range.to.gate select.centre bus.71
+after_receipt,gate,176000000,dependency_missing,3,3,3,False,unknown,retired_run,optical.catch jaw.pair bus.39 local.program range.to.gate select.centre bus.71
+after_receipt,gate,178000000,dependency_missing,4,4,4,False,unknown,retired_run,optical.catch jaw.pair bus.39 local.program range.to.gate select.centre bus.71
+before_write,gate,172000000,dependency_missing,1,0,0,True,unknown,retired_run,optical.catch jaw.pair bus.39 local.program range.to.gate select.centre bus.71
+before_write,gate,174000000,dependency_missing,2,1,1,True,unknown,retired_run,optical.catch jaw.pair bus.39 local.program range.to.gate select.centre bus.71
+before_write,gate,176000000,dependency_missing,3,2,2,True,unknown,retired_run,optical.catch jaw.pair bus.39 local.program range.to.gate select.centre bus.71
+before_write,gate,178000000,dependency_missing,4,3,3,True,unknown,retired_run,optical.catch jaw.pair bus.39 local.program range.to.gate select.centre bus.71
+before_write,gate,180000000,dependency_missing,5,4,4,True,unknown,retired_run,optical.catch jaw.pair bus.39 local.program range.to.gate select.centre bus.71
+after_receipt,witness,174000000,dependency_missing,2,2,2,False,unknown,retired_run,
+after_receipt,epoch,174000000,dependency_replaced,2,2,2,False,unknown,retired_run,optical.catch jaw.pair bus.39 local.program bus.11
+after_receipt,selection,174000000,dependency_missing,2,2,2,False,unknown,retired_run,
+after_receipt,reservation,174000000,dependency_missing,2,2,2,False,unknown,retired_run,
+after_proposal,precommit,176000000,dependency_missing,2,2,2,False,unknown,retired_run,
+tick,expiry,100000000,dependency_expired,0,0,0,False,unknown,retired_run,
+tick,expiry,176000000,dependency_expired,2,2,2,False,unknown,retired_run,

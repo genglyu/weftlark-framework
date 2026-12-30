@@ -1,0 +1,28 @@
+case,decision,reasons,steps,writes
+aliased_serial,unavailable,missing,,0
+array_only,unavailable,missing,,0
+backwards,unavailable,missing unchecked,,0
+bad_depth,unavailable,unchecked,,0
+bad_firmware,unavailable,missing,,0
+budget,budget_exhausted,,,0
+busy,unavailable,busy,,0
+converted_only,resolved,,optical.catch jaw.pair bus.39 local.program range.to.gate select.centre bus.71,0
+depth_only,unavailable,missing,,0
+empty,unavailable,missing,,0
+failed_fast_path,resolved,,optical.catch jaw.pair bus.39 local.program range.to.gate select.centre bus.71,0
+fastest,resolved,,optical.catch jaw.pair bus.39 local.program bus.11,0
+horizon,unavailable,expired,,0
+inconsistent_clock,unavailable,unchecked,,0
+just_enough,resolved,,optical.catch jaw.pair bus.39 local.program bus.11,0
+misaligned,unavailable,missing unchecked,,0
+missing_lane,unavailable,missing,,0
+reordered,resolved,,optical.catch jaw.pair bus.39 local.program bus.11,0
+sensor_delay,unavailable,missing,,0
+slow,unavailable,missing period,,0
+tie,ambiguous,,,0
+tie_depth,ambiguous,,,0
+trigger_only,unavailable,missing,,0
+unknown_extra,resolved,,optical.catch jaw.pair bus.39 local.program bus.11,0
+unselected,unavailable,unselected,,0
+unsupported,unavailable,missing,,0
+wrong_material,unavailable,unchecked,,0

@@ -67,7 +67,7 @@ class Discovery(unittest.TestCase):
         )
 
     def stage(self):
-        w = BoundArchive(self.archive, self.scan(), self.scan)
+        w = BoundArchive(self.archive, self.scan(), self.scan, lambda: 2)
         pin = w.prepare(self.release, self.c, self.env, world="simulation", run="a")
         self.tag = "fresh"
         return w, pin
@@ -84,14 +84,14 @@ class Discovery(unittest.TestCase):
             w.claim_simulation(pin, self.env | self.b)
         errors = []
         run = SimpleNamespace(pin=pin, status=("running",), fault=None, cancel=errors.append)
-        root = w.use(run, 100, 2)
+        root = w.use(run, 100)
         self.assertEqual(root[1]["eyes"][1]["ray"], ("beam", {}))
         self.live = False
         with self.assertRaisesRegex(ValueError, "dependency_missing"):
-            w.use(run, 101, 2)
+            w.use(run, 101)
         self.live = True
         with self.assertRaisesRegex(Refusal, "binding_inactive"):
-            w.use(run, 102, 2)
+            w.use(run, 102)
         self.assertEqual(errors, ["dependency_missing", "binding_inactive"])
 
     def test_approved_replacement_still_requires_new_binding(self):
@@ -106,6 +106,25 @@ class Discovery(unittest.TestCase):
         w, pin = self.stage()
         self.d["busy"].append("hand.right")
         with self.assertRaisesRegex(ValueError, "unavailable"):
+            w.claim_simulation(pin, self.env | self.b)
+        self.assertFalse(self.registrations)
+
+    def test_epoch_change_between_probing_and_activation(self):
+        w = BoundArchive(self.archive, self.scan(), self.scan, lambda: 3)
+        pin = w.prepare(self.release, self.c, self.env, world="simulation", run="a")
+        with self.assertRaisesRegex(ValueError, "dependency_replaced"):
+            w.claim_simulation(pin, self.env | self.b)
+        self.assertFalse(list(w.root.glob("used-*")))
+
+    def test_handle_descriptor_mutated_after_scan(self):
+        def stale():
+            catalog = self.scan()
+            self.d["offers"]["beam"]["entry"] = "unexpected"
+            return catalog
+
+        w = BoundArchive(self.archive, self.scan(), stale, lambda: 2)
+        pin = w.prepare(self.release, self.c, self.env, world="simulation", run="a")
+        with self.assertRaisesRegex(Refusal, "registration_changed"):
             w.claim_simulation(pin, self.env | self.b)
         self.assertFalse(self.registrations)
 
@@ -129,7 +148,7 @@ class Discovery(unittest.TestCase):
         link(self.d)
         self.assertIsNone(self.scan().resolve()["error"])
         with self.assertRaisesRegex(ValueError, "wrong_world"):
-            BoundArchive(self.archive, self.scan(), self.scan)
+            BoundArchive(self.archive, self.scan(), self.scan, lambda: 2)
 
 
 if __name__ == "__main__":

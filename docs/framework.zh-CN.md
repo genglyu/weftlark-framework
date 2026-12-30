@@ -13,6 +13,10 @@
 3. 核对新鲜目录、实际内容和资源占用，锁定新的运行绑定。仿真侧 [Catalog、Endpoint 和 BoundArchive](../weftlark/sim/capability.py) 通过 [Python 绑定](../bindings/python/src/discovery.rs) 调用同一套 Rust 实现。保留应用行为版本，把现场快照、接线和适配内容编入运行环境。取得许可时再次枚举，只装配当前已核实的句柄。外部任务或学习建议无权跳过此步。
 4. `Plan::watch` 生成同一运行专用的 [Guard](../src/capability.rs)。在观测、静默周期和普通写入前检查。只有平台确认设备、选择、工况和独占权全部仍有效，才传 `Some(Live)`。其余传 `None`。失败锁存，调用方负责立即否决、执行既定失联处置、区分在途与已回执动作并重新申请委托。重插不得复用旧许可。
 
+原生 Rust 宿主可以使用 [Catalog::discover](../crates/wire/src/capability/catalog.rs)。用 `Registration<H>` 携带逻辑端口、能力声明和任意本地句柄。独立回调按当前句柄核实证据。首次 `resolve` 后保留方案 ID，激活时重新枚举并在新目录调用 `attach`。只有新方案完全相符才会把当前句柄传给构造函数。见[原生接线测试](../crates/wire/tests/capability.rs)。
+
+仿真接入见[接球外设对照](validation/peripherals/README.md)。平台在准备和激活时两次读取目录，`Run` 在更新本地时钟后、下发前和完结前调用 `BoundArchive.check_dependencies`。驱动在实际使用和写入时调用 `BoundArchive.use`，覆盖信箱下发与设备应用之间的失联窗口。不能缓存检查返回的端口绕开下一次核对。
+
 ```sh
 cargo build --locked --release --bin weftlark-capability
 python3 -B protocol/conformance.py --capability -- target/release/weftlark-capability

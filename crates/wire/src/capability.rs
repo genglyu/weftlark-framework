@@ -1,8 +1,10 @@
 //! Capability 1. Resolve an authenticated, host-collected snapshot before
 //! Lock 1. No device probing, code loading, reservations or control authority.
+mod catalog;
 mod validate;
 use crate::lock::{hex, manifest_id};
 use crate::parse::time;
+pub use catalog::{AttachError, Catalog, Registration, Request};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 use weftlark::capability::{Guard, Live, Loss};

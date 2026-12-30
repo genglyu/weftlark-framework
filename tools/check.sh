@@ -20,6 +20,9 @@ cargo run --locked --release --example skills
 "$PYTHON" -B protocol/conformance.py --lock -- "$PYTHON" -B -m weftlark.lock
 "$PYTHON" -B protocol/conformance.py --capability -- "${CARGO_TARGET_DIR:-target}/release/weftlark-capability"
 "$PYTHON" -B protocol/conformance.py --capability -- "$PYTHON" -B -m weftlark.capability
+ports=docs/validation/peripherals
+"${CARGO_TARGET_DIR:-target}/release/weftlark-capability" < "$ports/catalog.json" | cmp - "$ports/answer.json"
+"$PYTHON" -B -m weftlark.capability < "$ports/catalog.json" | cmp - "$ports/answer.json"
 
 "$PYTHON" -B protocol/conformance.py --learning -- "${CARGO_TARGET_DIR:-target}/release/weftlark-learn"
 "$PYTHON" -B protocol/conformance.py --authoring -- "${CARGO_TARGET_DIR:-target}/release/weftlark-author"
@@ -44,6 +47,7 @@ cargo run --locked --release --example skills
 if [ -n "${WEFTLARK_SIM_PYTHON:-}" ]; then
     sim_path=$(tools/build_sim.sh)
     PYTHONPATH="$sim_path${PYTHONPATH:+:$PYTHONPATH}" "$WEFTLARK_SIM_PYTHON" -B -m tests.native.discovery
+    PYTHONPATH="$sim_path${PYTHONPATH:+:$PYTHONPATH}" "$WEFTLARK_SIM_PYTHON" -B -m tests.native.peripherals
     cargo build --locked --release -p weftlark-wire --example transition_lab
     "$WEFTLARK_SIM_PYTHON" -B -m examples.transition_lab --smoke
     "$WEFTLARK_SIM_PYTHON" -B -m tests.native.simulation \

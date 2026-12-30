@@ -75,6 +75,7 @@ class Run:
         from _weftlark import Simulation
 
         record = archive.claim_simulation(pin, artifacts)
+        self._dependencies = getattr(archive, "check_dependencies", None)
         self._gate = Simulation(canonical(record), task, generation, goal)
         self.period_ns = int(record["binding"]["configure"]["tick_ns"])
         self.pin = self._gate.binding
@@ -191,6 +192,8 @@ class Run:
         self._busy = True
         try:
             self._clock(index, dt)
+            if self._dependencies is not None:
+                self._dependencies(self)
             if self.status[0] == "waiting" and self._suggestion is not None:
                 request, hint = self._suggestion
                 self._gate.advise(self.now, request, hint)
@@ -260,6 +263,8 @@ class Run:
             expires_ns=proposal.expires_ns,
             values=proposal.values,
         )
+        if self._dependencies is not None:
+            self._dependencies(self)
         values, end_ns = self._gate.commit(self.now, seq)
         self.dispatched = seq
         self._record("commit", seq=seq, values=tuple(values), ends_ns=end_ns)
@@ -290,6 +295,8 @@ class Run:
                     raise ValueError("not_paused_on_ask")
             else:
                 self._clock(index, self.period_ns / 1e9)
+            if self._dependencies is not None:
+                self._dependencies(self)
             self._gate.finish(self.now)
             self.barrier("finished")
             self._record("finish")

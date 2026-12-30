@@ -61,3 +61,52 @@ fn watch_uses_the_selected_generation_and_earliest_expiry() {
         Err(Loss::Clock)
     );
 }
+
+fn discover(
+    tag: u32,
+    duplicate: bool,
+) -> Result<capability::Catalog<(String, u32)>, capability::Failure> {
+    use capability::{Catalog, Registration, Request};
+    let d = snapshot();
+    let request = Request {
+        scope: d["scope"].clone(),
+        goal: d["goal"].clone(),
+        at_ns: 100,
+        busy: Default::default(),
+        budget: 60,
+    };
+    let make = |name: &str| Registration {
+        name: name.to_owned(),
+        offer: d["offers"][name].clone(),
+        handle: (name.to_owned(), tag),
+    };
+    let ports = d["offers"]
+        .as_object()
+        .unwrap()
+        .keys()
+        .map(|key| make(key))
+        .chain(duplicate.then(|| make("beam")));
+    Catalog::discover(request, ports, |id, _, _| Some(d["checks"][id].clone()))
+}
+
+#[test]
+fn fresh_registry_uses_new_handles_and_rejects_aliases_and_stale_plans() {
+    use capability::{AttachError, Failure};
+    assert!(matches!(discover(1, true), Err(Failure::Invalid)));
+    let first = discover(1, false).unwrap();
+    assert_eq!(first.packet(), &snapshot());
+    let plan = first.resolve().unwrap();
+    let fresh = discover(2, false).unwrap();
+    let (_, root) = fresh
+        .attach(plan.id(), |(name, tag), ports| {
+            assert_eq!(*tag, 2);
+            if name == "catch" {
+                assert_eq!(ports["eyes"], "bridge");
+            }
+            Ok::<_, ()>(name.as_str())
+        })
+        .unwrap();
+    assert_eq!(root, "catch");
+    let refusal = fresh.attach::<(), ()>([0; 32], |_, _| panic!("must not connect"));
+    assert!(matches!(refusal, Err(AttachError::Changed)));
+}
