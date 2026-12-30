@@ -8,6 +8,8 @@ Follow the [information flow](protocol/FLOW.md) from a task to a write and its e
 
 The [read-only peer example](docs/peer.zh-CN.md) uses `Host::inspect_selection` to check the selected routes without exposing device handles. [Two similar workstations](docs/validation/peer/README.md) show why an independent witness must be checked against the original acquisitions and shared physical dependencies. A conditional hypothesis confers no authority to move.
 
+The [asynchronous assistance example](docs/assistance.zh-CN.md) follows a tray from a peer observation through independent custody, a separate local action and order verification. A route has its own release history. The [offline replay](docs/validation/assistance/README.md) compares two schedules with the same number of timely reads and different order totals.
+
 The optional [Use 2 profile](protocol/USE2.md) separates continuous evidence through the last cancellable check, protection up to irreversible use and the actual writer record. The [Rust host](crates/wire/src/membership/host/guarded.rs) checks each selected port, including shared upstream dependencies. The [guarded writer](crates/wire/src/membership/host/guarded/writer.rs) binds this decision to the pending C3 action and checks C4 evidence against the device's action interval. See the [integration guide](docs/use2.zh-CN.md) and [offline cases](docs/validation/usage/README.md).
 
 [Code-based skill evolution](protocol/PROGRAMS.md) connects program synthesis to local validation and version selection. See [research sources](protocol/PROGRAM_SOURCES.md) and the [offline audit of two 365-byte programs](docs/validation/programs/README.md).

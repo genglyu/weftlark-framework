@@ -1,0 +1,220 @@
+{
+  "evaluation": {
+    "arms": {
+      "early_wakeup": {
+        "geometry": 126,
+        "late_bundle": 2,
+        "late_gate": 7,
+        "late_gate_but_finished_in_time": 4,
+        "no_answer_at_decision": 1,
+        "orders": 241,
+        "pose": 2,
+        "ready_and_geometry": 124,
+        "ready_in_time": 126,
+        "single_order_only": 7,
+        "trials": 128,
+        "usable": 117,
+        "whole_round": 117
+      },
+      "original": {
+        "geometry": 126,
+        "late_bundle": 126,
+        "late_gate_but_finished_in_time": 0,
+        "no_answer_at_decision": 5,
+        "orders": 64,
+        "pose": 2,
+        "ready_and_geometry": 0,
+        "ready_in_time": 0,
+        "single_order_only": 64,
+        "trials": 128,
+        "whole_round": 0
+      },
+      "pipelined": {
+        "geometry": 126,
+        "late_bundle": 1,
+        "late_gate": 12,
+        "late_gate_but_finished_in_time": 8,
+        "no_answer_at_decision": 1,
+        "orders": 237,
+        "pose": 2,
+        "ready_and_geometry": 125,
+        "ready_in_time": 127,
+        "single_order_only": 11,
+        "trials": 128,
+        "usable": 113,
+        "whole_round": 113
+      },
+      "sleep": {
+        "geometry": 126,
+        "late_bundle": 2,
+        "late_gate": 11,
+        "late_gate_but_finished_in_time": 8,
+        "no_answer_at_decision": 2,
+        "orders": 231,
+        "pose": 2,
+        "ready_and_geometry": 124,
+        "ready_in_time": 125,
+        "single_order_only": 5,
+        "trials": 128,
+        "usable": 113,
+        "whole_round": 113
+      }
+    },
+    "gaps": {
+      "early_wakeup": 117,
+      "orders": 169,
+      "pipelined": 113,
+      "sleep": 113
+    },
+    "paired_full_rounds": {
+      "pipelined_vs_sleep": {
+        "both": 102,
+        "first_only": 11,
+        "neither": 4,
+        "second_only": 11
+      },
+      "sleep_vs_early_wakeup": {
+        "both": 104,
+        "first_only": 9,
+        "neither": 2,
+        "second_only": 13
+      }
+    },
+    "retained_resources": {
+      "base": {
+        "MCR": 169,
+        "cnc1": 82,
+        "cnc2": 169,
+        "tray.cnc1": 82,
+        "tray.cnc2": 169,
+        "vehicle.C": 169
+      },
+      "gaps": {
+        "MCR": 343,
+        "cnc1": 174,
+        "cnc2": 343,
+        "tray.cnc1": 174,
+        "tray.cnc2": 343,
+        "vehicle.C": 343
+      }
+    }
+  },
+  "inputs_sha256": {
+    "index": "a10b4a28a928eebf1cf0c139d1ea2a560ece6e839f306292c4e3bcd95e20f00b",
+    "portals": "33ceb01e55d54ce67f6d04576d3914c5c28caba0d9954a3088accb60def76bd0"
+  },
+  "review": {
+    "answers_sha256": "ea126bd58fbb80a51b9f7403d47f3d5dc31ba3813268d7ac9f347cbd51ffeb46",
+    "custody": {
+      "pass": 343,
+      "unknown": 512
+    },
+    "questions_sha256": "ee4a4c113560880fa18096f560c973a0904bd5379367438daaf2fcba3710973c",
+    "read": {
+      "pass": 686,
+      "unknown": 169
+    },
+    "read_withheld": {
+      "late_bundle": 125,
+      "no_read": 9,
+      "read_deadline": 30,
+      "read_unproved": 5
+    },
+    "records": 855
+  },
+  "wire": {
+    "profiles": {
+      "capability": {
+        "events": 1920,
+        "records": 1920
+      },
+      "membership": {
+        "events": 16512,
+        "records": 896
+      },
+      "use": {
+        "events": 3184,
+        "records": 2176
+      }
+    },
+    "use_actual": {
+      "confirmed": 504,
+      "unobserved": 1672
+    },
+    "use_first": {
+      "clock_unknown": {
+        "untrusted_time": 128
+      },
+      "edge_equal": {
+        "stale": 126,
+        "unproved": 2
+      },
+      "edge_minus": {
+        "ok": 126,
+        "unproved": 2
+      },
+      "edge_plus": {
+        "stale": 126,
+        "unproved": 2
+      },
+      "gap_bound": {
+        "unbounded": 128
+      },
+      "latch.gap": {
+        "ok": 126,
+        "unproved": 2
+      },
+      "latch.loss": {
+        "ok": 126,
+        "unproved": 2
+      },
+      "latch.nominal": {
+        "ok": 126,
+        "unproved": 2
+      },
+      "latch.retimestamp": {
+        "ok": 126,
+        "unproved": 2
+      },
+      "local_veto": {
+        "blocked": 128
+      },
+      "missing_local": {
+        "unproved": 128
+      },
+      "nominal": {
+        "ok": 126,
+        "unproved": 2
+      },
+      "old_for_command": {
+        "unavailable": 128
+      },
+      "other_task": {
+        "replaced": 128
+      },
+      "receipt_only": {
+        "missing": 128
+      },
+      "remap": {
+        "untrusted_time": 128
+      },
+      "retired": {
+        "revoked": 128
+      }
+    }
+  },
+  "without_receipts": {
+    "answers_sha256": "93bbe64a0240317aef1afaf1e5b688e8708e17ebea4775e9450d5062a7c4a184",
+    "custody": {
+      "unknown": 343
+    },
+    "questions_sha256": "4628aeb7c87c95d0f97a73ec27b9d481993b75c32f5590ccc652978a6fa200c0",
+    "read": {
+      "unknown": 343
+    },
+    "read_withheld": {
+      "read_unconfirmed": 343
+    },
+    "records": 343
+  }
+}

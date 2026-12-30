@@ -38,6 +38,8 @@ python3 -B -m tests.native.capability target/release/weftlark-capability
 
 **只读扩展。** 用 `Host::inspect_selection` 逐层核对选中端口、成员代次和上游，不接触设备句柄。[同伴观测示例](peer.zh-CN.md)用这个公开接口区分邻车自身的位置、与目标的相对关系和独立工位见证。`ObservationSet` 保留原始送达并按本地档案追溯共同来源。只读结论不产生执行许可。
 
+**异步互助。** 邻车先读码，工位稍后才动作。[读端与动作端接入](assistance.zh-CN.md)用 `assistance::review_with_origins` 展开原始采集，核对独立保管和 Use 2 的当前证据。原始写入、工单验收和通道归还各自记账。
+
 [`weftlark::usage`](../src/usage.rs) 可在 `no_std` 中使用。把入口条件与需持续成立的条件列成 `Requirement` 数组，安装时用 `Requirements::prepare` 核对一次。每个新候选用 `start` 或 `Attempt::new` 开始。`first` 计入源采样下界、到达时间和检查到使用的耗时上界。`record` 单独保存实际写入、确未写入或未知。确认启动后才按 `watch` 检查后续持续条件。监督失效时执行平台已规定的处置。它们只能缩小原有许可。
 
 持续依赖不能只比对两次 `Live`。可在绑定时创建 `Continuity`，让独立监视者提供截至当前的 `Coverage`。摘要覆盖完整许可、成员、时钟映射代次和监视失效计数。`check` 对中断、缺证、时间空窗和身份变化锁存失败或未知。恢复后要重新绑定。框架无法凭两端快照生成中间时段的事实。单一共同触发与先收齐再分别发送的区别见[联合工位接入](../protocol/JOINT.md)。
