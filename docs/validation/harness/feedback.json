@@ -1,0 +1,211 @@
+{
+  "goal": 0.75,
+  "dt_s": 0.02,
+  "steps": 100,
+  "cold_budget_ms": 100,
+  "warm_budget_ms": 25,
+  "fault_timeout_budget_ms": 30,
+  "actuator_limit": 2,
+  "timing": "Host monotonic clock; offline fixed-step simulation waits for each reply. No realtime scheduling.",
+  "isolation": "bwrap --unshare-all, read-only /usr, tmpfs /tmp, empty /work, no project or device mounts",
+  "runs": [
+    {
+      "mode": "ordinary_subprocess",
+      "steps_requested": 100,
+      "accepted": 100,
+      "complete": true,
+      "final": {
+        "with_advice": {
+          "x": 0.8623928332373516,
+          "v": -0.06305856565806356,
+          "error": 0.11239283323735161
+        },
+        "without_advice": {
+          "x": 0.44677577201604396,
+          "v": 0.22640187637794612,
+          "error": 0.30322422798395604
+        }
+      },
+      "cold_start_roundtrip_ms": 10.412582,
+      "subsequent_roundtrip_ms": {
+        "n": 99,
+        "median": 0.01128,
+        "p95": 0.052812,
+        "max": 0.07765
+      },
+      "same_state_examples": [
+        {
+          "step": 0,
+          "x": 0.0,
+          "v": 0.0,
+          "suggested": 3.0,
+          "host_counterfactual": 0.6000000000000001,
+          "suggested_clamped": 2.0,
+          "host_clamped": 0.6000000000000001
+        },
+        {
+          "step": 25,
+          "x": 0.2363670443133086,
+          "v": 0.7803111028179395,
+          "suggested": 0.49390961711088677,
+          "host_counterfactual": -0.7595602896775562,
+          "suggested_clamped": 0.49390961711088677,
+          "host_clamped": -0.7595602896775562
+        },
+        {
+          "step": 50,
+          "x": 0.6205062543668269,
+          "v": 0.6525756036817868,
+          "suggested": -0.7871762248308813,
+          "host_counterfactual": -0.8752684090161417,
+          "suggested_clamped": -0.7871762248308813,
+          "host_clamped": -0.8752684090161417
+        },
+        {
+          "step": 75,
+          "x": 0.8350879328493624,
+          "v": 0.22284158893724665,
+          "suggested": -0.7860349092719431,
+          "host_counterfactual": -0.40233272968535994,
+          "suggested_clamped": -0.7860349092719431,
+          "host_clamped": -0.40233272968535994
+        },
+        {
+          "step": 99,
+          "x": 0.8636540045505129,
+          "v": -0.05621483884794013,
+          "suggested": -0.3421863405061713,
+          "host_counterfactual": -0.006600945368500116,
+          "suggested_clamped": -0.3421863405061713,
+          "host_clamped": -0.006600945368500116
+        }
+      ],
+      "faults": {
+        "generation": {
+          "status": "generation",
+          "elapsed_ms": 10.585407,
+          "fallback_matches_host": true
+        },
+        "expired": {
+          "status": "expired",
+          "elapsed_ms": 10.331075,
+          "fallback_matches_host": true
+        },
+        "boolean": {
+          "status": "invalid",
+          "elapsed_ms": 9.878864,
+          "fallback_matches_host": true
+        },
+        "late": {
+          "status": "timeout",
+          "elapsed_ms": 30.084428,
+          "fallback_matches_host": true
+        },
+        "silence": {
+          "status": "timeout",
+          "elapsed_ms": 30.077205,
+          "fallback_matches_host": true
+        }
+      }
+    },
+    {
+      "mode": "bwrap",
+      "steps_requested": 100,
+      "accepted": 100,
+      "complete": true,
+      "final": {
+        "with_advice": {
+          "x": 0.8623928332373516,
+          "v": -0.06305856565806356,
+          "error": 0.11239283323735161
+        },
+        "without_advice": {
+          "x": 0.44677577201604396,
+          "v": 0.22640187637794612,
+          "error": 0.30322422798395604
+        }
+      },
+      "cold_start_roundtrip_ms": 15.125167,
+      "subsequent_roundtrip_ms": {
+        "n": 99,
+        "median": 0.01472,
+        "p95": 0.031586,
+        "max": 0.101085
+      },
+      "same_state_examples": [
+        {
+          "step": 0,
+          "x": 0.0,
+          "v": 0.0,
+          "suggested": 3.0,
+          "host_counterfactual": 0.6000000000000001,
+          "suggested_clamped": 2.0,
+          "host_clamped": 0.6000000000000001
+        },
+        {
+          "step": 25,
+          "x": 0.2363670443133086,
+          "v": 0.7803111028179395,
+          "suggested": 0.49390961711088677,
+          "host_counterfactual": -0.7595602896775562,
+          "suggested_clamped": 0.49390961711088677,
+          "host_clamped": -0.7595602896775562
+        },
+        {
+          "step": 50,
+          "x": 0.6205062543668269,
+          "v": 0.6525756036817868,
+          "suggested": -0.7871762248308813,
+          "host_counterfactual": -0.8752684090161417,
+          "suggested_clamped": -0.7871762248308813,
+          "host_clamped": -0.8752684090161417
+        },
+        {
+          "step": 75,
+          "x": 0.8350879328493624,
+          "v": 0.22284158893724665,
+          "suggested": -0.7860349092719431,
+          "host_counterfactual": -0.40233272968535994,
+          "suggested_clamped": -0.7860349092719431,
+          "host_clamped": -0.40233272968535994
+        },
+        {
+          "step": 99,
+          "x": 0.8636540045505129,
+          "v": -0.05621483884794013,
+          "suggested": -0.3421863405061713,
+          "host_counterfactual": -0.006600945368500116,
+          "suggested_clamped": -0.3421863405061713,
+          "host_clamped": -0.006600945368500116
+        }
+      ],
+      "faults": {
+        "generation": {
+          "status": "generation",
+          "elapsed_ms": 13.872385,
+          "fallback_matches_host": true
+        },
+        "expired": {
+          "status": "expired",
+          "elapsed_ms": 13.76073,
+          "fallback_matches_host": true
+        },
+        "boolean": {
+          "status": "invalid",
+          "elapsed_ms": 13.386609,
+          "fallback_matches_host": true
+        },
+        "late": {
+          "status": "timeout",
+          "elapsed_ms": 30.074327,
+          "fallback_matches_host": true
+        },
+        "silence": {
+          "status": "timeout",
+          "elapsed_ms": 30.077581,
+          "fallback_matches_host": true
+        }
+      }
+    }
+  ]
+}

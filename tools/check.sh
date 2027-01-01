@@ -14,6 +14,7 @@ cargo test --locked --workspace --release
 cargo run --locked --release --example skills
 cargo run --locked --release -p weftlark-wire --example routine_pick
 cargo run --locked --release -p weftlark-wire --example share_catalog
+cargo run --locked --release -p weftlark-wire --example robo_harness | diff -u docs/validation/harness/author-run.json -
 "$PYTHON" -B -m unittest discover -s protocol
 "$PYTHON" -B -m unittest discover -s tests
 "$PYTHON" -B protocol/conformance.py -- "$PYTHON" -B examples/python_peer.py

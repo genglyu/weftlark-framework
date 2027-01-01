@@ -8,6 +8,7 @@ pub mod capability;
 pub mod collective;
 pub mod decode;
 pub mod forecast;
+pub mod harness;
 pub mod inquiry;
 pub mod lock;
 pub mod membership;

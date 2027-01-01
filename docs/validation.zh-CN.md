@@ -4,6 +4,8 @@
 
 ## 代码演进、扩展与最终写入
 
+[接收方 Robo Harness](validation/harness/README.md)用独立 Python 与 Rust 核对 18 个适用性案例。Pi、dsh 各完成三次无模型握手。命名空间隔离后，合成小车仍能使用外部建议。另用一份轻量模型参数建议，把新工况从 0/8 改到 8/8，同时让旧工况从 8/8 降至 0/8。没有全局替换，未完成真实编码后端到设备的联合试验。
+
 [推演方法的选择](methods.zh-CN.md)同时处理滑台间隙和串行作业时限。[离线枚举](validation/methods/README.md)在偏差声明成立的 459 组几何条件中给出 413 个正确判断、46 个未知。低报名义误差仍可能误判。63 组作业里直接求和与分级判断结果一致，前者的假定成本更低。未测物理引擎的实际速度。
 
 [基本动作与组合规则](routines.zh-CN.md)分开核对已写、实际执行、局部结果和整单。[56 组夹取扰动](validation/routines/feedback/README.md)中，局部结束时未抬起指定目标的次数从仅看写入的 22 次降到双重确认的 4 次。剩下的错件仍需独立核实。[灵巧手归档](validation/routines/hand/README.md)另核对 30,822 拍布尔答复，并检验能估计难度的另一模型是否选得更好。见[验证入口](validation/routines/README.md)。

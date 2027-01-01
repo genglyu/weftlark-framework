@@ -258,6 +258,17 @@ cargo run --locked --release -p weftlark-wire --example share_catalog
 cargo test --locked -p weftlark-wire --test sharing
 ```
 
+### 内置 Robo Harness 怎样接收调参建议
+
+[`weftlark_wire::harness`](../crates/wire/src/harness.rs) 是非实时的接收方接口。它与任何编码智能体、传输和仿真环境解耦。参见[后端选择和实时边界](robo-harness.zh-CN.md)。
+
+1. 宿主用已核对的 `offer.id()`、接收方最新选择、上下文、工单代次和独立证据按[适用性接入例](../protocol/ADAPTATION.md)建立复核记录。先按受信契约检查规则完整、量纲一致、证据有效及联合约束。使用严格解析器后调用 `Assessment::check(&record, offer.id())`。不允许由作者填写当前快照。
+2. `conditions()`、`rehearsal()`、`trial()` 保留分项判断。`next()` 给出下一步工作。只有 `Fit` 和 `Review` 能通过此入口创建作者任务。前者也可以由固定算法完成。`Compare` 仍须独立复测。
+3. 根据预算与授权向 `open(Task { ... })` 提供未使用过的编号、宿主时间窗口、构件与作品格式、说明和实际公开输入索引摘要。保存 `Job`，向独立工作区交付 `brief()` 的精确 UTF-8 字节、`offer()` 和授权输入。编号由宿主持久分配。同一任务不得重开。将工作区中的作品打包成 [Authoring 1](../protocol/AUTHORING.md) 提案与实际字节，受信侧先限流、限大小，再交给 `Job::inspect`。
+4. 哈希和解析完成后才读当前时钟和有效快照。在本地同一仲裁处串行处理取消和 `Checked::finish`。失效传 `None`，即便其他条件已恢复。撤销或无答复也可丢弃句柄。返回的只有待复测的作品摘要，原件由宿主留存。跨重启需保留已撤销与已消费记录。新参数生效另走学习选择和设备侧检查。
+
+[调参示例](../crates/wire/examples/robo_harness.rs)使用存档答复。`cargo run --locked --release -p weftlark-wire --example robo_harness` 会分别列出新旧工况的通过数。示例不启动模型或设备。
+
 ### 跨机体学习与工业审核
 
 [CollectiveHistory](../weftlark/collective.py) 为每个主体和适用范围保留独立选择史。设定固定的学习构件 `part`，由受信的 `snapshot()` 提供当前接口、构型、适配、标定和成员。保存相应内容后再初始化基线。每个成员由其历史的 `member(role)` 提供当前选择和上下文，需按角色排序。应用在读取前排除递归环和资源别名。
