@@ -1,0 +1,39 @@
+{
+  "input_sha256": "925a8b1a4a0dc9896d7c9d57bb81f78b0c7cf11a2e3c277ef79e0f2b465cdbd9",
+  "old_sha256": "a6c06cafc4786bedc11dc51d9aec4cfa91917f5c16877c853054f67c07571724",
+  "new_sha256": "71edbf056aac5501784910578f72fb26a897031dc3515a9bd53f172eb2d2c74a",
+  "archived_targets_verified": 864,
+  "totals": {
+    "original.clean": {
+      "targets": 443556,
+      "old_success": 443556,
+      "new_success": 443556,
+      "regressed": 0,
+      "recovered": 0
+    },
+    "original.changed": {
+      "targets": 443556,
+      "old_success": 410774,
+      "new_success": 440587,
+      "regressed": 0,
+      "recovered": 29813
+    }
+  },
+  "machines": {
+    "original.clean": {
+      "machines": 36,
+      "regressed_machines": 0,
+      "recovered_machines": 0
+    },
+    "original.changed": {
+      "machines": 36,
+      "regressed_machines": 0,
+      "recovered_machines": 36
+    }
+  },
+  "first_regressions": {
+    "original.clean": [],
+    "original.changed": []
+  },
+  "scope": "Frozen original machines and gates, inclusive integer target square; includes previously tested targets."
+}

@@ -1,0 +1,1211 @@
+{
+  "groups": {
+    "original.clean": {
+      "targets": 432,
+      "feasible": 432,
+      "infeasible": 0,
+      "old": {
+        "success": 432
+      },
+      "new": {
+        "success": 432
+      },
+      "paired": {
+        "recovered": 0,
+        "regressed": 0
+      }
+    },
+    "original.changed": {
+      "targets": 432,
+      "feasible": 431,
+      "infeasible": 1,
+      "old": {
+        "success": 410,
+        "failure": 22
+      },
+      "new": {
+        "success": 429,
+        "unknown": 2,
+        "failure": 1
+      },
+      "paired": {
+        "recovered": 19,
+        "regressed": 0
+      }
+    },
+    "fresh.clean": {
+      "targets": 1152,
+      "feasible": 1152,
+      "infeasible": 0,
+      "old": {
+        "success": 1152
+      },
+      "new": {
+        "success": 1152
+      },
+      "paired": {
+        "recovered": 0,
+        "regressed": 0
+      }
+    },
+    "fresh.changed": {
+      "targets": 1152,
+      "feasible": 1151,
+      "infeasible": 1,
+      "old": {
+        "success": 1074,
+        "failure": 78
+      },
+      "new": {
+        "success": 1150,
+        "unknown": 2
+      },
+      "paired": {
+        "recovered": 76,
+        "regressed": 0
+      }
+    },
+    "fresh.shifted": {
+      "targets": 1152,
+      "feasible": 1145,
+      "infeasible": 7,
+      "old": {
+        "success": 1076,
+        "failure": 76
+      },
+      "new": {
+        "unknown": 1152
+      },
+      "paired": {
+        "recovered": 0,
+        "regressed": 1076
+      }
+    },
+    "fresh.negative": {
+      "targets": 1152,
+      "feasible": 1150,
+      "infeasible": 2,
+      "old": {
+        "success": 1074,
+        "failure": 78
+      },
+      "new": {
+        "success": 1149,
+        "unknown": 3
+      },
+      "paired": {
+        "recovered": 75,
+        "regressed": 0
+      }
+    }
+  },
+  "original_22": {
+    "total": 22,
+    "feasible": 21,
+    "new_success": 19,
+    "new_unknown": 2,
+    "infeasible": 1,
+    "new_failure": 1
+  },
+  "index_basis": 0,
+  "cases": [
+    {
+      "robot": "new.1",
+      "index": 1,
+      "target": [
+        27,
+        20
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          36,
+          25
+        ],
+        "command": [
+          36,
+          25
+        ],
+        "predicted": [
+          27,
+          20
+        ],
+        "position": [
+          40,
+          20
+        ],
+        "error": 13,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          23,
+          26
+        ],
+        "command": [
+          23,
+          26
+        ],
+        "predicted": [
+          27,
+          20
+        ],
+        "position": [
+          27,
+          20
+        ],
+        "error": 0,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.1",
+      "index": 5,
+      "target": [
+        16,
+        32
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          23,
+          36
+        ],
+        "command": [
+          23,
+          36
+        ],
+        "predicted": [
+          16,
+          32
+        ],
+        "position": [
+          29,
+          31
+        ],
+        "error": 13,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": null,
+        "command": null,
+        "predicted": null,
+        "position": null,
+        "error": null,
+        "outcome": "unknown",
+        "reason": "unknown"
+      }
+    },
+    {
+      "robot": "new.2",
+      "index": 2,
+      "target": [
+        39,
+        46
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          39,
+          45
+        ],
+        "command": [
+          39,
+          45
+        ],
+        "predicted": [
+          39,
+          46
+        ],
+        "position": [
+          51,
+          47
+        ],
+        "error": 12,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          39,
+          46
+        ],
+        "command": [
+          39,
+          46
+        ],
+        "predicted": [
+          39,
+          47
+        ],
+        "position": [
+          39,
+          48
+        ],
+        "error": 2,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.2",
+      "index": 10,
+      "target": [
+        24,
+        19
+      ],
+      "feasible": false,
+      "old": {
+        "proposed": [
+          19,
+          25
+        ],
+        "command": [
+          19,
+          25
+        ],
+        "predicted": [
+          24,
+          19
+        ],
+        "position": [
+          36,
+          20
+        ],
+        "error": 12,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          14,
+          23
+        ],
+        "command": [
+          14,
+          23
+        ],
+        "predicted": [
+          20,
+          16
+        ],
+        "position": [
+          19,
+          17
+        ],
+        "error": 5,
+        "outcome": "failure",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.3",
+      "index": 0,
+      "target": [
+        10,
+        10
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          31,
+          25
+        ],
+        "command": [
+          31,
+          25
+        ],
+        "predicted": [
+          10,
+          10
+        ],
+        "position": [
+          22,
+          10
+        ],
+        "error": 12,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          16,
+          23
+        ],
+        "command": [
+          16,
+          23
+        ],
+        "predicted": [
+          9,
+          10
+        ],
+        "position": [
+          9,
+          10
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.4",
+      "index": 7,
+      "target": [
+        19,
+        21
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          22,
+          25
+        ],
+        "command": [
+          22,
+          25
+        ],
+        "predicted": [
+          19,
+          21
+        ],
+        "position": [
+          31,
+          21
+        ],
+        "error": 12,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          15,
+          23
+        ],
+        "command": [
+          15,
+          23
+        ],
+        "predicted": [
+          23,
+          21
+        ],
+        "position": [
+          23,
+          20
+        ],
+        "error": 4,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.6",
+      "index": 11,
+      "target": [
+        22,
+        31
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          31,
+          24
+        ],
+        "command": [
+          31,
+          24
+        ],
+        "predicted": [
+          22,
+          31
+        ],
+        "position": [
+          34,
+          31
+        ],
+        "error": 12,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          17,
+          26
+        ],
+        "command": [
+          17,
+          26
+        ],
+        "predicted": [
+          22,
+          31
+        ],
+        "position": [
+          21,
+          31
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.7",
+      "index": 1,
+      "target": [
+        33,
+        12
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          40,
+          15
+        ],
+        "command": [
+          40,
+          15
+        ],
+        "predicted": [
+          33,
+          12
+        ],
+        "position": [
+          46,
+          12
+        ],
+        "error": 13,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          27,
+          17
+        ],
+        "command": [
+          27,
+          17
+        ],
+        "predicted": [
+          33,
+          12
+        ],
+        "position": [
+          33,
+          12
+        ],
+        "error": 0,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.9",
+      "index": 2,
+      "target": [
+        47,
+        35
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          38,
+          23
+        ],
+        "command": [
+          38,
+          23
+        ],
+        "predicted": [
+          47,
+          35
+        ],
+        "position": [
+          60,
+          36
+        ],
+        "error": 13,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          25,
+          26
+        ],
+        "command": [
+          25,
+          26
+        ],
+        "predicted": [
+          47,
+          35
+        ],
+        "position": [
+          46,
+          36
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.9",
+      "index": 3,
+      "target": [
+        26,
+        37
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          18,
+          30
+        ],
+        "command": [
+          18,
+          30
+        ],
+        "predicted": [
+          26,
+          37
+        ],
+        "position": [
+          39,
+          38
+        ],
+        "error": 13,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          14,
+          33
+        ],
+        "command": [
+          14,
+          33
+        ],
+        "predicted": [
+          23,
+          39
+        ],
+        "position": [
+          23,
+          40
+        ],
+        "error": 3,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.9",
+      "index": 4,
+      "target": [
+        42,
+        37
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          33,
+          26
+        ],
+        "command": [
+          33,
+          26
+        ],
+        "predicted": [
+          42,
+          37
+        ],
+        "position": [
+          55,
+          38
+        ],
+        "error": 13,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          20,
+          29
+        ],
+        "command": [
+          20,
+          29
+        ],
+        "predicted": [
+          42,
+          37
+        ],
+        "position": [
+          41,
+          37
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.13",
+      "index": 5,
+      "target": [
+        23,
+        41
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          28,
+          32
+        ],
+        "command": [
+          28,
+          32
+        ],
+        "predicted": [
+          23,
+          41
+        ],
+        "position": [
+          35,
+          41
+        ],
+        "error": 12,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          17,
+          33
+        ],
+        "command": [
+          17,
+          33
+        ],
+        "predicted": [
+          23,
+          40
+        ],
+        "position": [
+          23,
+          41
+        ],
+        "error": 0,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.16",
+      "index": 11,
+      "target": [
+        30,
+        46
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          19,
+          44
+        ],
+        "command": [
+          19,
+          44
+        ],
+        "predicted": [
+          30,
+          46
+        ],
+        "position": [
+          41,
+          47
+        ],
+        "error": 11,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          19,
+          46
+        ],
+        "command": [
+          19,
+          46
+        ],
+        "predicted": [
+          30,
+          47
+        ],
+        "position": [
+          30,
+          49
+        ],
+        "error": 3,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.18",
+      "index": 7,
+      "target": [
+        52,
+        38
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          29,
+          35
+        ],
+        "command": [
+          29,
+          35
+        ],
+        "predicted": [
+          52,
+          38
+        ],
+        "position": [
+          65,
+          38
+        ],
+        "error": 13,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          19,
+          32
+        ],
+        "command": [
+          19,
+          32
+        ],
+        "predicted": [
+          52,
+          38
+        ],
+        "position": [
+          53,
+          38
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.25",
+      "index": 5,
+      "target": [
+        47,
+        30
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          30,
+          40
+        ],
+        "command": [
+          30,
+          40
+        ],
+        "predicted": [
+          47,
+          30
+        ],
+        "position": [
+          60,
+          30
+        ],
+        "error": 13,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          18,
+          41
+        ],
+        "command": [
+          18,
+          41
+        ],
+        "predicted": [
+          47,
+          30
+        ],
+        "position": [
+          48,
+          30
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.27",
+      "index": 1,
+      "target": [
+        23,
+        36
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          19,
+          40
+        ],
+        "command": [
+          19,
+          40
+        ],
+        "predicted": [
+          23,
+          36
+        ],
+        "position": [
+          35,
+          35
+        ],
+        "error": 12,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": null,
+        "command": null,
+        "predicted": null,
+        "position": null,
+        "error": null,
+        "outcome": "unknown",
+        "reason": "unknown"
+      }
+    },
+    {
+      "robot": "new.33",
+      "index": 0,
+      "target": [
+        46,
+        22
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          34,
+          19
+        ],
+        "command": [
+          34,
+          19
+        ],
+        "predicted": [
+          46,
+          22
+        ],
+        "position": [
+          58,
+          23
+        ],
+        "error": 12,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          21,
+          22
+        ],
+        "command": [
+          21,
+          22
+        ],
+        "predicted": [
+          45,
+          22
+        ],
+        "position": [
+          45,
+          23
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.33",
+      "index": 2,
+      "target": [
+        27,
+        13
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          17,
+          15
+        ],
+        "command": [
+          17,
+          15
+        ],
+        "predicted": [
+          27,
+          13
+        ],
+        "position": [
+          40,
+          14
+        ],
+        "error": 13,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          17,
+          14
+        ],
+        "command": [
+          17,
+          14
+        ],
+        "predicted": [
+          27,
+          12
+        ],
+        "position": [
+          28,
+          12
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.33",
+      "index": 7,
+      "target": [
+        40,
+        38
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          27,
+          34
+        ],
+        "command": [
+          27,
+          34
+        ],
+        "predicted": [
+          40,
+          38
+        ],
+        "position": [
+          52,
+          38
+        ],
+        "error": 12,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          15,
+          37
+        ],
+        "command": [
+          15,
+          37
+        ],
+        "predicted": [
+          41,
+          38
+        ],
+        "position": [
+          40,
+          39
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.34",
+      "index": 4,
+      "target": [
+        5,
+        42
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          29,
+          44
+        ],
+        "command": [
+          29,
+          44
+        ],
+        "predicted": [
+          5,
+          42
+        ],
+        "position": [
+          17,
+          41
+        ],
+        "error": 12,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          16,
+          41
+        ],
+        "command": [
+          16,
+          41
+        ],
+        "predicted": [
+          4,
+          42
+        ],
+        "position": [
+          5,
+          41
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.35",
+      "index": 4,
+      "target": [
+        45,
+        25
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          39,
+          39
+        ],
+        "command": [
+          39,
+          39
+        ],
+        "predicted": [
+          45,
+          25
+        ],
+        "position": [
+          57,
+          24
+        ],
+        "error": 12,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          28,
+          41
+        ],
+        "command": [
+          28,
+          41
+        ],
+        "predicted": [
+          45,
+          25
+        ],
+        "position": [
+          44,
+          24
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    },
+    {
+      "robot": "new.35",
+      "index": 9,
+      "target": [
+        37,
+        15
+      ],
+      "feasible": true,
+      "old": {
+        "proposed": [
+          30,
+          28
+        ],
+        "command": [
+          30,
+          28
+        ],
+        "predicted": [
+          37,
+          14
+        ],
+        "position": [
+          48,
+          13
+        ],
+        "error": 11,
+        "outcome": "failure",
+        "reason": null
+      },
+      "new": {
+        "proposed": [
+          20,
+          31
+        ],
+        "command": [
+          20,
+          31
+        ],
+        "predicted": [
+          37,
+          15
+        ],
+        "position": [
+          37,
+          14
+        ],
+        "error": 1,
+        "outcome": "success",
+        "reason": null
+      }
+    }
+  ]
+}
