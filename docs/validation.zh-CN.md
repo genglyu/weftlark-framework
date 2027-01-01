@@ -1,8 +1,10 @@
 # 织翎推荐框架 · 离线验证记录
 
-**2026-12-30**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [12 月 29 日逐轮统计](validation/2026-12-29-native.csv)
+**2027-01-01**　[框架接入](framework.zh-CN.md) · [协议与反例](../protocol/README.md) · [12 月 29 日逐轮统计](validation/2026-12-29-native.csv)
 
 ## 代码演进、扩展与最终写入
+
+[基本动作与组合规则](routines.zh-CN.md)分开核对已写、实际执行、局部结果和整单。[56 组夹取扰动](validation/routines/feedback/README.md)中，局部结束时未抬起指定目标的次数从仅看写入的 22 次降到双重确认的 4 次。剩下的错件仍需独立核实。[灵巧手归档](validation/routines/hand/README.md)另核对 30,822 拍布尔答复，并检验能估计难度的另一模型是否选得更好。见[验证入口](validation/routines/README.md)。
 
 [帮对方重新看见](visibility.zh-CN.md)复核领单、退出和本机复采。[SLAM 隔离合成归档](validation/visibility/README.md)的原停位组用静态匹配副本后，理想到站条件下 C 复归从 1/128 增至 127/128。另加薄板时，E 的副本在 49/128 场删光薄板回波。缺少独立退出证明的 2,233 条模拟领单均留置。另查 8,625 份 Use 2，按任务起点额外否决 575 份保管条件声明过晚的记录，实际写入均未知。
 

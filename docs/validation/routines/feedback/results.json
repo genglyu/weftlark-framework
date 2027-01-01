@@ -1,0 +1,170 @@
+{
+  "suite": "b3e56b6972d80991c71d22379dc12c1677240de9a2a245040ea0543ba25f1f22",
+  "baseline": "8b176f4a42a4c796a7f45d37386ae34879226ad4902fb91cd2afe133d826a72b",
+  "revised": "11388e0f74fef882d14b8c9243f0e757b61a8016b0e941aa3ee429c91dbb1b7a",
+  "development": {
+    "dual": {
+      "writes": 2,
+      "lift_request": true,
+      "finish": false,
+      "terminal": "rule",
+      "execution": "pass",
+      "outcome": "fail",
+      "up": false,
+      "retained": false,
+      "seen": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          10,
+          100
+        ],
+        [
+          1,
+          45,
+          1
+        ],
+        [
+          25,
+          0,
+          0
+        ]
+      ]
+    },
+    "revised": {
+      "writes": 3,
+      "lift_request": true,
+      "finish": true,
+      "terminal": "finish",
+      "execution": "pass",
+      "outcome": "pass",
+      "up": true,
+      "retained": true,
+      "seen": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          10,
+          100
+        ],
+        [
+          1,
+          45,
+          1,
+          100
+        ],
+        [
+          10,
+          100
+        ],
+        [
+          1,
+          50,
+          1,
+          200
+        ],
+        [
+          25,
+          50,
+          25
+        ]
+      ]
+    }
+  },
+  "gates": 10,
+  "held_out": 56,
+  "totals": {
+    "written": {
+      "writes": 205,
+      "lift_requests": 43,
+      "finish": 43,
+      "finish_without_target": 22,
+      "lost_after_finish": 4,
+      "held_at_check": 17,
+      "held_but_asked": 0,
+      "terminal": {
+        "finish": 43,
+        "ask": 13
+      }
+    },
+    "execution": {
+      "writes": 177,
+      "lift_requests": 43,
+      "finish": 35,
+      "finish_without_target": 18,
+      "lost_after_finish": 4,
+      "held_at_check": 13,
+      "held_but_asked": 4,
+      "terminal": {
+        "finish": 35,
+        "ask": 21
+      }
+    },
+    "dual": {
+      "writes": 161,
+      "lift_requests": 43,
+      "finish": 13,
+      "finish_without_target": 4,
+      "lost_after_finish": 4,
+      "held_at_check": 5,
+      "held_but_asked": 12,
+      "terminal": {
+        "finish": 13,
+        "unexecuted": 8,
+        "rule": 15,
+        "conflict": 12,
+        "unknown": 8
+      }
+    },
+    "revised": {
+      "writes": 165,
+      "lift_requests": 42,
+      "finish": 16,
+      "finish_without_target": 4,
+      "lost_after_finish": 4,
+      "held_at_check": 8,
+      "held_but_asked": 12,
+      "terminal": {
+        "finish": 16,
+        "unexecuted": 8,
+        "rule": 12,
+        "conflict": 12,
+        "unknown": 8
+      }
+    }
+  },
+  "gained": [
+    {
+      "contact": 110,
+      "fault": "early_noise",
+      "pulse_at": 2,
+      "bias": 48
+    },
+    {
+      "contact": 140,
+      "fault": "early_noise",
+      "pulse_at": 2,
+      "bias": 48
+    },
+    {
+      "contact": 210,
+      "fault": "early_noise",
+      "pulse_at": 2,
+      "bias": 48
+    }
+  ],
+  "lost": [],
+  "prefixes": {
+    "development": 17,
+    "boundaries": 20,
+    "held_out": 1093,
+    "total": 1130
+  }
+}

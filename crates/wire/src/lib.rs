@@ -14,6 +14,7 @@ pub mod membership;
 pub mod parse;
 pub mod peer;
 pub mod residual;
+pub mod routine;
 pub mod sampling;
 pub mod transition;
 pub mod usage;

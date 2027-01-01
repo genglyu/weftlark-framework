@@ -1,0 +1,56 @@
+{
+  "v": "routine.1",
+  "inputs": [
+    {"name": "present", "unit": "bool"},
+    {"name": "force", "unit": "mN"},
+    {"name": "aligned", "unit": "bool"},
+    {"name": "gap_um", "unit": "um"}
+  ],
+  "axes": [
+    {"name": "close", "unit": "mrad"},
+    {"name": "height", "unit": "mm"}
+  ],
+  "actions": [
+    {
+      "name": "pinch",
+      "criterion": "advanced",
+      "target": [40, 0],
+      "step": [10, 0],
+      "execution": [
+        {"source": "finger.encoder", "unit": "mrad", "min": 8, "max": 12}
+      ],
+      "outcome": [
+        {"source": "gap.camera", "unit": "um", "min": 80, "max": 120}
+      ]
+    },
+    {
+      "name": "lift",
+      "criterion": "held_25mm",
+      "target": [0, 25],
+      "step": [0, 25],
+      "execution": [
+        {"source": "lift.encoder", "unit": "mm", "min": 24, "max": 26}
+      ],
+      "outcome": [
+        {"source": "pad.force", "unit": "mN", "min": 40, "max": 89},
+        {"source": "object.camera", "unit": "mm", "min": 23, "max": 27}
+      ]
+    }
+  ],
+  "nodes": [
+    {"name": "see", "op": "if", "input": "present", "at_least": 1, "yes": "pose", "no": "help"},
+    {"name": "pose", "op": "if", "input": "aligned", "at_least": 1, "yes": "guard", "no": "help"},
+    {"name": "guard", "op": "if", "input": "force", "at_least": 90, "yes": "help", "no": "contact"},
+    {"name": "contact", "op": "if", "input": "force", "at_least": 40, "yes": "gap", "no": "close"},
+    {"name": "gap", "op": "if", "input": "gap_um", "at_least": 160, "yes": "raise", "no": "soft"},
+    {"name": "soft", "op": "if", "input": "force", "at_least": 60, "yes": "help", "no": "close"},
+    {"name": "close", "op": "call", "action": "pinch", "pass": "see", "fail": "help"},
+    {"name": "raise", "op": "call", "action": "lift", "pass": "done", "fail": "help"},
+    {"name": "help", "op": "ask"},
+    {"name": "done", "op": "finish"}
+  ],
+  "limit": 5,
+  "tick_ns": "1000000",
+  "ttl_ns": "5000000",
+  "wait_ns": "10000000"
+}

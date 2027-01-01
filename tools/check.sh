@@ -12,6 +12,7 @@ fi
 cargo build --locked --workspace --release
 cargo test --locked --workspace --release
 cargo run --locked --release --example skills
+cargo run --locked --release -p weftlark-wire --example routine_pick
 "$PYTHON" -B -m unittest discover -s protocol
 "$PYTHON" -B -m unittest discover -s tests
 "$PYTHON" -B protocol/conformance.py -- "$PYTHON" -B examples/python_peer.py
@@ -50,6 +51,9 @@ ports=docs/validation/peripherals
 "$PYTHON" -B -m tests.native.peer "${CARGO_TARGET_DIR:-target}/release/weftlark-peer"
 "$PYTHON" -B -m tests.native.assistance "${CARGO_TARGET_DIR:-target}/release/weftlark-assistance"
 "$PYTHON" -B -m tests.native.inquiry "${CARGO_TARGET_DIR:-target}/release/weftlark-inquiry"
+"$PYTHON" -B -m tests.native.routine "${CARGO_TARGET_DIR:-target}/release/weftlark-routine"
+feedback=docs/validation/routines/feedback
+"$PYTHON" -IB "$feedback/replay.py" "${CARGO_TARGET_DIR:-target}/release/weftlark-routine" | diff -u "$feedback/results.json" -
 "$PYTHON" -B -m tests.native.visibility "${CARGO_TARGET_DIR:-target}/release/weftlark-use" "${CARGO_TARGET_DIR:-target}/release/weftlark-visibility"
 "$PYTHON" -B -m tests.native.hotplug
 # The downstream build above supplies both examples, even outside this checkout.

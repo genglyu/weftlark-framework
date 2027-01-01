@@ -7,6 +7,7 @@
 - 从[信息流与控制权](protocol/FLOW.md)看谁能提议、撤销、写入和验收。第三方可以单独实现[协议](protocol/README.md)，选用自己的语言、通信和调度框架。
 - 按[第三方扩展指南](protocol/EXTENSIONS.md)发布端口。用[独立应用](examples/hotplug/README.md)在运行时增加、移除或更换成员，无须修改框架。参见[交接回放与车队反例](docs/validation/hotplug/README.md)。
 - [用代码演进技能](protocol/PROGRAMS.md)让人或编程智能体交付可复测程序。见[研究资料](protocol/PROGRAM_SOURCES.md)及[两版 365 字节转笔策略的离线复核](docs/validation/programs/README.md)。
+- [用简单规则组合基本动作](docs/routines.zh-CN.md)演示智能体如何从失败记录修改策略，局部如何核对执行和结果。可直接运行 [Rust 夹持与抬升样例](crates/wire/examples/routine_pick.rs)，对照[56 组扰动](docs/validation/routines/feedback/README.md)。
 
 [外设发现与能力组合](protocol/CAPABILITY.md)把驱动契约、实证范围、基础操作和已选记忆匹配到应用需要的端口。[框架接入](docs/framework.zh-CN.md#先选设备和能力再锁定运行)说明怎样装配、重新核验和在失联时阻断旧路径。
 

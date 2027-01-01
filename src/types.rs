@@ -14,13 +14,15 @@ macro_rules! names {
                 match self { $(Self::$variant => $text,)* }
             }
         }
-        impl fmt::Display for $name {
-            fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        impl core::fmt::Display for $name {
+            fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
                 f.write_str(self.as_str())
             }
         }
     };
 }
+
+pub(crate) use names;
 
 // Binding and registry failures are local, never base protocol replies.
 names! { Error {

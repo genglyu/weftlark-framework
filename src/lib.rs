@@ -4,6 +4,8 @@
 //! proposes actions. The trusted adapter must deliver [`Event::Commit`] with
 //! a fresh execution timestamp and drive [`Resource::tick`] even during silence.
 //! [`Registry`] shares attention between resources on the same clock.
+//! [`routine::Machine`] selects and composes local primitives using a bounded
+//! rule table. It requires separate dispatch and effect reports to advance.
 //! [`Scope`] checks the optional world, run and channel binding before delivery.
 //! [`Endpoint`] also enforces an immutable Lock 1 installation at ingress.
 //! [`usage::Attempt`] and [`usage::Continuity`] can veto a stale first use
@@ -32,6 +34,7 @@ pub use registry::*;
 pub mod capability;
 pub mod inquiry;
 pub mod residual;
+pub mod routine;
 pub mod sampling;
 mod scope;
 pub mod transition;
