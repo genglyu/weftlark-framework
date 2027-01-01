@@ -1,18 +1,25 @@
-//! JSON Lines adapter for the optional practice example in BRANCHES.md.
+//! Offline examples in BRANCHES.md and EXCHANGE.md.
 #![forbid(unsafe_code)]
 
 use std::io::{self, BufRead, Write};
-use weftlark_wire::{collective::branches, parse};
+use weftlark_wire::{
+    collective::{branches, exchange},
+    parse,
+};
 
 fn main() -> io::Result<()> {
-    let mut args = std::env::args_os().skip(1);
-    let check = match (args.next(), args.next()) {
-        (None, None) => branches::review,
-        (Some(arg), None) if arg == "--series" => branches::review_series,
+    let args: Vec<_> = std::env::args_os().skip(1).collect();
+    let check: Box<dyn Fn(&serde_json::Value) -> serde_json::Value> = match args.as_slice() {
+        [] => Box::new(branches::review),
+        [arg] if arg == "--series" => Box::new(branches::review_series),
+        [arg, pin] if arg == "--exchange" => {
+            let expected = pin.to_str().unwrap_or_default();
+            Box::new(move |packet| exchange::review(packet, expected))
+        }
         _ => {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidInput,
-                "usage: branch_selection [--series]",
+                "usage: branch_selection [--series | --exchange PLAN_DIGEST]",
             ));
         }
     };

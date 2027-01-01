@@ -332,6 +332,17 @@ python3 -B protocol/test_branches.py --emit | target/release/examples/branch_sel
 python3 -B protocol/test_branches.py -- target/release/examples/branch_selection
 ```
 
+### 怎样区分从未共享和换装后停止共享
+
+[练习交换例](../protocol/EXCHANGE.md)允许从某一代的共同起点分出多组，指定每轮哪些主体收到哪些成果。将计划摘要从评价方独立传给 [`collective::exchange::review`](../crates/wire/src/collective/exchange.rs)。`branch_selection --exchange PLAN_DIGEST` 按行读取同一计划下的完整记录，核对实际输入、各自继承的前驱状态、每一封来信以及计量。末轮组的开销包含前驱组已经花过的部分。`last_delivery` 保留每台机器最后一次收到消息的代次，之后断开不清零。
+
+```sh
+cargo build --locked --release -p weftlark-wire --example branch_selection
+python3 -B protocol/test_exchange.py -- target/release/examples/branch_selection
+```
+
+接入时先记录实际读取，再用计划核对。不能用计划生成一份假定已经交付的清单。宿主另验输入原件、计算隔离和候选的实际使用。[腕部相机实验](validation/wrist-branches/README.md)从各步原件投影出练习记录，另用候选来源和独立留出结果核对采用及收益。该检查不要求控制核心安装学习模块。
+
 ### 机群怎样找到能复用的经验
 
 先问本次需要什么。请求现场读数走[同伴观测](peer.zh-CN.md)，请别的成员代做走[任务组合](mission.zh-CN.md)。希望成员在下次独立完成时，可以检索[共享条目](../protocol/SHARING.md)。若目标是把生成新技能的工具交给接收方练习，还可走[工作区交付](../protocol/AUTHORING.md)。
