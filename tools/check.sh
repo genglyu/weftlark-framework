@@ -28,6 +28,7 @@ cargo run --locked --release -p weftlark-wire --example robo_harness | diff -u d
 "$PYTHON" -B protocol/test_discrimination.py -- "${CARGO_TARGET_DIR:-target}/release/examples/discriminate"
 "$PYTHON" -B protocol/test_self_model.py -- "${CARGO_TARGET_DIR:-target}/release/examples/self_model"
 "$PYTHON" -B protocol/test_branches.py -- "${CARGO_TARGET_DIR:-target}/release/examples/branch_selection"
+"$PYTHON" -B protocol/test_coverage.py -- "${CARGO_TARGET_DIR:-target}/release/examples/branch_selection" --coverage
 "$PYTHON" -B protocol/test_exchange.py -- "${CARGO_TARGET_DIR:-target}/release/examples/branch_selection"
 "$PYTHON" -IB docs/validation/task-recovery/recover_pick_test.py "${CARGO_TARGET_DIR:-target}/release/examples/recover_pick"
 "$PYTHON" -IB docs/validation/recovery-evidence/test_evidence.py "${CARGO_TARGET_DIR:-target}/release/examples/recover_evidence"

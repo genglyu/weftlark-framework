@@ -8,6 +8,7 @@ use std::collections::BTreeSet;
 use weftlark::{Digest, Id};
 
 pub mod branches;
+pub mod coverage;
 pub mod exchange;
 pub mod sharing;
 

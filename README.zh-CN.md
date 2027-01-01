@@ -47,6 +47,7 @@
 | [能力接入 Capability 1](protocol/CAPABILITY.md) | [枚举和激活](crates/wire/src/capability/catalog.rs)、[组合求解](crates/wire/src/capability.rs)与[运行保护](src/capability.rs)分开。提供[七份接口示例](protocol/optical-ports.json)及[独立 Python 复核](weftlark/capability.py) |
 | [能力版本 Capability Set 1](protocol/CAPABILITY-SET.md) | [Rust 清单复核和匹配](crates/wire/src/capability/set.rs)区分本机各版承诺和异构来源。可将[本机历史](weftlark/capability_set.py)和允许披露的代码导出到 Git |
 | [构型切换与分支演进](protocol/BRANCHES.md) | 用[腕部相机示例](src/visibility/body.rs)区分可共享的投影方法、本机参数和动态遮挡。用[练习分支筛选](crates/wire/src/collective/branches.rs)按任务保留多种取舍 |
+| [按任务达标与保留互补方案](protocol/COVERAGE.md) | [Rust 选择器](src/coverage.rs)只读事前条件。用[配对复核](docs/validation/self-model/README.md#只保留总分更高的程序会怎样)区分统一选法与事后逐案择优 |
 | [成员变化 Membership 1](protocol/MEMBERSHIP.md) | [扩展宿主](crates/wire/src/membership/host.rs)接受自定义句柄。原任务只依赖已绑定的成员，离开后保留未清占用 |
 | [启动与监督 Use 1](protocol/USE.md) | [本地检查](src/usage.rs)区分允许启动、实际写入及后续监督。另有[联合触发与退出](protocol/JOINT.md)的[工位示例](examples/station.py) |
 | [连续证据与保护 Use 2](protocol/USE2.md) | [Rust 宿主接入](docs/use2.zh-CN.md)逐项核对已选端口、监视证据和检查到写入之间的保护。[离线复核](docs/validation/usage/README.md)记录拒绝、未知和实际写入的关系 |

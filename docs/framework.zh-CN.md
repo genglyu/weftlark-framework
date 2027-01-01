@@ -333,6 +333,30 @@ python3 -B protocol/test_self_model.py -- target/release/examples/self_model
 
 见[本机分支装载](../crates/wire/tests/body_variant.rs)和[曝光、换装与近处物体](../tests/body_view.rs)。这两项检查均不需要相机驱动。
 
+### 达标后如何停止搜索
+
+[覆盖算例](../protocol/COVERAGE.md)分两个接口。先用 [`weftlark::coverage::Menu`](../src/coverage.rs) 选择本次可提议的方案。宿主在调用前固定同一时刻的任务、列顺序、版本和各项检查依据。每行是一项必要条件，列是不同的方案。`None` 掩码表示考虑全部方案。没有合格列时 `choice()` 返回 `None`，宿主仍需检查缺证和否决原因，决定求助或保护。
+
+```rust
+use weftlark::{coverage::Menu, Grade::{Pass, Unknown}};
+
+let checks = [[Pass, Pass, Pass], [Unknown, Pass, Pass]];
+let candidates = Menu::new(&checks, Some(2), None).unwrap();
+assert_eq!(candidates.choice(), Some(2));
+let reduced = Menu::new(&checks, Some(2), Some(&[true, true, false])).unwrap();
+assert_eq!(reduced.choice(), Some(1));
+```
+
+选择只读事前检查，不分配内存。`current` 指本次优先考虑的方案，重新检查通过才可沿用。这一步不承担设备组合消歧或动作交接。核对输入形状后，选择的最坏工作量与检查项数乘以方案数成正比。
+
+另用 [`weftlark_wire::collective::coverage::review`](../crates/wire/src/collective/coverage.rs) 比较保留子集前后的逐案结果。JSON 输入先用 `weftlark_wire::parse::parse` 拒绝重复键。先传 `rows=[]` 预览，再给出同一组的配对表，选择不应受事后结果影响。若缩减改变了时延、依赖或可见信息，需要重新评测，不能沿用旧表。
+
+```sh
+cargo build --locked --release -p weftlark-wire --example branch_selection
+python3 -B protocol/test_coverage.py --emit | target/release/examples/branch_selection --coverage
+python3 -B protocol/test_coverage.py -- target/release/examples/branch_selection --coverage
+```
+
 ### 为下一轮练习保留候选
 
 [`weftlark_wire::collective::branches`](../crates/wire/src/collective/branches.rs) 在控制循环外处理练习结果。按严格 JSON 入口解析后调用 `review` 复算一批，或用 `review_series` 核对从第一轮开始的整条练习记录。后者会检查任务、构型和前代资格，拒绝重用旧结果。每轮候选两两比较，时间开销按候选数平方乘以指标数增长。宿主控制批次和计算预算，另查数据来源、同等试验机会和未上报的失败。
