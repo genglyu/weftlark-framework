@@ -20,6 +20,8 @@
 
 [按需观测](protocol/SAMPLING.md)区分局部采样和高层求助，见[灵巧手历史复核](docs/validation/sampling/README.md)。观测及时到达时，还要检查有没有时间让动作生效。[接球实例](docs/validation/catch/README.md)把看哪里、看几次、何时闭合存成同一份局部记忆。另用独立传感器判定结果。
 
+[取证与判别](protocol/DISCRIMINATION.md)讨论哪一项额外读数能改变当前判断。[配对盲测](docs/validation/recovery-pairs/README.md)让编码智能体在初始观测相同、执行结果不同的场景中自行设计补救方法。
+
 [机器人工作区](docs/harness.zh-CN.md)推荐以 Codex 等成熟 coding harness 承担工具制作和技能发现。用同一份分析工具为不同机体生成解法，局部练习、独立复测和重新装载各有记录。见 [591 场仿真及复现入口](docs/validation/authoring/README.md)。
 
 [Codex 实际接入](docs/validation/codex/README.md)让模型在物理仿真继续运行时看图给建议，也让它根据三次阶跃响应生成可反复使用的工具。局部技能根据异常[重新练习和选择版本](docs/validation/codex/local.zh-CN.md)，Rust 核心保留提交检查。可用[离线脚本](tools/check_codex.sh)复核原结果，无需账号。

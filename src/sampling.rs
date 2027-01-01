@@ -5,6 +5,8 @@
 //! The platform still checks the full observation at the actual commit.
 use crate::{Grade, MAX_TIME};
 
+pub mod discrimination;
+
 /// The two absolute cutoffs are inclusive. The sample lifetime is exclusive.
 /// All values use the same trusted execution clock, in nanoseconds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

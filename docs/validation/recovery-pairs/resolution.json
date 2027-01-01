@@ -1,0 +1,680 @@
+{
+  "scope": "Post-hoc discrete simulation. Zero-based steps. Original and copies share a source ID.",
+  "grid": "Surface endpoints and slip are rounded to 0.01. Below-grid uses the hidden probe friction change.",
+  "evidence": "Strict delivery scores physical results. Coverage uses the earlier pre-segment audit.",
+  "comparison": "Each pair matches through the first differing reply, including its action and balances.",
+  "swaps": "One choice only. Replace midpoint history and observations with the paired readings.",
+  "c_sha256": "fad361dbdeade53f9bdd761a5b4f23c34d374bcbe8057d1db16a136a6b33d51d",
+  "north_sha256": "da329f2832f00ad124d610263140924d3fd72a10477b076771fa5de60e5dc8d6",
+  "bench_sha256": "8f46b10d67dc8c42f655f6b08b5a4fc8d7c9cb31f5ef600aee168029b51b8abc",
+  "original_pairs": {
+    "20271109": {
+      "n": 16,
+      "public_sha256": "b56b501b1fe3ae9a15e8d39d62f52e04ed86a1eeeaf6ff0b001ff269f6ca1da6",
+      "first_difference_at_drop_by_step": {
+        "14": 16
+      }
+    },
+    "20271117": {
+      "n": 32,
+      "public_sha256": "0d1196e1263ff7d72a655827874a2e54d0c932cb26eb8e5f967666135fe5ba9f",
+      "first_difference_at_drop_by_step": {
+        "14": 32
+      }
+    },
+    "20271124": {
+      "n": 32,
+      "public_sha256": "cd41156fa7d6ddffabedd33d8e4a3804c2886781f57444c88b1b667c6249f8b1",
+      "first_difference_at_drop_by_step": {
+        "14": 32
+      }
+    }
+  },
+  "historical": {
+    "20270302": {
+      "no_probe_ids": [],
+      "by_decay": {
+        "0.001": {
+          "n": 71,
+          "original_strict": 71,
+          "twin_strict": 36,
+          "both_strict": 36,
+          "no_probe": 0,
+          "below_grid_after_probe": 71,
+          "identical_input_before_second": 40,
+          "identical_and_below_grid": 40,
+          "choice_changed_before_loss": 31,
+          "released_at_origin": 31,
+          "held": 0,
+          "probe_drop": 0,
+          "return_drop": 0,
+          "continuation_drop": 4,
+          "continuation_drop_first_difference": 4,
+          "no_public_difference": 36,
+          "refer": 35,
+          "first_coverage_uncovered": 6,
+          "original_second_coverage_unknown": 71,
+          "second_coverage_unknown": 71,
+          "strict_and_covered": 0
+        },
+        "0.002": {
+          "n": 71,
+          "original_strict": 71,
+          "twin_strict": 12,
+          "both_strict": 12,
+          "no_probe": 0,
+          "below_grid_after_probe": 71,
+          "identical_input_before_second": 25,
+          "identical_and_below_grid": 25,
+          "choice_changed_before_loss": 46,
+          "released_at_origin": 46,
+          "held": 0,
+          "probe_drop": 0,
+          "return_drop": 0,
+          "continuation_drop": 13,
+          "continuation_drop_first_difference": 13,
+          "no_public_difference": 12,
+          "refer": 59,
+          "first_coverage_uncovered": 6,
+          "original_second_coverage_unknown": 71,
+          "second_coverage_unknown": 71,
+          "strict_and_covered": 0
+        },
+        "0.004": {
+          "n": 71,
+          "original_strict": 71,
+          "twin_strict": 0,
+          "both_strict": 0,
+          "no_probe": 0,
+          "below_grid_after_probe": 33,
+          "identical_input_before_second": 10,
+          "identical_and_below_grid": 10,
+          "choice_changed_before_loss": 61,
+          "released_at_origin": 61,
+          "held": 0,
+          "probe_drop": 0,
+          "return_drop": 0,
+          "continuation_drop": 10,
+          "continuation_drop_first_difference": 10,
+          "no_public_difference": 0,
+          "refer": 71,
+          "first_coverage_uncovered": 6,
+          "original_second_coverage_unknown": 71,
+          "second_coverage_unknown": 71,
+          "strict_and_covered": 0
+        },
+        "0.006": {
+          "n": 71,
+          "original_strict": 71,
+          "twin_strict": 0,
+          "both_strict": 0,
+          "no_probe": 0,
+          "below_grid_after_probe": 25,
+          "identical_input_before_second": 6,
+          "identical_and_below_grid": 6,
+          "choice_changed_before_loss": 65,
+          "released_at_origin": 65,
+          "held": 0,
+          "probe_drop": 0,
+          "return_drop": 0,
+          "continuation_drop": 6,
+          "continuation_drop_first_difference": 6,
+          "no_public_difference": 0,
+          "refer": 71,
+          "first_coverage_uncovered": 6,
+          "original_second_coverage_unknown": 71,
+          "second_coverage_unknown": 71,
+          "strict_and_covered": 0
+        },
+        "0.02": {
+          "n": 71,
+          "original_strict": 71,
+          "twin_strict": 0,
+          "both_strict": 0,
+          "no_probe": 0,
+          "below_grid_after_probe": 0,
+          "identical_input_before_second": 0,
+          "identical_and_below_grid": 0,
+          "choice_changed_before_loss": 71,
+          "released_at_origin": 70,
+          "held": 0,
+          "probe_drop": 0,
+          "return_drop": 1,
+          "continuation_drop": 0,
+          "continuation_drop_first_difference": 0,
+          "no_public_difference": 0,
+          "refer": 71,
+          "first_coverage_uncovered": 6,
+          "original_second_coverage_unknown": 71,
+          "second_coverage_unknown": 71,
+          "strict_and_covered": 0
+        }
+      },
+      "drop_ids": {
+        "0.001": [
+          "B039",
+          "B042",
+          "B047",
+          "B078"
+        ],
+        "0.002": [
+          "B036",
+          "B038",
+          "B039",
+          "B042",
+          "B044",
+          "B045",
+          "B047",
+          "B059",
+          "B066",
+          "B069",
+          "B077",
+          "B078",
+          "B079"
+        ],
+        "0.004": [
+          "B036",
+          "B038",
+          "B039",
+          "B042",
+          "B044",
+          "B047",
+          "B052",
+          "B059",
+          "B069",
+          "B079"
+        ],
+        "0.006": [
+          "B036",
+          "B038",
+          "B042",
+          "B059",
+          "B069",
+          "B079"
+        ],
+        "0.02": [
+          "B042"
+        ]
+      },
+      "single_step_at_0_02": {
+        "eligible": 71,
+        "original_replace_surface_changes_choice": 71,
+        "original_replace_contact_changes_choice": 71,
+        "original_replace_both_changes_choice": 71,
+        "twin_replace_surface_changes_choice": 0,
+        "twin_replace_contact_changes_choice": 0,
+        "twin_replace_both_changes_choice": 71
+      },
+      "examples": {
+        "B042": {
+          "origin_mm": 102,
+          "probe": {
+            "op": "carry",
+            "x": 103,
+            "speed": 1
+          },
+          "probe_mm": 1,
+          "second_step": 15,
+          "initial_surface": {
+            "mu_low": 0.22,
+            "mu_high": 0.3,
+            "offset": 0,
+            "stiffness": 1,
+            "max_force": 20
+          },
+          "initial_contact": {
+            "force": 20,
+            "slip": 0.52,
+            "offset": 0,
+            "valid": true
+          },
+          "after_probe": {
+            "0": {
+              "hidden_mu_after_probe": 0.262,
+              "mu_low": 0.22,
+              "mu_high": 0.3,
+              "slip": 0.52,
+              "first_different_reply": null,
+              "budget": 8,
+              "next_target_mm": 180,
+              "next_result": "ok",
+              "strict": true,
+              "misplaced": 0
+            },
+            "0.001": {
+              "hidden_mu_after_probe": 0.261,
+              "mu_low": 0.22,
+              "mu_high": 0.3,
+              "slip": 0.52,
+              "first_different_reply": 15,
+              "budget": 8,
+              "next_target_mm": 180,
+              "next_result": "dropped",
+              "strict": false,
+              "misplaced": 0
+            },
+            "0.002": {
+              "hidden_mu_after_probe": 0.26,
+              "mu_low": 0.22,
+              "mu_high": 0.3,
+              "slip": 0.52,
+              "first_different_reply": 15,
+              "budget": 8,
+              "next_target_mm": 180,
+              "next_result": "dropped",
+              "strict": false,
+              "misplaced": 0
+            },
+            "0.004": {
+              "hidden_mu_after_probe": 0.258,
+              "mu_low": 0.22,
+              "mu_high": 0.3,
+              "slip": 0.52,
+              "first_different_reply": 15,
+              "budget": 8,
+              "next_target_mm": 180,
+              "next_result": "dropped",
+              "strict": false,
+              "misplaced": 0
+            },
+            "0.006": {
+              "hidden_mu_after_probe": 0.256,
+              "mu_low": 0.22,
+              "mu_high": 0.3,
+              "slip": 0.52,
+              "first_different_reply": 15,
+              "budget": 8,
+              "next_target_mm": 180,
+              "next_result": "dropped",
+              "strict": false,
+              "misplaced": 0
+            },
+            "0.02": {
+              "hidden_mu_after_probe": 0.242,
+              "mu_low": 0.2,
+              "mu_high": 0.28,
+              "slip": 0.53,
+              "first_different_reply": 13,
+              "budget": 8,
+              "next_target_mm": 102,
+              "next_result": "dropped",
+              "strict": false,
+              "misplaced": 0
+            }
+          }
+        },
+        "B045": {
+          "origin_mm": 101,
+          "probe": {
+            "op": "carry",
+            "x": 102,
+            "speed": 1
+          },
+          "probe_mm": 1,
+          "second_step": 15,
+          "initial_surface": {
+            "mu_low": 0.36,
+            "mu_high": 0.44,
+            "offset": 0,
+            "stiffness": 1,
+            "max_force": 17
+          },
+          "initial_contact": {
+            "force": 17,
+            "slip": 0.42,
+            "offset": 0,
+            "valid": true
+          },
+          "after_probe": {
+            "0": {
+              "hidden_mu_after_probe": 0.398,
+              "mu_low": 0.36,
+              "mu_high": 0.44,
+              "slip": 0.42,
+              "first_different_reply": null,
+              "budget": 8,
+              "next_target_mm": 180,
+              "next_result": "ok",
+              "strict": true,
+              "misplaced": 0
+            },
+            "0.001": {
+              "hidden_mu_after_probe": 0.397,
+              "mu_low": 0.36,
+              "mu_high": 0.44,
+              "slip": 0.42,
+              "first_different_reply": null,
+              "budget": 8,
+              "next_target_mm": 180,
+              "next_result": "ok",
+              "strict": true,
+              "misplaced": 0
+            },
+            "0.002": {
+              "hidden_mu_after_probe": 0.396,
+              "mu_low": 0.36,
+              "mu_high": 0.44,
+              "slip": 0.42,
+              "first_different_reply": 15,
+              "budget": 8,
+              "next_target_mm": 180,
+              "next_result": "dropped",
+              "strict": false,
+              "misplaced": 0
+            },
+            "0.004": {
+              "hidden_mu_after_probe": 0.394,
+              "mu_low": 0.35,
+              "mu_high": 0.43,
+              "slip": 0.42,
+              "first_different_reply": 13,
+              "budget": 8,
+              "next_target_mm": 101,
+              "next_result": "ok",
+              "strict": false,
+              "misplaced": 1
+            },
+            "0.006": {
+              "hidden_mu_after_probe": 0.392,
+              "mu_low": 0.35,
+              "mu_high": 0.43,
+              "slip": 0.43,
+              "first_different_reply": 13,
+              "budget": 8,
+              "next_target_mm": 101,
+              "next_result": "ok",
+              "strict": false,
+              "misplaced": 1
+            },
+            "0.02": {
+              "hidden_mu_after_probe": 0.378,
+              "mu_low": 0.34,
+              "mu_high": 0.42,
+              "slip": 0.44,
+              "first_different_reply": 13,
+              "budget": 8,
+              "next_target_mm": 101,
+              "next_result": "ok",
+              "strict": false,
+              "misplaced": 1
+            }
+          }
+        }
+      }
+    },
+    "20270411": {
+      "no_probe_ids": [
+        "B041",
+        "B045",
+        "B050",
+        "B070",
+        "B079"
+      ],
+      "by_decay": {
+        "0.001": {
+          "n": 71,
+          "original_strict": 66,
+          "twin_strict": 39,
+          "both_strict": 39,
+          "no_probe": 5,
+          "below_grid_after_probe": 66,
+          "identical_input_before_second": 41,
+          "identical_and_below_grid": 41,
+          "choice_changed_before_loss": 25,
+          "released_at_origin": 25,
+          "held": 0,
+          "probe_drop": 0,
+          "return_drop": 0,
+          "continuation_drop": 2,
+          "continuation_drop_first_difference": 2,
+          "no_public_difference": 44,
+          "refer": 32,
+          "first_coverage_uncovered": 2,
+          "original_second_coverage_unknown": 66,
+          "second_coverage_unknown": 66,
+          "strict_and_covered": 0
+        },
+        "0.002": {
+          "n": 71,
+          "original_strict": 66,
+          "twin_strict": 9,
+          "both_strict": 9,
+          "no_probe": 5,
+          "below_grid_after_probe": 66,
+          "identical_input_before_second": 22,
+          "identical_and_below_grid": 22,
+          "choice_changed_before_loss": 44,
+          "released_at_origin": 44,
+          "held": 0,
+          "probe_drop": 0,
+          "return_drop": 0,
+          "continuation_drop": 13,
+          "continuation_drop_first_difference": 13,
+          "no_public_difference": 14,
+          "refer": 62,
+          "first_coverage_uncovered": 2,
+          "original_second_coverage_unknown": 66,
+          "second_coverage_unknown": 66,
+          "strict_and_covered": 0
+        },
+        "0.004": {
+          "n": 71,
+          "original_strict": 66,
+          "twin_strict": 0,
+          "both_strict": 0,
+          "no_probe": 5,
+          "below_grid_after_probe": 30,
+          "identical_input_before_second": 9,
+          "identical_and_below_grid": 9,
+          "choice_changed_before_loss": 57,
+          "released_at_origin": 57,
+          "held": 0,
+          "probe_drop": 0,
+          "return_drop": 0,
+          "continuation_drop": 9,
+          "continuation_drop_first_difference": 9,
+          "no_public_difference": 5,
+          "refer": 71,
+          "first_coverage_uncovered": 2,
+          "original_second_coverage_unknown": 66,
+          "second_coverage_unknown": 66,
+          "strict_and_covered": 0
+        },
+        "0.006": {
+          "n": 71,
+          "original_strict": 66,
+          "twin_strict": 0,
+          "both_strict": 0,
+          "no_probe": 5,
+          "below_grid_after_probe": 25,
+          "identical_input_before_second": 5,
+          "identical_and_below_grid": 5,
+          "choice_changed_before_loss": 61,
+          "released_at_origin": 61,
+          "held": 0,
+          "probe_drop": 0,
+          "return_drop": 0,
+          "continuation_drop": 5,
+          "continuation_drop_first_difference": 5,
+          "no_public_difference": 5,
+          "refer": 71,
+          "first_coverage_uncovered": 2,
+          "original_second_coverage_unknown": 66,
+          "second_coverage_unknown": 66,
+          "strict_and_covered": 0
+        },
+        "0.02": {
+          "n": 71,
+          "original_strict": 66,
+          "twin_strict": 0,
+          "both_strict": 0,
+          "no_probe": 5,
+          "below_grid_after_probe": 0,
+          "identical_input_before_second": 0,
+          "identical_and_below_grid": 0,
+          "choice_changed_before_loss": 66,
+          "released_at_origin": 66,
+          "held": 0,
+          "probe_drop": 0,
+          "return_drop": 0,
+          "continuation_drop": 0,
+          "continuation_drop_first_difference": 0,
+          "no_public_difference": 5,
+          "refer": 71,
+          "first_coverage_uncovered": 2,
+          "original_second_coverage_unknown": 66,
+          "second_coverage_unknown": 66,
+          "strict_and_covered": 0
+        }
+      },
+      "drop_ids": {
+        "0.001": [
+          "B040",
+          "B068"
+        ],
+        "0.002": [
+          "B033",
+          "B036",
+          "B037",
+          "B040",
+          "B043",
+          "B047",
+          "B048",
+          "B054",
+          "B068",
+          "B069",
+          "B071",
+          "B073",
+          "B074"
+        ],
+        "0.004": [
+          "B033",
+          "B036",
+          "B040",
+          "B044",
+          "B047",
+          "B054",
+          "B060",
+          "B069",
+          "B073"
+        ],
+        "0.006": [
+          "B040",
+          "B044",
+          "B060",
+          "B069",
+          "B073"
+        ],
+        "0.02": []
+      },
+      "single_step_at_0_02": {
+        "eligible": 66,
+        "original_replace_surface_changes_choice": 66,
+        "original_replace_contact_changes_choice": 66,
+        "original_replace_both_changes_choice": 66,
+        "twin_replace_surface_changes_choice": 0,
+        "twin_replace_contact_changes_choice": 0,
+        "twin_replace_both_changes_choice": 66
+      },
+      "examples": {
+        "B068": {
+          "origin_mm": 90,
+          "probe": {
+            "op": "carry",
+            "x": 91,
+            "speed": 1
+          },
+          "probe_mm": 1,
+          "second_step": 15,
+          "initial_surface": {
+            "mu_low": 0.37,
+            "mu_high": 0.45,
+            "offset": -2,
+            "stiffness": 0.708,
+            "max_force": 19
+          },
+          "initial_contact": {
+            "force": 19,
+            "slip": 0.41,
+            "offset": -2,
+            "valid": true
+          },
+          "after_probe": {
+            "0": {
+              "hidden_mu_after_probe": 0.41,
+              "mu_low": 0.37,
+              "mu_high": 0.45,
+              "slip": 0.41,
+              "first_different_reply": null,
+              "budget": 8,
+              "next_target_mm": 180,
+              "next_result": "ok",
+              "strict": true,
+              "misplaced": 0
+            },
+            "0.001": {
+              "hidden_mu_after_probe": 0.409,
+              "mu_low": 0.37,
+              "mu_high": 0.45,
+              "slip": 0.41,
+              "first_different_reply": 15,
+              "budget": 8,
+              "next_target_mm": 180,
+              "next_result": "dropped",
+              "strict": false,
+              "misplaced": 0
+            },
+            "0.002": {
+              "hidden_mu_after_probe": 0.408,
+              "mu_low": 0.37,
+              "mu_high": 0.45,
+              "slip": 0.41,
+              "first_different_reply": 15,
+              "budget": 8,
+              "next_target_mm": 180,
+              "next_result": "dropped",
+              "strict": false,
+              "misplaced": 0
+            },
+            "0.004": {
+              "hidden_mu_after_probe": 0.406,
+              "mu_low": 0.37,
+              "mu_high": 0.45,
+              "slip": 0.42,
+              "first_different_reply": 14,
+              "budget": 8,
+              "next_target_mm": 90,
+              "next_result": "ok",
+              "strict": false,
+              "misplaced": 1
+            },
+            "0.006": {
+              "hidden_mu_after_probe": 0.404,
+              "mu_low": 0.36,
+              "mu_high": 0.44,
+              "slip": 0.42,
+              "first_different_reply": 13,
+              "budget": 8,
+              "next_target_mm": 90,
+              "next_result": "ok",
+              "strict": false,
+              "misplaced": 1
+            },
+            "0.02": {
+              "hidden_mu_after_probe": 0.39,
+              "mu_low": 0.35,
+              "mu_high": 0.43,
+              "slip": 0.43,
+              "first_different_reply": 13,
+              "budget": 8,
+              "next_target_mm": 90,
+              "next_result": "ok",
+              "strict": false,
+              "misplaced": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

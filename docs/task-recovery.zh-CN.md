@@ -70,3 +70,23 @@ python3 -B protocol/test_recovery.py -- target/release/weftlark-recovery
 [接收端程序](../crates/wire/examples/recover_evidence.rs)固定一版流程，从宿主提取的观测独立计算方案和要求。`model=false` 或证据冲突时返回未知，输入格式不合法时返回 `null`。模型及原件要由宿主核实，不能接受提案者自己声称的 `model=true`。[配对复测](validation/recovery-evidence/README.md)保留了未来突变、缺少历史和错失的旧成功。框架不自动采用这个模型。
 
 在后续的[自主设计试验](validation/recovery-discovery/README.md)中，作者把部分未解决的问题编成上报分支。比较流程时要另问，报告是在失手前还是事后，报告时是否还持有物件，有没有得到可用答复。只给上报总数会把提前避免危险和已经掉落后的求助混在一起。
+
+## 一次额外观察能解决什么
+
+在[配对试验](validation/recovery-pairs/README.md)里，两个物件在搬运前给出了完全相同的公开记录。如果一个程序在两边都决定停止，它可以减少掉落，却仍不知道哪个物件可以交付。若程序得到了不同读数，在一边继续而在另一边停止，仍要看第二件物品停在哪里、谁继续承重，以及还有没有可用的交接方案。
+
+接收端可在[同一个问题](../protocol/DISCRIMINATION.md)下区分三个步骤。
+
+1. 在推演中，给每种尚有依据的情形列出预期测量范围和对同一项必要条件的判断。用 `sampling::discrimination::preview` 比较哪些观测可能区分相反判断。即使某一维不能区分，也可以提出更多通道或换问题。模型不完整时仅用于调查。
+2. 在真实取证之前，用 `Question::open` 固定问题。若没有到读数可用时的保护或失败处置，不能安排需要该动作的取证。可尝试改用较早的原件、独立支撑或他处的观察。审查本身没有签发动作。
+3. 获得新证据后，用 `Question::finish` 复核仍有效的绑定、先后关系和测量条件。先用 `Window::assess` 等待采样就绪，最后一次复核会消费该对象。只有相容解释都认可的条件才可送给后续审查。无相容解释时优先核查预测和原件。持物责任、实际退出、整条路径和目标验收由其他独立证据决定。
+
+例如程序移出 1 mm 后发现滑移，想退回原处松夹。`Checks::fallback` 需要原处仍能接住物件、允许松夹、退回路上也能持续承重的证据。来回各 1 mm 应按 2 mm 计算损耗。若读数没有变化，仍需检查会让余程失手的变化能否藏在仪器的舍入误差内。这两项都应在移出之前评估。实际松夹、独立接收与释放资源另行验收。
+
+可从框架根目录复核[纯计算](../crates/wire/examples/discriminate.rs)与[接收时序](../tests/discrimination.rs)。预测比较在规划阶段的最坏计算量与行数的平方乘通道数成正比。面对已取得的一份读数，运行端计算量与行数乘通道数成正比。两步均不在核心分配内存。宿主另行限制容量和耗时。
+
+```sh
+cargo build --locked --release -p weftlark-wire --example discriminate
+python3 -IB protocol/test_discrimination.py -- target/release/examples/discriminate
+cargo test --locked --release -p weftlark --test discrimination
+```

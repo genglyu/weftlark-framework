@@ -393,7 +393,7 @@ def score(policy_specs, lock_path=None):
     print(out)
 
 
-def score_supplement(reference_dir, policy_path, expected_sha):
+def score_supplement(reference_dir, policy_path, expected_sha, *, name="lake"):
     """Run one separately frozen policy on the main experiment's exact inputs.
 
     The reference directory is read only. No supplement result enters its statistics.
@@ -403,9 +403,9 @@ def score_supplement(reference_dir, policy_path, expected_sha):
     if lab.sha(policy_path) != expected_sha:
         raise ValueError("supplement digest mismatch")
     manifest = json.loads((reference_dir / "summary.json").read_text())
-    for name in ("cases.jsonl", "runs.jsonl"):
-        if lab.sha(reference_dir / name) != manifest["files"][name]:
-            raise ValueError("reference digest mismatch " + name)
+    for filename in ("cases.jsonl", "runs.jsonl"):
+        if lab.sha(reference_dir / filename) != manifest["files"][filename]:
+            raise ValueError("reference digest mismatch " + filename)
     bench, _ = lab.load()
     policy = bench.checked_policy(policy_path)
     reference = {}
@@ -433,14 +433,14 @@ def score_supplement(reference_dir, policy_path, expected_sha):
                 per[key] = record["metrics"]
                 rf.write(
                     json.dumps(
-                        dict(seed=seed, id=c["id"], policy="lake", **record),
+                        dict(seed=seed, id=c["id"], policy=name, **record),
                         separators=(",", ":"),
                         allow_nan=False,
                     )
                     + "\n"
                 )
                 tf.write(
-                    json.dumps(dict(seed=seed, id=c["id"], policy="lake", **timing), separators=(",", ":"))
+                    json.dumps(dict(seed=seed, id=c["id"], policy=name, **timing), separators=(",", ":"))
                     + "\n"
                 )
     if len(per) != 640:
