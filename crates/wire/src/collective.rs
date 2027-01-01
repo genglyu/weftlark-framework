@@ -7,6 +7,7 @@ use serde_json::Value;
 use std::collections::BTreeSet;
 use weftlark::{Digest, Id};
 
+pub mod achievement;
 pub mod branches;
 pub mod coverage;
 pub mod exchange;

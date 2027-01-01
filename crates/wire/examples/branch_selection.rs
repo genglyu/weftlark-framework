@@ -1,9 +1,9 @@
-//! Offline examples in BRANCHES.md, COVERAGE.md and EXCHANGE.md.
+//! Offline examples in BRANCHES.md, ACHIEVEMENT.md, COVERAGE.md and EXCHANGE.md.
 #![forbid(unsafe_code)]
 
 use std::io::{self, BufRead, Write};
 use weftlark_wire::{
-    collective::{branches, coverage, exchange},
+    collective::{achievement, branches, coverage, exchange},
     parse,
 };
 
@@ -12,6 +12,7 @@ fn main() -> io::Result<()> {
     let check: Box<dyn Fn(&serde_json::Value) -> serde_json::Value> = match args.as_slice() {
         [] => Box::new(branches::review),
         [arg] if arg == "--series" => Box::new(branches::review_series),
+        [arg] if arg == "--achievement" => Box::new(achievement::review),
         [arg] if arg == "--coverage" => Box::new(coverage::review),
         [arg, pin] if arg == "--exchange" => {
             let expected = pin.to_str().unwrap_or_default();
@@ -20,7 +21,7 @@ fn main() -> io::Result<()> {
         _ => {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidInput,
-                "usage: branch_selection [--series | --coverage | --exchange PLAN_DIGEST]",
+                "usage: branch_selection [--series | --achievement | --coverage | --exchange PLAN_DIGEST]",
             ));
         }
     };

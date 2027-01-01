@@ -357,6 +357,32 @@ python3 -B protocol/test_coverage.py --emit | target/release/examples/branch_sel
 python3 -B protocol/test_coverage.py -- target/release/examples/branch_selection --coverage
 ```
 
+### 求助后如何复核进步
+
+[练习反馈算例](../protocol/ACHIEVEMENT.md)使用每项检查的当前结果和历史记录。宿主先固定主体、任务、构型和检查项顺序，给每一项分配一个 [`Milestone`](../src/achievement.rs)。调用 `review` 时传入候选的逐项结果、另一组独立检查的结论和实际保留决定。一次调用只遍历固定项一次，核心不分配内存。
+
+```rust
+use weftlark::{achievement::{Milestone, review}, Grade::{Fail, Pass}};
+
+let mut state = [Fail, Pass].map(Milestone::new);
+let gained = review(&mut state, &[Pass, Pass], Pass, true).unwrap();
+assert_eq!(gained.credit, 1);
+let rollback = review(&mut state, &[Fail, Pass], Pass, true).unwrap();
+assert_eq!((rollback.lost, rollback.credit), (1, 0));
+let back = review(&mut state, &[Pass, Pass], Pass, true).unwrap();
+assert_eq!((back.restored, back.credit), (1, 0));
+```
+
+`None` 表示检查项为空或维度不符，状态保持原样。观察到的保留决定即便违反原要求也须如实输入。拒收的候选仍会返回逐类计数，不能把拒收次数当作已退步的次数。重启后从初始版顺序重放完整历史，只用最后一版重建会丢掉曾经达标的记录。宿主还要核实列的含义、版本和原始证据，按轮去重。请勿用反馈直接切换运行版。
+
+```sh
+cargo build --locked --release -p weftlark-wire --example branch_selection
+python3 -B protocol/test_achievement.py --emit | target/release/examples/branch_selection --achievement
+python3 -B protocol/test_achievement.py -- target/release/examples/branch_selection --achievement
+```
+
+[试验接入](validation/achievement/replay.py)把每个工位的固定题、另抽题及当轮选择投影到[离线对读入口](../crates/wire/src/collective/achievement.rs)。实际求助、参数、独立执行与协作结果由[另一个检查程序](validation/achievement/audit.py)核对。
+
 ### 为下一轮练习保留候选
 
 [`weftlark_wire::collective::branches`](../crates/wire/src/collective/branches.rs) 在控制循环外处理练习结果。按严格 JSON 入口解析后调用 `review` 复算一批，或用 `review_series` 核对从第一轮开始的整条练习记录。后者会检查任务、构型和前代资格，拒绝重用旧结果。每轮候选两两比较，时间开销按候选数平方乘以指标数增长。宿主控制批次和计算预算，另查数据来源、同等试验机会和未上报的失败。

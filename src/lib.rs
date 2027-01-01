@@ -32,6 +32,7 @@ mod runtime;
 pub use runtime::*;
 mod registry;
 pub use registry::*;
+pub mod achievement;
 pub mod capability;
 pub mod coverage;
 pub mod inquiry;
