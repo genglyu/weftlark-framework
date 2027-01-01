@@ -2,7 +2,7 @@
 
 [控制接口](framework.zh-CN.md) · [运行绑定](../protocol/LOCK.md) · [Rust 扩展](../bindings/python/src/lib.rs) · [步进入口](../weftlark/sim/native.py) · [Kit 扩展](../bindings/kit/weftlark.sim/weftlark_kit/__init__.py) · [原有推送试验](simulation.zh-CN.md)
 
-引擎也能承担[内部推演](validation/rehearsal/README.md)。内部模型独立运行，使用自己的时间和状态。以下入口介绍任务执行场景。
+[枝境](grove.zh-CN.md)比较策略方针。本文介绍由 MuJoCo 或 Omniverse Kit 中的 PhysX 推进物理过程的任务执行场景。物理引擎也能承担[内部推演](validation/rehearsal/README.md)，此时模型独立运行，使用自己的时间和状态。
 
 [接球案例](validation/catch/README.md)在两种引擎的原生步进中使用同一份局部记忆和验收器。练习与版本选择可以在 MuJoCo 上完成。
 

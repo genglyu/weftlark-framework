@@ -14,6 +14,8 @@ A flock may schedule access to a shared nest using counts and deadlines. An indi
 
 Timely completion can support a promise about the chosen route. Another route may have improved without changing that feedback. A ranking claim needs evidence about alternatives. See [Grove](grove.zh-CN.md) and the [blinded routing study](validation/grove/README.md).
 
+Grove compares policies under explicit assumptions. For example, a fleet can compare dispatch rules across a range of settling times. If a rule works only when a loaded vehicle settles quickly, that threshold gives [MuJoCo or PhysX in Omniverse Kit](engines.zh-CN.md) a specific physical question to investigate. Reassess the policy over the resulting range and keep the vehicle configuration, load and model assumptions attached.
+
 ## From demonstration to independent performance
 
 | Responsibility | Knitting example | Information to share |

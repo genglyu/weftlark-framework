@@ -8,7 +8,7 @@
 
 维护时先看[现行方针与待验设想](docs/decisions.zh-CN.md)。日常回归用 `tools/check.sh current`，见[验证分组与记录索引](docs/validation.zh-CN.md)。[历次实验](docs/validation-history.zh-CN.md)按各自版本和条件解释。
 
-[织翎·枝境](docs/grove.zh-CN.md)提供可扩展的离散事件推演。用八只织鸟比较不同归巢安排，或复核[智能体自行简化分道模型的盲测](docs/validation/grove/README.md)。见协议 [Abstraction 1](protocol/ABSTRACTION.md)。
+[织翎·枝境](docs/grove.zh-CN.md)用离散事件推演策略方针。全量物理仿真交给 [MuJoCo、Omniverse Kit 中的 PhysX 等引擎](docs/engines.zh-CN.md)。可用八只织鸟比较不同归巢安排，或复核[智能体自行简化分道模型的盲测](docs/validation/grove/README.md)。见协议 [Abstraction 1](protocol/ABSTRACTION.md)。
 
 [雾谷接力](examples/crossing/README.md)可以无界面批量运行，也可以打开低多边形三维场景，亲自决定先探路还是携桥出发。[可选操作界面](docs/interaction.zh-CN.md)独立于推演器，可为其他程序装配只读面板和操作建议。
 

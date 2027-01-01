@@ -15,6 +15,7 @@
 | 程序、模型与混合策略都可贡献候选 | 推荐可审查的代码演进。高层可制工具、构造试验和建议方案。局部负责装载与执行，独立验收保留否决。固定实施可以完全关闭学习 | [程序交付](../protocol/PROGRAMS.md) · [工作区](../protocol/AUTHORING.md) · [工业约束](../protocol/INDUSTRIAL.md) |
 | 能力按任务和构型分支 | 可迁移程序、本机标定、适用条件、成员选择和采纳史分开。允许互补实现和有依据的退役。回退后仍需新运行证据 | [能力版本](../protocol/CAPABILITY-SET.md) · [分支](../protocol/BRANCHES.md) · [复测](../protocol/COMPARISON.md) |
 | 表征按问题与阶段选择 | 分开核实观测、压缩、推演和决定。旧摘要下无共同方案时区分压缩损失、原始不可辨和缺证。履约与相对排序另验。概念世界通过可选包接入 | [表征复核](../protocol/ABSTRACTION.md) · [枝境](grove.zh-CN.md) · [留出与隐蔽变化](validation/grove/README.md) |
+| 枝境专注策略方针 | 用事件和显式假设比较分工、取证与恢复等策略。全量物理仿真复用 MuJoCo、Omniverse Kit 中的 PhysX 等引擎。物理条件改变时复核受影响的策略结论 | [职责分工](grove.zh-CN.md#哪些问题交给物理仿真) · [引擎接入](engines.zh-CN.md) |
 | 可选的人机交互 | 操作人与策略指向同一决定，各自按权限提议，统一受理。控制环外生成界面。枝境新场景优先复用低多边形三维部件，保留文字与无界面路径 | [协议接入](../protocol/INTERACTION.md) · [可选界面](interaction.zh-CN.md) · [雾谷接力](../examples/crossing/README.md) |
 
 ## 哪些结论仍待验证

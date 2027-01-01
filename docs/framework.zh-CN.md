@@ -123,7 +123,9 @@ fn request_review(frame: &Frame<'_>, reason: Id, until_ns: u64) -> Choice {
 
 ### 对接推演器
 
-策略调度、资源竞争和信息获取可以先用[织翎·枝境](grove.zh-CN.md)。独立包 [`weftlark-grove`](../crates/grove/src/lib.rs) 提供逻辑时钟、事件队列、版本目录和 [Abstraction 1 复核](../crates/grove/src/abstraction.rs)。扩展者定义世界与策略可见的输入，按分支重置。`roost` 生成离线互动回放和 Forecast 1，`depot` 负责独立核对发运时刻。控制核心不依赖这个包。
+**比较策略方针**时，可选用[织翎·枝境](grove.zh-CN.md)。独立包 [`weftlark-grove`](../crates/grove/src/lib.rs) 提供逻辑时钟、事件队列、版本目录和 [Abstraction 1 复核](../crates/grove/src/abstraction.rs)。应用通过 `World` 描述可见信息和行动后果，策略根据 `View` 选择 `Action`。`roost` 生成离线互动回放和 Forecast 1，`depot` 负责独立核对发运时刻。控制核心不依赖这个包。
+
+**全量物理仿真**交给 [MuJoCo、Omniverse Kit 中的 PhysX 等现有引擎](engines.zh-CN.md)。两类推演可以独立运行。若要结合，由应用挑出会改变选择的物理条件，按同一任务判据核查，再把适用构型、载荷、模型版本、结果范围和不确定性作为新一轮策略比较的依据。显式约定秒与逻辑拍的换算，保留已耗预算。缺少换算或条件不符时保留未知。当前框架未提供枝境到物理引擎的自动转换，内部推演的结论只供建议。
 
 需要人员参与时，可在实时环外使用 [`weftlark-view`](interaction.zh-CN.md) 发布 A2UI 只读面板或有限选项。按依赖挂载和撤下插件。接收的 `Intent` 交给应用复核。[取景示例](../crates/view/examples/inspect.rs)独立于仿真器。[雾谷接力](../examples/crossing/README.md)用 `Branch` 在决定前暂停、分支和继续，可选三维画面。普通批次直接运行 `cargo run --locked --release -p grove-crossing -- --batch`。
 
