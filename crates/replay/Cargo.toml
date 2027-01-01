@@ -4,6 +4,7 @@ description = "Offline Weftlark JSON Lines adapter with a simulated writer"
 edition.workspace = true
 version.workspace = true
 publish.workspace = true
+license.workspace = true
 
 [dependencies]
 weftlark = { path = "../..", features = ["alloc"] }

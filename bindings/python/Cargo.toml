@@ -5,6 +5,7 @@ name = "weftlark-sim-python"
 version = "0.2.0"
 edition = "2024"
 publish = false
+license = "MIT"
 
 [lib]
 name = "_weftlark"

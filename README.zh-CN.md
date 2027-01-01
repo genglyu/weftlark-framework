@@ -1,10 +1,14 @@
 # 织翎 · Weftlark
 
-[English](README.md) · [织翎协议](protocol/SPEC.md) · [参考文献](protocol/REFERENCES.md) · [框架接入](docs/framework.zh-CN.md) · [体系设计](docs/architecture.zh-CN.md) · [验证记录](docs/validation.zh-CN.md)
+[快速接入](docs/framework.zh-CN.md) · [命令行演练](docs/quickstart.md) · [开发路线图](ROADMAP.md) · [参与开发](CONTRIBUTING.md) · [MIT 许可](LICENSE) · [第三方材料](THIRD_PARTY.md)
+
+[English](README.md) · [织翎协议](https://github.com/genglyu/weftlark-protocol) · [参考文献](https://github.com/genglyu/weftlark-protocol/blob/main/REFERENCES.md) · [体系设计](docs/architecture.zh-CN.md) · [验证记录](docs/validation.zh-CN.md)
 
 **织翎首先是语言无关的协议。本仓提供官方推荐的 Rust 实现。** 机器人把有范围和期限的任务交给局部技能，遇到异常时请求帮助。只有最终写入方可以提交普通动作。设备回执、物理效果和独立验收分别记录。
 
-第一次接入可从[信息流与控制权](protocol/FLOW.md)、[官方框架](#运行推荐框架)和[不改框架的外部扩展](examples/hotplug/README.md)开始。0.2 分开声明[感知与执行维度](protocol/DIMENSIONS.md)，具体容量由运行环境决定。
+第一次接入可从[信息流与控制权](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md)、[官方框架](#运行推荐框架)和[不改框架的外部扩展](examples/hotplug/README.md)开始。0.2 分开声明[感知与执行维度](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md)，具体容量由运行环境决定。
+
+网页可直接查阅协议主分支。下文 `protocol/` 下的相对路径指向[框架锁定的协议提交](protocol)，克隆后用 `git submodule update --init --recursive` 取回。复现实验请使用锁定版本。
 
 维护时先看[现行方针与待验设想](docs/decisions.zh-CN.md)。日常回归用 `tools/check.sh current`，见[验证分组与记录索引](docs/validation.zh-CN.md)。[历次实验](docs/validation-history.zh-CN.md)按各自版本和条件解释。
 
@@ -53,7 +57,7 @@
 
 ## 两个仓库，各自发版
 
-[协议仓](https://github.com/genglyu/weftlark-protocol)规定对外行为，提供案例和[检查器](protocol/conformance.py)。第三方可以独立实现。当前 0.2 是离线互操作草案，部署还需匹配技能、控制模式、轴序、单位、时钟和证据条件。[框架仓](https://github.com/genglyu/weftlark-framework)通过 `protocol/` 子模块锁定协议提交。两个私有仓库分别管理访问权。
+[协议仓](https://github.com/genglyu/weftlark-protocol)规定对外行为，提供案例和[检查器](protocol/conformance.py)。第三方可以独立实现。当前 0.2 是离线互操作草案，部署还需匹配技能、控制模式、轴序、单位、时钟和证据条件。[框架仓](https://github.com/genglyu/weftlark-framework)通过 `protocol/` 子模块锁定协议提交。通过 HTTPS 克隆后可匿名取得两个仓库。
 
 | 入口 | 职责 |
 | --- | --- |
@@ -87,7 +91,7 @@
 最小安装只需要稳定版 Rust 和 Cargo。根目录只构建 `no_std` 控制库。无需预热注册表、初始化协议子模块或安装 Python。已有工作树直接从构建命令开始。
 
 ```sh
-git clone git@github.com:genglyu/weftlark-framework.git
+git clone https://github.com/genglyu/weftlark-framework.git
 cd weftlark-framework
 cargo build --offline --locked --release
 ```
@@ -103,7 +107,7 @@ build/demo/bin/skills
 
 ## 快速修改和完整验证
 
-完整回归需要协议仓读取权限、Python 3.10+ 和组件依赖。组件锁定的依赖要求 Rust 至少 1.88。开发机可先按[验证入口](docs/validation.zh-CN.md)预取依赖。只检查核心用 `tools/check.sh core`。
+完整回归需要检出锁定的协议子模块、Python 3.10+ 和组件依赖。组件锁定的依赖要求 Rust 至少 1.88。开发机可先按[验证入口](docs/validation.zh-CN.md)预取依赖。只检查核心用 `tools/check.sh core`。
 
 ```sh
 git submodule update --init --recursive

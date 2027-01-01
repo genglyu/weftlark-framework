@@ -1,10 +1,14 @@
 # Weftlark · 织翎
 
-[简体中文](README.zh-CN.md) · [Protocol](protocol/README.md) · [References](protocol/REFERENCES.md) · [System design](docs/architecture.md) · [Integration guide in Chinese](docs/framework.zh-CN.md) · [Validation](docs/validation.zh-CN.md)
+[First integration](docs/quickstart.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Third-party materials](THIRD_PARTY.md)
+
+[简体中文](README.zh-CN.md) · [Protocol on GitHub](https://github.com/genglyu/weftlark-protocol) · [References](https://github.com/genglyu/weftlark-protocol/blob/main/REFERENCES.md) · [System design](docs/architecture.md) · [Integration guide in Chinese](docs/framework.zh-CN.md) · [Validation](docs/validation.zh-CN.md)
 
 **Weftlark is a language-independent protocol. This repository is the recommended Rust implementation.** A local skill proposes an action or asks for help. The resource checks the current authority, observation and limits again at commit. Dispatch, acknowledgement, physical effect and independent acceptance remain separate.
 
-Start with the [control and evidence flow](protocol/FLOW.md), [build instructions](#build-and-run) or the [independent extension example](examples/hotplug/README.md). Protocol 0.2 declares [inputs and outputs separately](protocol/DIMENSIONS.md). Each deployment checks its own capacity.
+Start with the [control and evidence flow](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md), [build instructions](#build-and-run) or the [independent extension example](examples/hotplug/README.md). Protocol 0.2 declares [inputs and outputs separately](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md). Each deployment checks its own capacity.
+
+For offline reading, links under `protocol/` refer to the [pinned submodule](protocol). Run `git submodule update --init --recursive` after cloning. The protocol's main branch may advance separately.
 
 Use `tools/check.sh current` for routine development. See the [maintenance decisions](docs/decisions.zh-CN.md) and [check groups and record index](docs/validation.zh-CN.md) in Chinese. [Past measurements](docs/validation-history.zh-CN.md) apply to the versions and conditions in each study.
 
@@ -66,7 +70,7 @@ In the [MuJoCo peripheral study](docs/validation/peripherals/README.md), the sam
 Stable Rust and Cargo suffice for the default `no_std` library. It builds with an empty registry cache and no protocol checkout, Python or example sources.
 
 ```sh
-git clone git@github.com:genglyu/weftlark-framework.git
+git clone https://github.com/genglyu/weftlark-framework.git
 cd weftlark-framework
 cargo build --offline --locked --release
 ```
@@ -100,7 +104,7 @@ In the [two-resource example](examples/skills.rs) a hand and a mobile base reque
 | [Industrial AGVs](protocol/INDUSTRIAL.md) | [Deterministic behavior tree and review gate](weftlark/industrial.py). Every change requires independent human approval before use. |
 | [weftlark-replay](crates/replay/src/main.rs) | JSON Lines process using `std`, serde and a simulated writer. The `--scope RUN` receiver binds to a single simulation run. |
 
-To use the private core library from a sibling Rust project, add this dependency.
+To use the core library from a sibling Rust project, add this dependency.
 
 ```toml
 [dependencies]
@@ -111,7 +115,7 @@ Start with [Platform and LocalSkill](src/runtime.rs). Call `tick` on a trusted m
 
 ## Iterate and compare
 
-Use `tools/check.sh core` for core checks alone. Full conformance needs access to the private protocol repository, Python 3.10+ and the locked component dependencies, which require Rust 1.88 or later. See [offline preparation](docs/validation.zh-CN.md).
+Use `tools/check.sh core` for core checks alone. Full conformance needs the pinned protocol checkout, Python 3.10+ and the locked component dependencies, which require Rust 1.88 or later. See [offline preparation](docs/validation.zh-CN.md).
 
 ```sh
 git submodule update --init --recursive

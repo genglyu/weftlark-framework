@@ -49,7 +49,7 @@
 
 ## 复现
 
-需要支持 2024 edition 的 Rust、Cargo、Python 3.10+ 和 MuJoCo 3.10.0。先按[框架说明](../README.zh-CN.md)递归取得两个私有仓库，在框架根目录执行。可直接使用已有的 MuJoCo 环境，或在独立虚拟环境运行 `python3 -m pip install '.[simulation]'`。
+需要支持 2024 edition 的 Rust、Cargo、Python 3.10+ 和 MuJoCo 3.10.0。先按[框架说明](../README.zh-CN.md)检出框架和锁定的协议子模块，在框架根目录执行。可直接使用已有的 MuJoCo 环境，或在独立虚拟环境运行 `python3 -m pip install '.[simulation]'`。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-replay

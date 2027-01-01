@@ -4,6 +4,7 @@ description = "Optional serial host for versioned services, calls and dependency
 edition.workspace = true
 version.workspace = true
 publish.workspace = true
+license.workspace = true
 
 [dependencies]
 weftlark = { path = "../.." }

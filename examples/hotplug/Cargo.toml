@@ -4,6 +4,7 @@ default-run = "example-cell"
 version = "0.1.0"
 edition = "2024"
 publish = false
+license = "MIT"
 
 # This is a downstream application with its own lock, outside the parent workspace.
 [workspace]

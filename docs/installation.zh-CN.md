@@ -46,7 +46,7 @@ cargo install --locked --path crates/wire --bin weftlark-lock --root "$PWD/build
 cargo install --locked --path examples --features core --example skills --root "$PWD/build/local-tools"
 ```
 
-常规的 `git clone` 仍会取回同仓的示例源码。只交付核心源码时可从干净检出运行 `cargo package --locked --offline -p weftlark`，取 `target/package/weftlark-0.2.0.crate`。这是本地源码包，解包后作为路径依赖。无需将私库发布到公共注册表。也可以直接交付根清单、根锁文件和 `src/` 下的 Rust 源码。
+常规的 `git clone` 仍会取回同仓的示例源码。只交付核心源码时可从干净检出运行 `cargo package --locked --offline -p weftlark`，取 `target/package/weftlark-0.2.0.crate`。这是本地源码包，解包后作为路径依赖。包内保留 MIT 许可，无需发布到公共注册表。也可以直接交付根目录的 `LICENSE`、根清单、根锁文件和 `src/` 下的 Rust 源码。
 
 ### 从原工作区迁移
 

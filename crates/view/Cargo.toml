@@ -4,6 +4,7 @@ description = "Optional, transport-independent A2UI panels and one-shot host int
 edition.workspace = true
 version.workspace = true
 publish.workspace = true
+license.workspace = true
 
 [dependencies]
 serde_json = "1"

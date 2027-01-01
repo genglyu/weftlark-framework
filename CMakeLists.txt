@@ -115,6 +115,7 @@ install(TARGETS weftlark EXPORT weftlarkTargets
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(DIRECTORY include/weftlark DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(FILES LICENSE DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/weftlark")
 install(EXPORT weftlarkTargets FILE weftlarkConfig.cmake
         NAMESPACE weftlark:: DESTINATION "${package_dir}")
 write_basic_package_version_file(

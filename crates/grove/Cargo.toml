@@ -4,6 +4,7 @@ description = "Weftlark Grove — offline discrete-event worlds and decision abs
 edition.workspace = true
 version.workspace = true
 publish.workspace = true
+license.workspace = true
 
 [dependencies]
 weftlark = { path = "../.." }

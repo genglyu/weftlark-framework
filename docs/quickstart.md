@@ -1,0 +1,65 @@
+# From a clean checkout to a simulated write
+
+[中文安装与裁剪](installation.zh-CN.md) · [中文接入指南](framework.zh-CN.md) · [Protocol walkthrough](https://github.com/genglyu/weftlark-protocol/blob/main/GETTING_STARTED.md) · [Roadmap](../ROADMAP.md)
+
+Weftlark gives a local skill bounded authority over one resource. The skill can propose a command or ask for assistance. The platform owns the final write. A separate evidence path determines whether the task succeeded and whether the resource can be released.
+
+The examples below use a simulated writer. They need no robot, model account, ROS installation or physics engine. Run them from a shell with Git, stable Rust and Cargo. For the optional tools use Rust 1.88 or newer and Python 3.10 or newer.
+
+## 1. Start with the library
+
+```sh
+git clone https://github.com/genglyu/weftlark-framework.git
+cd weftlark-framework
+cargo build --offline --locked --release
+tools/check.sh core
+```
+
+The root is a library. A successful build leaves no application to launch. The default `no_std` package has no third-party dependencies. Choose `Inline` storage when the application knows its capacities and `alloc` when it needs dynamic storage. Deployment limits belong to the application. The protocol has separate input and output dimensions.
+
+For a sibling Cargo project, add the following to its manifest. Use a checkout at a known commit and record `git rev-parse HEAD` with the application.
+
+```toml
+[dependencies]
+weftlark = { path = "../weftlark-framework" }
+```
+
+## 2. Trace a decision before writing an adapter
+
+```sh
+git submodule update --init --recursive
+git submodule status -- protocol
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-replay
+python3 -B protocol/conformance.py --case C1-01 --emit
+python3 -B protocol/conformance.py --case C1-01 -- target/release/weftlark-replay
+python3 -B protocol/conformance.py --case C4-01 -- target/release/weftlark-replay
+```
+
+The first build of the optional tools may fetch crates. Keep the protocol at the parent commit's recorded revision. A leading `+` in the submodule status indicates a different checkout. The source archive from GitHub omits submodule contents. Use the Git clone above for conformance work.
+
+Both checks should pass. In `C1-01` the simulated device receives one write, independent evidence establishes success, and an exit record closes the resource. In `C4-01` the device acknowledges the command but the effect is missing. The correct answer to verification is `missing_proof` and the outcome stays `unknown`. To compare the complete replies, run the same case with `--expect` in place of `-- target/release/weftlark-replay`.
+
+## 3. Decide where the extension belongs
+
+| Goal | Start here | Check before integrating |
+| --- | --- | --- |
+| Add a skill | [LocalSkill and Frame](../src/runtime.rs), [two-resource example](../examples/skills.rs) | Return a local decision or a request for assistance. Keep model calls and slow I/O outside the control callback |
+| Add a device | [Platform](../src/runtime.rs), [Use 2](use2.zh-CN.md) | Give one endpoint ownership of the write. Bind observations to the correct clock, frame, resource and generation |
+| Replace a service | [Component host](components.zh-CN.md), [downstream app](../examples/hotplug/README.md) | Reject stale calls, drain the retiring generation and track physical occupancy separately |
+| Compare plans | [Grove](grove.zh-CN.md), [physics bindings](engines.zh-CN.md) | Keep simulated evidence in its own run. Recheck every selected proposal on current observations |
+| Add a user interface | [Interaction](interaction.zh-CN.md) | Display state and submit requests through the host. Bind user actions to the decision they refer to |
+
+In a platform adapter, `try_write` may return `false` only when the device was left untouched. An uncertain delivery needs reconciliation at the platform. Blindly retrying can repeat the physical action. Keep invoking `tick` on the trusted clock during silence. A `barrier` call alone cannot prove a stop or an exit.
+
+## 4. Observe a replacement and a blocked exit
+
+```sh
+cargo build --locked --release --manifest-path examples/hotplug/Cargo.toml --target-dir target
+python3 -B examples/hotplug/run.py target/release/example-cell protocol/extension-ports.json
+```
+
+Look for `partial` to identify the member that actually wrote. Then find `rebound_pair` and `held`. The new pair can work while another resource remains held because the host still lacks exit evidence. This offline exercise requires local process communication. A restricted runner that blocks local sockets may need a suitable host environment.
+
+## 5. Reproduce a result
+
+Record the framework commit, protocol commit, selected Cargo workspace, feature set and command. [Validation](validation.zh-CN.md) lists cache preparation and the checks for each layer. For an unexpected decision, keep the input and output through the first differing event. Read [Contributing](../CONTRIBUTING.md) before sharing a trace. The framework can test an adapter's decisions in a replay. Device timing, physical response and independent safety mechanisms need their own evidence.
