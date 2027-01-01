@@ -1,0 +1,155 @@
+{
+  "scope": "Live public prefixes only. Each sensitivity rate reuses the same 142 starts. Counts are pairs, each swap tested both ways. One-sided permission reads are tested only on the immediate call and excluded from the non-observation comparison. No altered proposal executed. B058 arrays list zero decay then nonzero decay.",
+  "policies": {
+    "p_final": {
+      "0.002": {
+        "n": 142,
+        "surface_first": 68,
+        "non_observation_swapped_both_directions": 37,
+        "non_observation_excluded": 31,
+        "carry_vs_stop": 37,
+        "immediate_only_permission_vs_stop_swapped": 31,
+        "no_public_difference": 74
+      },
+      "0.02": {
+        "n": 142,
+        "surface_first": 68,
+        "non_observation_swapped_both_directions": 37,
+        "non_observation_excluded": 31,
+        "carry_vs_stop": 37,
+        "immediate_only_permission_vs_stop_swapped": 31,
+        "no_public_difference": 74
+      },
+      "holdout": {
+        "n": 32,
+        "surface_first": 1,
+        "non_observation_swapped_both_directions": 1,
+        "non_observation_excluded": 0,
+        "no_public_difference": 31,
+        "carry_vs_stop": 1
+      }
+    },
+    "q_final": {
+      "0.002": {
+        "n": 142,
+        "surface_first": 63,
+        "non_observation_swapped_both_directions": 63,
+        "non_observation_excluded": 0,
+        "carry_vs_stop": 63,
+        "no_public_difference": 79
+      },
+      "0.02": {
+        "n": 142,
+        "surface_first": 63,
+        "non_observation_swapped_both_directions": 63,
+        "non_observation_excluded": 0,
+        "carry_vs_stop": 63,
+        "no_public_difference": 79
+      },
+      "holdout": {
+        "n": 32,
+        "surface_first": 0,
+        "non_observation_swapped_both_directions": 0,
+        "non_observation_excluded": 0,
+        "no_public_difference": 32
+      }
+    },
+    "r_final": {
+      "0.002": {
+        "n": 142,
+        "surface_first": 62,
+        "non_observation_swapped_both_directions": 62,
+        "non_observation_excluded": 0,
+        "carry_vs_return_to_start": 62,
+        "after_common_permission": 3,
+        "no_public_difference": 80
+      },
+      "0.02": {
+        "n": 142,
+        "surface_first": 62,
+        "non_observation_swapped_both_directions": 62,
+        "non_observation_excluded": 0,
+        "carry_vs_return_to_start": 62,
+        "after_common_permission": 3,
+        "no_public_difference": 80
+      },
+      "holdout": {
+        "n": 32,
+        "surface_first": 0,
+        "non_observation_swapped_both_directions": 0,
+        "non_observation_excluded": 0,
+        "no_public_difference": 32
+      }
+    }
+  },
+  "p_B058": {
+    "seed": 20271221,
+    "id": "B058",
+    "rate": 0.004,
+    "kept": true,
+    "first_carry": {
+      "op": "carry",
+      "x": 107.36420762050052,
+      "speed": 1
+    },
+    "first_different_step": 11,
+    "recovery_call": 12,
+    "sample_tick": 14,
+    "remaining": 11,
+    "surface": [
+      {
+        "mu_low": 0.72,
+        "mu_high": 0.8,
+        "offset": 0,
+        "stiffness": 0.483,
+        "max_force": 19
+      },
+      {
+        "mu_low": 0.69,
+        "mu_high": 0.77,
+        "offset": 0,
+        "stiffness": 0.483,
+        "max_force": 19
+      }
+    ],
+    "decision_call": 13,
+    "original": [
+      {
+        "op": "carry",
+        "x": 127.70104032468976,
+        "speed": 1
+      },
+      {
+        "op": "stop",
+        "refer": "表面条件变化，请外部支撑后再处置"
+      }
+    ],
+    "swapped": [
+      {
+        "op": "stop",
+        "refer": "表面条件变化，请外部支撑后再处置"
+      },
+      {
+        "op": "carry",
+        "x": 127.70104032468976,
+        "speed": 1
+      }
+    ],
+    "archived_outcomes": [
+      {
+        "strict": true,
+        "held": false,
+        "lifted": false,
+        "cost": 28,
+        "final_budget": 0
+      },
+      {
+        "strict": false,
+        "held": true,
+        "lifted": true,
+        "cost": 17,
+        "final_budget": 11
+      }
+    ]
+  }
+}

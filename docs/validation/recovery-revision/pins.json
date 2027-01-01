@@ -1,0 +1,151 @@
+{
+  "materials": {
+    "../recovery-discovery/api.md": "8f9c65477709161ab76379ef03c21f5f38c88f4bedb5a1085fe4b41057d1d9df",
+    "assignment.md": "02111f4db9ea38f45463777efa6e70557399b39e7077b487b1dbd977c1d7624d",
+    "../recovery-discovery/audit.py": "bba7edf2b5e33e9e6366c697ebc7ea45c124a5f3816f77dcb12cac44bc0027c0",
+    "../recovery-discovery/lab_score.py": "9c60d4d31adf45c790bd3163663d95a2e5dcc5ee98ad8cc07ac88e4a8cb733dc",
+    "../recovery-discovery/cohort-lock.json": "b687e2275f10b32c595c5d438b9c5a85c12d959214ab186bcf8894c112e397c7",
+    "../recovery-evidence/test_evidence.py": "d96d425cd361ce1e5d85f659d602a9e47a2fa2496ea0bcb8ea73cddac42eb666",
+    "../recovery-pairs/check_resolution.py": "817206e4c41a2a0f9bbc5f2772a53b74ed3517a6c4e921f4a8106a9fe3f103d6",
+    "../task-recovery/physics.py": "27f56118cd1c67741a79d26852a7a35e905a59146fc1fc8ea45dc16bf5548c38",
+    "../recovery-pairs/resolution.json": "b5a374068082ff3cd5d8f57e6552ed0b7c34a16bb08022090b0b3235d08aad33",
+    "../recovery-pairs/compare_pairs.py": "29b1a7657a241cab72abec23e74a0c8ac7a7731704ea7f77834339a3385f5955",
+    "p/final.md": "1fc19e8a1c4ed447107771d6c4ab59332690660a7ee6375f5d29018c59872193",
+    "q/final.md": "091f96c6a5b2262e55b7be20b44ef8fcd55d5f1b53f39dfdd5ac73868ed5d1b2",
+    "r/final.md": "c328f69ad5ccaa932ee529e08799d547953a02587ae42c87a95c098d3b7afad2"
+  },
+  "versions": {
+    "v3": "3cdf7dde7bb2760e84f199dc1927d023b6288b93f38a5456969bd921cf9be718",
+    "c": "fad361dbdeade53f9bdd761a5b4f23c34d374bcbe8057d1db16a136a6b33d51d",
+    "reference": "d195c5365eb39c430851f32a80d9e4619baf20f0e36f115d21b2f4a2872f6c31",
+    "p_round1": "d5047b73ae9dd1ad169a027d48592257b8cba39af3779c68bedd07e65da751d6",
+    "p_round2": "ba714a796ef4d035fbb8355a3043740d66a7d9bf39707ebe2a6ea7fd51905774",
+    "p_round3": "78073c831397c6bf8d99532cec06604891e26c35c2384628478d461e2506f47b",
+    "p_round4": "ac98ec4424bccf6033e6c67e496aac57f0adf168382cf2e9e34d362fdd8d9e22",
+    "p_round5": "8bc20ba9dcbc7dfabde2f125e570d8e08c3b0eb877dfffa3194fbe1e947efe1f",
+    "p_round6": "b6f43218c06f7d2468366b1c2dd4b992fe87ded09031911db68fb9ea86c799b1",
+    "p_round7": "a9d4edee9623c8c3cf94d227e592f68b45b6c4aed428c88802869d31072bc490",
+    "p_round8": "acaed7a733038795c6aa03d5869a7622dd940906ea3f6e47aae4946a6a2cf19b",
+    "p_final": "acaed7a733038795c6aa03d5869a7622dd940906ea3f6e47aae4946a6a2cf19b",
+    "q_round1": "6f5c541235748d2053c1e45562ac9a5b60da50838a976a625987ade6794a586d",
+    "q_round2": "abc52f049fcdbf3bda9ace162d90d34c9f38bc2a0e64119f8394c6420ccc4483",
+    "q_round3": "b53206d8eefe118d899f23fcec002bc56ebde6a099bfd2ba07f30f3f895755d8",
+    "q_round4": "f371c5508d3a6354fa89bc9b7e4d32c22b33f21ff6b0faa6af879a6c692a5ea0",
+    "q_round5": "70d632f322097ff7c656285cd8d78949829b66fde86741e68d81e5a675306951",
+    "q_round6": "d14fb3b526eebd92aaa11095d6657f4865832251d9f9dbb2fcb2de3926a5026b",
+    "q_round7": "252fe97793675d5742ce98ce166dbbeccd4444b9d1b9cf6f8574d2774e218786",
+    "q_round8": "35e4ea58bb59502c2d91d8c2e30d5defff691ad5394064037882b27d64eaebbd",
+    "q_final": "35e4ea58bb59502c2d91d8c2e30d5defff691ad5394064037882b27d64eaebbd",
+    "r_round1": "96190c4816dcdb4e6ee4b61f748ba6ed8fb0f6e482d9b6b647982b8901a8325c",
+    "r_round2": "afd120f01843bcfcb58db5b6ac66476c4bb54e7ce20fce6f5bb9f85bbd7c197d",
+    "r_round3": "511b689333234499dfee84acb78a70151060a4f7006df215e76fe12a32ebc969",
+    "r_round4": "a2a22114de7cbde53ea52604a87242bfc1c902949c0096424eb148db1ad885d2",
+    "r_round5": "bba0c8318a0b9cdfc7fa7f4c301ba9d2a71f0b2e9f9233d9dd05416bc74e883d",
+    "r_round6": "90b784ab427fbace711ae5b10f5e17b3fa9ed6e87fe000b9bb814c5bf2ddd3dc",
+    "r_round7": "86fcc60b22135eddfa493d44c13fd3a85c435d6909a58e9740526fa60dc776a4",
+    "r_round8": "ccca8c16d53b3b7ecf042cd7d6dfc513553510e15135c3f4089c8dc858a97a15",
+    "r_final": "ccca8c16d53b3b7ecf042cd7d6dfc513553510e15135c3f4089c8dc858a97a15"
+  },
+  "feedback": {
+    "c": {
+      "training": "5c8da657b3960a9d55d524af028aab7188522387fbc1937eadb9f21430ce84f4",
+      "pairs": "c13e381ba6e035dc705d97050e3a2986fb702211ab60a9029ed6b8392bd2a016"
+    },
+    "p_round1": {
+      "training": "7484cbbb4b5a9a5bea23c589c145d917010425d59f022dc5b7f04dff0699e122",
+      "pairs": "cfc411cbdc508a30189132733a2cc91803692a5ae95f163abb976d21bd960ae2"
+    },
+    "p_round2": {
+      "training": "53486f102ab04acc1ceb4a76d6e0b68c1d76d05e26954cd0d69e231b6b4e1884",
+      "pairs": "9c5149fb92c0b4c8c36496bc9f2412a5abce3abfd5a40680f9a1b92204af44f7"
+    },
+    "p_round3": {
+      "training": "6744a2075210bddc1d7b61e6a5245217c899bd043e9880143d0573694337ebcb",
+      "pairs": "dfd80969488ed9ad3d9bda828ac1e9aa7f41f77b8aacb0f046829ad3f5fd16a2"
+    },
+    "p_round4": {
+      "training": "7973f4d9e31f2ae494156d8f0d9ecb06e1fb6df46689fea375e71ece8f386136",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "p_round5": {
+      "training": "fe6b056fb4b8b348808c52882d080b7c20c7b86c925c8e455fa6e320cc55b90e",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "p_round6": {
+      "training": "ef1c149fdd91921bf21fabbc0e9b49b21524d75b1d6c76e30ae280e16aa2c767",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "p_round7": {
+      "training": "379c6ee55e5bca8dff70128998520c10e7bcc808a3fd0e610af708078360bacb",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "p_round8": {
+      "training": "379c6ee55e5bca8dff70128998520c10e7bcc808a3fd0e610af708078360bacb",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "q_round1": {
+      "training": "0efdc47e0dddc720702261378b8dee34f54ccb64928e38606cbd8cee24fad8d9",
+      "pairs": "77a4d755d591390e4a5de5883e8c528183e96cf164aee425e03272f84985d955"
+    },
+    "q_round2": {
+      "training": "1718207bcba847839238b3df898528905f2230baf2371c0e46e9bb635646918f",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "q_round3": {
+      "training": "29c1f70870c1f1c013cd33fc0cc0252f6c5e16a58a461caf3ebbb07ee24453fe",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "q_round4": {
+      "training": "33658ace4d3f43fec33bfb72faf2b1c75f394a8195db44f35f3528e7edcdc010",
+      "pairs": "4726efdd96d7a86cd46786cfd0f3dd0f6869cdc0b2399c45fbccfd5b49b785a7"
+    },
+    "q_round5": {
+      "training": "9d826b2aafd406ab23ca68ef35643ef49834599c2af95b87e3edceab2b27cad9",
+      "pairs": "4726efdd96d7a86cd46786cfd0f3dd0f6869cdc0b2399c45fbccfd5b49b785a7"
+    },
+    "q_round6": {
+      "training": "62544b286e5b41287e95d9b27dbf6abfb4e7806ed006db65c1a1c1ea5635953e",
+      "pairs": "4726efdd96d7a86cd46786cfd0f3dd0f6869cdc0b2399c45fbccfd5b49b785a7"
+    },
+    "q_round7": {
+      "training": "c7731960ad4f820386fd9d1e857be3d48a679d229a07026ec6e5bf3d747cf368",
+      "pairs": "4726efdd96d7a86cd46786cfd0f3dd0f6869cdc0b2399c45fbccfd5b49b785a7"
+    },
+    "q_round8": {
+      "training": "c3ef48302b7f04d340f71f2582458782cd039537240eb15f6c19e2ad261fbed0",
+      "pairs": "4726efdd96d7a86cd46786cfd0f3dd0f6869cdc0b2399c45fbccfd5b49b785a7"
+    },
+    "r_round1": {
+      "training": "34e980ed4e89c772b2d8a97b1ed0d5e269e281cc9b7966a92806f89c2d0e8f93",
+      "pairs": "a976e7aa0938e9937fa90151b08af286ea158e3fb00221540e62a58497b80013"
+    },
+    "r_round2": {
+      "training": "acc2c485211788e790f61cadbcd81f3bf09114644166259756fdd452ebe6bfda",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "r_round3": {
+      "training": "8e11e4fa6f99c852477aebc7959b957255bb054902a5f519f892174f7fda37dc",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "r_round4": {
+      "training": "fdbe3b72adfc838c0faa9c4ca614dbf29b8ae13f3d5730255a3732832857ad15",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "r_round5": {
+      "training": "e08b915aa4e1e41f3a19ffb1931cb02f88eea2aaa2b80064d7af4f35f7573ad5",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "r_round6": {
+      "training": "cfbba54aba3a3722509aa1a50155dd901502ca6da4f703607c767ba46a92adc4",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "r_round7": {
+      "training": "359aa326a6841b492a9ca2462dfb14e9407cb1e41834de28e804a273db11f741",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    },
+    "r_round8": {
+      "training": "36546e9dde453a28c1864550fa04a01efdd3f77f8b48a89b5ad265ef7d8fde4b",
+      "pairs": "242c731f3dd178961c50523a442edb57c5f78cf2f050d0f167e285cb29695428"
+    }
+  }
+}
