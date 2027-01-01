@@ -69,10 +69,10 @@ blood test --frozen --offline
 
 使用 `readelf -d` 检查本次 Linux 动态库，三者均有对 `libc` 的直接依赖。C++ 还列出 `libstdc++`、`libm` 和 `libgcc_s`，Rust 还列出 `libgcc_s` 和动态加载器，Blood 还列出动态加载器。这里只记录指定链接命令的产物，工具链与选项会改变依赖。
 
-另用[同一份测试](targets/probe.cpp)直接编译框架 `a6b00e8` 的 `src/runtime.cpp` 和 `src/types.cpp`，检查模拟设备正常写入一次、先撤销再提交时拒绝且零写入，两条路径均收到一次屏障通知。
+**以下是 0.1 的历史测试。** 当时用[同一份探针](https://github.com/genglyu/weftlark-framework/tree/e346278b8cde18d323d13d0b599fc2761ffc0b4d/docs/validation/languages/targets)编译框架 `a6b00e8` 的 `src/runtime.cpp` 和 `src/types.cpp`，检查模拟设备正常写入一次、先撤销再提交时拒绝且零写入，两条路径均收到一次屏障通知。该探针只声明执行轴，向 0.2 提交观测时会缺少独立的输入声明。五个测试文件随原工具链留在 `e346278`，该提交的 C++ 核心与 `a6b00e8` 相同。现行 Rust 目标检查见 [check_freestanding.sh](../../../tools/check_freestanding.sh)，C++ 对照见 [CTest](../../../CMakeLists.txt)。
 
-- WebAssembly 使用 WASI 的 C++ 头文件和静态 C 库，异常终止映射为陷阱，[运行前检查](targets/check-probe.js)宿主导入为空。执行仍需要 WebAssembly 引擎。
-- Cortex-M3 目标使用 `arm-none-eabi`，链接[测试用内存与终止函数](targets/support.c)，[Unicorn](targets/emulate.py) 提供指令模拟和内存。ELF 无未解析符号。未覆盖启动、调度、真实外设、物理退出或目标板时限。
+- WebAssembly 使用 WASI 的 C++ 头文件和静态 C 库，异常终止映射为陷阱，[运行前检查](https://github.com/genglyu/weftlark-framework/blob/e346278b8cde18d323d13d0b599fc2761ffc0b4d/docs/validation/languages/targets/check-probe.js)宿主导入为空。执行仍需要 WebAssembly 引擎。
+- Cortex-M3 目标使用 `arm-none-eabi`，链接测试用内存与终止函数，Unicorn 提供指令模拟和内存。ELF 无未解析符号。未覆盖启动、调度、真实外设、物理退出或目标板时限。
 
 ## 复现入口
 
@@ -86,5 +86,7 @@ BLOOD_CPU=generic taskset -c 2 docs/validation/languages/run.sh \
 第二组独立验证两个目标，不需要原始轨迹或 Blood。脚本采用 Ubuntu 的软件包布局，传入系统根下的 `usr` 目录。需要 Clang 21、LLD 21、`wasi-libc`、`libc++-21-dev-wasm32`、`libc++abi-21-dev-wasm32`、`libstdc++-arm-none-eabi-dev` 14.2.1、`libnewlib-dev`、`binutils-arm-none-eabi`、Python 的 Unicorn 2.1.4 和 pyelftools 0.32。Clang 和 LLD 命令需位于 `PATH`。
 
 ```sh
-docs/validation/languages/targets/run.sh /usr
+legacy=$(mktemp -d)
+git archive e346278b8cde18d323d13d0b599fc2761ffc0b4d | tar -x -C "$legacy"
+(cd "$legacy" && docs/validation/languages/targets/run.sh /usr)
 ```

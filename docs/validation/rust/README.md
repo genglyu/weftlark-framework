@@ -1,5 +1,7 @@
 # 织翎 Rust 迁移与实时内核验证
 
+**历史基线。** 本页的命令和计数对应迁移时期的 0.1 工作树。现行验证用[分组入口](../../validation.zh-CN.md)，不能把当时的时延与测量范围直接沿用到现在。
+
 2026-12-29 · [接入指南](../../framework.zh-CN.md) · [C++ 对照](../../cpp.zh-CN.md) · [独立协议](../../../protocol/SPEC.md) · [总记录](../../validation.zh-CN.md)
 
 本次将 [Rust 核心](../../../src/lib.rs)和 [Rust 回放程序](../../../crates/replay/src/main.rs)设为官方框架。协议仍为 0.1 和可选 Scope 1，子模块固定在 [7938efe](https://github.com/genglyu/weftlark-protocol/tree/7938efe357ac33b02d4d4cd5c306b0e215548f0d)。支持自定义实现，不要求第三方使用 Rust。C++ 的库、头文件、CMake 包、回放程序及交互工具保持独立。
@@ -26,6 +28,8 @@ WEFTLARK_SIM_PYTHON="$(command -v python3)" tools/check.sh
 在 [e346278](https://github.com/genglyu/weftlark-framework/tree/e346278) 的 C++ 选择器复现同期限反例。依次注册机械臂、底盘、手，请求到期刻度为 40、40、30。只有两个名额时，手插到首位，旧实现将机械臂挤到底盘之后。[efe538c](https://github.com/genglyu/weftlark-framework/commit/efe538cf4d3eb4a3c6980ff4d33c0c9f2c254045) 改为顺移已排好的候选。两种框架均测试了手和机械臂入选。属于框架的同优先级排序约定，基础协议没有增加新要求。
 
 ## 历史存档与闭环仿真
+
+下方两条命令只供保有原始记录并已切换到配套 0.1 检出目录的环境使用。可按[旧记录复核方法](../../validation.zh-CN.md#怎样复核旧记录)另建独立目录，将批次路径替换为原始记录的绝对路径。两种回放程序均须由该版源码构建。
 
 先比对本机原始批次和入库的逐场表。通过[存档检查](../../../examples/check_rail.py)，为每场和每个适配器重新创建进程，仅送入本次的 JSON Lines 输入。逐条核对返回值、原有独立验收和逐场记录。以下两批覆盖 MuJoCo 和 Isaac Sim PhysX，从 C++ 实验记录中回放，未重新积分动力学。
 

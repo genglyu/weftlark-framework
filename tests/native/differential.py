@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from examples.python_peer import Peer
+from weftlark.lock import canonical, parse
 
 ROOT = Path(__file__).resolve().parents[2]
 FRAMES = json.loads((ROOT / "protocol/suite.json").read_text())["frames"]
@@ -106,9 +107,9 @@ def check(binary):
         )
         peer = Peer()
         for i, (line, raw) in enumerate(zip(lines, proc.stdout.splitlines(), strict=True)):
-            result = json.loads(raw)
+            result = parse(raw)
             reference = peer.process(line)
-            if result != reference:
+            if canonical(result) != canonical(reference):
                 raise ValueError((seed, i + 1, line, result, reference))
             totals["events"] += 1
             totals["rejected"] += not result["ok"]

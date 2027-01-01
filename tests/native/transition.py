@@ -1,13 +1,12 @@
 """Compare the two offline decoders across combined timing and shape changes."""
 
 import itertools
-import json
 import subprocess
 import sys
 from copy import deepcopy
 
 from tests.test_transition import sample
-from weftlark.lock import canonical, digest
+from weftlark.lock import canonical, digest, parse
 from weftlark.transition import check
 
 
@@ -93,7 +92,7 @@ def main(program):
     ).stdout.splitlines()
     for line, actual in zip(raw, output, strict=True):
         expected = check(line)
-        if json.loads(actual) != expected:
+        if canonical(parse(actual)) != canonical(expected):
             raise AssertionError((line, actual, expected))
     print(f"Transition 1: {len(raw)} generated records agree")
 

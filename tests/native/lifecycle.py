@@ -9,6 +9,7 @@ from pathlib import Path
 
 from examples.lifecycle_peer import identity, reply
 from protocol import conformance
+from weftlark.lock import canonical, parse
 
 SEED = 20261230
 MAX = 2**63 - 1
@@ -126,8 +127,8 @@ def compare(binary, profile, cases):
     ).stdout.splitlines()
     for i, (line, received) in enumerate(zip(lines, answers, strict=True)):
         want = reply(profile, line)
-        got = json.loads(received)
-        if want != got:
+        got = parse(received)
+        if canonical(want) != canonical(got):
             raise AssertionError((profile, i, want, got, line[:256]))
     print(f"{profile}: {len(lines)} independent comparisons")
 
@@ -194,10 +195,10 @@ def churn(binary):
         )
         add(41, "bind", selection=assign(i, True))
     record = json.dumps(dict(scope=scope, events=events), separators=(",", ":")).encode()
-    got = json.loads(
-        subprocess.run([binary], input=record, stdout=subprocess.PIPE, check=True).stdout
-    )
-    assert got == reply("membership", record)
+    result = subprocess.run([binary], input=record, stdout=subprocess.PIPE, check=True)
+    (response,) = result.stdout.splitlines()
+    got = parse(response)
+    assert canonical(got) == canonical(reply("membership", record))
     assert len(got["available"]) == 896 and len(got["held"]) == 1536
     assert len(got["active"]) == 320 and len(got["retiring"]) == 192
     for i in order:

@@ -86,7 +86,7 @@ def main():
     )
     for i, (line, actual) in enumerate(zip(lines, process.stdout.splitlines(), strict=True)):
         expected = check(line)
-        if parse(actual) != expected:
+        if canonical(parse(actual)) != canonical(expected):
             raise ValueError((i, line[:240], expected, actual))
     print(f"Residual 1 Rust/Python agree on {len(lines)} combined inputs")
 

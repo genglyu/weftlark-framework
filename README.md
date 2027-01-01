@@ -4,6 +4,13 @@
 
 **Weftlark is a language-independent protocol. This repository is the recommended Rust implementation.** A local skill proposes an action or asks for help. The resource checks the current authority, observation and limits again at commit. Dispatch, acknowledgement, physical effect and independent acceptance remain separate.
 
+Start with the [control and evidence flow](protocol/FLOW.md), [build instructions](#build-and-run) or the [independent extension example](examples/hotplug/README.md). Protocol 0.2 declares [inputs and outputs separately](protocol/DIMENSIONS.md). Each deployment checks its own capacity.
+
+Use `tools/check.sh current` for routine development. See the [maintenance decisions](docs/decisions.zh-CN.md) and [check groups and record index](docs/validation.zh-CN.md) in Chinese. [Past measurements](docs/validation-history.zh-CN.md) apply to the versions and conditions in each study.
+
+<details>
+<summary>Integration examples and results from individual studies</summary>
+
 Follow the [information flow](protocol/FLOW.md) from a task to a write and its evidence. [Independent extensions](protocol/EXTENSIONS.md) can join and leave a running host. The [downstream example](examples/hotplug/README.md) loads user-supplied processes without editing the framework. [Results and a replay guide](docs/validation/hotplug/README.md) cover membership loss, first use and outstanding claims.
 
 The [read-only peer example](docs/peer.zh-CN.md) uses `Host::inspect_selection` to check the selected routes without exposing device handles. [Two similar workstations](docs/validation/peer/README.md) show why an independent witness must be checked against the original acquisitions and shared physical dependencies. A conditional hypothesis confers no authority to move.
@@ -46,9 +53,11 @@ The optional [Capability 1 profile](protocol/CAPABILITY.md) resolves installed d
 
 In the [MuJoCo peripheral study](docs/validation/peripherals/README.md), the same optical catch application used a switch or a three-channel range sensor through two automatically selected conversions. All 336 paired comparisons per batch retained the original decisions, motion and verdicts. Removing an active device required a new binding even with a spare available. [Replay a real inventory from the simulation](docs/validation/peripherals/catalog.json) with `cargo run --locked --release --bin weftlark-capability < docs/validation/peripherals/catalog.json`.
 
+</details>
+
 ## Build and run
 
-Use a stable Rust toolchain with the 2024 edition and Python 3.10+ for workspace conformance tests. Both private repositories require read access. Existing checkouts can start at the submodule update.
+Use stable Rust and Python 3.10+ for workspace conformance tests. The locked dependencies require at least Rust 1.88. This check used 1.101.0. Both private repositories require read access. Existing checkouts can start at the submodule update.
 
 ```sh
 git clone --recurse-submodules git@github.com:genglyu/weftlark-framework.git
@@ -95,13 +104,15 @@ Start with [Platform and LocalSkill](src/runtime.rs). Call `tick` on a trusted m
 ```sh
 cargo check --locked --workspace --all-targets --message-format=json
 cargo doc --locked --no-deps
-tools/check.sh
+tools/check.sh current
 python3 -B -m examples.bridge
 cargo run --locked --release --example benchmark
 cargo run --locked --release --example periodic
 ```
 
-[tools/check.sh](tools/check.sh) builds and tests Rust against the pinned protocol, then runs the independent Python checks. Set `WEFTLARK_SIM_PYTHON` to an interpreter with MuJoCo to include integration tests. The [periodic probe](examples/periodic.rs) measures wake-up delay, withheld writes and deadline misses on mock hardware. See the [real-time and portability results](docs/validation/rust/README.md) for PREEMPT_RT, Cortex-M4 emulation and WebAssembly. No device or hard real-time guarantees follow from these checks.
+[tools/check.sh](tools/check.sh) runs the current implementation without research records in `current` mode. Use `tools/check.sh records` to compare selected saved outputs. Set `WEFTLARK_SIM_PYTHON` to an interpreter with MuJoCo for `tools/check.sh sim`. With no arguments the script runs `current` and `records`, then adds `sim` if that variable is set.
+
+The [periodic probe](examples/periodic.rs) measures wake-up delay, withheld writes and deadline misses on mock hardware. See the [historical real-time and portability results](docs/validation/rust/README.md) for PREEMPT_RT, Cortex-M4 emulation and WebAssembly. No device or hard real-time guarantees follow from these checks.
 
 ## Native simulation adapters
 
@@ -172,7 +183,7 @@ Weftlark takes its name from *weft* and *lark*. Can a robot learn a few stitches
 python3 -B -m weftlark hand
 python3 -B -m weftlark base --jsonl
 python3 -B -m weftlark both --summary
-python3 -B -m unittest
+python3 -B -m unittest tests.test_runtime tests.test_layers tests.test_experience
 ```
 
 Install this package with `python3 -m pip install .` to use the `weftlark` command outside the checkout. Each example records nine decisions, six observations, seven candidates, two refusals and an unknown result. The [bridge](examples/bridge.py) passes those candidates through the native writer check. See [local control](docs/control.md) for timing and feedback rules.

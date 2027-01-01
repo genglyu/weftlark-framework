@@ -7,6 +7,7 @@ from collections import Counter
 
 from examples import default_adapter
 from weftlark.demo import BASE, HAND, episode
+from weftlark.lock import canonical, parse
 
 SCALE = 1_000_000
 UNITS = {"m/s": "um_s", "rad/s": "urad_s", "rad": "urad"}
@@ -117,10 +118,10 @@ def check(adapter, resource):
     proc = subprocess.run(
         [adapter], input=lines(events), text=True, capture_output=True, check=True, timeout=10
     )
-    replies = [json.loads(line) for line in proc.stdout.splitlines()]
+    replies = [parse(line) for line in proc.stdout.splitlines()]
     writes = {}
     for event, response in zip(events, replies, strict=True):
-        if not response["ok"] or response["outcome"] != "unknown":
+        if response["ok"] is not True or response["outcome"] != "unknown":
             raise ValueError((event, response))
         if event["op"] == "commit":
             writes[event["seq"]] = response["write"]
@@ -137,7 +138,10 @@ def check(adapter, resource):
         if d.candidate
     }
     counts = Counter(e["op"] for e in events)
-    if writes != expected or counts["observe"] != history.summary()["distinct_observations"]:
+    if (
+        canonical(writes) != canonical(expected)
+        or counts["observe"] != history.summary()["distinct_observations"]
+    ):
         raise ValueError("candidate, tick timing or sample mapping changed")
     if counts["tick"] != 2 or len(writes) != 7 or replies[-1]["phase"] != "retiring":
         raise ValueError("unexpected demo coverage")

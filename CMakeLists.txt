@@ -57,6 +57,7 @@ if(PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
   if(NOT EXISTS "${spec}/VERSION")
     message(FATAL_ERROR "Initialize the protocol with git submodule update --init --recursive")
   endif()
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${spec}/VERSION")
   file(STRINGS "${spec}/VERSION" protocol_version LIMIT_COUNT 1)
   add_executable(weftlark-tests tests/native/runtime.cpp)
   target_link_libraries(weftlark-tests PRIVATE weftlark::runtime)
@@ -69,7 +70,9 @@ if(PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
   set(py "${Python3_EXECUTABLE}" -B)
   add_test(NAME protocol.lint COMMAND ${py} "${spec}/conformance.py" --lint)
   add_test(NAME protocol.runner COMMAND ${py} -m unittest discover -s "${spec}")
-  add_test(NAME python.legacy COMMAND ${py} -m unittest discover -s tests
+  add_test(NAME python.framework COMMAND ${py} -m unittest discover -s tests
+           WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+  add_test(NAME python.records COMMAND ${py} -m unittest tests.native.program_record
            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
   add_test(NAME protocol.python COMMAND ${py} "${spec}/conformance.py" --
            ${py} "${CMAKE_CURRENT_SOURCE_DIR}/examples/python_peer.py")
@@ -97,6 +100,8 @@ if(PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
     add_test(NAME legacy.bridge COMMAND ${py} -m examples.bridge $<TARGET_FILE:weftlark-replay>
              WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
     add_test(NAME protocol.differential COMMAND ${py} -m tests.native.differential
+             $<TARGET_FILE:weftlark-replay> WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+    add_test(NAME protocol.dimensions COMMAND ${py} -m tests.native.dimensions
              $<TARGET_FILE:weftlark-replay> WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
   endif()
 endif()

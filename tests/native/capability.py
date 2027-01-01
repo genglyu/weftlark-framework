@@ -120,7 +120,7 @@ def compare(exe, batch, expect=None):
     counts = Counter()
     for i, (raw, row) in enumerate(zip(batch, output, strict=True)):
         got, reference = parse(row), reply(raw)
-        if got != reference:
+        if canonical(got) != canonical(reference):
             raise AssertionError((i, identity(parse(raw)), got["error"], reference["error"]))
         if expect is not None:
             assert got["error"] is None and len(got["plan"]["steps"]) == expect

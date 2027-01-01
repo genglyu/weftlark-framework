@@ -12,4 +12,5 @@ dist/
 *.log
 *.jsonl
 
-/target/
+# Cargo workspaces include independent Rust examples.
+target/

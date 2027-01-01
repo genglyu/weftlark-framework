@@ -4,6 +4,13 @@
 
 **织翎首先是语言无关的协议。本仓提供官方推荐的 Rust 实现。** 机器人把有范围和期限的任务交给局部技能，遇到异常时请求帮助。只有最终写入方可以提交普通动作。设备回执、物理效果和独立验收分别记录。
 
+第一次接入可从[信息流与控制权](protocol/FLOW.md)、[官方框架](#运行推荐框架)和[不改框架的外部扩展](examples/hotplug/README.md)开始。0.2 分开声明[感知与执行维度](protocol/DIMENSIONS.md)，具体容量由运行环境决定。
+
+维护时先看[现行方针与待验设想](docs/decisions.zh-CN.md)。日常回归用 `tools/check.sh current`，见[验证分组与记录索引](docs/validation.zh-CN.md)。[历次实验](docs/validation-history.zh-CN.md)按各自版本和条件解释。
+
+<details>
+<summary>展开研究示例、接入方法和原始结果</summary>
+
 - 从[信息流与控制权](protocol/FLOW.md)看谁能提议、撤销、写入和验收。第三方可以单独实现[协议](protocol/README.md)，选用自己的语言、通信和调度框架。
 - 按[第三方扩展指南](protocol/EXTENSIONS.md)发布端口。用[独立应用](examples/hotplug/README.md)在运行时增加、移除或更换成员，无须修改框架。参见[交接回放与车队反例](docs/validation/hotplug/README.md)。
 - [用代码演进技能](protocol/PROGRAMS.md)让人或编程智能体交付可复测程序。见[研究资料](protocol/PROGRAM_SOURCES.md)及[两版 365 字节转笔策略的离线复核](docs/validation/programs/README.md)。
@@ -35,6 +42,8 @@
 [Robo Harness 的安全围栏](docs/harness-safety.zh-CN.md)对照公开项目与织翎的验证职责。[Rust 路径审查](crates/wire/examples/plan_review.rs)解释一条路径为何被否决。[接球试验](docs/validation/reaction/README.md)比较更快得到决策、提前出手与减少观测。
 
 [组件选择](docs/architecture.zh-CN.md#优先复用已有组件) · [ROS 2 通信替换验证](docs/validation/transport/README.md) · [RoboHarness 接入实测](docs/validation/roboharness/README.md)
+
+</details>
 
 ## 两个仓库，各自发版
 
@@ -69,7 +78,7 @@
 
 ## 运行推荐框架
 
-准备支持 2024 edition 的稳定版 Rust 和 Cargo。工作区的互操作测试还需 Python 3.10+。已有工作树从更新子模块开始。
+准备稳定版 Rust、Cargo 和 Python 3.10+。当前工作区依赖要求 Rust 至少 1.88，本次复核使用 1.101.0。已有工作树从更新子模块开始。
 
 ```sh
 git clone --recurse-submodules git@github.com:genglyu/weftlark-framework.git
@@ -89,13 +98,15 @@ cargo run --locked --example skills
 ```sh
 cargo check --locked --workspace --all-targets --message-format=json
 cargo doc --locked --no-deps
-tools/check.sh
+tools/check.sh current
 python3 -B -m examples.bridge
 cargo run --locked --release --example benchmark
 cargo run --locked --release --example periodic
 ```
 
-[检查脚本](tools/check.sh)构建 Rust，运行协议与来源案例、扰动对照、双资源示例、Python 独立实现和旧原型测试。设置 `WEFTLARK_SIM_PYTHON` 指向有 MuJoCo 的解释器可追加仿真集成测试。`benchmark` 测量内存控制循环，`periodic` 额外统计唤醒、超期和被扣留的模拟写入。见 [Rust 迁移、实时内核与跨目标验证](docs/validation/rust/README.md)。
+[检查脚本](tools/check.sh)的 `current` 组无需任何实验记录。`tools/check.sh records` 另核对选定的程序和输入输出。将 `WEFTLARK_SIM_PYTHON` 指向带 MuJoCo 的解释器后，可运行 `tools/check.sh sim`。不传参数时先跑前两组，设置该变量后再追加仿真。见[当前检查与旧版复核](docs/validation.zh-CN.md)。
+
+`benchmark` 测量内存控制循环，`periodic` 额外统计唤醒、超期和被扣留的模拟写入。参见[迁移时的实时内核与跨目标验证](docs/validation/rust/README.md)。
 
 ## 原生仿真接入
 
@@ -160,7 +171,7 @@ build/full/weftlark-bench
 python3 -B -m weftlark hand
 python3 -B -m weftlark base --jsonl
 python3 -B -m weftlark both --summary
-python3 -B -m unittest
+python3 -B -m unittest tests.test_runtime tests.test_layers tests.test_experience
 ```
 
 [运动参考和局部反馈](docs/control.md)研究单项技能如何根据可用观测生成候选。手部每 2 ms、底盘每 20 ms 计算一次。两者各有 9 次决策、6 份独立观测、7 个候选和 2 次拒绝。[桥接示例](examples/bridge.py)将候选默认送往 Rust 最终写入检查，保留拒绝和未知结果。`python3 -m pip install .` 安装 Python 包与 `weftlark` 命令。

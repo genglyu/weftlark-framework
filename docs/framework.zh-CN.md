@@ -141,6 +141,7 @@ fn request_review(frame: &Frame<'_>, reason: Id, until_ns: u64) -> Choice {
 - 选择能判别假设的观测量。若目标会移动，可以预测末端相对于基座的变化，同时保留独立的目标距离。这里只提供比较结果。求助、局部调整、是否恢复和任务验收各有独立入口。
 
 ```sh
+cargo build --locked --release --bin weftlark-residual
 python3 -B protocol/conformance.py --residual -- target/release/weftlark-residual
 python3 -B protocol/conformance.py --residual -- python3 -B -m weftlark.residual
 ```
@@ -173,6 +174,7 @@ python3 -B protocol/conformance.py --residual -- python3 -B -m weftlark.residual
 3. 在控制线程以外调用 [`weftlark-sampling`](../crates/wire/src/sampling.rs) 或 `python3 -B -m weftlark.sampling` 检查单行。用 [`SamplingLog`](../weftlark/sampling.py) 对一个已核对的装载与委托按接收顺序追加记录。检查跨帧改写、延后补记和机会复用。`counts()` 中 `help_links` 统计已关联的不同求助编号，总求助数以原执行事件为准。审核端仍需核对原始内容和事件来源。
 
 ```sh
+cargo build --locked --release --bin weftlark-sampling
 python3 -B protocol/conformance.py --sampling --case SAMP-01 --emit | target/release/weftlark-sampling
 python3 -B protocol/conformance.py --sampling -- python3 -B -m weftlark.sampling
 ```
@@ -190,6 +192,7 @@ python3 -B protocol/conformance.py --sampling -- python3 -B -m weftlark.sampling
 只有时间和证据复核需求时，可直接用 [`Consult::inspect / follow`](../src/transition.rs)。裸检查器不会写入或启动保护。实际部署还须核对设备、原始测量、所有域内前提和后备控制器。JSON 记录供离线复核。两个命令应得到相同的接手时间线。
 
 ```sh
+cargo build --locked --release --bin weftlark-transition
 python3 -B protocol/conformance.py --transition --case TR-86 --emit | target/release/weftlark-transition
 python3 -B protocol/conformance.py --transition --case TR-86 --emit | python3 -B -m weftlark.transition
 ```

@@ -1,11 +1,11 @@
 """Cross-process group size regression. Frames are generated, never checked in."""
 
-import json
 import subprocess
 import sys
 
 from examples.python_peer import Peer
 from tests.native.differential import FRAMES, encode
+from weftlark.lock import canonical, parse
 
 
 def group(inputs, outputs, registers):
@@ -59,8 +59,8 @@ def check(binary, m, n, registers):
     for i, ((_, expected), line, response) in enumerate(
         zip(rows, lines, proc.stdout.splitlines(), strict=True)
     ):
-        actual = json.loads(response)
-        if actual != peer.process(line):
+        actual = parse(response)
+        if canonical(actual) != canonical(peer.process(line)):
             raise ValueError((m, n, i, "peer mismatch"))
         if isinstance(expected, list):
             written = len(response.encode())

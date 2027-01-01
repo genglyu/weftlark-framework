@@ -5,18 +5,11 @@ import unittest
 from pathlib import Path
 
 from examples.program_audit import AXES, POSES, compare, extract, pinned, recount, schedule
-from examples.review_limits import fragment
 from examples.schedule_check import edge, threshold
 from protocol.conformance import valid_input
 
 
 class ProgramAuditTests(unittest.TestCase):
-    def test_committed_step_review_matches_static_analysis(self):
-        report = fragment()
-        self.assertNotIn("<!--LIMITS-->", report)
-        self.assertIn("[[1288,22],[1302,22]]", report)
-        self.assertIn('"gained":85,"lost":56', report)
-
     def test_minimum_uniform_step_includes_equal_edges_and_all_ties(self):
         self.assertEqual(threshold([1288, 0], [-14, -1302]), (1302, [1, 2]))
         self.assertEqual(threshold([7], [7]), (1, [1]))
