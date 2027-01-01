@@ -414,3 +414,115 @@ fn skill_only_resumes_on_new_measurement_and_preserves_committed_values() {
         ]
     );
 }
+
+#[test]
+fn frame_ask_checks_reason_deadline_and_request_exhaustion() {
+    let (p, key, grant) = setup("arm");
+    let previous = Values::from_slice(&[0]).unwrap();
+    let mut f = Frame {
+        profile: &p,
+        key,
+        grant: &grant,
+        previous: &previous,
+        now: 10,
+        last_seq: 7,
+        last_request: 41,
+        observation: None,
+        advice: None,
+    };
+    match f.ask(id("inspect"), 120).unwrap() {
+        Choice::Ask(q) => assert_eq!((q.request, q.reason, q.until_ns), (42, id("inspect"), 120)),
+        _ => panic!("expected ask"),
+    }
+    assert!(matches!(f.ask(Id::default(), 20), Err(Error::InvalidEvent)));
+    for due in [0, 9, 10, 121, MAX_TIME] {
+        assert!(matches!(
+            f.ask(id("inspect"), due),
+            Err(Error::InvalidWindow)
+        ));
+    }
+    f.last_request = u32::MAX;
+    assert!(matches!(f.ask(id("inspect"), 20), Err(Error::RequestOrder)));
+    f.last_request = u32::MAX - 1;
+    assert!(matches!(
+        f.ask(id("inspect"), 11),
+        Ok(Choice::Ask(Ask {
+            request: u32::MAX,
+            ..
+        }))
+    ));
+    let advice = Advice {
+        request: 1,
+        context: p.context,
+        goal: grant.goal,
+        hint: id("inspect"),
+    };
+    f.advice = Some(&advice);
+    assert!(matches!(f.ask(id("inspect"), 20), Err(Error::WrongPhase)));
+}
+
+struct AskingSkill {
+    skill: Skill,
+}
+impl LocalSkill for AskingSkill {
+    fn identity(&self) -> Skill {
+        self.skill
+    }
+    fn decide(&mut self, f: Frame<'_>) -> Choice {
+        if let Some(a) = f.advice {
+            return Choice::Resume(Resume {
+                request: a.request,
+                sample: f.observation.map_or(1, |o| o.sample),
+            });
+        }
+        f.ask(id("inspect"), 30).unwrap_or(Choice::Finish)
+    }
+}
+
+#[test]
+fn returned_ask_clears_pending_and_wait_requires_post_advice_measurement() {
+    let (p, key, grant) = setup("arm");
+    let mut memory = Memory::default();
+    let mut r = Resource::bind(p, &mut memory).unwrap();
+    r.receive(0, Role::Issuer, key, &Event::Delegate(grant))
+        .unwrap();
+    r.receive(1, Role::Observer, key, &sample(p, 1, 1)).unwrap();
+    r.receive(2, Role::Provider, key, &propose(10)).unwrap();
+    assert!(r.pending().is_some());
+    let mut skill = AskingSkill { skill: p.skill };
+    r.step(3, key, &mut skill).unwrap();
+    assert!(r.pending().is_none());
+    assert_eq!(r.status().phase, Phase::Waiting);
+    assert_eq!(r.help().unwrap().request.request, 1);
+    assert_eq!(r.step(4, key, &mut skill), Err(Error::WrongPhase));
+    assert_eq!(
+        r.receive(4, Role::Writer, key, &Event::Commit(1)),
+        Err(Error::WrongPhase)
+    );
+    let a = Advice {
+        request: 1,
+        context: p.context,
+        goal: grant.goal,
+        hint: id("inspect"),
+    };
+    r.receive(5, Role::Advisor, key, &Event::Advise(a)).unwrap();
+    assert_eq!(r.status().phase, Phase::Review);
+    assert_eq!(r.step(6, key, &mut skill), Err(Error::Reobserve));
+    r.receive(6, Role::Observer, key, &sample(p, 2, 6)).unwrap();
+    r.step(7, key, &mut skill).unwrap();
+    assert_eq!(r.status().phase, Phase::Running);
+    assert!(r.pending().is_none());
+    r.step(8, key, &mut skill).unwrap();
+    assert_eq!(r.help().unwrap().request.request, 2);
+    r.tick(30).unwrap();
+    assert_ne!(r.status().phase, Phase::Waiting);
+    assert!(memory.writes.is_empty());
+    assert_eq!(
+        memory
+            .stops
+            .iter()
+            .filter(|(_, phase, _)| *phase == Phase::Waiting)
+            .count(),
+        2
+    );
+}

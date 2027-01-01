@@ -68,3 +68,5 @@ python3 -B protocol/test_recovery.py -- target/release/weftlark-recovery
 例如物件距目标还剩 44 mm。用百万分之一为单位，当前读数 `[580000,670000]`，承载门槛为 310523，衰减上限为每毫米 30000，下限为 10000。单看当前，这个条件只覆盖 8 mm。若在 36 mm 前也记录了相同区间，并且整段过程可比，最坏终点升至 470000，能覆盖 44 mm。8 mm 不能作为移动指令，470000 也不能证明物件已交付。
 
 [接收端程序](../crates/wire/examples/recover_evidence.rs)固定一版流程，从宿主提取的观测独立计算方案和要求。`model=false` 或证据冲突时返回未知，输入格式不合法时返回 `null`。模型及原件要由宿主核实，不能接受提案者自己声称的 `model=true`。[配对复测](validation/recovery-evidence/README.md)保留了未来突变、缺少历史和错失的旧成功。框架不自动采用这个模型。
+
+在后续的[自主设计试验](validation/recovery-discovery/README.md)中，作者把部分未解决的问题编成上报分支。比较流程时要另问，报告是在失手前还是事后，报告时是否还持有物件，有没有得到可用答复。只给上报总数会把提前避免危险和已经掉落后的求助混在一起。

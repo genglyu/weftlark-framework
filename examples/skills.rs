@@ -37,11 +37,11 @@ impl LocalSkill for Program {
             if f.advice.is_some() {
                 return Choice::None;
             }
-            return Choice::Ask(Ask {
-                request: f.last_request + 1,
-                reason: id("check_scene"),
-                until_ns: f.now + self.delay,
-            });
+            // If a request cannot be formed, retire this local program.
+            // The host still has to verify the outcome and physical exit.
+            return f
+                .ask(id("check_scene"), f.now.saturating_add(self.delay))
+                .unwrap_or(Choice::Finish);
         }
         let sample = f.observation.unwrap().sample;
         if let Some(advice) = f.advice {

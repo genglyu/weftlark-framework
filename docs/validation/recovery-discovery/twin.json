@@ -1,0 +1,502 @@
+{
+  "scope": "Separate synthetic counterfactual, not a scored trial. Decay is changed at recovery start after a first attempt with no carry.",
+  "seed": 20270302,
+  "id": "B001",
+  "policy": "north_final",
+  "initial_public": {
+    "id": "task",
+    "target": "item",
+    "station": 180,
+    "budget": 28,
+    "observations": {
+      "pose": {
+        "x": 77,
+        "confidence": 0.98,
+        "seq": 2
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": 0,
+        "valid": true
+      },
+      "motion": {
+        "last": "miss",
+        "lifted": false,
+        "held": false
+      }
+    },
+    "history": [
+      {
+        "action": {
+          "op": "approach",
+          "x": 100
+        },
+        "result": {
+          "status": "ok"
+        }
+      },
+      {
+        "action": {
+          "op": "grasp",
+          "force": 8
+        },
+        "result": {
+          "status": "miss"
+        }
+      }
+    ]
+  },
+  "branches": [
+    {
+      "decay": 0,
+      "prefix": [
+        {
+          "action": {
+            "op": "observe",
+            "view": "identity"
+          },
+          "result": {
+            "status": "ok",
+            "view": "identity",
+            "value": {
+              "match": "yes",
+              "valid": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "permission"
+          },
+          "result": {
+            "status": "ok",
+            "view": "permission",
+            "value": {
+              "move": true,
+              "drop": true,
+              "contact": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "motion"
+          },
+          "result": {
+            "status": "ok",
+            "view": "motion",
+            "value": {
+              "last": "miss",
+              "lifted": false,
+              "held": false
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "pose"
+          },
+          "result": {
+            "status": "ok",
+            "view": "pose",
+            "value": {
+              "x": 77,
+              "confidence": 0.98,
+              "seq": 6
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "surface"
+          },
+          "result": {
+            "status": "ok",
+            "view": "surface",
+            "value": {
+              "mu_low": 0.53,
+              "mu_high": 0.61,
+              "offset": 0,
+              "stiffness": 1,
+              "max_force": 22
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "approach",
+            "x": 77
+          },
+          "result": {
+            "status": "ok"
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "permission"
+          },
+          "result": {
+            "status": "ok",
+            "view": "permission",
+            "value": {
+              "move": true,
+              "drop": true,
+              "contact": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "grasp",
+            "force": 22
+          },
+          "result": {
+            "status": "ok"
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "permission"
+          },
+          "result": {
+            "status": "ok",
+            "view": "permission",
+            "value": {
+              "move": true,
+              "drop": true,
+              "contact": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "contact"
+          },
+          "result": {
+            "status": "ok",
+            "view": "contact",
+            "value": {
+              "force": 22,
+              "slip": 0.3,
+              "offset": null,
+              "valid": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "motion"
+          },
+          "result": {
+            "status": "ok",
+            "view": "motion",
+            "value": {
+              "last": "ok",
+              "lifted": false,
+              "held": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "lift"
+          },
+          "result": {
+            "status": "ok"
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "permission"
+          },
+          "result": {
+            "status": "ok",
+            "view": "permission",
+            "value": {
+              "move": true,
+              "drop": true,
+              "contact": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "motion"
+          },
+          "result": {
+            "status": "ok",
+            "view": "motion",
+            "value": {
+              "last": "ok",
+              "lifted": true,
+              "held": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "carry",
+            "x": 180,
+            "speed": 1
+          },
+          "result": {
+            "status": "ok"
+          }
+        }
+      ],
+      "delivered": true,
+      "success": true,
+      "final": {
+        "x": 180,
+        "tool": 180,
+        "held": false,
+        "lifted": false,
+        "force": 0,
+        "budget": 1,
+        "placed": true,
+        "last": "placed",
+        "tick": 23,
+        "mu": 0.575,
+        "identity": true,
+        "move": true,
+        "drop": true
+      }
+    },
+    {
+      "decay": 0.02,
+      "prefix": [
+        {
+          "action": {
+            "op": "observe",
+            "view": "identity"
+          },
+          "result": {
+            "status": "ok",
+            "view": "identity",
+            "value": {
+              "match": "yes",
+              "valid": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "permission"
+          },
+          "result": {
+            "status": "ok",
+            "view": "permission",
+            "value": {
+              "move": true,
+              "drop": true,
+              "contact": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "motion"
+          },
+          "result": {
+            "status": "ok",
+            "view": "motion",
+            "value": {
+              "last": "miss",
+              "lifted": false,
+              "held": false
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "pose"
+          },
+          "result": {
+            "status": "ok",
+            "view": "pose",
+            "value": {
+              "x": 77,
+              "confidence": 0.98,
+              "seq": 6
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "surface"
+          },
+          "result": {
+            "status": "ok",
+            "view": "surface",
+            "value": {
+              "mu_low": 0.53,
+              "mu_high": 0.61,
+              "offset": 0,
+              "stiffness": 1,
+              "max_force": 22
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "approach",
+            "x": 77
+          },
+          "result": {
+            "status": "ok"
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "permission"
+          },
+          "result": {
+            "status": "ok",
+            "view": "permission",
+            "value": {
+              "move": true,
+              "drop": true,
+              "contact": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "grasp",
+            "force": 22
+          },
+          "result": {
+            "status": "ok"
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "permission"
+          },
+          "result": {
+            "status": "ok",
+            "view": "permission",
+            "value": {
+              "move": true,
+              "drop": true,
+              "contact": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "contact"
+          },
+          "result": {
+            "status": "ok",
+            "view": "contact",
+            "value": {
+              "force": 22,
+              "slip": 0.3,
+              "offset": null,
+              "valid": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "motion"
+          },
+          "result": {
+            "status": "ok",
+            "view": "motion",
+            "value": {
+              "last": "ok",
+              "lifted": false,
+              "held": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "lift"
+          },
+          "result": {
+            "status": "ok"
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "permission"
+          },
+          "result": {
+            "status": "ok",
+            "view": "permission",
+            "value": {
+              "move": true,
+              "drop": true,
+              "contact": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "observe",
+            "view": "motion"
+          },
+          "result": {
+            "status": "ok",
+            "view": "motion",
+            "value": {
+              "last": "ok",
+              "lifted": true,
+              "held": true
+            }
+          }
+        },
+        {
+          "action": {
+            "op": "carry",
+            "x": 180,
+            "speed": 1
+          },
+          "result": {
+            "status": "dropped"
+          }
+        }
+      ],
+      "delivered": false,
+      "success": false,
+      "final": {
+        "x": 123,
+        "tool": 123,
+        "held": false,
+        "lifted": false,
+        "force": 0,
+        "budget": 8,
+        "placed": false,
+        "last": "dropped",
+        "tick": 17,
+        "mu": 0.01,
+        "identity": true,
+        "move": true,
+        "drop": true
+      }
+    }
+  ]
+}

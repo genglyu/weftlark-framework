@@ -71,6 +71,35 @@ pub enum Choice<S: Storage = Inline> {
     Finish,
 }
 
+impl<S: Storage> Frame<'_, S> {
+    /// Build a request for attention without blocking on an advisor.
+    ///
+    /// Return the resulting choice from [`LocalSkill::decide`] to submit it.
+    /// Only acceptance by [`Resource`] cancels the pending proposal and
+    /// enters the waiting phase. The host must keep ticking the resource.
+    /// A reply needs a fresh local review, and cannot itself issue a write.
+    ///
+    /// The deadline is absolute and exclusive. Construction failure leaves
+    /// the resource unchanged. Choose a local fallback explicitly: returning
+    /// [`Choice::None`] could leave an older proposal pending.
+    pub fn ask(&self, reason: Id, until_ns: u64) -> Check<Choice<S>> {
+        require(self.advice.is_none(), Error::WrongPhase)?;
+        require(reason.valid(), Error::InvalidEvent)?;
+        require(
+            self.now < until_ns && until_ns <= self.grant.deadline_ns && until_ns <= MAX_TIME,
+            Error::InvalidWindow,
+        )?;
+        Ok(Choice::Ask(Ask {
+            request: self
+                .last_request
+                .checked_add(1)
+                .ok_or(Error::RequestOrder)?,
+            reason,
+            until_ns,
+        }))
+    }
+}
+
 pub trait LocalSkill<S: Storage = Inline> {
     fn identity(&self) -> Skill;
     fn decide(&mut self, frame: Frame<'_, S>) -> Choice<S>;

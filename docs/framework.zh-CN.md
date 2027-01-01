@@ -62,6 +62,20 @@ python3 -B -m tests.native.capability target/release/weftlark-capability
 
 ## 先看一次控制权切换
 
+一个纯函数也可以决定[把问题交回上层](../protocol/PROGRAMS.md#程序可以把问题交回上层)。在 `LocalSkill::decide` 中可以直接返回这个分支。这里的 `reason` 是程序登记的原因名，`until_ns` 是本机执行时钟上的绝对截止。
+
+```rust
+use weftlark::{Choice, Frame, Id};
+
+fn request_review(frame: &Frame<'_>, reason: Id, until_ns: u64) -> Choice {
+    frame.ask(reason, until_ns).unwrap_or(Choice::Finish)
+}
+```
+
+[`Frame::ask`](../src/runtime.rs) 构造下一个请求，检查序号、阶段、原因和截止。真正的状态变化发生在 `Resource::step` 接受该返回值时。此时旧提案清除，平台收到等待通知，宿主继续计时和保护，场外的求解器可异步接单。示例在无法提出请求时选择交还本轮，仍保留验收和退出责任。若原本还有有效提案，简单返回 `Choice::None` 可能让它继续有效。
+
+将完整问题和观测原件按当前资源、任务、代次、请求号及执行上下文绑定在宿主。用 `Registry::select` 分配注意力，不把耗时推理放进 `decide`。匹配的答复只进入 `Review`，采样必须晚于答复且重新满足入口，局部方才能 `Resume`。若上层改变目标或超出原委托，转交[任务层复核](task-recovery.zh-CN.md)。[局部组合](routines.zh-CN.md)走到 `ask` 时本轮已结束，不能用这条恢复路径跳回已停的组合。
+
 [双资源示例](../examples/skills.rs)里，手部和底盘各有自己的局部程序。两者在合成时刻 7 发现条件不明，暂停并各自发出求助。手部的求助到 25 过期，底盘到 42 过期。默认仲裁器优先选择手部。唯一的建议方按次处理，之后退出。时刻 22 以后两个程序都能独立提出下一拍。数字只用于验证先后关系。
 
 | 时刻 | 手部 | 底盘 | 谁持有普通写入权 |
