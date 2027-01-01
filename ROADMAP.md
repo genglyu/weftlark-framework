@@ -9,7 +9,8 @@ The framework implements the language-independent protocol. The priorities below
 - **核心**　Rust `no_std` 库支持有界委托、求助、撤销、最终写入和验收。默认构建无第三方依赖。分配器、工具、示例和仿真绑定按需选择。
 - **扩展**　[组件宿主](docs/components.zh-CN.md)管理服务调用和退场。[外部应用](examples/hotplug/README.md)展示同名成员换代。软件清理与设备退出分别记录。
 - **研究工具**　[枝境](docs/grove.zh-CN.md)比较策略，[物理引擎](docs/engines.zh-CN.md)检验物理过程。[交互界面](docs/interaction.zh-CN.md)可选。当前结果按对应实验的初态、证据与时限解释。
-- **互操作**　[协议](protocol/README.md)独立维护，框架固定其提交。Rust 与独立 Python 实现可对读基础轨迹，保留的 C++ 实现供对照。
+- **互操作**　[协议](https://github.com/genglyu/weftlark-protocol/blob/main/README.md)独立维护，框架固定其提交。Rust 与独立 Python 实现可对读基础轨迹，保留的 C++ 实现供对照。
+- **形式化验证**　[数学语义](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/FORMAL.md)覆盖单资源控制权与验收的部分性质。[Rust 有界验证](docs/verification.md)直接检查公开 API，保留实现与模型之间尚未证明的假设。
 
 ## 第一阶段 · 让独立项目容易接入
 
@@ -18,6 +19,7 @@ The framework implements the language-independent protocol. The priorities below
 | 最小安装 | 从空缓存构建根库，再分别安装一个工具和一个示例。比较依赖树、包内许可和实际二进制，检查默认构建未引入 UI、仿真或网络服务 |
 | 独立驱动示例 | 给同一应用接两种观测接口，分别演示接入、拒绝和换代。更换传输后对读候选、写入及结果，保留采样时间、误差和原始来源 |
 | 发布与版本锁 | 对每组推荐组合记录框架、协议、工具链、平台及检查命令。从干净检出重现一次放行、一次撤销、一次效果未知 |
+| 模型与实现的对应 | 从运行审计中还原每一步的模型变化。先覆盖同刻到期和拒绝、撤销换代与退出后验收，再处理不确定下发及跨资源组合 |
 | 开发体验 | 从一份最小失败轨迹定位第一次偏差，说明是解析、状态机、最终提交还是独立验收。输出能在另一实现中重放 |
 
 ## 第二阶段 · 把热插拔、机群协作与故障恢复连起来

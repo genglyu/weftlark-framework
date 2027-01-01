@@ -1,0 +1,56 @@
+# What the Weftlark proofs establish
+
+[中文说明](#怎样复核一次控制权交接) · [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/FORMAL.md) · [Rust proof harnesses](../tools/verification/src/proofs.rs) · [Validation groups](validation.zh-CN.md)
+
+The [protocol](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/SPEC.md) defines observable behavior. Its Lean proofs quantify over arbitrary finite paths in two projections. This repository uses [Kani](https://model-checking.github.io/kani/) to check bounded scenarios against the actual public `Resource::receive` implementation. Each harness calls [the runtime](../src/runtime.rs) with symbolic inputs and a recording platform. There is no alternate implementation of the gate.
+
+**A concrete distinction**. A verifier can establish that a task has already failed while the resource still has a valid pending command. When a condition also calls for immediate interruption, the platform must enforce it. The [paired test](../tests/execution.rs) runs the same sequence with and without a veto. Both end in `failure`. Only the path without a veto invokes the simulated writer.
+
+## How the checks correspond
+
+| Rust harness | Variables and independent check | Related protocol property |
+| --- | --- | --- |
+| `commit_window` | Vary tick, TTL, expiry, deadline, arrival, commit time, sample and error within the clock domain. Vary clear, initial and requested `i32` values and positive step. Compare permission with signed `i128` time and `i64` distance arithmetic. Check the callback, returned command and retry at the exact end. | [C1 and C3](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/formal/Control.lean) · `entire_tick`, `ordered_writes` |
+| `help_and_review` | Vary measurement time, uncertainty, clearance and review time after advice at 2. Resume requires the earliest sample to be later than 2, unexpired and clear, with the request still open. No retry may reuse the old candidate. | [C2](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/formal/Control.lean) · `pending_only_running`, `proposal_origin`. The Rust check also exercises the actual clock guards. |
+| `barrier_and_regrant` | Vary both nonzero `u32` generations, including exhaustion. Revoke or veto then lift the veto. Try granting before and after exit, reuse the task and sequence, send the previous key first. Check the actual writer count and key. | [C3](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/formal/Control.lean) · `no_return`, `ordered_writes` |
+| `evidence_and_exit` | Vary delivery order at time 3, another barrier, the exit flag, prior violation and all three grades. Test acknowledgement, exit before verification, and a violation after judgement. | [C4](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/formal/Evidence.lean) · `need_new_effect`, `success_origin`, `failure_sticks` |
+
+Each harness also requires two reachable cases. For instance, `evidence_and_exit` must exhibit both success without exit and exit with an unknown outcome. These witnesses guard against accidentally excluding meaningful inputs. The checks do not establish equivalence of Rust and Lean for every event stream.
+
+## Reproduce
+
+The verification crate has its own [manifest](../tools/verification/Cargo.toml) and lockfile and depends only on the local core. It is outside the default Cargo workspace. The minimum library, `tools/check.sh core` and `tools/check.sh current` need no formal toolchain. The Rust checks work without the protocol checkout. To inspect both, initialize the pinned submodule first.
+
+From the framework root with Python 3.10+, Cargo and rustup, follow the [Kani installation guide](https://model-checking.github.io/kani/install-guide.html). The [CI workflow](../.github/workflows/check.yml) pins the Linux x86-64 bundle and verifies its SHA-256 before setup. The first installation needs network access and a compatible Rust toolchain.
+
+```sh
+cargo install --locked kani-verifier --version 0.69.0
+cargo kani setup
+tools/check.sh proofs
+```
+
+For a single question, use `python3 -B tools/verification/check.py --only evidence_and_exit`. The [runner](../tools/verification/check.py) checks the verifier version, exact harness name, process result, verification status and both cover goals. It sets Cargo offline for verification. Give different checkouts separate target directories if you override `CARGO_TARGET_DIR`.
+
+For comparison with the pinned model and ordinary tests, run these separately. The Lean command requires [Lean 4.24.0](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/formal/lean-toolchain). The replay command requires the optional tools workspace dependencies.
+
+```sh
+git submodule status -- protocol
+python3 -B protocol/formal/mutations.py
+cargo test --locked --offline --test execution confirmed_failure_and_a_platform_veto_have_different_effects
+cargo test --locked --manifest-path crates/Cargo.toml -p weftlark-replay --test conformance
+```
+
+### Bounds and remaining assumptions
+
+- One serialized resource, one axis, zero numeric sensor channels (`Inline<1, 0>`), one trusted local clock, fixed identities and a synchronous writer that records every call and returns true. The observation still carries a measurement interval and a clear flag. The particular event orders are explicit in each harness.
+- Kani 0.69.0 with CBMC 6.11.0 uses a [loop unwinding bound](https://model-checking.github.io/kani/tutorial-loop-unwinding.html) of 7 with a separate bound of 33 for `memcmp.0` on 32-byte identifiers. The runner uses Kani's experimental CBMC argument forwarding. Unwinding assertions stay enabled. Review both the bound and the loop name when updating tools or identifier storage.
+- Some internal checks are unreachable for these fixed paths. The toolchain can warn about unsupported constructs in the compiled program and will fail if they are reachable. An unwinding failure, missing witness, timeout or solver failure is inconclusive. Investigate it before making a verification claim.
+- Other event sequences, arbitrary resources and dimensions, dynamic storage, parsing, driver queues, unknown transport delivery, scheduling and physical effects require separate evidence. In particular, an in-memory callback says nothing about sensor reliability, stability or a hardware deadline.
+
+## 怎样复核一次控制权交接
+
+先看[协议数学表达](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/FORMAL.md)中的假设，再按问题挑选上表的一项 Rust 验证。模型回答任意有限路径上哪些性质成立。实现检查把一段具体的交互顺序固定下来，在声明的输入范围内用符号变量覆盖不同取值，核对实际调用和返回。普通回放继续负责检查报文、拒绝码和跨实现的一致性。
+
+例如同一时刻先收到效果记录再结束任务，旧记录不能用于这次验收。交换交付顺序，若采样下界也足够晚，任务可以成功，资源仍可处于退出中。运行 `python3 -B tools/verification/check.py --only evidence_and_exit` 核对这条路径。只想看消息格式可运行 `python3 -B protocol/reference.py --case T-31`。
+
+发现分歧时保留最短输入、框架与协议提交、真实写入回调、编译器和验证器版本。若涉及拒绝或未知，保留原始证据缺口。对照源码检查公式和实现是否使用了彼此独立的判据。当前未证明完整 Rust 实现精化了协议，未验证真机或实时性。

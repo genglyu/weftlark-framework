@@ -13,6 +13,7 @@
 ## Pinned interfaces
 
 - [Base specification](protocol/SPEC.md): Delegation, execution and evidence.
+- [Formal semantics](protocol/FORMAL.md): Mathematical statements, assumptions and Lean proofs.
 - [Operation table](protocol/reference/OPERATIONS.md): Required fields, roles and one-based example locations.
 - [Catalog](protocol/reference/catalog.json): Operation names and case IDs.
 - [Lookup tool](protocol/reference.py): Field types, original lines and independent replies.
@@ -23,6 +24,7 @@
 
 - [Core library](src/lib.rs): Storage, resources and the public API.
 - [Control callbacks](src/runtime.rs): Platform, local decisions and audit.
+- [Rust verification](docs/verification.md): Bounded Kani harnesses and the limits of correspondence.
 - [Component host](crates/component/src/lib.rs): Instance lifetime and cleanup.
 - [Replay adapter](crates/replay/src/main.rs): JSON Lines with simulated writes.
 - [Downstream example](examples/hotplug/README.md): Runtime replacement without modifying the core.

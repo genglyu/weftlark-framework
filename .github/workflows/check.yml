@@ -3,6 +3,27 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        harness: [commit_window, help_and_review, barrier_and_regrant, evidence_and_exit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Kani 0.69.0
+        run: |
+          cargo install --locked kani-verifier --version 0.69.0
+          cd "$RUNNER_TEMP"
+          bundle=kani-0.69.0-x86_64-unknown-linux-gnu.tar.gz
+          curl -fsSL --retry 3 -o "$bundle" "https://github.com/model-checking/kani/releases/download/kani-0.69.0/$bundle"
+          echo "1e1085ea784c153027bc0160b37fc530efbebad31751158f2a8063684de23e35  $bundle" | sha256sum --check -
+          cargo kani setup --use-local-bundle "$PWD/$bundle"
+      - name: Verify the Rust implementation and reach both witnesses
+        run: python3 -B tools/verification/check.py --only ${{ matrix.harness }}
   core:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

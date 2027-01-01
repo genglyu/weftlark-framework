@@ -11,39 +11,40 @@
 | 理解一次动作 | [信息流与控制权](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md) · [有回执为什么还不能验收](docs/reference.md) |
 | 开发自己的控制系统 | [最小构建](#运行推荐框架) · [运行中更换设备](examples/hotplug/README.md) · [输入与执行维度](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md) |
 | 让智能体查协议 | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [离线查询和导出](docs/reference.md) · [只读 OpenAPI](docs/openapi.json) |
+| 核对具体保证 | [协议数学表达与证明](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/FORMAL.md) · [Rust 验证与适用范围](docs/verification.md#怎样复核一次控制权交接) |
 
 取回协议后，试运行 `python3 -B protocol/reference.py --case C4-01`。最后一条答复的 `code` 指出了验收还缺哪份证据。查询只读案例，无需设备。
 
-网页可直接查阅协议主分支。下文 `protocol/` 下的相对路径指向[框架锁定的协议提交](protocol)，克隆后用 `git submodule update --init --recursive` 取回。复现实验请使用锁定版本。
+复现时请使用[框架锁定的协议提交](protocol)。克隆后用 `git submodule update --init --recursive` 取回，在 `protocol/` 中查阅对应文件。网页中指向协议主分支的通用链接可能展示更新版本。
 
 维护时先看[现行方针与待验设想](docs/decisions.zh-CN.md)。日常回归用 `tools/check.sh current`，见[验证分组与记录索引](docs/validation.zh-CN.md)。[历次实验](docs/validation-history.zh-CN.md)按各自版本和条件解释。
 
-[可选组件宿主](docs/components.zh-CN.md)按 [Component 1](protocol/COMPONENT.md) 管理依赖和清理。可运行[腕部相机替换](examples/rust/component/wrist.rs)，观察原调用怎样失效、清理失败时谁在等待、同名新相机如何接入。
+[可选组件宿主](docs/components.zh-CN.md)按 [Component 1](https://github.com/genglyu/weftlark-protocol/blob/main/COMPONENT.md) 管理依赖和清理。可运行[腕部相机替换](examples/rust/component/wrist.rs)，观察原调用怎样失效、清理失败时谁在等待、同名新相机如何接入。
 
-[织翎·枝境](docs/grove.zh-CN.md)用离散事件推演策略方针。全量物理仿真交给 [MuJoCo、Omniverse Kit 中的 PhysX 等引擎](docs/engines.zh-CN.md)。可用八只织鸟比较不同归巢安排，或复核[智能体自行简化分道模型的盲测](docs/validation/grove/README.md)。见协议 [Abstraction 1](protocol/ABSTRACTION.md)。
+[织翎·枝境](docs/grove.zh-CN.md)用离散事件推演策略方针。全量物理仿真交给 [MuJoCo、Omniverse Kit 中的 PhysX 等引擎](docs/engines.zh-CN.md)。可用八只织鸟比较不同归巢安排，或复核[智能体自行简化分道模型的盲测](docs/validation/grove/README.md)。见协议 [Abstraction 1](https://github.com/genglyu/weftlark-protocol/blob/main/ABSTRACTION.md)。
 
 [雾谷接力](examples/crossing/README.md)可以无界面批量运行，也可以打开低多边形三维场景，亲自决定先探路还是携桥出发。[可选操作界面](docs/interaction.zh-CN.md)独立于推演器，可为其他程序装配只读面板和操作建议。
 
 <details>
 <summary>展开研究示例、接入方法和原始结果</summary>
 
-- 从[信息流与控制权](protocol/FLOW.md)看谁能提议、撤销、写入和验收。第三方可以单独实现[协议](protocol/README.md)，选用自己的语言、通信和调度框架。
-- 按[第三方扩展指南](protocol/EXTENSIONS.md)发布端口。用[独立应用](examples/hotplug/README.md)在运行时增加、移除或更换成员，无须修改框架。参见[交接回放与车队反例](docs/validation/hotplug/README.md)。
-- [用代码演进技能](protocol/PROGRAMS.md)让人或编程智能体交付可复测程序。见[研究资料](protocol/PROGRAM_SOURCES.md)及[两版 365 字节转笔策略的离线复核](docs/validation/programs/README.md)。
+- 从[信息流与控制权](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md)看谁能提议、撤销、写入和验收。第三方可以单独实现[协议](https://github.com/genglyu/weftlark-protocol/blob/main/README.md)，选用自己的语言、通信和调度框架。
+- 按[第三方扩展指南](https://github.com/genglyu/weftlark-protocol/blob/main/EXTENSIONS.md)发布端口。用[独立应用](examples/hotplug/README.md)在运行时增加、移除或更换成员，无须修改框架。参见[交接回放与车队反例](docs/validation/hotplug/README.md)。
+- [用代码演进技能](https://github.com/genglyu/weftlark-protocol/blob/main/PROGRAMS.md)让人或编程智能体交付可复测程序。见[研究资料](https://github.com/genglyu/weftlark-protocol/blob/main/PROGRAM_SOURCES.md)及[两版 365 字节转笔策略的离线复核](docs/validation/programs/README.md)。
 - [用简单规则组合基本动作](docs/routines.zh-CN.md)演示智能体如何从失败记录修改策略，局部如何核对执行和结果。可直接运行 [Rust 夹持与抬升样例](examples/rust/wire/routine_pick.rs)，对照[56 组扰动](docs/validation/routines/feedback/README.md)。
 - [推演方法也可以演进](docs/methods.zh-CN.md)。同一个选择器能按误差与预算判断滑台几何余量和计算任务时限。见[推演方法对照](docs/validation/methods/README.md)。
 
-[外设发现与能力组合](protocol/CAPABILITY.md)把驱动契约、实证范围、基础操作和已选记忆匹配到应用需要的端口。[框架接入](docs/framework.zh-CN.md#先选设备和能力再锁定运行)说明怎样装配、重新核验和在失联时阻断旧路径。
+[外设发现与能力组合](https://github.com/genglyu/weftlark-protocol/blob/main/CAPABILITY.md)把驱动契约、实证范围、基础操作和已选记忆匹配到应用需要的端口。[框架接入](docs/framework.zh-CN.md#先选设备和能力再锁定运行)说明怎样装配、重新核验和在失联时阻断旧路径。
 
 [加装外设的接球试验](docs/validation/peripherals/README.md)让同一份应用分别使用原生开关、经两次转换的三路测距和独立验收仪。两批 MuJoCo 对照中，每批 336 次换装与原应用的动作、求助、轨迹和验收一致。拔除已选设备后旧路径失效。可用[目录](docs/validation/peripherals/catalog.json)和[期望回复](docs/validation/peripherals/answer.json)独立复核接线。
 
-**协议 0.2 的[感知与执行维度](protocol/DIMENSIONS.md)分别声明。** 一条信号可以触发双手，许多传感器也可以控制一个关节。轴数、通道数和名称长度由能力表给出。部署前核对本机资源和时限。见[跨规模试验](docs/validation/dimensions/README.md)。
+**协议 0.2 的[感知与执行维度](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md)分别声明。** 一条信号可以触发双手，许多传感器也可以控制一个关节。轴数、通道数和名称长度由能力表给出。部署前核对本机资源和时限。见[跨规模试验](docs/validation/dimensions/README.md)。
 
 [脑内推演实验](docs/validation/rehearsal/README.md)直接复用 MuJoCo 和 Omniverse Kit 中的 PhysX。任务前选解法，执行中按偏差重估和求助，练习后由局部技能保留经验。
 
-[按需观测](protocol/SAMPLING.md)区分局部采样和高层求助，见[灵巧手历史复核](docs/validation/sampling/README.md)。观测及时到达时，还要检查有没有时间让动作生效。[接球实例](docs/validation/catch/README.md)把看哪里、看几次、何时闭合存成同一份局部记忆。另用独立传感器判定结果。
+[按需观测](https://github.com/genglyu/weftlark-protocol/blob/main/SAMPLING.md)区分局部采样和高层求助，见[灵巧手历史复核](docs/validation/sampling/README.md)。观测及时到达时，还要检查有没有时间让动作生效。[接球实例](docs/validation/catch/README.md)把看哪里、看几次、何时闭合存成同一份局部记忆。另用独立传感器判定结果。
 
-[取证与判别](protocol/DISCRIMINATION.md)讨论哪一项额外读数能改变当前判断。[配对盲测](docs/validation/recovery-pairs/README.md)让编码智能体在初始观测相同、执行结果不同的场景中自行设计补救方法。
+[取证与判别](https://github.com/genglyu/weftlark-protocol/blob/main/DISCRIMINATION.md)讨论哪一项额外读数能改变当前判断。[配对盲测](docs/validation/recovery-pairs/README.md)让编码智能体在初始观测相同、执行结果不同的场景中自行设计补救方法。
 
 [机器人工作区](docs/harness.zh-CN.md)推荐以 Codex 等成熟 coding harness 承担工具制作和技能发现。用同一份分析工具为不同机体生成解法，局部练习、独立复测和重新装载各有记录。见 [591 场仿真及复现入口](docs/validation/authoring/README.md)。
 
@@ -63,7 +64,7 @@
 
 ## 两个仓库，各自发版
 
-[协议仓](https://github.com/genglyu/weftlark-protocol)规定对外行为，提供案例和[检查器](protocol/conformance.py)。第三方可以独立实现。当前 0.2 是离线互操作草案，部署还需匹配技能、控制模式、轴序、单位、时钟和证据条件。[框架仓](https://github.com/genglyu/weftlark-framework)通过 `protocol/` 子模块锁定协议提交。通过 HTTPS 克隆后可匿名取得两个仓库。
+[协议仓](https://github.com/genglyu/weftlark-protocol)规定对外行为，提供案例和[检查器](https://github.com/genglyu/weftlark-protocol/blob/main/conformance.py)。第三方可以独立实现。当前 0.2 是离线互操作草案，部署还需匹配技能、控制模式、轴序、单位、时钟和证据条件。[框架仓](https://github.com/genglyu/weftlark-framework)通过 `protocol/` 子模块锁定协议提交。通过 HTTPS 克隆后可匿名取得两个仓库。
 
 <details>
 <summary>按职责查找包、接口和案例</summary>
@@ -72,26 +73,26 @@
 | --- | --- |
 | [Rust 控制核心](src/lib.rs) | `weftlark` 是 `no_std` 库，可按设备预分配或启用 `alloc` 动态装载，无第三方依赖，禁止不安全代码。包含授权、技能、注意力、最终写入、审计、证据和可选[来源检查](src/scope.rs) |
 | [Rust 回放程序](crates/replay/src/main.rs) | `weftlark-replay` 使用标准库和 serde 处理 JSON Lines，仅写入模拟设备。`--scope RUN` 绑定指定仿真运行 |
-| [能力接入 Capability 1](protocol/CAPABILITY.md) | [枚举和激活](crates/wire/src/capability/catalog.rs)、[组合求解](crates/wire/src/capability.rs)与[运行保护](src/capability.rs)分开。提供[七份接口示例](protocol/optical-ports.json)及[独立 Python 复核](weftlark/capability.py) |
-| [能力版本 Capability Set 1](protocol/CAPABILITY-SET.md) | [Rust 清单复核和匹配](crates/wire/src/capability/set.rs)区分本机各版承诺和异构来源。可将[本机历史](weftlark/capability_set.py)和允许披露的代码导出到 Git |
-| [构型切换与分支演进](protocol/BRANCHES.md) | 用[腕部相机示例](src/visibility/body.rs)区分可共享的投影方法、本机参数和动态遮挡。用[练习分支筛选](crates/wire/src/collective/branches.rs)按任务保留多种取舍 |
-| [按任务达标与保留互补方案](protocol/COVERAGE.md) | [Rust 选择器](src/coverage.rs)只读事前条件。用[配对复核](docs/validation/self-model/README.md#只保留总分更高的程序会怎样)区分统一选法与事后逐案择优 |
-| [求助后的能力进步](protocol/ACHIEVEMENT.md) | [Rust 复核器](src/achievement.rs)分开首次通过、恢复与退步。[三个工位的对照](docs/validation/achievement/README.md)检验代做、讲解和选择帮手的效果 |
-| [成员变化 Membership 1](protocol/MEMBERSHIP.md) | [扩展宿主](crates/wire/src/membership/host.rs)接受自定义句柄。原任务只依赖已绑定的成员，离开后保留未清占用 |
-| [启动与监督 Use 1](protocol/USE.md) | [本地检查](src/usage.rs)区分允许启动、实际写入及后续监督。另有[联合触发与退出](protocol/JOINT.md)的[工位示例](examples/station.py) |
-| [连续证据与保护 Use 2](protocol/USE2.md) | [Rust 宿主接入](docs/use2.zh-CN.md)逐项核对已选端口、监视证据和检查到写入之间的保护。[离线复核](docs/validation/usage/README.md)记录拒绝、未知和实际写入的关系 |
-| [帮对方重新看见](protocol/VISIBILITY.md) | [主动互助接入](docs/visibility.zh-CN.md)区分建议、领单、停稳、退出和原机复采。[合成归档](docs/validation/visibility/README.md)复核删点副本的用途与连续条件起点 |
-| [版本锁 Lock 1](protocol/LOCK.md) | [离线装载检查](crates/wire/src/lock.rs)和[运行入口](src/binding.rs)分开。可用 [Python 归档](weftlark/lock.py)保留旧行为、独立核对安装内容和准备回滚 |
-| [连续控制与技能切换 Transition 1](protocol/TRANSITION.md) | [Rust 写入端](src/transition/guard.rs)在同一委托内维持局部反馈，等待建议、预留恢复时间并确认接手。见[双引擎对照和三个项目的反例](docs/validation/transition/README.md) |
-| [脑内推演 Forecast 1](protocol/FORECAST.md) | [Rust 接收器](crates/wire/src/forecast.rs)与[Python 编排](weftlark/forecast.py)核对分支、当前请求与时限。预测只能供选择和复核 |
-| [工作区交付 Authoring 1](protocol/AUTHORING.md) | [工作区与归档](weftlark/authoring.py)按需共享工具、知识和方案。[Rust 检查器](crates/wire/src/authoring.rs)只确认交付，不改变默认行为 |
-| [学习记录 Learning 1](protocol/LEARNING.md) | [版本选择和回退](weftlark/learning.py)将练习、独立复测和装载分开，可把选择历史导出到 Git |
-| [集合学习 Collective 1](protocol/COLLECTIVE.md) | [跨机体试验](docs/validation/collective/README.md)展示独立分支、镜像、目标标定、冲突裁决与群体复测 |
-| [本机辨识 Identification 1](protocol/IDENTIFICATION.md) | [接收端](crates/wire/src/identification.rs)先冻结整组参数，再复核独立观测。[滑台盲测](docs/validation/identification/README.md)检验智能体自己提出的辨识程序与覆盖盲区 |
-| [原任务补救 Recovery 1](protocol/RECOVERY.md) | [保持原目标与剩余预算](docs/task-recovery.zh-CN.md)，从当前现场决定能否再尝试。[搬运盲测](docs/validation/task-recovery/README.md)检验高层编写的补救流程。[证据对照](docs/validation/recovery-evidence/README.md)比较采样时机。[后续盲测](docs/validation/recovery-discovery/README.md)复核分段、求助和旧任务退步 |
-| [集群共享](protocol/SHARING.md) | [Rust 目录](docs/framework.zh-CN.md#机群怎样找到能复用的经验)按需查找可迁移的技能和知识，识别转发、版本分歧和合并需要 |
+| [能力接入 Capability 1](https://github.com/genglyu/weftlark-protocol/blob/main/CAPABILITY.md) | [枚举和激活](crates/wire/src/capability/catalog.rs)、[组合求解](crates/wire/src/capability.rs)与[运行保护](src/capability.rs)分开。提供[七份接口示例](https://github.com/genglyu/weftlark-protocol/blob/main/optical-ports.json)及[独立 Python 复核](weftlark/capability.py) |
+| [能力版本 Capability Set 1](https://github.com/genglyu/weftlark-protocol/blob/main/CAPABILITY-SET.md) | [Rust 清单复核和匹配](crates/wire/src/capability/set.rs)区分本机各版承诺和异构来源。可将[本机历史](weftlark/capability_set.py)和允许披露的代码导出到 Git |
+| [构型切换与分支演进](https://github.com/genglyu/weftlark-protocol/blob/main/BRANCHES.md) | 用[腕部相机示例](src/visibility/body.rs)区分可共享的投影方法、本机参数和动态遮挡。用[练习分支筛选](crates/wire/src/collective/branches.rs)按任务保留多种取舍 |
+| [按任务达标与保留互补方案](https://github.com/genglyu/weftlark-protocol/blob/main/COVERAGE.md) | [Rust 选择器](src/coverage.rs)只读事前条件。用[配对复核](docs/validation/self-model/README.md#只保留总分更高的程序会怎样)区分统一选法与事后逐案择优 |
+| [求助后的能力进步](https://github.com/genglyu/weftlark-protocol/blob/main/ACHIEVEMENT.md) | [Rust 复核器](src/achievement.rs)分开首次通过、恢复与退步。[三个工位的对照](docs/validation/achievement/README.md)检验代做、讲解和选择帮手的效果 |
+| [成员变化 Membership 1](https://github.com/genglyu/weftlark-protocol/blob/main/MEMBERSHIP.md) | [扩展宿主](crates/wire/src/membership/host.rs)接受自定义句柄。原任务只依赖已绑定的成员，离开后保留未清占用 |
+| [启动与监督 Use 1](https://github.com/genglyu/weftlark-protocol/blob/main/USE.md) | [本地检查](src/usage.rs)区分允许启动、实际写入及后续监督。另有[联合触发与退出](https://github.com/genglyu/weftlark-protocol/blob/main/JOINT.md)的[工位示例](examples/station.py) |
+| [连续证据与保护 Use 2](https://github.com/genglyu/weftlark-protocol/blob/main/USE2.md) | [Rust 宿主接入](docs/use2.zh-CN.md)逐项核对已选端口、监视证据和检查到写入之间的保护。[离线复核](docs/validation/usage/README.md)记录拒绝、未知和实际写入的关系 |
+| [帮对方重新看见](https://github.com/genglyu/weftlark-protocol/blob/main/VISIBILITY.md) | [主动互助接入](docs/visibility.zh-CN.md)区分建议、领单、停稳、退出和原机复采。[合成归档](docs/validation/visibility/README.md)复核删点副本的用途与连续条件起点 |
+| [版本锁 Lock 1](https://github.com/genglyu/weftlark-protocol/blob/main/LOCK.md) | [离线装载检查](crates/wire/src/lock.rs)和[运行入口](src/binding.rs)分开。可用 [Python 归档](weftlark/lock.py)保留旧行为、独立核对安装内容和准备回滚 |
+| [连续控制与技能切换 Transition 1](https://github.com/genglyu/weftlark-protocol/blob/main/TRANSITION.md) | [Rust 写入端](src/transition/guard.rs)在同一委托内维持局部反馈，等待建议、预留恢复时间并确认接手。见[双引擎对照和三个项目的反例](docs/validation/transition/README.md) |
+| [脑内推演 Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/FORECAST.md) | [Rust 接收器](crates/wire/src/forecast.rs)与[Python 编排](weftlark/forecast.py)核对分支、当前请求与时限。预测只能供选择和复核 |
+| [工作区交付 Authoring 1](https://github.com/genglyu/weftlark-protocol/blob/main/AUTHORING.md) | [工作区与归档](weftlark/authoring.py)按需共享工具、知识和方案。[Rust 检查器](crates/wire/src/authoring.rs)只确认交付，不改变默认行为 |
+| [学习记录 Learning 1](https://github.com/genglyu/weftlark-protocol/blob/main/LEARNING.md) | [版本选择和回退](weftlark/learning.py)将练习、独立复测和装载分开，可把选择历史导出到 Git |
+| [集合学习 Collective 1](https://github.com/genglyu/weftlark-protocol/blob/main/COLLECTIVE.md) | [跨机体试验](docs/validation/collective/README.md)展示独立分支、镜像、目标标定、冲突裁决与群体复测 |
+| [本机辨识 Identification 1](https://github.com/genglyu/weftlark-protocol/blob/main/IDENTIFICATION.md) | [接收端](crates/wire/src/identification.rs)先冻结整组参数，再复核独立观测。[滑台盲测](docs/validation/identification/README.md)检验智能体自己提出的辨识程序与覆盖盲区 |
+| [原任务补救 Recovery 1](https://github.com/genglyu/weftlark-protocol/blob/main/RECOVERY.md) | [保持原目标与剩余预算](docs/task-recovery.zh-CN.md)，从当前现场决定能否再尝试。[搬运盲测](docs/validation/task-recovery/README.md)检验高层编写的补救流程。[证据对照](docs/validation/recovery-evidence/README.md)比较采样时机。[后续盲测](docs/validation/recovery-discovery/README.md)复核分段、求助和旧任务退步 |
+| [集群共享](https://github.com/genglyu/weftlark-protocol/blob/main/SHARING.md) | [Rust 目录](docs/framework.zh-CN.md#机群怎样找到能复用的经验)按需查找可迁移的技能和知识，识别转发、版本分歧和合并需要 |
 | [个体、作业组与机群](docs/mission.zh-CN.md) | [任务组合与邻域互助](docs/validation/swarm/README.md)分别检验成员效果、共同任务、交接位占用和求助范围 |
-| [工业 AGV](protocol/INDUSTRIAL.md) | [固定行为树与审批检查](weftlark/industrial.py)保留核准的执行顺序，任何迭代能力使用前需独立人工审核 |
+| [工业 AGV](https://github.com/genglyu/weftlark-protocol/blob/main/INDUSTRIAL.md) | [固定行为树与审批检查](weftlark/industrial.py)保留核准的执行顺序，任何迭代能力使用前需独立人工审核 |
 | [C++ 对照](docs/cpp.zh-CN.md) | 原有 CMake、头文件、示例、FTLC 和 clang-repl 接入保留 |
 | [独立 Python 实现](examples/python_peer.py) | 用协议字段和标准库复核结果。研究原型、推演和仿真编排仍可用 Python |
 

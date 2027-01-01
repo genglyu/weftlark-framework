@@ -294,6 +294,45 @@ fn commit_rechecks_the_entire_window_and_veto_clears_pending() {
     assert!(m.writes.is_empty());
 }
 
+#[test]
+fn confirmed_failure_and_a_platform_veto_have_different_effects() {
+    for veto in [false, true] {
+        let (p, k, g) = setup("arm");
+        let mut sink = Memory::default();
+        let mut r = Resource::bind(p, &mut sink).unwrap();
+        r.receive(0, Role::Issuer, k, &Event::Delegate(g)).unwrap();
+        r.receive(1, Role::Observer, k, &sample(p, 1, 1)).unwrap();
+        r.receive(2, Role::Provider, k, &propose(10)).unwrap();
+        let proof = Effect {
+            stamp: Stamp {
+                clock: p.clock,
+                context: p.context,
+                sampled_ns: 2,
+                error_ns: 0,
+            },
+            proof: 1,
+            exited: false,
+        };
+        r.receive(2, Role::Observer, k, &Event::Effect(proof))
+            .unwrap();
+        r.receive(2, Role::Verifier, k, &Event::Violation(1))
+            .unwrap();
+        assert_eq!(r.status().phase, Phase::Running);
+        assert_eq!(r.status().outcome, Outcome::Failure);
+        if veto {
+            r.receive(2, Role::Platform, k, &Event::Veto(true)).unwrap();
+        }
+        let reply = r.receive(2, Role::Writer, k, &Event::Commit(1));
+        assert_eq!(r.status().outcome, Outcome::Failure);
+        if veto {
+            assert_eq!(reply, Err(Error::WrongPhase));
+            assert!(sink.writes.is_empty());
+        } else {
+            assert_eq!(sink.writes, [reply.unwrap().unwrap()]);
+        }
+    }
+}
+
 struct RecordedSkill {
     skill: Skill,
     calls: u32,

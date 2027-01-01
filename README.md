@@ -11,23 +11,24 @@
 | Follow one action | [Control and evidence flow](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md) · [Replay success and missing proof](docs/quickstart.md) |
 | Build an integration | [Minimal Rust build](#build-and-run) · [Replace a device](examples/hotplug/README.md) · [Inputs and outputs](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md) |
 | Query a case with an agent | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [Local lookup and HTTP export](docs/reference.md) · [OpenAPI](docs/openapi.json) |
+| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
 
 From a checkout with the protocol initialized, run `python3 -B protocol/reference.py --case C4-01`. The device acknowledged the command. Why is the outcome still unknown? Look at the last reply's `code`. This query reads fixtures only.
 
-For offline reading, links under `protocol/` refer to the [pinned submodule](protocol). Run `git submodule update --init --recursive` after cloning. The protocol's main branch may advance separately.
+Use the [pinned submodule](protocol) for reproduction. Run `git submodule update --init --recursive` after cloning and read the matching files under `protocol/`. General links to the protocol’s main branch may lead to a newer version.
 
 Use `tools/check.sh current` for routine development. See the [maintenance decisions](docs/decisions.zh-CN.md) and [check groups and record index](docs/validation.zh-CN.md) in Chinese. [Past measurements](docs/validation-history.zh-CN.md) apply to the versions and conditions in each study.
 
-The optional [Rust component host](crates/component/src/lib.rs) implements [Component 1](protocol/COMPONENT.md). [Swap a wrist camera](examples/rust/component/wrist.rs) while a consumer has work in flight. See the [guide](docs/components.zh-CN.md) and [runtime comparison](docs/validation/components/README.md) in Chinese.
+The optional [Rust component host](crates/component/src/lib.rs) implements [Component 1](https://github.com/genglyu/weftlark-protocol/blob/main/COMPONENT.md). [Swap a wrist camera](examples/rust/component/wrist.rs) while a consumer has work in flight. See the [guide](docs/components.zh-CN.md) and [runtime comparison](docs/validation/components/README.md) in Chinese.
 
-[Weftlark Grove](docs/grove.zh-CN.md) compares policies in discrete-event worlds. [MuJoCo and PhysX in Omniverse Kit](docs/engines.zh-CN.md) handle full physics simulations. Compare nesting strategies in an offline interactive replay, then inspect the [blinded routing study](docs/validation/grove/README.md) and [Abstraction 1](protocol/ABSTRACTION.md).
+[Weftlark Grove](docs/grove.zh-CN.md) compares policies in discrete-event worlds. [MuJoCo and PhysX in Omniverse Kit](docs/engines.zh-CN.md) handle full physics simulations. Compare nesting strategies in an offline interactive replay, then inspect the [blinded routing study](docs/validation/grove/README.md) and [Abstraction 1](https://github.com/genglyu/weftlark-protocol/blob/main/ABSTRACTION.md).
 
 Try [Grove Crossing](examples/crossing/README.md) as a headless batch or a standalone low-poly 3D scene. Choose when to scout, branch from the same decision and compare delivery times. The [optional view crate](crates/view/src/lib.rs) also serves ordinary applications through A2UI panels. The host reviews every intent.
 
 <details>
 <summary>Integration examples and results from individual studies</summary>
 
-Follow the [information flow](protocol/FLOW.md) from a task to a write and its evidence. [Independent extensions](protocol/EXTENSIONS.md) can join and leave a running host. The [downstream example](examples/hotplug/README.md) loads user-supplied processes without editing the framework. [Results and a replay guide](docs/validation/hotplug/README.md) cover membership loss, first use and outstanding claims.
+Follow the [information flow](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md) from a task to a write and its evidence. [Independent extensions](https://github.com/genglyu/weftlark-protocol/blob/main/EXTENSIONS.md) can join and leave a running host. The [downstream example](examples/hotplug/README.md) loads user-supplied processes without editing the framework. [Results and a replay guide](docs/validation/hotplug/README.md) cover membership loss, first use and outstanding claims.
 
 The [read-only peer example](docs/peer.zh-CN.md) uses `Host::inspect_selection` to check the selected routes without exposing device handles. [Two similar workstations](docs/validation/peer/README.md) show why an independent witness must be checked against the original acquisitions and shared physical dependencies. A conditional hypothesis confers no authority to move.
 
@@ -37,17 +38,17 @@ The [multi-port inquiry example](docs/inquiry.zh-CN.md) pairs partial observatio
 
 [Restoring a peer's view](docs/visibility.zh-CN.md) tracks when a helper accepts a job, when an independent witness verifies its exit and when the requester can use fresh local observations. The [offline replay](docs/validation/visibility/README.md) shows how a matching copy can hide an obstacle and how to check a Use 2 start time against the original task.
 
-The optional [Use 2 profile](protocol/USE2.md) separates continuous evidence through the last cancellable check, protection up to irreversible use and the actual writer record. The [Rust host](crates/wire/src/membership/host/guarded.rs) checks each selected port, including shared upstream dependencies. The [guarded writer](crates/wire/src/membership/host/guarded/writer.rs) binds this decision to the pending C3 action and checks C4 evidence against the device's action interval. See the [integration guide](docs/use2.zh-CN.md) and [offline cases](docs/validation/usage/README.md).
+The optional [Use 2 profile](https://github.com/genglyu/weftlark-protocol/blob/main/USE2.md) separates continuous evidence through the last cancellable check, protection up to irreversible use and the actual writer record. The [Rust host](crates/wire/src/membership/host/guarded.rs) checks each selected port, including shared upstream dependencies. The [guarded writer](crates/wire/src/membership/host/guarded/writer.rs) binds this decision to the pending C3 action and checks C4 evidence against the device's action interval. See the [integration guide](docs/use2.zh-CN.md) and [offline cases](docs/validation/usage/README.md).
 
-[Code-based skill evolution](protocol/PROGRAMS.md) connects program synthesis to local validation and version selection. See [research sources](protocol/PROGRAM_SOURCES.md) and the [offline audit of two 365-byte programs](docs/validation/programs/README.md).
+[Code-based skill evolution](https://github.com/genglyu/weftlark-protocol/blob/main/PROGRAMS.md) connects program synthesis to local validation and version selection. See [research sources](https://github.com/genglyu/weftlark-protocol/blob/main/PROGRAM_SOURCES.md) and the [offline audit of two 365-byte programs](docs/validation/programs/README.md).
 
-[Routine 1](protocol/ROUTINES.md) composes local actions with a bounded rule table. A [Rust example](examples/rust/wire/routine_pick.rs) separates dispatch, measured execution, local outcome and independent task inspection. The [paired replay](docs/validation/routines/feedback/README.md) checks a rule revision against missed picks and premature completion.
+[Routine 1](https://github.com/genglyu/weftlark-protocol/blob/main/ROUTINES.md) composes local actions with a bounded rule table. A [Rust example](examples/rust/wire/routine_pick.rs) separates dispatch, measured execution, local outcome and independent task inspection. The [paired replay](docs/validation/routines/feedback/README.md) checks a rule revision against missed picks and premature completion.
 
-[Choosing a forecast method](protocol/METHODS.md) uses one [Rust reviewer](src/rehearsal.rs) for a sliding tool and a serial job queue. The [offline comparison](docs/validation/methods/README.md) shows when a cheap calculation is enough, when it wastes the remaining budget and when the inputs cannot resolve the question.
+[Choosing a forecast method](https://github.com/genglyu/weftlark-protocol/blob/main/METHODS.md) uses one [Rust reviewer](src/rehearsal.rs) for a sliding tool and a serial job queue. The [offline comparison](docs/validation/methods/README.md) shows when a cheap calculation is enough, when it wastes the remaining budget and when the inputs cannot resolve the question.
 
-The [language-independent protocol](https://github.com/genglyu/weftlark-protocol) has its own repository and release cycle. This checkout pins it under `protocol/`. Third parties can use the [conformance runner](protocol/conformance.py) without Cargo. The [C++ runtime](include/weftlark/runtime.hpp) stays available for comparison. The [independent Python peer](examples/python_peer.py) and Python research package remain usable.
+The [language-independent protocol](https://github.com/genglyu/weftlark-protocol) has its own repository and release cycle. This checkout pins it under `protocol/`. Third parties can use the [conformance runner](https://github.com/genglyu/weftlark-protocol/blob/main/conformance.py) without Cargo. The [C++ runtime](include/weftlark/runtime.hpp) stays available for comparison. The [independent Python peer](examples/python_peer.py) and Python research package remain usable.
 
-**Protocol 0.2** derives the size and order of observations and actions from independent [input and output tables](protocol/DIMENSIONS.md). A single signal can drive a whole hand. Multiple sensors can guide one joint. Drivers must admit the complete resource before execution. Old 0.1 traces require the corresponding historical checkout.
+**Protocol 0.2** derives the size and order of observations and actions from independent [input and output tables](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md). A single signal can drive a whole hand. Multiple sensors can guide one joint. Drivers must admit the complete resource before execution. Old 0.1 traces require the corresponding historical checkout.
 
 [Internal simulation](docs/validation/rehearsal/README.md) uses existing MuJoCo and Omniverse Kit / PhysX environments in separate execution and prediction roles. The same example covers a wrong prior, repeated assistance, abstention and local memory with a reviewable rollback.
 
@@ -61,11 +62,11 @@ The optional [Codex CLI adapter](weftlark/codex.py) accepts a single scoped repl
 
 The [visual arm experiment](docs/validation/visual/README.md) separates direct numerical advice, feedback code written mid-task and a local probe for an unknown joint direction. Simulation pauses while waiting for a reply. Task acceptance and the accuracy of the predicted motion are scored separately.
 
-In a [follow-up with advancing physics](docs/validation/attention/README.md), an inverted joint and an external load produce identical first images. A [pre-action prediction](protocol/RESIDUAL.md) can trigger a request for help. A local provider can learn when a previous correction may apply and test it with a permitted motion before reuse.
+In a [follow-up with advancing physics](docs/validation/attention/README.md), an inverted joint and an external load produce identical first images. A [pre-action prediction](https://github.com/genglyu/weftlark-protocol/blob/main/RESIDUAL.md) can trigger a request for help. A local provider can learn when a previous correction may apply and test it with a permitted motion before reuse.
 
-The optional [Capability 1 profile](protocol/CAPABILITY.md) resolves installed drivers, verified operating ranges, services and retained skills into one typed wiring plan. The [Rust resolver](crates/wire/src/capability.rs) runs before Lock 1. A [per-use dependency check](src/capability.rs) permanently vetoes a lost or replaced path. The platform supplies discovery, trusted reviews and the physical interlock.
+The optional [Capability 1 profile](https://github.com/genglyu/weftlark-protocol/blob/main/CAPABILITY.md) resolves installed drivers, verified operating ranges, services and retained skills into one typed wiring plan. The [Rust resolver](crates/wire/src/capability.rs) runs before Lock 1. A [per-use dependency check](src/capability.rs) permanently vetoes a lost or replaced path. The platform supplies discovery, trusted reviews and the physical interlock.
 
-[Capability Set 1](protocol/CAPABILITY-SET.md) tracks the commitments of each receiver across revisions. The [Rust checker](crates/wire/src/capability/set.rs) separates local changes and withdrawals from capabilities offered only by a donor, then matches a pinned entry against a current snapshot. The [offline archive](weftlark/capability_set.py) can export readable diffs to Git with optional source text.
+[Capability Set 1](https://github.com/genglyu/weftlark-protocol/blob/main/CAPABILITY-SET.md) tracks the commitments of each receiver across revisions. The [Rust checker](crates/wire/src/capability/set.rs) separates local changes and withdrawals from capabilities offered only by a donor, then matches a pinned entry against a current snapshot. The [offline archive](weftlark/capability_set.py) can export readable diffs to Git with optional source text.
 
 In the [MuJoCo peripheral study](docs/validation/peripherals/README.md), the same optical catch application used a switch or a three-channel range sensor through two automatically selected conversions. All 336 paired comparisons per batch retained the original decisions, motion and verdicts. Removing an active device required a new binding even with a spare available. [Replay a real inventory from the simulation](docs/validation/peripherals/catalog.json) with `cargo run --manifest-path crates/Cargo.toml --locked --release --bin weftlark-capability < docs/validation/peripherals/catalog.json`.
 
@@ -96,21 +97,21 @@ In the [two-resource example](examples/skills.rs) a hand and a mobile base reque
 | Package | Use |
 | --- | --- |
 | [weftlark](src/lib.rs) | `no_std` library with no external dependencies. Choose allocation-free `Inline<OUTPUTS, INPUTS>` or opt in to `alloc` for dynamic buffers and resource tables. Implements delegation, local feedback, attention, commit, revocation, auditing, evidence checks and optional [Scope 1](src/scope.rs). |
-| [weftlark-wire](crates/wire/src/lock.rs) | Shared offline codec and [Lock 1](protocol/LOCK.md) installer. Use `weftlark-lock` for preflight, [Endpoint](src/binding.rs) for typed delivery, and the [Python archive](weftlark/lock.py) for local version history. |
-| [Sampling 1](protocol/SAMPLING.md) | [Allocation-free checks](src/sampling.rs) of measurement readiness and time left to intervene. [Python](weftlark/sampling.py) can audit multiple snapshots of the same exposure. See [hand experiments](docs/validation/sampling/README.md). |
-| [Choosing what to measure](protocol/DISCRIMINATION.md) | [Compare predictions](src/sampling/discrimination.rs) for a decision and review an actual measurement. A [paired simulation](docs/validation/recovery-pairs/README.md) starts with identical observations and different outcomes. |
-| [Transition 1](protocol/TRANSITION.md) | [Supervise local feedback](src/transition/guard.rs) while awaiting advice. Reserve time for recovery and require measured takeover within one grant. [MuJoCo and PhysX study](docs/validation/transition/README.md). |
-| [Forecast 1](protocol/FORECAST.md) | [Rust receiver](crates/wire/src/forecast.rs) and [Python orchestration](weftlark/forecast.py) for optional, bounded model rollouts with no authority to write. |
-| [Authoring 1](protocol/AUTHORING.md) | [Export a workspace](weftlark/authoring.py) and check returned artifacts with the [Rust receiver](crates/wire/src/authoring.rs). A receipt grants no execution or promotion rights. |
-| [Learning 1](protocol/LEARNING.md) | [Review, select and roll back](weftlark/learning.py) a local behavior. Require evidence of applicability for reuse. Export the small history records as Git branches if needed. |
-| [Collective 1](protocol/COLLECTIVE.md) | [Transfer and merge](docs/validation/collective/README.md) portable skills, fit each body separately and qualify groups against joint evidence. |
-| [Satisficing and coverage](protocol/COVERAGE.md) | [Choose a qualified plan](src/coverage.rs) using only evidence available at decision time. [Compare retained plans](crates/wire/src/collective/coverage.rs) on paired results, separating a fixed choice from hindsight bounds. |
-| [Learning from help](protocol/ACHIEVEMENT.md) | [Track first successes, restorations and losses](src/achievement.rs) across practice versions. [A paired placement study](docs/validation/achievement/README.md) compares helper selection rules on fresh tasks after assistance is withdrawn. |
-| [Identification 1](protocol/IDENTIFICATION.md) | [Freeze a receiver's fitted parameters](crates/wire/src/identification.rs) before opening fresh witnesses. A [blind slide study](docs/validation/identification/README.md) tests a generated recipe and its coverage limits. |
-| [Recovery 1](protocol/RECOVERY.md) | [Review a new attempt](src/recovery.rs) with the original goal, deadline and obligations intact. A [blind pickup study](docs/validation/task-recovery/README.md) tests a reusable procedure. Compare [sampling times](docs/validation/recovery-evidence/README.md) and [when generated programs ask for help](docs/validation/recovery-discovery/README.md). |
-| [Sharing within a collective](protocol/SHARING.md) | [Look up portable entries](examples/rust/wire/share_catalog.rs), deduplicate relays, check bytes on demand and flag transfers that would erase local work. |
+| [weftlark-wire](crates/wire/src/lock.rs) | Shared offline codec and [Lock 1](https://github.com/genglyu/weftlark-protocol/blob/main/LOCK.md) installer. Use `weftlark-lock` for preflight, [Endpoint](src/binding.rs) for typed delivery, and the [Python archive](weftlark/lock.py) for local version history. |
+| [Sampling 1](https://github.com/genglyu/weftlark-protocol/blob/main/SAMPLING.md) | [Allocation-free checks](src/sampling.rs) of measurement readiness and time left to intervene. [Python](weftlark/sampling.py) can audit multiple snapshots of the same exposure. See [hand experiments](docs/validation/sampling/README.md). |
+| [Choosing what to measure](https://github.com/genglyu/weftlark-protocol/blob/main/DISCRIMINATION.md) | [Compare predictions](src/sampling/discrimination.rs) for a decision and review an actual measurement. A [paired simulation](docs/validation/recovery-pairs/README.md) starts with identical observations and different outcomes. |
+| [Transition 1](https://github.com/genglyu/weftlark-protocol/blob/main/TRANSITION.md) | [Supervise local feedback](src/transition/guard.rs) while awaiting advice. Reserve time for recovery and require measured takeover within one grant. [MuJoCo and PhysX study](docs/validation/transition/README.md). |
+| [Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/FORECAST.md) | [Rust receiver](crates/wire/src/forecast.rs) and [Python orchestration](weftlark/forecast.py) for optional, bounded model rollouts with no authority to write. |
+| [Authoring 1](https://github.com/genglyu/weftlark-protocol/blob/main/AUTHORING.md) | [Export a workspace](weftlark/authoring.py) and check returned artifacts with the [Rust receiver](crates/wire/src/authoring.rs). A receipt grants no execution or promotion rights. |
+| [Learning 1](https://github.com/genglyu/weftlark-protocol/blob/main/LEARNING.md) | [Review, select and roll back](weftlark/learning.py) a local behavior. Require evidence of applicability for reuse. Export the small history records as Git branches if needed. |
+| [Collective 1](https://github.com/genglyu/weftlark-protocol/blob/main/COLLECTIVE.md) | [Transfer and merge](docs/validation/collective/README.md) portable skills, fit each body separately and qualify groups against joint evidence. |
+| [Satisficing and coverage](https://github.com/genglyu/weftlark-protocol/blob/main/COVERAGE.md) | [Choose a qualified plan](src/coverage.rs) using only evidence available at decision time. [Compare retained plans](crates/wire/src/collective/coverage.rs) on paired results, separating a fixed choice from hindsight bounds. |
+| [Learning from help](https://github.com/genglyu/weftlark-protocol/blob/main/ACHIEVEMENT.md) | [Track first successes, restorations and losses](src/achievement.rs) across practice versions. [A paired placement study](docs/validation/achievement/README.md) compares helper selection rules on fresh tasks after assistance is withdrawn. |
+| [Identification 1](https://github.com/genglyu/weftlark-protocol/blob/main/IDENTIFICATION.md) | [Freeze a receiver's fitted parameters](crates/wire/src/identification.rs) before opening fresh witnesses. A [blind slide study](docs/validation/identification/README.md) tests a generated recipe and its coverage limits. |
+| [Recovery 1](https://github.com/genglyu/weftlark-protocol/blob/main/RECOVERY.md) | [Review a new attempt](src/recovery.rs) with the original goal, deadline and obligations intact. A [blind pickup study](docs/validation/task-recovery/README.md) tests a reusable procedure. Compare [sampling times](docs/validation/recovery-evidence/README.md) and [when generated programs ask for help](docs/validation/recovery-discovery/README.md). |
+| [Sharing within a collective](https://github.com/genglyu/weftlark-protocol/blob/main/SHARING.md) | [Look up portable entries](examples/rust/wire/share_catalog.rs), deduplicate relays, check bytes on demand and flag transfers that would erase local work. |
 | [Nested missions](docs/mission.zh-CN.md) | [Local coordination trials](docs/validation/swarm/README.md) separate member outcomes, group assessment, shared resource release and neighborhood requests. |
-| [Industrial AGVs](protocol/INDUSTRIAL.md) | [Deterministic behavior tree and review gate](weftlark/industrial.py). Every change requires independent human approval before use. |
+| [Industrial AGVs](https://github.com/genglyu/weftlark-protocol/blob/main/INDUSTRIAL.md) | [Deterministic behavior tree and review gate](weftlark/industrial.py). Every change requires independent human approval before use. |
 | [weftlark-replay](crates/replay/src/main.rs) | JSON Lines process using `std`, serde and a simulated writer. The `--scope RUN` receiver binds to a single simulation run. |
 
 </details>
@@ -122,7 +123,7 @@ To use the core library from a sibling Rust project, add this dependency.
 weftlark = { path = "../weftlark-framework" }
 ```
 
-Start with [Platform and LocalSkill](src/runtime.rs). Call `tick` on a trusted monotonic clock even when no messages arrive. Keep slow work outside all callbacks. Use [Registry](src/registry.rs) for multiple resources sharing a clock. A [Scope](protocol/SCOPE.md) check must happen before advancing time. Protect every other path to the physical device separately.
+Start with [Platform and LocalSkill](src/runtime.rs). Call `tick` on a trusted monotonic clock even when no messages arrive. Keep slow work outside all callbacks. Use [Registry](src/registry.rs) for multiple resources sharing a clock. A [Scope](https://github.com/genglyu/weftlark-protocol/blob/main/SCOPE.md) check must happen before advancing time. Protect every other path to the physical device separately.
 
 ## Iterate and compare
 
@@ -203,7 +204,7 @@ python3 -B -m examples.bridge build/full/weftlark-replay
 build/full/weftlark-bench
 ```
 
-Each trace runs in a new process. The [independent Python peer](examples/python_peer.py) uses the wire definitions and Python standard library. The [checker](protocol/conformance.py) compares prescribed decisions and simulated writes. It cannot detect a hidden hardware path.
+Each trace runs in a new process. The [independent Python peer](examples/python_peer.py) uses the wire definitions and Python standard library. The [checker](https://github.com/genglyu/weftlark-protocol/blob/main/conformance.py) compares prescribed decisions and simulated writes. It cannot detect a hidden hardware path.
 
 ## Original Python experiments
 

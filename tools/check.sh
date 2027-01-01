@@ -4,9 +4,10 @@ set -eu
 cd "$(dirname "$0")/.."
 
 usage() {
-    echo 'Usage: tools/check.sh [core|docs|components|current|records|sim]'
+    echo 'Usage: tools/check.sh [core|docs|proofs|components|current|records|sim]'
     echo '  core       Only the offline Rust core, with and without alloc'
     echo '  docs       Pinned reference, static OpenAPI export and agent guides'
+    echo '  proofs     Optional Kani checks of the Rust API (see docs/verification.md)'
     echo '  components Installation and example isolation checks'
     echo '  current    Rust, protocol, Python and downstream checks without research records'
     echo '  records    Replay selected examples and compare saved results'
@@ -18,7 +19,7 @@ if [ "$#" -gt 1 ]; then usage >&2; exit 2; fi
 if [ "$#" -eq 1 ]; then
     case $1 in
         -h|--help) usage; exit 0 ;;
-        core|docs|components|current|records|sim) ;;
+        core|docs|proofs|components|current|records|sim) ;;
         *) usage >&2; exit 2 ;;
     esac
 fi
@@ -40,6 +41,7 @@ check_docs() {
 
 case ${1-default} in
     core) check_core; exit ;;
+    proofs) exec "$PYTHON" -B tools/verification/check.py ;;
     components) exec "$PYTHON" -B -m tests.native.components ;;
 esac
 

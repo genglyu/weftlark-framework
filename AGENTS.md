@@ -26,9 +26,12 @@ Look at `steps[].line` and `steps[].expected`. T-09 shows a structurally valid m
 | Area | Run from the root |
 | --- | --- |
 | Core only | `tools/check.sh core` |
+| Control or evidence guarantees | Read [the model](protocol/FORMAL.md) and [verification bounds](docs/verification.md). With the optional tools installed, run `python3 -B protocol/formal/mutations.py` and `tools/check.sh proofs` |
 | Reference and agent docs | `tools/check.sh docs`. For full validator checks see [the guide](docs/reference.md) |
 | Package separation and optional installs | `tools/check.sh components` |
 | Rust and protocol integration | `tools/check.sh current` after [dependency preparation](docs/validation.zh-CN.md) |
 | Exporter or a new protocol pin | `python3 -B tools/export_reference.py --write`, review `docs/openapi.json`, then run the docs and integration checks |
 
 Use [validation groups](docs/validation.zh-CN.md) for archived or simulation-dependent work. Keep synthetic traces separate from live measurements. Report what ran, what was skipped, first divergent case and remaining assumptions. Do not claim hardware authorization or timing guarantees from a passing example.
+
+When changing a proved rule, review the theorem statement, the implementation and the [independent Rust checks](tools/verification/src/proofs.rs). Keep both cover goals reachable in each harness. Never disable unwinding assertions to obtain a passing result. A finite check of the public API does not prove every Rust execution implements the abstract model.

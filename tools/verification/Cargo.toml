@@ -1,0 +1,14 @@
+[workspace]
+
+[package]
+name = "weftlark-verification"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[dependencies]
+weftlark = { path = "../.." }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
