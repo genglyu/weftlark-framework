@@ -11,7 +11,7 @@
 | 理解一次动作 | [信息流与控制权](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md) · [有回执为什么还不能验收](docs/reference.md) |
 | 开发自己的控制系统 | [最小构建](#运行推荐框架) · [运行中更换设备](examples/hotplug/README.md) · [输入与执行维度](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md) |
 | 让智能体查协议 | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [离线查询和导出](docs/reference.md) · [只读 OpenAPI](docs/openapi.json) |
-| 核对具体保证 | [协议数学表达与证明](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/FORMAL.md) · [Rust 验证与适用范围](docs/verification.md#怎样复核一次控制权交接) |
+| 核对具体保证 | [协议数学表达与证明](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b0603382c5256579bf9340bf9c/FORMAL.md) · [Rust 验证与适用范围](docs/verification.md#怎样复核一次控制权交接) |
 
 取回协议后，试运行 `python3 -B protocol/reference.py --case C4-01`。最后一条答复的 `code` 指出了验收还缺哪份证据。查询只读案例，无需设备。
 

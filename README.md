@@ -11,7 +11,7 @@
 | Follow one action | [Control and evidence flow](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md) · [Replay success and missing proof](docs/quickstart.md) |
 | Build an integration | [Minimal Rust build](#build-and-run) · [Replace a device](examples/hotplug/README.md) · [Inputs and outputs](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md) |
 | Query a case with an agent | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [Local lookup and HTTP export](docs/reference.md) · [OpenAPI](docs/openapi.json) |
-| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/9080680bc24b8483377bb88956a71f79525e25fa/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
+| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b0603382c5256579bf9340bf9c/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
 
 From a checkout with the protocol initialized, run `python3 -B protocol/reference.py --case C4-01`. The device acknowledged the command. Why is the outcome still unknown? Look at the last reply's `code`. This query reads fixtures only.
 
