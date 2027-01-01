@@ -36,8 +36,8 @@ Linux 7.0.0-48-generic x86_64，Core Ultra 9 285K，rustc 1.101.0 和 GCC 15.2.0
 ```sh
 tools/check.sh
 cargo test --locked --release -p weftlark --features alloc --test dimensions
-cargo run --locked --release --example benchmark
-cargo run --locked --release --example periodic
+cargo run --manifest-path examples/Cargo.toml --locked --release --features core --example benchmark
+cargo run --manifest-path examples/Cargo.toml --locked --release --features core --example periodic
 cmake --build build/comparison
 ctest --test-dir build/comparison --output-on-failure
 build/comparison/weftlark-bench

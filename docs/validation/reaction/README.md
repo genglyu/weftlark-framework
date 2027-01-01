@@ -72,4 +72,4 @@ cmp docs/validation/reaction/summary.json "$out/run/summary.json"
 
 独立复算脚本只读原件，按固定矩阵逐场核对原件摘要、时刻、提交、轨迹评分、下方检测器、夹板状态、原标准与分组统计。删掉末场会因场景不全被拒绝。另一份负例仅修改一处夹板读数并重算摘要，仍因未能证明停稳被拒绝。该检查不重演物理过程，不认证传感器和时间来源，不验证运行环境身份，也不替代 Rust 的完整状态机测试。
 
-另存[路径审查的四份结果](plan-review.json)，按 `cargo run --locked --release -p weftlark-wire --example plan_review` 的逐行输出顺序收在一个数组中。专项测试另查重复键、数字类型、巨值、相切、退化线段、缺证与时间边界。该二维离线例与接球不共用检查器或时钟，未给接球过程提供在线保护。
+另存[路径审查的四份结果](plan-review.json)，按 `cargo run --manifest-path examples/Cargo.toml --locked --release --features wire --example plan_review` 的逐行输出顺序收在一个数组中。专项测试另查重复键、数字类型、巨值、相切、退化线段、缺证与时间边界。该二维离线例与接球不共用检查器或时钟，未给接球过程提供在线保护。

@@ -9,7 +9,8 @@ PICKER="$BIN/examples/recover_evidence"
 mkdir -p build
 OUT=$(mktemp -d build/evidence_review_XXXXXXXX)
 echo "Review directory: $OUT"
-cargo build --locked --release -p weftlark-wire --example recover_evidence --bin weftlark-recovery
+cargo build --manifest-path crates/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release -p weftlark-wire --bin weftlark-recovery
+cargo build --manifest-path examples/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release --features wire --example recover_evidence
 "$PYTHON" -IB "$D/test_evidence.py" "$PICKER"
 "$PYTHON" -IB "$D/twins.py" --output "$OUT/twins.json"
 "$PYTHON" -IB "$D/twins_check.py" --rust "$PICKER" --output "$OUT/twins_check.json"

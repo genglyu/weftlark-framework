@@ -19,14 +19,14 @@
 
 ## 亲自改一次决定
 
-第二个世界[《雾谷接力》](../examples/crossing/README.md)允许在途中介入。默认双岔雾，先用原策略直走，再从同一起点派侦察鸟。切到逆风口，看侦察的额外一拍怎样改变选择。只想比较结果，也可直接运行 `cargo run --locked --release -p grove-crossing -- --batch`。两条路径使用同一个 Rust 世界。三维渲染器可关闭，[面板插件](interaction.zh-CN.md)可单独使用。见[按期结果与跨端复核](validation/grove/interaction.md)。
+第二个世界[《雾谷接力》](../examples/crossing/README.md)允许在途中介入。默认双岔雾，先用原策略直走，再从同一起点派侦察鸟。切到逆风口，看侦察的额外一拍怎样改变选择。只想比较结果，也可直接运行 `cargo run --manifest-path examples/crossing/Cargo.toml --locked --release -- --batch`。两条路径使用同一个 Rust 世界。三维渲染器可关闭，[面板插件](interaction.zh-CN.md)可单独使用。见[按期结果与跨端复核](validation/grove/interaction.md)。
 
 ## 回放《衔枝归巢》
 
 在仓库根目录运行，默认使用 Cargo 的 `target` 目录。网页包含全部数据，保存后可以离线打开。
 
 ```sh
-cargo build --locked --release -p weftlark-grove --examples
+cargo build --manifest-path examples/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release --features grove --examples
 bin="${CARGO_TARGET_DIR:-target}/release/examples"
 mkdir -p build
 "$bin/roost"
@@ -121,8 +121,8 @@ python3 -B protocol/test_abstraction.py -- "$bin/abstraction"
 1. 冻结模型和选法，决定前的原始历史记作 `seen`，只交给选法的摘要记作 `key`。保留它们对应的实际内容和版本。同一原件衍生的多份转发不能算多次采集。
 2. 每个起点独立评价每个候选，给出 `pass / fail / unknown`。精确的可比数值可用 [`Objective::grades`](../crates/grove/src/abstraction.rs) 转换。`AtMost(3)` 面对 `[Some(3), None, None]` 可以确认第一路在时限内。`FirstMinimum` 对同样的输入只能给三项未知。代价区间或概率风险由应用另定判据。
 3. `abstraction::review` 核对 `Basis`、当前绑定和范围，再按摘要检查全组共同列。`common` 只证明样本内存在选法。`loss` 提示重做投影，`blind` 提示补证或改动候选，`no_plan` 提示该行没有合格候选，`unknown` 保留缺证。用 `against` 定位反证行。不同问题、模型、阶段或代次的结果不能相互沿用。
-4. [分道例](../examples/grove_lab/check_grove.py)用 [`depot`](../crates/grove/examples/depot.rs) 独立跳过预约冲突，核对原逐拍仿真。私有真值只交给评测器。变换验收条件时重新生成整张表，保持样本与三路结果不变。
+4. [分道例](../examples/grove_lab/check_grove.py)用 [`depot`](../examples/rust/grove/depot.rs) 独立跳过预约冲突，核对原逐拍仿真。私有真值只交给评测器。变换验收条件时重新生成整张表，保持样本与三路结果不变。
 
 ## 信任边界
 
-[归巢示例](../crates/grove/examples/roost/main.rs)使用合成绑定与接收时刻，供离线检查。真实集成须核对原件、问题的时效和唯一消费，详见[推演器接入](framework.zh-CN.md#对接推演器)。`World` 与回调在同一进程，事件数不限制单次回调耗时、内存、系统调用或权限。对生成代码需另设隔离、资源上限和独立验收。推演线程不持有设备写入权，输出仅用于建议。控制、制动和退出仍按现场证据处理。
+[归巢示例](../examples/rust/grove/roost/main.rs)使用合成绑定与接收时刻，供离线检查。真实集成须核对原件、问题的时效和唯一消费，详见[推演器接入](framework.zh-CN.md#对接推演器)。`World` 与回调在同一进程，事件数不限制单次回调耗时、内存、系统调用或权限。对生成代码需另设隔离、资源上限和独立验收。推演线程不持有设备写入权，输出仅用于建议。控制、制动和退出仍按现场证据处理。

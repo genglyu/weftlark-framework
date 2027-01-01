@@ -1,7 +1,8 @@
 """Independent learners, calibrated transfer, a three-way merge and a group policy.
 
-Run after cargo build --locked --release. All programs and instruments in this
-example are synthetic. Every trial gets a fresh binding and unique simulation ID.
+Build weftlark-wire first from crates/Cargo.toml with --release --target-dir target.
+All programs and instruments in this example are synthetic. Every trial gets a fresh
+binding and unique simulation ID.
 """
 
 import argparse

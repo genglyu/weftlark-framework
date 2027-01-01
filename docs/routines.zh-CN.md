@@ -1,6 +1,6 @@
 # 用简单规则组合基本动作
 
-[协议与样例](../protocol/ROUTINES.md) · [核心](../src/routine.rs) · [装载器](../crates/wire/src/routine/table.rs) · [运行示例](../crates/wire/examples/routine_pick.rs) · [复核记录](validation/routines/README.md)
+[协议与样例](../protocol/ROUTINES.md) · [核心](../src/routine.rs) · [装载器](../crates/wire/src/routine/table.rs) · [运行示例](../examples/rust/wire/routine_pick.rs) · [复核记录](validation/routines/README.md)
 
 局部动作可以自己处理已获准的短时纠偏。若物体已经滑落、要改从落点拾取，交由[任务层重新选择方案](task-recovery.zh-CN.md)。它可以再次调用本页的夹持程序。原动作的失败、在途责任和已花时间继续保留。
 
@@ -11,7 +11,7 @@
 从框架仓库根目录运行。需要已经获取 `protocol` 子模块。示例只写内存，不连接模型、外设或仿真器。
 
 ```sh
-cargo run --locked --release -p weftlark-wire --example routine_pick
+cargo run --manifest-path examples/Cargo.toml --locked --release --features wire --example routine_pick
 ```
 
 八个案例都经过 `Resource` 的同三笔写入。前两笔闭合，第三笔抬升。输出的 `checks` 每项依次表示**执行器运动和局部效果**，`local` 是组合器状态，`task` 是独立任务判定，`phase` 是资源当前阶段。

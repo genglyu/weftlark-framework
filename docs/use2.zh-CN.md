@@ -43,7 +43,7 @@
 完整的[双轴内存设备](../crates/wire/tests/guarded_host/writer.rs)把动作、互锁和时刻分别构造。可只跑这组接入检查。
 
 ```sh
-cargo test --locked --release -p weftlark-wire --test guarded_host
+cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --test guarded_host
 ```
 
 ### 哪些时刻能用于下一步
@@ -98,7 +98,7 @@ cargo test --locked --release -p weftlark-wire --test guarded_host
 下面两种实现读同一套[协议案例](../protocol/use2-cases.json)。可以只运行其中一种，不需要启动设备或仿真器。
 
 ```sh
-cargo build --locked --release -p weftlark-wire --bin weftlark-use
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-wire --bin weftlark-use
 python3 -B protocol/conformance.py --use2 -- target/release/weftlark-use --use2
 python3 -B protocol/conformance.py --use2 -- python3 -B examples/lifecycle_peer.py use2
 ```

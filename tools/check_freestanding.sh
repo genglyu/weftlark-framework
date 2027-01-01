@@ -8,7 +8,7 @@ do
     cargo build -p weftlark --lib --locked --release --target "$target" --target-dir "$out"
     lib="$out/$target/release/libweftlark.rlib"
     set -- --edition 2024 --target "$target" -C opt-level=3 -C overflow-checks=yes \
-        -C panic=abort --extern "weftlark=$lib" tests/probe.rs
+        -C panic=abort --extern "weftlark=$lib" tools/freestanding.rs
     case "$target" in
         wasm*) rustc "$@" --crate-type cdylib -o "$out/probe.wasm"
                node - "$out/probe.wasm" <<'JS'

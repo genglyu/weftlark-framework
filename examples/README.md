@@ -1,0 +1,37 @@
+# 织翎可选示例
+
+示例是框架的下游应用。核心和组件均可在没有本目录时构建。这里的命令从**仓库根目录**运行。示例工作区需要本机组件清单和 Cargo 索引，准备方法见[安装说明](../docs/installation.zh-CN.md)。
+
+## 选一个例子
+
+临时运行用 `cargo run`。保留可执行程序用 [`cargo install`](https://doc.rust-lang.org/cargo/commands/cargo-install.html) 选定名称和安装前缀。
+
+```sh
+cargo run --manifest-path examples/Cargo.toml --locked --features core --example skills
+cargo install --locked --path examples --features core --example skills --root "$PWD/build/demo"
+build/demo/bin/skills
+```
+
+[双资源例](skills.rs)里手部和底盘争用一个注意力名额。两者都交还了资源，只有底盘有足够的成功证据。
+
+[清单](Cargo.toml)用 [`required-features`](https://doc.rust-lang.org/cargo/reference/cargo-targets.html#the-required-features-field) 声明每个目标所需的特性。没有默认开启的组。按组编译可用 `cargo build --manifest-path examples/Cargo.toml --locked --features grove --examples`。
+
+| 特性 | 示例名 | 用途 |
+| --- | --- | --- |
+| `core` | `skills`、`benchmark`、`periodic` | 双资源调度、内存循环、周期探针 |
+| `view` | [`inspect`](rust/view/inspect.rs) | 取景面板与一次性请求，不用枝境 |
+| `grove` | `roost`、`abstraction`、`depot` | [枝境](../docs/grove.zh-CN.md)的策略比较和世界模型。演示程序另外用到 JSON 与 Wire |
+| `wire` | `branch_selection`、`discriminate`、`identify_slide`、`method_choice`、`plan_review`、`recover_evidence`、`recover_pick`、`robo_harness`、`routine_pick`、`self_model`、`share_catalog`、`slide_memory`、`transition_lab` | [协议与应用对照](rust/wire)。全组编译前初始化协议子模块，`share_catalog` 会读取协议夹具 |
+
+## 选独立应用
+
+[雾谷接力](crossing/README.md)是本工作区内独立的应用包。它有自己的 `view` 开关。下列两个前缀分别保留无界面和可接操作台的版本。三维网页资产按该应用的说明另行构建。
+
+```sh
+cargo install --locked --path examples/crossing --root "$PWD/build/batch"
+build/batch/bin/grove-crossing --batch
+cargo install --locked --path examples/crossing --features view --root "$PWD/build/panel"
+build/panel/bin/grove-crossing --watch < /dev/null
+```
+
+[热插拔应用](hotplug/README.md)保留独立工作区和锁，示范第三方怎样在框架外扩展。Python 研究示例从检出目录运行，安装 `weftlark` Python 包不会安装 `examples`。跨语言回放、仿真依赖和历史材料分别见[验证入口](../docs/validation.zh-CN.md)。

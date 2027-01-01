@@ -1,0 +1,11 @@
+[workspace]
+members = ["grove", "json", "replay", "view", "wire"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+version = "0.2.0"
+publish = false
+
+[profile.release]
+overflow-checks = true

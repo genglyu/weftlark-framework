@@ -5,7 +5,7 @@
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 use weftlark::Id;
-use weftlark_wire::parse::parse;
+use weftlark_json::parse;
 
 pub const BASIC: &str = "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json";
 

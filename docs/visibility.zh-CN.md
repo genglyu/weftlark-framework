@@ -9,7 +9,7 @@ C 在门口失去定位。E 的位置估计可以帮助 E 判断自己有没有�
 先取到仓库锁定的协议子模块。以下命令只需 Rust 和 Python 标准库。每行一份完整输入，不连接机器人。
 
 ```sh
-cargo build --locked --release -p weftlark-wire --bin weftlark-visibility --bin weftlark-use
+cargo build --manifest-path crates/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release -p weftlark-wire --bin weftlark-visibility --bin weftlark-use
 bin="${CARGO_TARGET_DIR:-target}/release"
 python3 -B -m json.tool --compact protocol/visibility-example.json | "$bin/weftlark-visibility"
 python3 -B -m json.tool --compact protocol/visibility-view.json | "$bin/weftlark-visibility" --view
@@ -81,7 +81,7 @@ PY
 离线运行 [`usage::review_starts`](../crates/wire/src/usage/starts.rs) 时，同时保留 `wire.first` 和附加核对后的 `first`。即使原判定允许，独立起点也可否决。对一个从 14 ns 起依赖上游的任务，把声明和所有覆盖记录同时推到 15 ns 并重算标识，原检查可通过，起点核对失败。见[定向回归](../crates/wire/tests/visibility/starts.rs)和[宿主接入](../crates/wire/tests/visibility/host.rs)。
 
 ```sh
-cargo test --locked --release -p weftlark-wire --test visibility --test guarded_host
+cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --test visibility --test guarded_host
 bin="${CARGO_TARGET_DIR:-target}/release"
 python3 -B -m tests.native.visibility "$bin/weftlark-use" "$bin/weftlark-visibility"
 ```

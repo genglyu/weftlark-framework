@@ -497,7 +497,7 @@ def main():
 
     picker = a.picker.resolve()
     replay = a.replay.resolve()
-    criterion = sha(ROOT / "crates/wire/examples/recover_evidence.rs")
+    criterion = sha(ROOT / "examples/rust/wire/recover_evidence.rs")
     build = ROOT / "build"
     build.mkdir(parents=True, exist_ok=True)
     out = Path(tempfile.mkdtemp(prefix="recovery_evidence_", dir=build))

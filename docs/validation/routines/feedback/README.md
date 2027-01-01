@@ -37,7 +37,7 @@
 在框架根目录运行。脚本用独立公式核对动作和候选，协议 Python 读取器与 Rust CLI 逐字段核对完整的 `state` 和 `log`。共 1,130 个历史前缀，开发例 17、边界 20、留出组 1,093，含每次空历史。对照组没有伪造通过事件。
 
 ```sh
-cargo build --locked --offline --release --bin weftlark-routine
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --offline --release --bin weftlark-routine
 folder=docs/validation/routines/feedback
 python3 -IB "$folder/replay.py" target/release/weftlark-routine | diff -u "$folder/results.json" -
 ```

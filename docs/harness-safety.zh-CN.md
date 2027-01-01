@@ -1,6 +1,6 @@
 # Robo Harness 怎样验证模型提出的动作
 
-2027-01-01 · [作者与控制宿主](robo-harness.zh-CN.md) · [Rust 离线例子](../crates/wire/examples/plan_review.rs) · [接球对照](validation/reaction/README.md) · [最终写入端](use2.zh-CN.md)
+2027-01-01 · [作者与控制宿主](robo-harness.zh-CN.md) · [Rust 离线例子](../examples/rust/wire/plan_review.rs) · [接球对照](validation/reaction/README.md) · [最终写入端](use2.zh-CN.md)
 
 **建议把独立验证和持续否决放在织翎 Robo Harness 的核心。** 模型有权在隔离环境中写程序、找反例、提议改规则。现场由接收方决定用哪一版规则解释方案、允许哪一段动作、何时收回。已经内化的程序、神经策略、远程建议和人工下发的普通动作走相同的保护路径。独立保护始终可以介入。
 
@@ -43,11 +43,11 @@
 
 ### 一条路线怎样被否决
 
-[参考程序](../crates/wire/examples/plan_review.rs)只读合成的二维直线段列表。下列示例从框架仓根目录运行。
+[参考程序](../examples/rust/wire/plan_review.rs)只读合成的二维直线段列表。下列示例从框架仓根目录运行。
 
 ```sh
-cargo run --locked --release -p weftlark-wire --example plan_review
-cargo test --locked --release -p weftlark-wire --example plan_review
+cargo run --manifest-path examples/Cargo.toml --locked --release --features wire --example plan_review
+cargo test --manifest-path examples/Cargo.toml --locked --release --features wire --example plan_review
 ```
 
 模型侧数据只有 `{"skill":"slide.xy.1","to_mm":[[100,0]]}`。固定起点为 (0,0)，目标是 (100,0)。受信侧另给圆形禁区中心 (50,0)，半径 10 mm，工具半径 4 mm，跟踪偏差上界 1 mm。检查器拒绝未知键、重复键和非整数坐标，按最近点计算整段到圆心的距离，连相切也否决。局部预算为 1,024 字节、16 段，与协议可接入的轴数无关。

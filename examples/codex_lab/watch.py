@@ -37,7 +37,7 @@ def design(earlier, sdk):
         Path(sim_pipe.__file__),
         directory / "memory.rs",
         directory / "replay.rs",
-        directory.parents[1] / "crates/wire/examples/slide_memory.rs",
+        directory.parent / "rust/wire/slide_memory.rs",
     ]
     groups = []
     for center, state in zip(stopping.LOADS, states, strict=True):

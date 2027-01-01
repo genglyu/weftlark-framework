@@ -39,16 +39,18 @@ A2UI 检查使用本机承影的 `@chengying/kernel-protocol-a2ui/schema`，对�
 ```sh
 tools/check.sh current
 tools/check.sh records
-cargo fmt --all -- --check
-cargo clippy --locked -p weftlark-grove -p weftlark-view -p grove-crossing --all-features --all-targets -- -D warnings
-cargo run --locked --release -p grove-crossing -- --batch > "${CARGO_TARGET_DIR:-target}/crossing.csv"
+cargo fmt --manifest-path crates/Cargo.toml --all -- --check
+cargo fmt --manifest-path examples/Cargo.toml --all -- --check
+cargo clippy --manifest-path crates/Cargo.toml --locked -p weftlark-grove -p weftlark-view --all-features --all-targets -- -D warnings
+cargo clippy --manifest-path examples/crossing/Cargo.toml --locked --all-features --all-targets -- -D warnings
+cargo run --manifest-path examples/crossing/Cargo.toml --locked --release -- --batch > "${CARGO_TARGET_DIR:-target}/crossing.csv"
 diff -u docs/validation/grove/crossing.csv "${CARGO_TARGET_DIR:-target}/crossing.csv"
 ```
 
 若需单独复核两种构建及 GLB，先按[网页构建](../../../examples/crossing/README.md)生成 WebAssembly、HTML 与资源包，再使用相同的 `CARGO_TARGET_DIR` 运行以下命令。网页中导出的记录按同页的方法复算。
 
 ```sh
-cargo build --locked --release -p grove-crossing --features view
+cargo build --manifest-path examples/crossing/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release --features view
 node examples/crossing/web/check-engines.mjs
 node examples/crossing/web/check-assets.mjs build/grove.glb
 ```

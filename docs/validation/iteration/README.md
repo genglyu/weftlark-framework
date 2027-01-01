@@ -34,7 +34,7 @@ python3 -B tools/measure_edit.py --ftlc "$FTLC"
 可将上述检查加入 CTest。默认构建不需要 FTLC。
 
 ```sh
-cmake -S . -B build/iteration -DWEFTLARK_TEST_FTLC=ON -DFTLC_EXECUTABLE="$FTLC"
+cmake -S . -B build/iteration -DBUILD_TESTING=ON -DWEFTLARK_TEST_FTLC=ON -DFTLC_EXECUTABLE="$FTLC"
 cmake --build build/iteration --parallel
 ctest --test-dir build/iteration -R '^ftlc[.]edit$' --output-on-failure
 ```

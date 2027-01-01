@@ -1,6 +1,6 @@
 # 推演方法也可以演进
 
-[选择原则](../protocol/METHODS.md) · [Forecast 1](../protocol/FORECAST.md) · [Rust 选择器](../src/rehearsal.rs) · [滑台与队列](../crates/wire/examples/method_choice.rs) · [独立复核](validation/methods/README.md)
+[选择原则](../protocol/METHODS.md) · [Forecast 1](../protocol/FORECAST.md) · [Rust 选择器](../src/rehearsal.rs) · [滑台与队列](../examples/rust/wire/method_choice.rs) · [独立复核](validation/methods/README.md)
 
 **织翎可以把反复出现的推演问题交给一段更便宜的程序。** 例如，规划器多次询问同一滑台伸出后还剩多少间隙。智能体可以分析任务，提出直线运动的几何公式，给出适用条件和反例。接收者负责核实这些条件和误差界。预测一旦超出程序的能力，可以另选方法、补观测，或放弃本次建议。同一个选择器也可以判断计算作业能否如期完成。
 
@@ -15,8 +15,8 @@
 ## 运行示例
 
 ```sh
-cargo run --locked --release -p weftlark-wire --example method_choice
-cargo run --locked --release -p weftlark-wire --example method_choice -- --revised
+cargo run --manifest-path examples/Cargo.toml --locked --release --features wire --example method_choice
+cargo run --manifest-path examples/Cargo.toml --locked --release --features wire --example method_choice -- --revised
 ```
 
 每行保留 `snapshot`、方法说明 `recipe`、实际尝试 `attempts`、轨迹 `trace`、标准 Forecast 1 `packet` 和接收方 `review`。两次运行都用 1 ms 的粗算、4 ms 的精算和 1 ms 的后续预留。这是**人为指定的逻辑成本**。安装绑定也只是合成引用，没有执行授权。

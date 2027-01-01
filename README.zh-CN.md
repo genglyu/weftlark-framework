@@ -18,7 +18,7 @@
 - 从[信息流与控制权](protocol/FLOW.md)看谁能提议、撤销、写入和验收。第三方可以单独实现[协议](protocol/README.md)，选用自己的语言、通信和调度框架。
 - 按[第三方扩展指南](protocol/EXTENSIONS.md)发布端口。用[独立应用](examples/hotplug/README.md)在运行时增加、移除或更换成员，无须修改框架。参见[交接回放与车队反例](docs/validation/hotplug/README.md)。
 - [用代码演进技能](protocol/PROGRAMS.md)让人或编程智能体交付可复测程序。见[研究资料](protocol/PROGRAM_SOURCES.md)及[两版 365 字节转笔策略的离线复核](docs/validation/programs/README.md)。
-- [用简单规则组合基本动作](docs/routines.zh-CN.md)演示智能体如何从失败记录修改策略，局部如何核对执行和结果。可直接运行 [Rust 夹持与抬升样例](crates/wire/examples/routine_pick.rs)，对照[56 组扰动](docs/validation/routines/feedback/README.md)。
+- [用简单规则组合基本动作](docs/routines.zh-CN.md)演示智能体如何从失败记录修改策略，局部如何核对执行和结果。可直接运行 [Rust 夹持与抬升样例](examples/rust/wire/routine_pick.rs)，对照[56 组扰动](docs/validation/routines/feedback/README.md)。
 - [推演方法也可以演进](docs/methods.zh-CN.md)。同一个选择器能按误差与预算判断滑台几何余量和计算任务时限。见[推演方法对照](docs/validation/methods/README.md)。
 
 [外设发现与能力组合](protocol/CAPABILITY.md)把驱动契约、实证范围、基础操作和已选记忆匹配到应用需要的端口。[框架接入](docs/framework.zh-CN.md#先选设备和能力再锁定运行)说明怎样装配、重新核验和在失联时阻断旧路径。
@@ -43,7 +43,7 @@
 
 [动作预测与注意力中断](docs/validation/attention/README.md)让物理仿真在求助时继续推进。反装关节与短时外力能产生完全相同的首步图像。局部技能从复核过的经验估计纠正办法的适用范围，并在获准时用小幅试动检验解释。
 
-[Robo Harness 的安全围栏](docs/harness-safety.zh-CN.md)对照公开项目与织翎的验证职责。[Rust 路径审查](crates/wire/examples/plan_review.rs)解释一条路径为何被否决。[接球试验](docs/validation/reaction/README.md)比较更快得到决策、提前出手与减少观测。
+[Robo Harness 的安全围栏](docs/harness-safety.zh-CN.md)对照公开项目与织翎的验证职责。[Rust 路径审查](examples/rust/wire/plan_review.rs)解释一条路径为何被否决。[接球试验](docs/validation/reaction/README.md)比较更快得到决策、提前出手与减少观测。
 
 [组件选择](docs/architecture.zh-CN.md#优先复用已有组件) · [ROS 2 通信替换验证](docs/validation/transport/README.md) · [RoboHarness 接入实测](docs/validation/roboharness/README.md)
 
@@ -82,30 +82,35 @@
 
 ## 运行推荐框架
 
-准备稳定版 Rust、Cargo 和 Python 3.10+。当前工作区依赖要求 Rust 至少 1.88，本次复核使用 1.101.0。已有工作树从更新子模块开始。
+最小安装只需要稳定版 Rust 和 Cargo。根目录只构建 `no_std` 控制库。无需预热注册表、初始化协议子模块或安装 Python。已有工作树直接从构建命令开始。
 
 ```sh
-git clone --recurse-submodules git@github.com:genglyu/weftlark-framework.git
+git clone git@github.com:genglyu/weftlark-framework.git
 cd weftlark-framework
-git submodule update --init --recursive
-cargo build --locked --release
-cargo test --locked --workspace
-cargo run --locked --example skills
+cargo build --offline --locked --release
+```
+
+应用可用[路径依赖](docs/framework.zh-CN.md#在其他工程里使用)直接选库。[可选组件与安装说明](docs/installation.zh-CN.md)列出枝境、界面、协议工具和[独立示例](examples/README.md)。例如，只想安装一个双资源示例时，运行下面两行。
+
+```sh
+cargo install --locked --path examples --features core --example skills --root "$PWD/build/demo"
+build/demo/bin/skills
 ```
 
 [双资源示例](examples/skills.rs)中手部和底盘同时求助，只有一个注意力名额。手部截止更早，先得到建议。两个技能各自用新观测复核后恢复。资源都已交还，底盘合成验收成功，手部仍为未知。
 
-只接入控制核心可在外部项目使用[路径依赖](docs/framework.zh-CN.md#在其他工程里使用)。完整工作区共享 [Cargo.lock](Cargo.lock)，首次联网执行 `cargo fetch --locked` 后可以离线开发。构建核心无需 CMake 或厂商 SDK。
-
 ## 快速修改和完整验证
 
+完整回归需要协议仓读取权限、Python 3.10+ 和组件依赖。组件锁定的依赖要求 Rust 至少 1.88。开发机可先按[验证入口](docs/validation.zh-CN.md)预取依赖。只检查核心用 `tools/check.sh core`。
+
 ```sh
+git submodule update --init --recursive
 cargo check --locked --workspace --all-targets --message-format=json
 cargo doc --locked --no-deps
 tools/check.sh current
 python3 -B -m examples.bridge
-cargo run --locked --release --example benchmark
-cargo run --locked --release --example periodic
+cargo run --manifest-path examples/Cargo.toml --locked --release --features core --example benchmark
+cargo run --manifest-path examples/Cargo.toml --locked --release --features core --example periodic
 ```
 
 [检查脚本](tools/check.sh)的 `current` 组无需任何实验记录。`tools/check.sh records` 另核对选定的程序和输入输出。将 `WEFTLARK_SIM_PYTHON` 指向带 MuJoCo 的解释器后，可运行 `tools/check.sh sim`。不传参数时先跑前两组，设置该变量后再追加仿真。见[当前检查与旧版复核](docs/validation.zh-CN.md)。
@@ -123,6 +128,7 @@ cargo run --locked --release --example periodic
 [推送示例](examples/rail.py)默认用 Cargo 发布构建执行最终检查。MuJoCo 另建模型推演，局部技能根据自己的下发与编码器历史形成减速规则，独立工位测量负责验收。Python 对照实现复核每条回复。
 
 ```sh
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-replay
 python3 -m pip install '.[simulation]'
 python3 -B -m examples.rail
 python3 -B -m examples.check_rail BATCH --native
@@ -134,10 +140,10 @@ python3 -B -m examples.check_rail BATCH --native
 
 现有项目可以保留原构建和链接配置。[设备接入与交互试验](docs/cpp.zh-CN.md)及[多语言对照](docs/validation/languages/README.md)继续保留。
 
-需要 CMake 3.21+ 和至少支持 C++20 的编译器。构建默认使用工具链和 CMake 共同识别的最高模式，依次尝试 C++26、23、20。C++26 支持仍在完善，可用 `-DCMAKE_CXX_STANDARD=23` 固定版本。公开头文件保持 C++20 兼容。默认测试使用 Python 3.10+ 标准库。只使用控制核心可以关闭测试和示例。
+需要 CMake 3.21+ 和至少支持 C++20 的编译器。构建默认使用工具链和 CMake 共同识别的最高模式，依次尝试 C++26、23、20。C++26 支持仍在完善，可用 `-DCMAKE_CXX_STANDARD=23` 固定版本。公开头文件保持 C++20 兼容。新构建目录默认只构建运行库。下面显式启用示例与测试，后者需要协议子模块和 Python 3.10+。
 
 ```sh
-cmake -S . -B build/local -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build/local -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DWEFTLARK_BUILD_EXAMPLES=ON
 cmake --build build/local --parallel
 ctest --test-dir build/local --output-on-failure
 build/local/weftlark-demo
@@ -158,6 +164,7 @@ tools/repl.sh < tools/revoke.repl
 
 ```sh
 cmake -S . -B build/full -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_TESTING=ON -DWEFTLARK_BUILD_EXAMPLES=ON \
   -DWEFTLARK_BUILD_REPLAY=ON -DWEFTLARK_BUILD_BENCHMARK=ON
 cmake --build build/full --parallel
 ctest --test-dir build/full --output-on-failure

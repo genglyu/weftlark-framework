@@ -1,6 +1,6 @@
 # 谁来发现可调项，新机器怎样自己学会
 
-**2027-01-01 · 离线合成滑台**　[协议](../../../protocol/IDENTIFICATION.md) · [设计](../../architecture.zh-CN.md#把怎样适应新机也教给新机) · [Rust 适配器](../../../crates/wire/examples/identify_slide.rs) · [作者原程序](../../../examples/transfer_lab/discovered.py) · [盲测计划](../../../examples/transfer_lab/PLAN.md)
+**2027-01-01 · 离线合成滑台**　[协议](../../../protocol/IDENTIFICATION.md) · [设计](../../architecture.zh-CN.md#把怎样适应新机也教给新机) · [Rust 适配器](../../../examples/rust/wire/identify_slide.rs) · [作者原程序](../../../examples/transfer_lab/discovered.py) · [盲测计划](../../../examples/transfer_lab/PLAN.md)
 
 四台来源机器给出了 32 条观测。一个轻量编码智能体自行选择六项可调参数、六个探测位置和两个验证位置，交付一份程序。36 台未见过的常规新机各自运行同一份程序，得出 36 组不同的参数，各完成 12 个目标。另有 20 台异常机没有发出目标命令。一次额外的局部扰动表明，八次观测全部相同也可能漏掉足以造成失败的模型差异。
 
@@ -57,7 +57,7 @@ y ≈ yu · u + yv · v + y0
 
 ## 接入 Identification 1
 
-[受信适配器](../../../crates/wire/examples/identify_slide.rs)是盲评后的独立回读示例。它只接收 `robot / fit / witness / params / predictions`，不接收场景标签、真值、目标、作者判定或得分。每台以模拟安装变更建立 `Assessment` 和独立尝试。原件身份由批次、机体、阶段、采集序号及读数确定，依赖已审计的原始档案。使用逻辑时钟和模拟来源，不代表真实接入批准。
+[受信适配器](../../../examples/rust/wire/identify_slide.rs)是盲评后的独立回读示例。它只接收 `robot / fit / witness / params / predictions`，不接收场景标签、真值、目标、作者判定或得分。每台以模拟安装变更建立 `Assessment` 和独立尝试。原件身份由批次、机体、阶段、采集序号及读数确定，依赖已审计的原始档案。使用逻辑时钟和模拟来源，不代表真实接入批准。
 
 适配器明确采用本例的布点与误差假设。原点给出偏置范围，相反探测相差 180，取整与测量合计每次误差至多 1.5，在仿射假设下差分斜率误差至多 3/180。将区间半宽与拟合值偏离区间中心的距离相加，斜率以 0.05、偏置以 4 为上限，另查两行严格对角占优的余量和拟合残差。这组接入条件在盲评后编写，仅供比较候选，未用于原始评分，也不保证全行程误差。
 
@@ -68,7 +68,8 @@ y ≈ yu · u + yv · v + y0
 从框架根目录运行。第一组只读取[五份摘录](readings.ndjson)和协议案例，默认 `tools/check.sh` 已包含。协议 `bdd2603` 的 47 个案例、5 份摘录、56 份历史均通过跨语言对读。另有 [Rust 宿主测试](../../../crates/wire/tests/identification.rs)覆盖 128 参数、撤销、旧拟合、换快照与时钟回拨。默认回归、格式与 Clippy 结果留在本机 `build/identify-final.NSGDxZ/`，完整对读见 `replay-final.log`。
 
 ```sh
-cargo build --locked --release -p weftlark-wire --example identify_slide --bin weftlark-identify
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-wire --bin weftlark-identify
+cargo build --manifest-path examples/Cargo.toml --target-dir target --locked --release --features wire --example identify_slide
 python3 -B protocol/test_identification.py -- target/release/weftlark-identify
 python3 -IB docs/validation/identification/replay.py target/release
 ```

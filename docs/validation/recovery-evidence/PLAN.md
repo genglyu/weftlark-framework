@@ -27,8 +27,8 @@ V3 仅接收原接口的 id、target、station、budget、observations、history
 首次结果的 B 样本数检查遗漏了两次追加观测，已保存在 build/recovery_evidence_7bi3qxn7/initial_results.json。修正检查为逐拍连续后，正式结果为 results_corrected.json。无门控对照使用同一 C 起点、同一冻结 V3，独立运行 baseline.py。已完成正常任务另列，不计入 144 个首次失败。结果中的增退以无门控物理成功和门控协议验收配对计算，成本包括首次尝试、预取和补救。完整逐例轨迹由各结果文件中的 records 指向新建构建目录。
 
 ```sh
-cargo build --locked --offline --release -p weftlark-wire \
-  --example recover_evidence --bin weftlark-recovery --target-dir build/recovery-api-check
+cargo build --manifest-path crates/Cargo.toml --locked --offline --release -p weftlark-wire --bin weftlark-recovery --target-dir build/recovery-api-check
+cargo build --manifest-path examples/Cargo.toml --locked --offline --release --features wire --example recover_evidence --target-dir build/recovery-api-check
 python3 -IB docs/validation/recovery-evidence/study.py --run \
   --picker build/recovery-api-check/release/examples/recover_evidence \
   --replay build/recovery-api-check/release/weftlark-recovery --output build/reproduced_evidence.json

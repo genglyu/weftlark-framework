@@ -1,0 +1,10 @@
+[package]
+name = "weftlark-json"
+description = "Shared JSON decoder for the optional Weftlark adapters"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = "1"
+serde_json = "1"

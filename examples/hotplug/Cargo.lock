@@ -187,13 +187,21 @@ name = "weftlark"
 version = "0.2.0"
 
 [[package]]
-name = "weftlark-wire"
+name = "weftlark-json"
 version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "weftlark-wire"
+version = "0.2.0"
+dependencies = [
+ "serde_json",
  "sha2",
  "weftlark",
+ "weftlark-json",
 ]
 
 [[package]]

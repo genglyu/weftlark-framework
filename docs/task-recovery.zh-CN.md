@@ -37,7 +37,7 @@
 从框架根目录读取共同案例。第一条命令编译离线 JSON Lines 读端，最后一条让 Rust 与独立 Python 实现对读全部样例。
 
 ```sh
-cargo build --locked --release --bin weftlark-recovery
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --bin weftlark-recovery
 python3 -IB -c 'import json
 for c in json.load(open("protocol/recovery-cases.json"))["cases"]:
     if c["name"] in ("selection_procedure_unknown_cause", "new_attempt_assessed", "old_violation_still_latches"):
@@ -49,7 +49,7 @@ python3 -B protocol/test_recovery.py -- target/release/weftlark-recovery
 
 ## 接收端怎样检查作者的提案
 
-在[可运行的搬运示例](../crates/wire/examples/recover_pick.rs)中，[宿主](validation/task-recovery/gated.py)把五次新观察、原委托约束和本机模拟许可送给 Rust。Rust 端只接受核对过的流程版本，按观测独立算出应有的接触点、夹力与速度。模拟器在首次重新接近前询问接收端，此后每个动作仍要对照选定的参数。流程继续负责选择何时观察与停止。接收端另查覆盖范围和剩余预算，不能让流程自己填写许可。参见[复现方法](validation/task-recovery/reproduce.md)。
+在[可运行的搬运示例](../examples/rust/wire/recover_pick.rs)中，[宿主](validation/task-recovery/gated.py)把五次新观察、原委托约束和本机模拟许可送给 Rust。Rust 端只接受核对过的流程版本，按观测独立算出应有的接触点、夹力与速度。模拟器在首次重新接近前询问接收端，此后每个动作仍要对照选定的参数。流程继续负责选择何时观察与停止。接收端另查覆盖范围和剩余预算，不能让流程自己填写许可。参见[复现方法](validation/task-recovery/reproduce.md)。
 
 示例中的对象只有一个，接触和位置观测有事前约定的精度，移动前能逐步串行核实。仅这个台架使用固定的五项检查、计时和载荷公式。其他实现可用自己的领域验证器和成本上界。
 
@@ -67,7 +67,7 @@ python3 -B protocol/test_recovery.py -- target/release/weftlark-recovery
 
 例如物件距目标还剩 44 mm。用百万分之一为单位，当前读数 `[580000,670000]`，承载门槛为 310523，衰减上限为每毫米 30000，下限为 10000。单看当前，这个条件只覆盖 8 mm。若在 36 mm 前也记录了相同区间，并且整段过程可比，最坏终点升至 470000，能覆盖 44 mm。8 mm 不能作为移动指令，470000 也不能证明物件已交付。
 
-[接收端程序](../crates/wire/examples/recover_evidence.rs)固定一版流程，从宿主提取的观测独立计算方案和要求。`model=false` 或证据冲突时返回未知，输入格式不合法时返回 `null`。模型及原件要由宿主核实，不能接受提案者自己声称的 `model=true`。[配对复测](validation/recovery-evidence/README.md)保留了未来突变、缺少历史和错失的旧成功。框架不自动采用这个模型。
+[接收端程序](../examples/rust/wire/recover_evidence.rs)固定一版流程，从宿主提取的观测独立计算方案和要求。`model=false` 或证据冲突时返回未知，输入格式不合法时返回 `null`。模型及原件要由宿主核实，不能接受提案者自己声称的 `model=true`。[配对复测](validation/recovery-evidence/README.md)保留了未来突变、缺少历史和错失的旧成功。框架不自动采用这个模型。
 
 在后续的[自主设计试验](validation/recovery-discovery/README.md)中，作者把部分未解决的问题编成上报分支。比较流程时要另问，报告是在失手前还是事后，报告时是否还持有物件，有没有得到可用答复。只给上报总数会把提前避免危险和已经掉落后的求助混在一起。
 
@@ -89,7 +89,7 @@ python3 -B protocol/test_recovery.py -- target/release/weftlark-recovery
 2. **保留旧分支的适用范围。** 允许作者参考旧程序。计划在接手时按可见历史选择版本，重新核对该版本依赖的原件与许可。把局部改动、旧成功的逐件退步、选择改变带来的收益分开报告。
 3. **上报时交代还在承担的责任。** 表面变化后停止可能仍在举物，退回起点放下也可能违反目标。单独核对支撑可维持多久、交接是否已发生、松夹和工位位置是否有独立见证。取证和交付要给这些检查留出预算。
 
-可从框架根目录复核[纯计算](../crates/wire/examples/discriminate.rs)与[接收时序](../tests/discrimination.rs)。预测比较在规划阶段的最坏计算量与行数的平方乘通道数成正比。面对已取得的一份读数，运行端计算量与行数乘通道数成正比。两步均不在核心分配内存。宿主另行限制容量和耗时。
+可从框架根目录复核[纯计算](../examples/rust/wire/discriminate.rs)与[接收时序](../tests/discrimination.rs)。预测比较在规划阶段的最坏计算量与行数的平方乘通道数成正比。面对已取得的一份读数，运行端计算量与行数乘通道数成正比。两步均不在核心分配内存。宿主另行限制容量和耗时。
 
 ## 怎样按现场选择补救分支
 
@@ -104,7 +104,7 @@ python3 -B protocol/test_recovery.py -- target/release/weftlark-recovery
 给每个分支单独核算取证和退出预算。抬起前的接触读数可以否决抬起，挪到抬起以后只来得及影响后续选择。用低速换取承载余量时，还要在实际时钟下复核预计耗时。公共验收器要打开终检原件，保留证据冲突与缺失。程序正常返回、发送求助或耗尽费用都不能代替验收。
 
 ```sh
-cargo build --locked --release -p weftlark-wire --example discriminate
+cargo build --manifest-path examples/Cargo.toml --target-dir target --locked --release --features wire --example discriminate
 python3 -IB protocol/test_discrimination.py -- target/release/examples/discriminate
 cargo test --locked --release -p weftlark --test discrimination
 ```

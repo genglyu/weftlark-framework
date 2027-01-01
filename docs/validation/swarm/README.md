@@ -55,7 +55,7 @@ A、B、D、E 各有一个底盘，C 有底盘和检测臂。六个执行端分�
 
 ```sh
 python3 -B -m unittest tests.test_mission
-cargo build --release --locked --offline --bin weftlark-replay
+cargo build --manifest-path crates/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --release --locked --offline --bin weftlark-replay
 mkdir -p build
 work=$(mktemp -d build/mission.XXXXXX)
 python3 -B -m examples.swarm.study "${CARGO_TARGET_DIR:-target}/release/weftlark-replay" "$work/full" --extension

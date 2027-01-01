@@ -62,7 +62,7 @@ printf '%s\n' "$out/five.html"
 同一终端继续运行第二段，需要保留指定归档。脚本只读取锁定的数据，不运行 SLAM 程序。网页用相对时刻，逐项记录保留合成时钟原值。
 
 ```sh
-cargo build --locked --release --workspace
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --workspace
 python3 -B -m examples.check_write_gap ../SLAM-test/outputs/first_use_93QYHz target/release --trace "$out/paired.jsonl" > "$out/report.json"
 cmp "$out/report.json" docs/validation/hotplug/write-gap.json
 python3 -B tools/write_gap_view.py "$out/five.jsonl" "$out/replay.html" --fleet "$out/paired.jsonl"

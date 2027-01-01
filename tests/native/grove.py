@@ -57,7 +57,7 @@ def verify(row, capacity, wave, window):
         through=8,
         stop="unknown",
         engine=digest((GROVE / "src/lib.rs").read_bytes()),
-        rules=digest((GROVE / "examples/roost/main.rs").read_bytes()),
+        rules=digest((GROVE.parents[1] / "examples/rust/grove/roost/main.rs").read_bytes()),
     )
     expect(run, [row["snapshot"], row["binding"], row["method"]], [snapshot, binding, method])
     jobs = []

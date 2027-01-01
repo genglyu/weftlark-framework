@@ -37,10 +37,11 @@
 
 ## 复核
 
-从框架根目录运行。[脚本](check.py)核对[示例](../../../crates/wire/examples/method_choice.rs)的快照、运行绑定、方法、分支、调用时间、跳过原因、轨迹及 [Forecast 1](../../../protocol/FORECAST.md) 答复。[结果](results.json)共 514 条原输出，每版各 250 个格点和 7 个演示例。四个演示例重复格点。原有效的 256 份答复涉及 252 个不同问题，换到修订版一律失效。另将 260 条失败或未知答复强行指定为推荐，均被拒绝。两个读端同读合计 1,030 条。
+从框架根目录运行。[脚本](check.py)核对[示例](../../../examples/rust/wire/method_choice.rs)的快照、运行绑定、方法、分支、调用时间、跳过原因、轨迹及 [Forecast 1](../../../protocol/FORECAST.md) 答复。[结果](results.json)共 514 条原输出，每版各 250 个格点和 7 个演示例。四个演示例重复格点。原有效的 256 份答复涉及 252 个不同问题，换到修订版一律失效。另将 260 条失败或未知答复强行指定为推荐，均被拒绝。两个读端同读合计 1,030 条。
 
 ```sh
-cargo build --locked --offline --release --example method_choice --bin weftlark-forecast
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --offline --release --bin weftlark-forecast
+cargo build --manifest-path examples/Cargo.toml --target-dir target --locked --offline --release --features wire --example method_choice
 folder=docs/validation/methods
 python3 -IB "$folder/check.py" target/release/examples/method_choice \
   target/release/weftlark-forecast | diff -u "$folder/results.json" -

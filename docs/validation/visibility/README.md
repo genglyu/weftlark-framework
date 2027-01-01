@@ -79,7 +79,7 @@
 ```sh
 out=$(mktemp -d)
 export CARGO_NET_OFFLINE=true
-cargo build --locked --release -p weftlark-wire --target-dir "$out/target" \
+cargo build --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --target-dir "$out/target" \
   --bin weftlark-capability --bin weftlark-membership --bin weftlark-use --bin weftlark-visibility
 python3 -B -m docs.validation.visibility.replay ../SLAM-test/outputs/peer_sensing_HHJqSILe \
   "$out/target/release" > "$out/summary.json"

@@ -109,7 +109,7 @@
 
 ## 6　无标准库目标
 
-[无分配器探针](../../../tests/probe.rs)的第 11 号入口复用两种版本的边界检查，并执行第 4 节中取消候选 2 和后继 4 的场景。Use 2 在 40 ms 检查，耗时上界 1 ns，保护终点分别取 40,000,001 与 40,000,002 ns，得到未知和通过。两次都未提供写入回执，写入状态保持未知。
+[无分配器探针](../../../tools/freestanding.rs)的第 11 号入口复用两种版本的边界检查，并执行第 4 节中取消候选 2 和后继 4 的场景。Use 2 在 40 ms 检查，耗时上界 1 ns，保护终点分别取 40,000,001 与 40,000,002 ns，得到未知和通过。两次都未提供写入回执，写入状态保持未知。
 
 - WebAssembly 模块无宿主导入，在 Node 22.22.1 上通过全部 12 项探针。
 - [Cortex-M4 指令仿真](../../../tools/check_thumb.py)用 Unicorn 2.1.4、pyelftools 0.32 和 64 KiB 模拟 RAM，通过相同 12 项。在隔离副本中只改 `cancel_exact_candidate_once` 的内联容量，实际输入和输出各一路。依次以 `Inline<1, 1>`、`Inline<32, 32>`、`Inline<1, 1>` 重建，第 11 号入口栈填充值变化约为 6.4、32.4、6.4 KiB，三次均通过 12 项。数值包含整项探针与编译器临时值，不能作为栈空间上界。
@@ -121,14 +121,14 @@
 
 ```sh
 git submodule status -- protocol
-cargo build --locked --release -p weftlark-wire --bin weftlark-use
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-wire --bin weftlark-use
 python3 -B protocol/conformance.py --use2 --case USE2-05 --emit | target/release/weftlark-use --use2
 python3 -B protocol/conformance.py --use2 --case USE2-05 --expect
 python3 -B protocol/conformance.py --use2 -- target/release/weftlark-use --use2
 python3 -B protocol/conformance.py --use2 -- python3 -B examples/lifecycle_peer.py use2
 python3 -B -m tests.native.use2 target/release/weftlark-use
 cargo test --locked --release -p weftlark --no-default-features --test usage --test guarded_usage
-cargo test --locked --release -p weftlark-wire --test guarded_host
+cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --test guarded_host
 ```
 
 两条 `cargo test` 命令去掉 `--release` 可复核调试构建。[框架全检](../../../tools/check.sh)包含两种实现的协议案例和差分测试。跨目标另需安装 Rust 的 `wasm32-unknown-unknown`、`thumbv7em-none-eabihf`、`aarch64-unknown-linux-gnu` 目标，准备 Node、Unicorn 和 pyelftools。

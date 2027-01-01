@@ -12,8 +12,8 @@ V3=3cdf7dde7bb2760e84f199dc1927d023b6288b93f38a5456969bd921cf9be718
 PLAN=e22c111001f0599f15c252e0ed650138c3282b8507836c9bd636fea7c39b43c6
 BIN=${CARGO_TARGET_DIR:-target}/release
 
-cargo build --locked --release --bin weftlark-recovery
-cargo build --locked --release -p weftlark-wire --example recover_pick
+cargo build --manifest-path crates/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release --bin weftlark-recovery
+cargo build --manifest-path examples/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release --features wire --example recover_pick
 python3 -B protocol/test_recovery.py -- "$BIN/weftlark-recovery"
 python3 -IB "$D/recover_pick_test.py" "$BIN/examples/recover_pick"
 

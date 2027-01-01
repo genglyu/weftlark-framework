@@ -83,7 +83,7 @@ printf '%s\n' "$out/five.html"
 同一终端继续。第二段另需本机只读的 64 工位归档。它不运行 SLAM 程序。`trace.jsonl` 保留每次检查的四个时刻、组合摘要、时钟路径、目录答复、独立监视和实际写入状态。网页默认打开全场共源、登记迟 1.5 ms 这一组。
 
 ```sh
-cargo build --locked --release --workspace
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --workspace
 python3 -B -m examples.check_dependencies ../SLAM-test/outputs/first_use_93QYHz target/release --trace "$out/trace.jsonl" > "$out/report.json"
 cmp "$out/report.json" docs/validation/hotplug/dependencies.json
 python3 -B tools/dependency_view.py "$out/five.json" "$out/flow.html" --archive "$out/trace.jsonl"

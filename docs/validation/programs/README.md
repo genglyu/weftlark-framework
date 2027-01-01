@@ -62,7 +62,7 @@ printf '%s\n' "$out/limits.html"
 从框架根目录运行。构建和单元测试不依赖领域项目。最后两项需要上述固定文件，缺失或散列不符会停止。可将输出与本文链接的两份 JSON 比较。
 
 ```sh
-cargo build --locked --release -p weftlark-replay
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-replay
 python3 -B -m unittest tests.test_program_audit
 unitree=../Astra-hand/outputs/research/weng365/unitree
 python3 -B -m examples.program_audit "$unitree" ../Astra-hand/reports/pen/dex5s.csv

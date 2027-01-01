@@ -6,17 +6,22 @@
 
 ## 从干净检出开始
 
-在框架根目录运行。需要 Python 3.10+ 和稳定版 Rust。锁定的工作区依赖中，`sha2` 0.11.3 要求 Rust 1.88+。本次没有测最低可用版本。本机已有项目工具链时可先执行 `. ./build/rust/env`。
+在框架根目录运行。只检查[最小核心](installation.zh-CN.md)用 `tools/check.sh core`，仅需 Rust 和 Cargo。完整检查还需要 Python 3.10+。锁定的组件依赖中，`sha2` 0.11.3 要求 Rust 1.88+。本次没有测最低可用版本。本机已有项目工具链时可先执行 `. ./build/rust/env`。
 
 ```sh
 git submodule update --init --recursive
 git submodule status -- protocol
-cargo fetch --locked
+cargo fetch --manifest-path crates/Cargo.toml --locked
+cargo fetch --manifest-path examples/Cargo.toml --locked
+cargo fetch --manifest-path examples/hotplug/Cargo.toml --locked
+tools/check.sh components
 tools/check.sh current
 ```
 
 | 入口 | 检查什么 | 需要什么 |
 | --- | --- | --- |
+| `tools/check.sh core` | 核心离线构建、默认存储与 `alloc` 两组测试 | 根清单、锁、源码和测试。无需协议、Python、组件及示例 |
+| [`tools/check.sh components`](../tests/native/components.py) | 裁剪后核心、下游应用、组件依赖和示例按需安装 | Rust、Python、组件与示例的本机 Cargo 缓存。全程离线 |
 | [`tools/check.sh current`](../tools/check.sh) | Rust 无默认特性、工作区、协议、独立 Python、原型及扩展示例 | 锁定源码和依赖，可创建本地套接字。无需 `docs/validation/`、模拟器或模型账号 |
 | `tools/check.sh records` | 用当前实现复核选定原件和预期输出，检查生成程序退出状态 | 索引首行的 8 个目录中的指定材料。不会重新练习或调用编码智能体 |
 | `WEFTLARK_SIM_PYTHON=/path/to/python tools/check.sh sim` | 原生绑定、监督、发现、外设接入、交接与推演 | 带 MuJoCo 的 Python、[绑定的独立构建依赖](engines.zh-CN.md)和示例输入 |
@@ -24,7 +29,21 @@ tools/check.sh current
 | [C++ 对照](../README.zh-CN.md#c-对照构建) | 独立 CTest。打开 `WEFTLARK_BUILD_REPLAY` 后增加跨语言回放、扰动和维度检查 | CMake、C++20、Python，回放还需 `nlohmann_json`。`python.records` 单列归档检查 |
 | [`tools/check_freestanding.sh`](../tools/check_freestanding.sh) | Rust 核心在无系统库和全局分配器时的链接与模拟写入 | WebAssembly 和 Cortex-M4 目标、Node.js、[指令仿真依赖](../tools/check_thumb.py) |
 
-首次构建可能需要下载依赖。各组都使用已检出的协议。主工作区构建、外部示例和仿真绑定各有锁文件。记录缺失应标记未复核，不用当前输出代替原件。
+`current`、`records` 和 `sim` 使用检出的协议。核心、组件、示例和独立下游各用自己的锁。仿真绑定另按[仿真接入](engines.zh-CN.md)准备依赖。记录缺失应标记未复核，不用当前输出代替原件。
+
+## 2027-01-01 最小安装与独立示例
+
+从框架 `4f03dab`、协议 `b47eb27` 出发，Linux x86-64，Rust 与 Cargo 1.101.0，Python 3.14.4。以下为本机构建与离线复核。[安装命令和取舍](installation.zh-CN.md) · [示例清单](../examples/README.md)
+
+| 复核边界 | 结果 |
+| --- | --- |
+| 根目录首次构建 | 旧版热缓存构建得到 19 个命令，空缓存指定核心仍缺少 `serde_json`，删除示例后找不到过桥清单。新根工作区只有控制库。空缓存中仅保留根清单、锁和源码，默认与 `alloc` 均通过。核心与枝境的独立下游均无需注册表 |
+| 裁剪与安装 | 核心源码包有 25 个 Rust 源文件及 4 项 Cargo 元数据。已有依赖缓存时，五个组件可以在无示例、无协议的源码副本构建。未开启 `core` 时拒绝安装 `skills`。依次选择回放、锁检查与示例，每次只增加一个程序 |
+| 按组构建 | `core / view / grove / wire` 分别构建 3、1、3、13 个示例。界面依赖树没有 Wire、`sha2` 或枝境。过桥应用同前缀切换两种版本后再切回，18 行批量结果一致。原生与 WebAssembly 的 881 条回复逐字节相同 |
+| 控制和回放 | `current` 的默认核心、带 `alloc` 核心、组件、指定示例分别通过 130、132、246、14 项，前两组有重叠。协议和项目两组 Python 单测通过 123、120 项。`records` 通过。无导入 WebAssembly 和 Cortex-M4 指令模拟各通过 12 项 |
+| C++ 对照 | 新构建目录默认只建运行库。显式启用后 `native` 与 `skills` 通过。标准安装两组均为相同的 7 份 SDK 文件。单装示例仅得到 `weftlark-demo`，其输出与 Rust 的 `skills` 一致 |
+
+本机集成检查需要临时 Unix 套接字，受限环境首轮拒绝绑定，允许本地套接字后完成。隔离安装检查的临时产物已改用构建目录，避免占满系统临时区。构建结论不包含 Cordis 运行时、全量物理仿真、真机或硬实时时限。
 
 ## 2027-01-01 整理复核
 

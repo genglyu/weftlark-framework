@@ -51,7 +51,7 @@
 使用含上述提交的 Astra-hand 本地仓库。只执行 `git show` 读取已提交的表，既不依赖该仓库当前工作树，也不装载任何手部脚本。去掉 `--check` 可打印所有结果、额外丢失的种子和源文件摘要。
 
 ```sh
-cargo build --workspace --locked --release
+cargo build --manifest-path crates/Cargo.toml --target-dir target --workspace --locked --release
 python3 -B -m examples.hand_sampling ../Astra-hand --check docs/validation/sampling/hand.json
 python3 -B protocol/conformance.py --sampling -- target/release/weftlark-sampling
 python3 -B protocol/conformance.py --sampling -- python3 -B -m weftlark.sampling

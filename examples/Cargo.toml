@@ -1,0 +1,140 @@
+[workspace]
+members = ["crossing"]
+default-members = ["."]
+exclude = ["hotplug"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+version = "0.2.0"
+publish = false
+
+[profile.release]
+overflow-checks = true
+
+[package]
+name = "weftlark-examples"
+description = "Opt-in application examples for the Weftlark framework"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+autoexamples = false
+
+[dependencies]
+weftlark = { path = "..", optional = true }
+weftlark-grove = { path = "../crates/grove", optional = true }
+weftlark-view = { path = "../crates/view", optional = true }
+weftlark-wire = { path = "../crates/wire", optional = true }
+serde_json = { version = "1", optional = true }
+
+[features]
+default = []
+core = ["dep:weftlark"]
+view = ["dep:weftlark-view"]
+grove = ["dep:weftlark", "dep:weftlark-grove", "dep:weftlark-wire", "dep:serde_json"]
+wire = ["dep:weftlark", "dep:weftlark-wire", "dep:serde_json"]
+
+[[example]]
+name = "skills"
+path = "skills.rs"
+required-features = ["core"]
+
+[[example]]
+name = "benchmark"
+path = "benchmark.rs"
+required-features = ["core"]
+
+[[example]]
+name = "periodic"
+path = "periodic.rs"
+required-features = ["core"]
+
+[[example]]
+name = "inspect"
+path = "rust/view/inspect.rs"
+required-features = ["view"]
+
+[[example]]
+name = "roost"
+path = "rust/grove/roost/main.rs"
+required-features = ["grove"]
+
+[[example]]
+name = "abstraction"
+path = "rust/grove/abstraction.rs"
+required-features = ["grove"]
+
+[[example]]
+name = "depot"
+path = "rust/grove/depot.rs"
+required-features = ["grove"]
+
+[[example]]
+name = "branch_selection"
+path = "rust/wire/branch_selection.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "discriminate"
+path = "rust/wire/discriminate.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "identify_slide"
+path = "rust/wire/identify_slide.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "method_choice"
+path = "rust/wire/method_choice.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "plan_review"
+path = "rust/wire/plan_review.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "recover_evidence"
+path = "rust/wire/recover_evidence.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "recover_pick"
+path = "rust/wire/recover_pick.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "robo_harness"
+path = "rust/wire/robo_harness.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "routine_pick"
+path = "rust/wire/routine_pick.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "self_model"
+path = "rust/wire/self_model.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "share_catalog"
+path = "rust/wire/share_catalog.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "slide_memory"
+path = "rust/wire/slide_memory.rs"
+required-features = ["wire"]
+
+[[example]]
+name = "transition_lab"
+path = "rust/wire/transition_lab.rs"
+required-features = ["wire"]
+
+[[test]]
+name = "slide_probe"
+path = "codex_lab/probe.rs"
+required-features = ["core"]

@@ -67,7 +67,7 @@
 在框架根目录使用 Python 3.10 或更高版本和项目 Rust 工具链。下列命令会在新目录保留原始记录。
 
 ```sh
-cargo build --release --locked -p weftlark-wire --example self_model
+cargo build --manifest-path examples/Cargo.toml --target-dir target --release --locked --features wire --example self_model
 out=$(mktemp -d)
 src=docs/validation/self-model
 python3 -B "$src/trial.py" --solver target/release/examples/self_model --out "$out"
@@ -84,7 +84,7 @@ diff -u "$src/bounded.csv" "$out/bounded/results.csv"
 复核删去固定另腕程序的影响时，在上述命令的同一终端继续运行。已有 `raw/` 记录时直接使用归档目录即可。
 
 ```sh
-cargo build --release --locked -p weftlark-wire --example branch_selection
+cargo build --manifest-path examples/Cargo.toml --target-dir target --release --locked --features wire --example branch_selection
 python3 -IB "$src/coverage.py" "$out/raw" target/release/examples/branch_selection
 ```
 

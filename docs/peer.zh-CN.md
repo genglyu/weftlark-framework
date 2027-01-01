@@ -11,7 +11,7 @@
 在框架根目录使用已锁定的协议子模块，运行以下命令。
 
 ```sh
-cargo build --locked --release -p weftlark-wire --bin weftlark-peer
+cargo build --manifest-path crates/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release -p weftlark-wire --bin weftlark-peer
 python3 -m json.tool --compact protocol/peer-example.json | "${CARGO_TARGET_DIR:-target}/release/weftlark-peer"
 ```
 
@@ -64,7 +64,7 @@ fn on_delivery<H, T>(
 ## 可复现的检查
 
 ```sh
-cargo test --locked --release -p weftlark-wire --test peer
+cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --test peer
 python3 -B -m tests.native.peer "${CARGO_TARGET_DIR:-target}/release/weftlark-peer"
 ```
 

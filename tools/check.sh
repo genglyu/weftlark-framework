@@ -4,7 +4,9 @@ set -eu
 cd "$(dirname "$0")/.."
 
 usage() {
-    echo 'Usage: tools/check.sh [current|records|sim]'
+    echo 'Usage: tools/check.sh [core|components|current|records|sim]'
+    echo '  core       Only the offline Rust core, with and without alloc'
+    echo '  components Installation and example isolation checks'
     echo '  current    Rust, protocol, Python and downstream checks without research records'
     echo '  records    Replay selected examples and compare saved results'
     echo '  sim        Native binding and MuJoCo checks (requires WEFTLARK_SIM_PYTHON)'
@@ -15,7 +17,7 @@ if [ "$#" -gt 1 ]; then usage >&2; exit 2; fi
 if [ "$#" -eq 1 ]; then
     case $1 in
         -h|--help) usage; exit 0 ;;
-        current|records|sim) ;;
+        core|components|current|records|sim) ;;
         *) usage >&2; exit 2 ;;
     esac
 fi
@@ -23,31 +25,50 @@ fi
 export PYTHON
 # A number of the independent probes use Python assertions.
 unset PYTHONOPTIMIZE
-bin="${CARGO_TARGET_DIR:-target}/release"
+check_core() {
+    echo '== Standalone core =='
+    cargo build --locked --offline --release
+    cargo test --locked --offline --release --no-default-features
+    cargo test --locked --offline --release --features alloc
+}
+
+case ${1-default} in
+    core) check_core; exit ;;
+    components) exec "$PYTHON" -B -m tests.native.components ;;
+esac
+
+# These integration checks feed the outputs of several workspaces to one another.
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"
+bin="$CARGO_TARGET_DIR/release"
 if [ ! -f protocol/VERSION ]; then
     echo 'Run git submodule update --init --recursive first' >&2
     exit 1
 fi
 
 check_current() {
+    check_core
     echo '== Current framework and protocol =='
-    # Building the whole workspace unifies the alloc feature from the readers.
-    cargo test --locked --release -p weftlark --no-default-features
-    cargo build --locked --workspace --release
-    cargo build --locked --release -p weftlark-grove --examples
-    cargo build --locked --release -p weftlark-view --example inspect
-    # Keep the workspace binary headless for comparison. No browser or Node required.
-    view_target="${CARGO_TARGET_DIR:-target}/crossing-view"
-    cargo build --locked --release --target-dir "$view_target" -p grove-crossing --features view
-    cargo build --locked --release -p weftlark-wire \
-        --example discriminate --example self_model --example branch_selection
-    cargo test --locked --workspace --release
-    cargo test --locked --release -p weftlark-wire --example plan_review
-    cargo run --locked --release --example skills
-    cargo run --locked --release -p weftlark-wire --example routine_pick
-    cargo run --locked --release -p weftlark-wire --example share_catalog
+    cargo build --manifest-path crates/Cargo.toml --locked --workspace --release
+    cargo test --manifest-path crates/Cargo.toml --locked --workspace --release
+    # Compile each group alone so feature unification cannot hide a missing dependency.
+    for group in core view grove wire; do
+        cargo build --manifest-path examples/Cargo.toml --locked --release --features "$group" --examples
+    done
+    cargo test --manifest-path examples/Cargo.toml --locked --release --features core --test slide_probe
+    cargo test --manifest-path examples/Cargo.toml --locked --release --features wire \
+        --example plan_review --example slide_memory
+    # Keep the first binary headless for comparison. No browser or Node required.
+    view_target="$CARGO_TARGET_DIR/crossing-view"
+    cargo build --manifest-path examples/crossing/Cargo.toml --locked --release
+    cargo build --manifest-path examples/crossing/Cargo.toml --locked --release \
+        --target-dir "$view_target" --features view
+    "$bin/examples/skills"
+    "$bin/examples/routine_pick"
+    "$bin/examples/share_catalog"
 
-    # Base, Scope, differential and bridge for Rust run in crates/replay/tests.
+    # Base and Scope run in crates/replay/tests. These two also need examples/.
+    "$PYTHON" -B -m tests.native.differential "$bin/weftlark-replay"
+    "$PYTHON" -B -m examples.bridge "$bin/weftlark-replay"
     "$PYTHON" -B -m unittest discover -s protocol
     "$PYTHON" -B protocol/test_identification.py -- "$bin/weftlark-identify"
     "$PYTHON" -B protocol/test_recovery.py -- "$bin/weftlark-recovery"
@@ -124,7 +145,8 @@ check_records() (
     echo '== Recorded examples and reference outputs =='
     actual=$(mktemp "${TMPDIR:-/tmp}/weftlark-check.XXXXXXXX")
     trap 'rm -f "$actual"' EXIT
-    cargo build --locked --release -p weftlark-wire --bins \
+    cargo build --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --bins
+    cargo build --manifest-path examples/Cargo.toml --locked --release --features wire \
         --example identify_slide --example recover_pick --example recover_evidence \
         --example method_choice --example robo_harness
     "$PYTHON" -B -m unittest tests.native.program_record
@@ -146,9 +168,10 @@ check_records() (
 check_sim() {
     echo '== Simulation bindings and MuJoCo smoke tests =='
     : "${WEFTLARK_SIM_PYTHON:?Set WEFTLARK_SIM_PYTHON to a Python interpreter with MuJoCo}"
-    cargo build --locked --release -p weftlark-replay
+    cargo build --manifest-path crates/Cargo.toml --locked --release -p weftlark-replay
     # Rehearsal and the retained version use sibling readers even on a fresh target.
-    cargo build --locked --release -p weftlark-wire --example transition_lab \
+    cargo build --manifest-path examples/Cargo.toml --locked --release --features wire --example transition_lab
+    cargo build --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire \
         --bin weftlark-lock --bin weftlark-forecast --bin weftlark-learn
     sim_path=$(tools/build_sim.sh)
     PYTHONPATH="$sim_path${PYTHONPATH:+:$PYTHONPATH}" "$WEFTLARK_SIM_PYTHON" -B -m unittest \

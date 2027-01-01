@@ -9,7 +9,7 @@
 从框架仓库根目录运行。保持脚本和结果相互独立，避免把原始记录提交到 Git。以下命令复制本页目录下的脚本至新的工作目录。所有步骤均为离线操作，原件保留在该目录中。
 
 ```sh
-cargo build --locked --release -p weftlark-wire --example branch_selection
+cargo build --manifest-path examples/Cargo.toml --target-dir target --locked --release --features wire --example branch_selection
 reader="$PWD/target/release/examples/branch_selection"
 mkdir -p build
 work=$(mktemp -d "$PWD/build/wrist-replay.XXXXXXXX")

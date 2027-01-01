@@ -132,7 +132,7 @@ fn compare(worlds: &Worlds, capacity: usize, wave: u64, window: u64) -> Value {
     let recipe = json!({"revision":revision,"winds":[0,1,2,3],"ordered":PLANS,
         "selector":"first_pass_all","events":LIMITS.events,"pending":LIMITS.pending,
         "through":LIMITS.through,"stop":"unknown",
-        "engine":hex(&hash(include_bytes!("../../src/lib.rs"))),
+        "engine":hex(&hash(include_bytes!("../../../../crates/grove/src/lib.rs"))),
         "rules":hex(&hash(include_bytes!("main.rs")))});
     let mut jobs = vec![];
     let mut traces = vec![];

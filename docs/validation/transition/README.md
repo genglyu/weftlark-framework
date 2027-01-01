@@ -11,7 +11,7 @@
 一个 1 kg 的无阻尼滑台沿 X 轴移动。初始位置和速度的绝对值分别为 (4 mm, 75 mm/s) 或 (8 mm, 95 mm/s)，各取四种正负组合。无随机抽样。8 个初态 × 2 档物理步长 × 16 种情形 × 2 个引擎，共 512 场。相同条件成对比较，同一初态跨步长复用。各组包含故意制造的失效，汇总成功比例没有任务成功率含义。
 
 - [控制与预测模型](../../../examples/transition_model.py)以 10 ms 为一拍。编码器把位置、速度分别舍入到 1 μm、1 μm/s，命令为整数 mN。普通控制使用 `u = 16² (r − x) − 32 v`，其中长度以 mm 计。A 将参考位置保持在零。过渡历时至少 100 ms，参考位置分十拍升至 18 mm。B 按相同增益跟踪 18 mm。独立平台恢复使用增益 18² 和 36，参考位置为零。观测寿命为 24 ms。
-- [仿真主机](../../../examples/transition_host.py)按实际运行分别锁定环境和初态。每场只有一个委托。答复是指定时刻到达的一次推荐，不包含驱动命令。Rust [执行端](../../../crates/wire/examples/transition_lab.rs)使用真实的框架入口和模拟写入寄存器。每次写入、屏障及状态均与独立 Python 接收器比对。回执说明模拟写入已接受。物理推进在之后发生。主机和接收器同步执行，IPC 期间仿真时钟停住。
+- [仿真主机](../../../examples/transition_host.py)按实际运行分别锁定环境和初态。每场只有一个委托。答复是指定时刻到达的一次推荐，不包含驱动命令。Rust [执行端](../../../examples/rust/wire/transition_lab.rs)使用真实的框架入口和模拟写入寄存器。每次写入、屏障及状态均与独立 Python 接收器比对。回执说明模拟写入已接受。物理推进在之后发生。主机和接收器同步执行，IPC 期间仿真时钟停住。
 - 过渡选择的入口要求 `|x| ≤ 3.5 mm` 且 `|v| ≤ 40 mm/s`，并预留量化误差。还必须有已核算的过渡路线和前一拍责任解除依据。过渡开始后，要求从第 100 ms 起连续两次观测进入 `|x − 18| ≤ 3 mm` 且 `|v| ≤ 40 mm/s`，并有解除证明，才确认 B 接手。两类入口条件含义不同。
 - 选择截止 620 ms，物理处置截止 1,320 ms，委托截止 1,500 ms。下次复核最多 10 ms，过渡最多 360 ms，恢复保留 500 ms。故最晚起步时刻为 **460 ms**。上层推荐在 450 ms 收到，460 ms 的新观测仍可使过渡开始。若推荐在 460 ms 才到，同拍观测不能使用。470 ms 已来不及保留完整余量，必须转入保护。早到的建议也可能因当前速度过大而等待。
 - [场景与评分](../../../examples/transition_lab.py)在开始过渡 550 ms 后对已确认接手的正常任务发出完成请求，再无驱动滑行 50 ms。中止后继续积分 500 ms。目标到位或恢复停稳分别相对 18 mm 和 0 mm 检查最后 50 ms 内每个物理采样点，要求位置误差 ≤1 mm、速度绝对值 ≤10 mm/s。全程边界为位置绝对值 ≤40 mm、速度绝对值 ≤400 mm/s。越界留下独立的 `violation`。退出另需屏障之后的独立证明。仿真真值供评分和离线复核使用，控制器接收编码器读数。
@@ -56,8 +56,8 @@ MuJoCo 3.10.0 使用 RK4。Isaac Sim 6.3.0 中的 [PhysX 工作者](../../../wef
 下列命令从框架根目录运行。使用 Rust 2024 工具链和带 MuJoCo 3.10.0 的 Python。PhysX 另需[已经配置许可的本机环境](../../simulation.zh-CN.md)，可单独执行 MuJoCo 分支。输出目录必须是新目录，避免覆盖已有运行。
 
 ```sh
-cargo build --locked --release --workspace
-cargo build --locked --release -p weftlark-wire --example transition_lab
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --workspace
+cargo build --manifest-path examples/Cargo.toml --target-dir target --locked --release --features wire --example transition_lab
 python3 -B protocol/conformance.py --transition -- target/release/weftlark-transition
 python3 -B protocol/conformance.py --transition -- python3 -B -m weftlark.transition
 python3 -B -m tests.native.transition target/release/weftlark-transition

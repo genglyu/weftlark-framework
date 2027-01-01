@@ -12,7 +12,7 @@
 这是本机回放，未测多主机网络、真实重连或负载下的时限。相同的决策要求输入顺序、授权和实际到达条件等价。真实执行不能照抄回放者的身份与时刻，应由受信接收端绑定角色、读取时钟，独立处理静默和超时。见[通信边界](../../../protocol/TRANSPORT.md)。
 
 ```sh
-cargo build --locked --workspace --release
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --workspace --release
 python3 -B -m examples.ros2_replay --image ros:jazzy-ros-base --wide
 python3 -B -m examples.ros2_replay --image ros:lyrical-ros-base --wide
 ```

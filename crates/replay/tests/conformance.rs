@@ -35,13 +35,3 @@ fn base_and_scope() {
         "trial.1",
     ]);
 }
-
-#[test]
-fn independent_python_peer() {
-    python(&["-m", "tests.native.differential", ADAPTER]);
-}
-
-#[test]
-fn hand_and_base() {
-    python(&["-m", "examples.bridge", ADAPTER]);
-}

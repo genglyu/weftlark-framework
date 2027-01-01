@@ -19,14 +19,14 @@
 **无界面**只依赖 Rust。三种固定策略各跑三种天气与两个起点。没有训练、摄像头或设备连接。此命令不需要安装 Node、浏览器或图形库。
 
 ```sh
-cargo run --locked --release -p grove-crossing -- --batch
+cargo run --manifest-path examples/crossing/Cargo.toml --locked --release -- --batch
 ```
 
 **外接操作台**只需增加 `view` 特性。`--watch` 发布只读视图，收到操作时拒绝。`--stdio` 先输出一行完整状态，随后每行接收一条当前 A2UI `action` 并返回新状态或错误。关闭标准输入即可退出。
 
 ```sh
-cargo run --locked --release -p grove-crossing --features view -- --watch < /dev/null
-cargo run --locked --release -p grove-crossing --features view -- --stdio
+cargo run --manifest-path examples/crossing/Cargo.toml --locked --release --features view -- --watch < /dev/null
+cargo run --manifest-path examples/crossing/Cargo.toml --locked --release --features view -- --stdio
 ```
 
 - [宿主](src/ui.rs)交付 `messages`、`scene` 和 `receipt`。只有 `messages` 中的元素属于 A2UI。三维客户端使用同一次决定的 `scene`，普通 A2UI 客户端只凭消息也能操作。`receipt` 仅指本轮受理。没有设备回执。
@@ -37,7 +37,7 @@ cargo run --locked --release -p grove-crossing --features view -- --stdio
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo build --locked --release -p grove-crossing --lib --features view --target wasm32-unknown-unknown
+cargo build --manifest-path examples/crossing/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release --lib --features view --target wasm32-unknown-unknown
 web=examples/crossing/web
 engine="${CARGO_TARGET_DIR:-target}/wasm32-unknown-unknown/release/grove_crossing.wasm"
 mkdir -p build

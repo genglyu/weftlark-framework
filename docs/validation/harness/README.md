@@ -38,7 +38,7 @@ python3 -B examples/harness/feedback.py
 
 ## 模型提出的最佳参数能否覆盖旧版本
 
-[任务说明](../../../examples/harness/TASK.md)只给轻量模型 `gpt-6-luna` 五次读数、误差界和参数选择准则。回复禁止使用工具，未提供留出的真值和目标。这里通过子智能体取得[一次数值答复](../../../examples/harness/proposal.json)，随后由 [Rust 示例](../../../crates/wire/examples/robo_harness.rs)回放和打包。未通过前面的两种 CLI 请求模型，也没有自动执行生成代码。
+[任务说明](../../../examples/harness/TASK.md)只给轻量模型 `gpt-6-luna` 五次读数、误差界和参数选择准则。回复禁止使用工具，未提供留出的真值和目标。这里通过子智能体取得[一次数值答复](../../../examples/harness/proposal.json)，随后由 [Rust 示例](../../../examples/rust/wire/robo_harness.rs)回放和打包。未通过前面的两种 CLI 请求模型，也没有自动执行生成代码。
 
 旧系数为 400，每次误差最多 9 mm，五次读数允许的共同区间是 [433,438]。435 与 436 的最大误差都为 3，取较小值 435。这个偏差在局部可拟合范围内，但已经反驳原来的试用预期，所以先请求复核。接收方用 `Authoring 1` 检查原件与答复，重新核对当前快照和有效期，再由本机解码器只接受区间内的单个整数。
 
@@ -51,8 +51,8 @@ python3 -B examples/harness/feedback.py
 
 ```sh
 python3 -B -m unittest discover -s protocol -p test_adaptation.py
-cargo test --locked -p weftlark-wire --test harness
-cargo run --locked --release -p weftlark-wire --example robo_harness
+cargo test --manifest-path crates/Cargo.toml --locked -p weftlark-wire --test harness
+cargo run --manifest-path examples/Cargo.toml --locked --release --features wire --example robo_harness
 ```
 
 [独立 Python 判读](../../../protocol/test_adaptation.py)与 [Rust 测试](../../../crates/wire/tests/harness.rs)复核同一份 18 案表。Rust 还检查了畸形、补测和否决次序、来源、重新签发、过期、撤销、实际交付物与环境变化。需要宿主另行保证一次性编号跨重启不重用，保留受信的来源、选择历史和任务撤销记录。

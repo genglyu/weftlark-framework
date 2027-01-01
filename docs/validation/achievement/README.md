@@ -80,7 +80,7 @@ cmp "$d/primary.json" "$out/primary/summary.json"
 cmp "$d/replication.json" "$out/replication/summary.json"
 python3 -B "$d/history.py" "$out/primary" "$out/history"
 cmp "$d/history.json" "$out/history/summary.json"
-cargo build --locked --release -p weftlark-wire --example branch_selection
+cargo build --manifest-path examples/Cargo.toml --target-dir target --locked --release --features wire --example branch_selection
 for batch in primary replication
 do
   python3 -IB "$d/audit.py" "$out/$batch" > "$out/$batch/audit.json"

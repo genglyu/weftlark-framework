@@ -194,7 +194,8 @@ def main():
     args = parser.parse_args()
     if not args.native.is_file():
         parser.error(
-            f"missing {args.native}, run cargo build --locked --release or pass --native"
+            f"missing {args.native}, run cargo build --manifest-path crates/Cargo.toml "
+            "--target-dir target --locked --release -p weftlark-replay or pass --native"
         )
     Batch(args).execute()
 

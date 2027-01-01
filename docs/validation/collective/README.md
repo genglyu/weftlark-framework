@@ -38,7 +38,7 @@
 从框架根目录运行。依赖工作区的 Rust 工具链、Python 3.10+ 和可选 Git，不需要设备或模拟器服务。
 
 ```sh
-cargo build --locked --workspace --release
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --workspace --release
 python3 -B protocol/conformance.py --collective -- target/release/weftlark-collective
 python3 -B -m unittest tests.test_collective
 python3 -B -m tests.native.collective target/release

@@ -13,7 +13,7 @@
 
 ## 同样的写入，八种观测
 
-[内存示例](../../../crates/wire/examples/routine_pick.rs)与夹具回放各自独立。八份输入都经 `Resource` 的三次 `Commit`，共 24 次模拟写入和 24 次设备确认。四次求助，四次进入正常结束复核。后四次中，工位记录缺失的任务仍为未知，另三次独立验收分别得到错件失败、稍后滑落失败、指定件通过。八次都没有退出凭据。
+[内存示例](../../../examples/rust/wire/routine_pick.rs)与夹具回放各自独立。八份输入都经 `Resource` 的三次 `Commit`，共 24 次模拟写入和 24 次设备确认。四次求助，四次进入正常结束复核。后四次中，工位记录缺失的任务仍为未知，另三次独立验收分别得到错件失败、稍后滑落失败、指定件通过。八次都没有退出凭据。
 
 所有示例采用单域逻辑时钟，输入数值和工位记录来自合成事件。C3 与 C4 的分工只核到框架事件，未试验真实传感器、硬件接口、身份认证、连续持有、物理清场或生产审批。
 
@@ -23,9 +23,9 @@
 
 ```sh
 cargo test --locked --release -p weftlark --no-default-features --test routine
-cargo test --locked --release -p weftlark-wire --test routine
-cargo run --locked --release -p weftlark-wire --example routine_pick
-cargo build --locked --release --bin weftlark-routine
+cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --test routine
+cargo run --manifest-path examples/Cargo.toml --locked --release --features wire --example routine_pick
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --bin weftlark-routine
 python3 -B -m tests.native.routine target/release/weftlark-routine
 python3 -B -c 'import json,sys; print(json.dumps(json.load(sys.stdin)))' < protocol/routine-example.json | target/release/weftlark-routine
 ```

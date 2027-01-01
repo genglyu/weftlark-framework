@@ -29,7 +29,7 @@ The optional [Use 2 profile](protocol/USE2.md) separates continuous evidence thr
 
 [Code-based skill evolution](protocol/PROGRAMS.md) connects program synthesis to local validation and version selection. See [research sources](protocol/PROGRAM_SOURCES.md) and the [offline audit of two 365-byte programs](docs/validation/programs/README.md).
 
-[Routine 1](protocol/ROUTINES.md) composes local actions with a bounded rule table. A [Rust example](crates/wire/examples/routine_pick.rs) separates dispatch, measured execution, local outcome and independent task inspection. The [paired replay](docs/validation/routines/feedback/README.md) checks a rule revision against missed picks and premature completion.
+[Routine 1](protocol/ROUTINES.md) composes local actions with a bounded rule table. A [Rust example](examples/rust/wire/routine_pick.rs) separates dispatch, measured execution, local outcome and independent task inspection. The [paired replay](docs/validation/routines/feedback/README.md) checks a rule revision against missed picks and premature completion.
 
 [Choosing a forecast method](protocol/METHODS.md) uses one [Rust reviewer](src/rehearsal.rs) for a sliding tool and a serial job queue. The [offline comparison](docs/validation/methods/README.md) shows when a cheap calculation is enough, when it wastes the remaining budget and when the inputs cannot resolve the question.
 
@@ -41,7 +41,7 @@ The [language-independent protocol](https://github.com/genglyu/weftlark-protocol
 
 A [robot workspace](docs/harness.zh-CN.md) lets a coding harness such as Codex create new diagnostic tools and motion strategies. In a [two-slide simulation study](docs/validation/authoring/README.md), local providers practiced with the resulting motion tables, passed separate checks and ran after removal of the authoring workspace.
 
-The [Robo Harness survey](docs/harness-safety.zh-CN.md) maps independent checks to Weftlark. A [Rust example](crates/wire/examples/plan_review.rs) reports a collision along a proposed segment or insufficient time coverage. A [MuJoCo comparison](docs/validation/reaction/README.md) separates decision latency, action timing and independent acceptance.
+The [Robo Harness survey](docs/harness-safety.zh-CN.md) maps independent checks to Weftlark. A [Rust example](examples/rust/wire/plan_review.rs) reports a collision along a proposed segment or insufficient time coverage. A [MuJoCo comparison](docs/validation/reaction/README.md) separates decision latency, action timing and independent acceptance.
 
 The optional [Codex CLI adapter](weftlark/codex.py) accepts a single scoped reply in a supervisory process. [Live calls and offline reproductions](docs/validation/codex/README.md) cover visual advice while physics advances and an offline tool generated from three step responses. [Follow-up simulations](docs/validation/codex/local.zh-CN.md) measure when local skills interrupt a task, practice again or switch between learned versions. The Rust core has no dependency on a model or network service. [Replay the records](tools/check_codex.sh) without a Codex account.
 
@@ -55,21 +55,25 @@ The optional [Capability 1 profile](protocol/CAPABILITY.md) resolves installed d
 
 [Capability Set 1](protocol/CAPABILITY-SET.md) tracks the commitments of each receiver across revisions. The [Rust checker](crates/wire/src/capability/set.rs) separates local changes and withdrawals from capabilities offered only by a donor, then matches a pinned entry against a current snapshot. The [offline archive](weftlark/capability_set.py) can export readable diffs to Git with optional source text.
 
-In the [MuJoCo peripheral study](docs/validation/peripherals/README.md), the same optical catch application used a switch or a three-channel range sensor through two automatically selected conversions. All 336 paired comparisons per batch retained the original decisions, motion and verdicts. Removing an active device required a new binding even with a spare available. [Replay a real inventory from the simulation](docs/validation/peripherals/catalog.json) with `cargo run --locked --release --bin weftlark-capability < docs/validation/peripherals/catalog.json`.
+In the [MuJoCo peripheral study](docs/validation/peripherals/README.md), the same optical catch application used a switch or a three-channel range sensor through two automatically selected conversions. All 336 paired comparisons per batch retained the original decisions, motion and verdicts. Removing an active device required a new binding even with a spare available. [Replay a real inventory from the simulation](docs/validation/peripherals/catalog.json) with `cargo run --manifest-path crates/Cargo.toml --locked --release --bin weftlark-capability < docs/validation/peripherals/catalog.json`.
 
 </details>
 
 ## Build and run
 
-Use stable Rust and Python 3.10+ for workspace conformance tests. The locked dependencies require at least Rust 1.88. This check used 1.101.0. Both private repositories require read access. Existing checkouts can start at the submodule update.
+Stable Rust and Cargo suffice for the default `no_std` library. It builds with an empty registry cache and no protocol checkout, Python or example sources.
 
 ```sh
-git clone --recurse-submodules git@github.com:genglyu/weftlark-framework.git
+git clone git@github.com:genglyu/weftlark-framework.git
 cd weftlark-framework
-git submodule update --init --recursive
-cargo build --locked --release
-cargo test --locked --workspace
-cargo run --locked --example skills
+cargo build --offline --locked --release
+```
+
+[Components](crates/Cargo.toml) and [examples](examples/Cargo.toml) have their own Cargo workspaces and locks. See the [installation guide](docs/installation.zh-CN.md) for library dependencies, selective CLI installs and offline preparation. Install just one example with its required feature.
+
+```sh
+cargo install --locked --path examples --features core --example skills --root "$PWD/build/demo"
+build/demo/bin/skills
 ```
 
 In the [two-resource example](examples/skills.rs) a hand and a mobile base request help at once. The hand has the earlier deadline. Each provider must check a fresh observation before resuming. The base succeeds while the grip remains unknown even after release.
@@ -89,12 +93,12 @@ In the [two-resource example](examples/skills.rs) a hand and a mobile base reque
 | [Learning from help](protocol/ACHIEVEMENT.md) | [Track first successes, restorations and losses](src/achievement.rs) across practice versions. [A paired placement study](docs/validation/achievement/README.md) compares helper selection rules on fresh tasks after assistance is withdrawn. |
 | [Identification 1](protocol/IDENTIFICATION.md) | [Freeze a receiver's fitted parameters](crates/wire/src/identification.rs) before opening fresh witnesses. A [blind slide study](docs/validation/identification/README.md) tests a generated recipe and its coverage limits. |
 | [Recovery 1](protocol/RECOVERY.md) | [Review a new attempt](src/recovery.rs) with the original goal, deadline and obligations intact. A [blind pickup study](docs/validation/task-recovery/README.md) tests a reusable procedure. Compare [sampling times](docs/validation/recovery-evidence/README.md) and [when generated programs ask for help](docs/validation/recovery-discovery/README.md). |
-| [Sharing within a collective](protocol/SHARING.md) | [Look up portable entries](crates/wire/examples/share_catalog.rs), deduplicate relays, check bytes on demand and flag transfers that would erase local work. |
+| [Sharing within a collective](protocol/SHARING.md) | [Look up portable entries](examples/rust/wire/share_catalog.rs), deduplicate relays, check bytes on demand and flag transfers that would erase local work. |
 | [Nested missions](docs/mission.zh-CN.md) | [Local coordination trials](docs/validation/swarm/README.md) separate member outcomes, group assessment, shared resource release and neighborhood requests. |
 | [Industrial AGVs](protocol/INDUSTRIAL.md) | [Deterministic behavior tree and review gate](weftlark/industrial.py). Every change requires independent human approval before use. |
 | [weftlark-replay](crates/replay/src/main.rs) | JSON Lines process using `std`, serde and a simulated writer. The `--scope RUN` receiver binds to a single simulation run. |
 
-To use the core from a sibling Rust project, add the following dependency. The package is private. Downstream builds of the library do not require the replay package. To work offline in this full workspace, use `cargo fetch --locked` once to cache workspace dependencies.
+To use the private core library from a sibling Rust project, add this dependency.
 
 ```toml
 [dependencies]
@@ -105,13 +109,16 @@ Start with [Platform and LocalSkill](src/runtime.rs). Call `tick` on a trusted m
 
 ## Iterate and compare
 
+Use `tools/check.sh core` for core checks alone. Full conformance needs access to the private protocol repository, Python 3.10+ and the locked component dependencies, which require Rust 1.88 or later. See [offline preparation](docs/validation.zh-CN.md).
+
 ```sh
+git submodule update --init --recursive
 cargo check --locked --workspace --all-targets --message-format=json
 cargo doc --locked --no-deps
 tools/check.sh current
 python3 -B -m examples.bridge
-cargo run --locked --release --example benchmark
-cargo run --locked --release --example periodic
+cargo run --manifest-path examples/Cargo.toml --locked --release --features core --example benchmark
+cargo run --manifest-path examples/Cargo.toml --locked --release --features core --example periodic
 ```
 
 [tools/check.sh](tools/check.sh) runs the current implementation without research records in `current` mode. Use `tools/check.sh records` to compare selected saved outputs. Set `WEFTLARK_SIM_PYTHON` to an interpreter with MuJoCo for `tools/check.sh sim`. With no arguments the script runs `current` and `records`, then adds `sim` if that variable is set.
@@ -129,6 +136,7 @@ The optional [in-process bridge](docs/engines.zh-CN.md) runs a pinned Rust sessi
 The [rail example](examples/rail.py) defaults to the Cargo release adapter. A separate MuJoCo model rehearses programs, the skill can learn a transition from encoder and command history, and an independent station gauge checks the load. Python verifies every protocol reply. The simulation clock pauses during computation.
 
 ```sh
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-replay
 python3 -m pip install '.[simulation]'
 python3 -B -m examples.rail
 python3 -B -m examples.check_rail BATCH --native
@@ -141,7 +149,7 @@ Replace `BATCH` with the printed directory. Use `--native PATH` to select a diff
 Existing CMake projects can keep their build and link targets. The optional [language experiments](docs/validation/languages/README.md) remain separate from the framework.
 
 ```sh
-cmake -S . -B build/local -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build/local -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DWEFTLARK_BUILD_EXAMPLES=ON
 cmake --build build/local --parallel
 ctest --test-dir build/local --output-on-failure
 build/local/weftlark-demo
@@ -149,7 +157,7 @@ build/local/weftlark-demo
 
 Use CMake 3.21+, a compiler supporting at least C++20 and Python 3.10+ for tests. By default, the build selects the newest mode recognized by both CMake and the compiler from C++26, C++23 and C++20. C++26 support is partial. Set `-DCMAKE_CXX_STANDARD=23` to pin the mode. Public headers remain compatible with C++20.
 
-For a library-only build, configure with `-DBUILD_TESTING=OFF -DWEFTLARK_BUILD_EXAMPLES=OFF`. Install using `cmake --install build/local --prefix /your/prefix`. A separate project can use `find_package(weftlark 0.2 CONFIG REQUIRED)` and `target_link_libraries(my_app PRIVATE weftlark::runtime)`.
+A fresh CMake configuration builds just the library by default. Install using `cmake --install build/local --prefix /your/prefix`. Add `--component examples` in a separate install to copy only the enabled demo. A separate project can use `find_package(weftlark 0.2 CONFIG REQUIRED)` and `target_link_libraries(my_app PRIVATE weftlark::runtime)`.
 
 ### C++ tooling
 
@@ -166,6 +174,7 @@ The JSON Lines adapter needs the CMake package for `nlohmann_json` 3.11+. All JS
 
 ```sh
 cmake -S . -B build/full -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_TESTING=ON -DWEFTLARK_BUILD_EXAMPLES=ON \
   -DWEFTLARK_BUILD_REPLAY=ON -DWEFTLARK_BUILD_BENCHMARK=ON
 cmake --build build/full --parallel
 ctest --test-dir build/full --output-on-failure

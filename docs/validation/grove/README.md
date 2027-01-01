@@ -53,7 +53,7 @@
 
 ## 换个问题，原模型还够用吗
 
-[独立导入](../../../examples/grove_lab/check_grove.py)把 1,344 场的 4,032 个分支交给[枝境仓库世界](../../../crates/grove/examples/depot.rs)复算，交付拍和四种目标的等级分别核对。6 组 × 4 种表征 × 4 种目标，共 96 张 [Abstraction 1](../../../protocol/ABSTRACTION.md) 表，Rust 与 Python 输出一致。每张表是有版本的追溯问题。`scope=pass` 的对象是整份离线审查材料，包括程序拒答时保留的状态。它不表示程序可以接管该场。
+[独立导入](../../../examples/grove_lab/check_grove.py)把 1,344 场的 4,032 个分支交给[枝境仓库世界](../../../examples/rust/grove/depot.rs)复算，交付拍和四种目标的等级分别核对。6 组 × 4 种表征 × 4 种目标，共 96 张 [Abstraction 1](../../../protocol/ABSTRACTION.md) 表，Rust 与 Python 输出一致。每张表是有版本的追溯问题。`scope=pass` 的对象是整份离线审查材料，包括程序拒答时保留的状态。它不表示程序可以接管该场。
 
 | 同一批起点与同一摘要 | 严格最快 | 允许并列最快 | 8 拍内 | 18 拍内 |
 | --- | --- | --- | --- | --- |
@@ -82,7 +82,7 @@
 
 ```sh
 set -eu
-cargo build --locked --release -p weftlark-grove --examples
+cargo build --manifest-path examples/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release --features grove --examples
 bin="${CARGO_TARGET_DIR:-target}/release/examples"
 lab=examples/grove_lab
 saved=docs/validation/grove

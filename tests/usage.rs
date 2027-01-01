@@ -247,7 +247,7 @@ fn apparently_identical_endpoints_cannot_mask_an_interruption() {
     assert_eq!(intact.check(11, Some(span(9, 11))), Grade::Unknown);
 }
 
-// Standalone builds include this file from tests/probe.rs, which provides common.
+// Standalone builds include this file from tools/freestanding.rs, which provides common.
 #[cfg(test)]
 mod common;
 

@@ -86,11 +86,22 @@ r.send(3, Commit{1});
 
 ## 在其他工程里使用
 
+新配置默认只构建运行库。要复用旧构建目录，显式指定选项以免沿用缓存。以下安装不要求协议检出或 Python。
+
 ```sh
 cmake -S . -B build/lib -DBUILD_TESTING=OFF -DWEFTLARK_BUILD_EXAMPLES=OFF \
   -DCMAKE_BUILD_TYPE=Release
 cmake --build build/lib --parallel
 cmake --install build/lib --prefix "$PWD/build/install"
+```
+
+示例可以单独构建和安装。普通安装保留原来的 SDK 文件范围。启用 CTest 另加 `-DBUILD_TESTING=ON`，需要协议子模块和 Python。
+
+```sh
+cmake -S . -B build/demo-cpp -DWEFTLARK_BUILD_EXAMPLES=ON
+cmake --build build/demo-cpp --target weftlark-demo
+cmake --install build/demo-cpp --component examples --prefix "$PWD/build/demo"
+build/demo/bin/weftlark-demo
 ```
 
 在消费项目配置时提供 `-DCMAKE_PREFIX_PATH=/absolute/path/to/build/install`，并在其 `CMakeLists.txt` 中加入

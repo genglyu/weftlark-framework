@@ -82,7 +82,7 @@
 ```sh
 d=docs/validation/peripherals
 python3 -B -m weftlark.capability < "$d/catalog.json" | cmp - "$d/answer.json"
-cargo build --locked --release --bin weftlark-capability
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --bin weftlark-capability
 target/release/weftlark-capability < "$d/catalog.json" | cmp - "$d/answer.json"
 python3 -B protocol/conformance.py --capability -- target/release/weftlark-capability
 python3 -B -m tests.native.capability target/release/weftlark-capability

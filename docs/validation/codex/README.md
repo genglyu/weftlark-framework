@@ -95,7 +95,7 @@ CLI 用时 85.304 秒。返回 7,917 字节的 Python 源码、可证伪的预�
 [局部技能](../../../examples/codex_lab/memory.rs) · [提交检查](../../../examples/codex_lab/replay.rs) · [独立动力学复算](../../../examples/codex_lab/physics.py) · [回放统计](native.json)
 
 - 原滑台实验由 Python 选择本地动作、Rust 检查提交。另用 `LocalSkill<Inline<2>>` 仅接收动作表、目标和逐拍量化观测。两轴、20 行只在这项样例里固定。对 405 + 1,936 + 1,454 + 3,039 = 6,834 场逐拍复核，共 133,661 次写入和 1,094 次求助均一致。程序不读评分真值、模型源码或后续目标。缺少当前拍读数时，即使上次观测在资源有效期内也求助。
-- [桌面回放外壳](../../../crates/wire/examples/slide_memory.rs)使用标准库解析 JSON。控制计算和模拟写入使用固定存储及整数运算。[独立指令测试](../../../tests/probe.rs)将 A 台所选的 80 字节表编入无堆分配器的模块。无导入 WebAssembly 与 Cortex-M4 指令仿真各验证正常写完 20 步、第 5 拍缺测时只写 4 步、末拍预测越界时停在第 19 步。这些检查没有测设备时限。
+- [桌面回放外壳](../../../examples/rust/wire/slide_memory.rs)使用标准库解析 JSON。控制计算和模拟写入使用固定存储及整数运算。[独立指令测试](../../../examples/codex_lab/probe.rs)将 A 台所选的 80 字节表编入无堆分配器的模块。无导入 WebAssembly 与 Cortex-M4 指令仿真各验证正常写完 20 步、第 5 拍缺测时只写 4 步、末拍预测越界时停在第 19 步。这些检查没有测设备时限。
 - 另从实际提交量、台架质量、刚度和阻尼复算运动。每拍做 25 次半隐式更新，途中不用 MuJoCo 的状态纠正计算。每个采样点的位置和速度与日志的数值差分别不超过 10⁻⁶ µm 和 10⁻⁶ µm/s，复算判决也须一致。这只检查两根独立线性轴的数值与记录，无法验证真实机械模型。
 
 ## 复现
@@ -106,8 +106,8 @@ CLI 用时 85.304 秒。返回 7,917 字节的 Python 源码、可证伪的预�
 
 ```sh
 python3 -B -m unittest tests.test_codex tests.native.relearn
-cargo test --locked --release -p weftlark-wire --example slide_memory
-cargo build --locked --release -p weftlark-wire --example slide_memory
+cargo test --manifest-path examples/Cargo.toml --locked --release --features wire --example slide_memory
+cargo build --manifest-path examples/Cargo.toml --target-dir target --locked --release --features wire --example slide_memory
 python3 -B -m tests.native.slide_pipe target/release/examples/slide_memory
 ```
 

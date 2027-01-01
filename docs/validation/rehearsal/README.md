@@ -62,7 +62,7 @@ PhysX 在本机以 CPU 刚体动力学、Kit 容器和跨进程批量调用运�
 使用当前协议子模块、Cargo 发布构建和带 MuJoCo 3.10.0 的 Python。每次指定新的输出目录。本机还使用 Isaac Sim `6.3.0-rc.22+release.62219.24a273b0.gl`，容器本地 ID 为 `sha256:7c1caf570b36406db126cf1ba1627b4cd22d43607dc66e59cdb8cda8b65aa94a`。仅在已有许可且已配置的[离线容器环境](../../simulation.zh-CN.md)中加入 `--physx`。省略它会只跑四场 MuJoCo 实验。
 
 ```sh
-cargo build --locked --workspace --release
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --workspace --release
 python3 -B -m examples.rehearsal --output build/rehearsal --physx
 python3 -B -m examples.remember_rail --output build/learning
 python3 -B -m examples.check_rehearsal build/rehearsal

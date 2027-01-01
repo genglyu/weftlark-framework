@@ -14,7 +14,7 @@ sh docs/validation/task-recovery/reproduce.sh
 | 不运行策略的复算 | [物理规则](physics.py)、[逐步复查](audit.py)、[跨批配对](seed_summary.py)、[直达条件](limits.py) | 轨迹、结果、费用、违规、挽回和退步。给 `limits.py` 的三批根目录参数追加 `--detail` 可以展开逐案记录 |
 | 现场解释 | [首次干预](field_audit.py)、[逐例方案与程序对比](field_compare.py) | 对首次起点的局部反事实与实际补救分开，物理动作和观察序列分开 |
 | 记录回放 | [投影](project.py)、[跨语言核对](crosscheck.py) | 原记录没有授权，另起受控分支独立观察并扣费。核对每份完整记录的 Rust 与 Python 结论 |
-| 首次再接近之前 | [接收端试验](gated.py)、[Rust 示例](../../../crates/wire/examples/recover_pick.rs) | 在同一合成任务进程中逐次调用 V3。每次首次重新接近前向 Rust 发送接收端原件提取值，匹配后才逐步执行。另核撤销许可及缺失稳定保证 |
+| 首次再接近之前 | [接收端试验](gated.py)、[Rust 示例](../../../examples/rust/wire/recover_pick.rs) | 在同一合成任务进程中逐次调用 V3。每次首次重新接近前向 Rust 发送接收端原件提取值，匹配后才逐步执行。另核撤销许可及缺失稳定保证 |
 
 [最终检查](verify.py)比较原始输入、受控轨迹和七项归档结果。每次运行先校验自己的原始记录摘要。CPU 负载会改变决策墙钟，含有这些时刻的轨迹与清单摘要也会变化。跨次比较排除相应时耗、随之变化的摘要及本地输出路径，保留逐案结果、费用和协议判定。
 

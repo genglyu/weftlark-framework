@@ -1,18 +1,18 @@
 # 可选的界面和人工介入
 
-[协议中的职责](../protocol/INTERACTION.md) · [Rust 接口](../crates/view/src/lib.rs) · [通用取景例](../crates/view/examples/inspect.rs) · [雾谷接力](../examples/crossing/README.md) · [复核记录](validation/grove/interaction.md)
+[协议中的职责](../protocol/INTERACTION.md) · [Rust 接口](../crates/view/src/lib.rs) · [通用取景例](../examples/rust/view/inspect.rs) · [雾谷接力](../examples/crossing/README.md) · [复核记录](validation/grove/interaction.md)
 
 织翎应用可以完全没有显示器。需要人参与时，先确定人正在看**哪一次决定**，当时看得到什么，允许改变什么。应用把这一刻的可见事实交给插件，把收到的提议送回原来的仲裁处。显示一条建议、受理一次点击、真的采取行动及观测到后果，各有自己的记录。
 
 ## 从一个取景请求开始
 
 ```sh
-cargo run --locked --release -p weftlark-view --example inspect
+cargo run --manifest-path examples/Cargo.toml --locked --release --features view --example inspect
 ```
 
 取景程序只给插件一个数，剩余两次观察。插件提出“请求换个角度”和“解除占用”两个按钮，宿主本次只开放前者。默认输出可操作页、只读页和撤下消息，共八行。加 `-- --receive` 后，程序发出前三行，等待该进程本次菜单的一条 A2UI 操作。受理后输出只读页并关闭。操作人只请求换角度，因此剩余观测数仍是二。系统没有收到相机实际采样的证明。
 
-这个[示例](../crates/view/examples/inspect.rs)可脱离枝境使用。它依赖 `weftlark-view` 和普通 Rust 标准库，不必启动浏览器。部署选项如下。
+这个[示例](../examples/rust/view/inspect.rs)可脱离枝境使用。它依赖 `weftlark-view` 和普通 Rust 标准库，不必启动浏览器。部署选项如下。
 
 | 需要什么 | 接法 | 额外代价 |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ cargo run --locked --release -p weftlark-view --example inspect
 | 交互推演 | 在 `Branch::pending` 返回的决定处生成可见模型，按合法选择 `decide` | 可选复制分支、比较结果和保留记录 |
 | 三维或其他专用视图 | 把同一版场景投影交给专用渲染器，点击再指向已发布的操作 | 只在查看端安装图形依赖，基础文字界面可独立操作 |
 
-`weftlark-view`、`grove-crossing` 是独立工作区成员。默认成员不含这两包。`cargo build --workspace` 会显式构建全部成员，过桥例的 `view` 特性仍需单独启用。包依赖、浏览器样式和三维场景均可替换。协议不指定渲染器、ROS 2、消息总线或插件语言。
+[组件工作区](../crates/Cargo.toml)提供 `weftlark-view`，[示例工作区](../examples/Cargo.toml)提供 `grove-crossing`。根目录即使加 `--workspace` 也只构建核心。过桥例的 `view` 特性单独启用。界面和协议工具共用[严格 JSON 解析器](../crates/json/src/lib.rs)，可以单独接入界面而不引入整套读写工具。协议不指定渲染器、ROS 2、消息总线或插件语言。详见[安装与 Cordis 取舍](installation.zh-CN.md)。
 
 ## 写一个插件
 

@@ -70,7 +70,7 @@ Rust 和[独立 Python 实现](../../../examples/lifecycle_peer.py)各通过 Mem
 从框架根目录运行，保持 Python 断言开启。第一组只需本仓库与协议子模块。回放网页可以本地打开。`summary.json` 中 `source` 覆盖当次构建的源码和清单，源码变化后应重新核查差异。
 
 ```sh
-cargo build --locked --workspace --release
+cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --workspace --release
 python3 -B -m tests.native.lifecycle target/release
 out=$(mktemp -d)
 python3 -B -m tests.native.hotplug --save "$out/bench"

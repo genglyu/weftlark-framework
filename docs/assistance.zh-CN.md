@@ -11,7 +11,7 @@
 在框架根目录执行以下命令。输入每行一份完整档案，建议先读下面三行输出中的 `read`、`admission`、`action.actual`、`outcome` 和 `channel`。不需要控制器或仿真服务。
 
 ```sh
-cargo build --locked --release -p weftlark-wire --bin weftlark-assistance
+cargo build --manifest-path crates/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release -p weftlark-wire --bin weftlark-assistance
 python3 -B - <<'PY' | "${CARGO_TARGET_DIR:-target}/release/weftlark-assistance"
 import copy, json
 from pathlib import Path
@@ -77,7 +77,7 @@ fn inspect(
 ## 如何复核
 
 ```sh
-cargo test --locked --release -p weftlark-wire --test assistance
+cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --test assistance
 python3 -B -m tests.native.assistance "${CARGO_TARGET_DIR:-target}/release/weftlark-assistance"
 ```
 

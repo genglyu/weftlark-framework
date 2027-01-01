@@ -11,7 +11,7 @@
 在框架根目录执行，要求锁定的协议子模块已就位。以下三个入口都按行收发 JSON。
 
 ```sh
-cargo build --locked --release -p weftlark-wire --bin weftlark-inquiry
+cargo build --manifest-path crates/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release -p weftlark-wire --bin weftlark-inquiry
 python3 -B -m json.tool --compact protocol/inquiry-example.json |
   "${CARGO_TARGET_DIR:-target}/release/weftlark-inquiry"
 ```
@@ -119,7 +119,7 @@ fn main() {
 ## 验证边界
 
 ```sh
-cargo test --locked --release -p weftlark-wire --test inquiry
+cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --test inquiry
 python3 -B -m tests.native.inquiry "${CARGO_TARGET_DIR:-target}/release/weftlark-inquiry"
 ```
 
