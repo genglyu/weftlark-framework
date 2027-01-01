@@ -1,5 +1,7 @@
 # 把持续依赖接到最终写入端
 
+> 下列命令在 Rust 仓运行。独立 Python 读端与跨语言对照分别在 [Python 仓](https://github.com/genglyu/weftlark-python)运行 `tools/check.sh current` 和 `tools/check.sh integration`，详见[版本选择](repositories.md)。
+
 [协议 Use 2](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.md) · [端口的发现与安装](framework.zh-CN.md#在运行中接入第三方扩展) · [Rust 宿主](../crates/wire/src/membership/host/guarded.rs) · [无分配核心](../src/usage/guard.rs) · [接入测试](../crates/wire/tests/guarded_host.rs)
 
 一个夹爪使用光束传感器。换算器把光束读数换成触发信号，驱动执行抓握。此时传感器仍在目录里，驱动也能访问。如果上游时钟已经失效，通知还在路上，应用靠多查一次目录仍可能放过这个动作。
@@ -100,7 +102,6 @@ cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-wire --bin weftlark-use
 python3 -B protocol/conformance.py --use2 -- target/release/weftlark-use --use2
-python3 -B protocol/conformance.py --use2 -- python3 -B examples/lifecycle_peer.py use2
 ```
 
 [一致性与宿主复核](validation/usage/README.md)检查字段、判定、成员换代及关闭行为。[共享时钟反例](validation/hotplug/write-gap.md)另行检验目录迟报的影响，全部保留 `actual=null`。

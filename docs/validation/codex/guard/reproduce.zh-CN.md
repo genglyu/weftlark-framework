@@ -1,6 +1,6 @@
 # 如何复算中断和复练试验
 
-[主要结论](README.md) · [试验设计](plan.zh-CN.md) · [原稿故障和补测约定](preflight.zh-CN.md) · [交接时间扫描](windows.zh-CN.md) · [源码](../../../../examples/codex_lab/guard/) · [复现脚本](../../../../tools/check_guard.sh)
+[主要结论](README.md) · [试验设计](plan.zh-CN.md) · [原稿故障和补测约定](preflight.zh-CN.md) · [交接时间扫描](windows.zh-CN.md) · [源码](https://github.com/genglyu/weftlark-rust/tree/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/guard) · [复现脚本](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tools/check_guard.sh)
 
 ## 离线运行
 
@@ -17,11 +17,11 @@ tools/check_guard.sh build/guard-new --windows --mixed --latency
 
 | 范围 | 核对内容 | 报告 |
 | --- | --- | --- |
-| 默认 | 先封存两台的逐拍决定，再核对执行、中断、配对接管、练习、留出目标和交付自带的预测 | [主比较](results.json) · [预测](claims.json) |
-| `--windows` | 16 个固定交接时刻，共 20,160 场 | [时刻扫描](windows.json) |
-| `--mixed` | 轻微受力与持续变化叠加，改变交接延迟，再用同一帧读数对照真实受力和测量异常 | [扰动](mixed.json) · [接管](deadline.json) · [读数](transient.json) |
-| `--corroboration` | 包含 `--mixed`，再比较复核历史范围、延迟、两路共因错误和复核路漏看冲击 | [复核路](corroboration.json) |
-| `--history` 及三个目录 | 回放之前的 1,280 对中断与 140 组复练，取回旧标定记录，复核阶跃及小动作 | [旧记录](replay.json) · [阶跃](probe.json) · [小动作](gentle.json) |
+| 默认 | 先封存两台的逐拍决定，再核对执行、中断、配对接管、练习、留出目标和交付自带的预测 | [主比较](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/results.json) · [预测](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/claims.json) |
+| `--windows` | 16 个固定交接时刻，共 20,160 场 | [时刻扫描](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/windows.json) |
+| `--mixed` | 轻微受力与持续变化叠加，改变交接延迟，再用同一帧读数对照真实受力和测量异常 | [扰动](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/mixed.json) · [接管](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/deadline.json) · [读数](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/transient.json) |
+| `--corroboration` | 包含 `--mixed`，再比较复核历史范围、延迟、两路共因错误和复核路漏看冲击 | [复核路](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/corroboration.json) |
+| `--history` 及三个目录 | 回放之前的 1,280 对中断与 140 组复练，取回旧标定记录，复核阶跃及小动作 | [旧记录](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/replay.json) · [阶跃](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/probe.json) · [小动作](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/gentle.json) |
 | `--latency` | 在同长前缀及实际执行的前缀上分别测量包含进程通信的墙钟时间 | 本地 `latency.json`，不参与确定性比较 |
 
 需要核对旧记录时追加 `--history` 和三个目录，依次是既有的停练、中断、复练归档。缺少这些目录时先用原来的 `tools/check_codex.sh build/previous --watch --relearn --no-camera` 生成。若已装好仿真扩展，给本次归档加 `--review` 可从原始记录和程序重算各项报告，不再启动 SDK 或覆盖归档。旧相机实验不属于本次比较。
@@ -33,7 +33,7 @@ tools/check_guard.sh build/guard-all --review --windows --mixed \
     --history build/previous/stopping build/previous/watch build/previous/relearn
 ```
 
-仅复核物理判据与对照表时，可在有完整 `first.json`、`design.json` 和 `budget` 的归档上单独执行[标准库程序](../../../../examples/codex_lab/guard/inspection.py)。它不引用模型或仿真项目。重新计算首次违规、只求助、授权接管、后续验收与练习场次，检查与主报告一致。无法凭此单步验证控制器源码、物理积分或 SDK 执行链。第二个参数可省略，指定时会生成新的 UTF-8 CSV。
+仅复核物理判据与对照表时，可在有完整 `first.json`、`design.json` 和 `budget` 的归档上单独执行[标准库程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/guard/inspection.py)。它不引用模型或仿真项目。重新计算首次违规、只求助、授权接管、后续验收与练习场次，检查与主报告一致。无法凭此单步验证控制器源码、物理积分或 SDK 执行链。第二个参数可省略，指定时会生成新的 UTF-8 CSV。
 
 ```sh
 python3 -ISB examples/codex_lab/guard/inspection.py build/guard-all build/paths.csv
@@ -43,7 +43,7 @@ python3 -ISB examples/codex_lab/guard/inspection.py build/guard-all build/paths.
 
 ## 复核路试验
 
-[预设条件](corroborate.zh-CN.md) · [解读](evidence.zh-CN.md) · [重算程序](../../../../examples/codex_lab/guard/corroboration.py)
+[预设条件](corroborate.zh-CN.md) · [解读](evidence.zh-CN.md) · [重算程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/guard/corroboration.py)
 
 在相同的离线环境中，可以一次生成并核对，或在完成后只回放。复核需要 Linux Bubblewrap。没有新增模型请求。
 
@@ -106,7 +106,7 @@ PY
 
 ## 实际执行与回放
 
-主试验包含 1,260 场原动作仿真和 1,549 场在不同请求时刻交接的仿真。[运行端](../../../../examples/codex_lab/guard/active.py)另对手写主对照与三份程序各做 1,260 场，一共 5,040 场、89,592 次写入、1,802 次求助。这 5,040 场用于检查截至求助时的行为，不能再加进接管成功率。各程序的目标、记录、写入次数、中断时刻与物理验收均和独立计算核对。复练与后续目标另有 2,860 场。
+主试验包含 1,260 场原动作仿真和 1,549 场在不同请求时刻交接的仿真。[运行端](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/guard/active.py)另对手写主对照与三份程序各做 1,260 场，一共 5,040 场、89,592 次写入、1,802 次求助。这 5,040 场用于检查截至求助时的行为，不能再加进接管成功率。各程序的目标、记录、写入次数、中断时刻与物理验收均和独立计算核对。复练与后续目标另有 2,860 场。
 
 两次运行中八份 `active-*/episodes.json` 逐字节相同。每份清单引用相应运行的记录摘要。两次重建的 `comparison.csv` 共用相同的 8,820 行。报告比较不使用 CPU 或墙钟分位数。
 

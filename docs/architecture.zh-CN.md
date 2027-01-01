@@ -1,6 +1,6 @@
 # 织翎 · 具身智能体系设计
 
-[返回项目](../README.zh-CN.md) · [English](architecture.md) · [设计与维护方针](decisions.zh-CN.md) · [协议](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [推荐框架](framework.zh-CN.md) · [Python 控制模块](control.md)
+[返回项目](../README.zh-CN.md) · [English](architecture.md) · [设计与维护方针](decisions.zh-CN.md) · [协议](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [推荐框架](framework.zh-CN.md) · [Python 控制模块](https://github.com/genglyu/weftlark-python/blob/main/docs/control.md)
 
 一台机器人看过一次织毛衣的示范，怎样才能学会织出不同尺寸的同款花纹？它需要知道哪些线圈必须相连、怎样判断一针已经完成、偏离预期后怎样继续。手指轨迹只描述了这一次示范用到的针、线和握姿。
 
@@ -323,7 +323,7 @@
 
 **默认采用固定、可审查的确定性行为树。** 保留观测、条件判断、提交前的重新核对、控制反馈和独立验收。学习可以找出反复出现的问题，形成下一版候选。生产运行保持核准的节拍和分支条件，不因熟练自动加速或省去判断。
 
-只有实测资源受限时才考虑局部简化。所有迭代能力，包括参数调整、同伴迁移与群体协作，都须先经过独立复测和授权人员审核，再按批准范围使用。缺批、撤回或条件不符时不得启用。详见[工业 AGV 应用约束](https://github.com/genglyu/weftlark-protocol/blob/main/guides/industrial.md)及[参考实现](../weftlark/industrial.py)。
+只有实测资源受限时才考虑局部简化。所有迭代能力，包括参数调整、同伴迁移与群体协作，都须先经过独立复测和授权人员审核，再按批准范围使用。缺批、撤回或条件不符时不得启用。详见[工业 AGV 应用约束](https://github.com/genglyu/weftlark-protocol/blob/main/guides/industrial.md)及[参考实现](https://github.com/genglyu/weftlark-python/blob/main/weftlark/industrial.py)。
 
 ## 从任务反例改进行为
 
@@ -374,7 +374,7 @@
 
 ## 可运行的部分
 
-[全仿真推送](simulation.zh-CN.md)把上述职责接成单资源闭环。独立推演只能给建议。技能从实际使用过的步幅和编码器历史提取减速规则，分别验证自主执行和失败后的求助。换仿真器时保留程序，重新建立委托并验收。[配对结果](validation/rail/README.md)同时列出时间、介入次数和证据不足的情形。
+[全仿真推送](https://github.com/genglyu/weftlark-python/blob/main/docs/simulation.zh-CN.md)把上述职责接成单资源闭环。独立推演只能给建议。技能从实际使用过的步幅和编码器历史提取减速规则，分别验证自主执行和失败后的求助。换仿真器时保留程序，重新建立委托并验收。[配对结果](validation/rail/README.md)同时列出时间、介入次数和证据不足的情形。
 
 [Rust 双资源示例](../examples/rust/core/skills.rs) 演示委托、等待、复核、提交和验收。原有 Python 原型用固定规则给任务分配资源并选择技能，随后生成运动参考、计算局部反馈、检查时限和运动范围，最后保存一段决策历史。合成手指和底盘各用一条观测流。可在仓库根目录运行下面的代码。
 
@@ -388,4 +388,4 @@ assert run.decisions[4].candidate is not None
 assert run.summary()["task_outcome"] == "unknown"
 ```
 
-这里能验证旧观测被拒绝、新观测到达后恢复计算。示例没有独立任务验收、真实传感器、学习式世界模型、训练或物理执行。详见[运行规则](control.md)和[经验记录测试](../tests/test_experience.py)。
+这里能验证旧观测被拒绝、新观测到达后恢复计算。示例没有独立任务验收、真实传感器、学习式世界模型、训练或物理执行。详见[运行规则](https://github.com/genglyu/weftlark-python/blob/main/docs/control.md)和[经验记录测试](https://github.com/genglyu/weftlark-python/blob/main/tests/test_experience.py)。

@@ -24,15 +24,22 @@ tools/check.sh current
 | `tools/check.sh docs` | 目录、文档路径、协议派生文件、智能体入口、只读接口与导出结果。用[完整检查](reference.md#验证或更新资料)校验每份 HTTP 响应的结构 | Python 3.10+、锁定的协议。完整检查另装开发验证器，无需 Rust、网络服务或设备 |
 | `tools/check.sh core` | 核心离线构建、默认存储与 `alloc` 两组测试 | 根清单、锁、源码和测试。无需协议、Python、组件及示例 |
 | [`tools/check.sh proofs`](verification.md) | 四组 Rust 有界验证与可达性检查，单独运行。协议证明另用 `python3 -B protocol/formal/mutations.py` | Rust 检查用 Python 和 Kani 0.69.0。协议检查用 Python 和 Lean 4.24.0。均不影响最小安装 |
-| [`tools/check.sh components`](../tests/native/components.py) | 包与示例命名、工作区边界、裁剪后核心、下游应用、组件依赖和示例按需安装 | Rust、Python、组件与示例的本机 Cargo 缓存。全程离线 |
-| [`tools/check.sh current`](../tools/check.sh) | Rust 无默认特性、工作区、协议、独立 Python、原型及扩展示例 | 锁定源码和依赖，可创建本地套接字。无需 `docs/validation/`、模拟器或模型账号 |
-| `tools/check.sh records` | 用当前实现复核选定原件和预期输出，检查生成程序退出状态 | 索引中“记录复核”所列材料及枝境的[复核脚本](validation/grove/rail_review.py)和[推送归档](validation/rail/README.md)。不会重新练习或调用编码智能体 |
-| `WEFTLARK_SIM_PYTHON=/path/to/python tools/check.sh sim` | 原生绑定、监督、发现、外设接入、交接与推演 | 带 MuJoCo 的 Python、[绑定的独立构建依赖](engines.zh-CN.md)和示例输入 |
-| `tools/check.sh` | 依次执行 `current` 和 `records`。设置非空 `WEFTLARK_SIM_PYTHON` 时追加 `sim` | 保留原来的默认覆盖范围。各组也可单独从空构建目录启动 |
-| [C++ 对照](../README.zh-CN.md#c-对照构建) | 独立 CTest。打开 `WEFTLARK_BUILD_REPLAY` 后增加跨语言回放、扰动和维度检查 | CMake、C++20、Python，回放还需 `nlohmann_json`。`python.records` 单列归档检查 |
+| [`tools/check.sh components`](../tools/checks/components.py) | 包与示例命名、工作区边界、裁剪后核心、下游应用、组件依赖和示例按需安装 | Rust、Python、组件与示例的本机 Cargo 缓存。全程离线 |
+| [`tools/check.sh current`](../tools/check.sh) 或 `tools/check.sh` | Rust 工作区、示例、协议与文档检查 | 已检出协议、Python 标准库、Cargo 依赖。无需实验记录或其他语言实现 |
+| [Python 仓](https://github.com/genglyu/weftlark-python) · `tools/check.sh current` | 安装包源码、独立读端和协议对读 | Python 3.10+、协议子模块、临时 Unix 套接字 |
+| Python 仓 · `tools/check.sh integration` | Rust 与 Python 联合复核，含热插拔和原始证据比对 | [递归检出](repositories.md#cross-language-checks)及对应的 Rust 工具链 |
+| Python 仓 · `tools/check.sh records` | 用当前实现复核选定原件和预期输出 | 与各自归档分开，检查程序退出状态与源码摘要 |
+| Python 仓 · `WEFTLARK_SIM_PYTHON=/path/to/python tools/check.sh sim` | 原生绑定、监督、发现、外设接入、交接与推演 | 带 MuJoCo 的 Python、[绑定的独立构建依赖](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md)和示例输入 |
+| [C++ 仓](https://github.com/genglyu/weftlark-cpp) · CTest | 核心、可选示例与协议对读。另有 Python 仓 `tools/check.sh cpp` | CMake、C++20。选择回放后需要 nlohmann_json，协议测试另需 Python |
 | [`tools/check_freestanding.sh`](../tools/check_freestanding.sh) | Rust 核心在无系统库和全局分配器时的链接与模拟写入 | WebAssembly 和 Cortex-M4 目标、Node.js、[指令仿真依赖](../tools/check_thumb.py) |
 
-`current`、`records` 和 `sim` 使用检出的协议。核心、组件、示例和独立下游各用自己的锁。仿真绑定另按[仿真接入](engines.zh-CN.md)准备依赖。记录缺失应标记未复核，不用当前输出代替原件。
+`current`、`records` 和 `sim` 使用检出的协议。核心、组件、示例和独立下游各用自己的锁。仿真绑定另按[仿真接入](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md)准备依赖。记录缺失应标记未复核，不用当前输出代替原件。
+
+## 分仓后的检查范围
+
+[仓库、版本和迁移路径](repositories.md)列出各自的运行目录。分仓基线取自 `6bbb2d8`。首次复核使用协议 `bf5f125`，通过同一份基础版 73 案、644 事件和 Scope 1 的 12 案、168 事件。三种读端另在同一组 21,514 个扰动事件中各拒绝 11,789 次，模拟写入 632 次。各统计保留各自的分母。Rust 的三个归档读端在读取第一条输入之前核对 Python 仓提供的原始程序，缺件或内容变化会拒绝。此次没有重跑物理仿真或实机。
+
+以下各批按当时版本解读。`docs/validation/` 中的旧命令在[分仓前快照](https://github.com/genglyu/weftlark-rust/tree/6bbb2d82e223c7742966d1deb2807e26155b1de7)或该批标明的更早提交中执行。当前实验脚本和选定数据见 [Python 仓](https://github.com/genglyu/weftlark-python/tree/main/docs/validation)。
 
 ## 2027-01-01 组件生命周期与同名替换
 
@@ -82,7 +89,7 @@ tools/check.sh current
 | 按主题复核 · 补救 | [发现局限](validation/recovery-discovery/README.md) · [成对反例](validation/recovery-pairs/README.md) · [重写办法](validation/recovery-revision/README.md) · [退出与预算](validation/recovery-exit/README.md) |
 | 0.1 历史基线 | [编译迭代](validation/iteration/README.md) · [跨语言探针](validation/languages/README.md) · [滑台推送](validation/rail/README.md) · [推送恢复](validation/recovery/README.md) · [迁移与实时测试](validation/rust/README.md) |
 
-另存[早期原生循环逐轮统计](validation/2026-12-29-native.csv)。更新程序前先查清依赖它的原始输入、摘要锁和复核者。研究副本即使内容一致，也可能承担不同代次的溯源职责。
+另存[早期原生循环逐轮统计](https://github.com/genglyu/weftlark-python/blob/main/docs/validation/2026-12-29-native.csv)。更新程序前先查清依赖它的原始输入、摘要锁和复核者。研究副本即使内容一致，也可能承担不同代次的溯源职责。
 
 ## 怎样复核旧记录
 
@@ -103,4 +110,4 @@ tar -xf "$old/protocol.tar" -C "$old/protocol"
 
 本机回读 1,852 场（含 4 场筛选），共 1,113,641 个事件、207,227 次模拟写入。复查前后 1,862 份文件摘要一致，见本机 `build/rail-archive-review.KtTadJ8l/report.md`。当前 0.2 读端对两批首场配置都返回 `unsupported_version`。只改版本号仍缺独立的 `inputs`，返回 `invalid_event`。旧档不能据此转成当前验收。
 
-0.1 的 [C++ 跨平台探针原件](https://github.com/genglyu/weftlark-framework/tree/e346278b8cde18d323d13d0b599fc2761ffc0b4d/docs/validation/languages/targets)只声明执行轴。已从当前树撤下该组 5 份文件，原内容和权限完整保存在 `e346278`。恢复说明见[原平台记录](validation/languages/README.md)。C++ 对照实现继续维护。
+0.1 的 [C++ 跨平台探针原件](https://github.com/genglyu/weftlark-rust/tree/e346278b8cde18d323d13d0b599fc2761ffc0b4d/docs/validation/languages/targets)只声明执行轴。已从当前树撤下该组 5 份文件，原内容和权限完整保存在 `e346278`。恢复说明见[原平台记录](validation/languages/README.md)。C++ 对照实现继续维护。

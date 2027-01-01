@@ -1,6 +1,6 @@
 # 目录还能访问，工位能否继续？
 
-[接入教程](../../../examples/hotplug/README.md) · [Rust 程序](../../../examples/hotplug/src/bin/shared-dependencies.rs) · [离线汇总与输入摘要](dependencies.json) · [热插拔与联合工位](README.md)
+[接入教程](../../../examples/hotplug/README.md) · [Rust 程序](../../../examples/hotplug/src/bin/shared-dependencies.rs) · [离线汇总与输入摘要](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/hotplug/dependencies.json) · [热插拔与联合工位](README.md)
 
 检查后还有等待时，见[目录重读与不可撤回时刻](write-gap.md)。
 
@@ -19,7 +19,7 @@
 
 最后一项是每个工位自己的检查时刻，可能早于故障，也可能落在其余三个时刻之间。这里约定登记与检查同拍时先登记，故障与检查同拍时已失效。归档只给出发生和通知，无法区分检测花了多久、传递花了多久。没有登记的场景保留空值。**管理侧检测时间不从登记时间倒推。**
 
-[五工位对照](../../../examples/shared_dependencies.py)用明确设定的四个时刻拆开两个空窗。工位 1 在管理侧检测前、工位 2 在检测后和登记前，各由独立互锁否决一次。工位 3 用独立时钟通过，工位 4 在登记同拍由目录拒绝。把检测推迟到登记那一刻，工位 2 改为检测前，宿主得到的结果仍逐项相同。仅将登记推迟 1 ns 会改变工位 1 的目录结果，仅将故障推迟 1 ns 才会改变它的健康判断。
+[五工位对照](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/shared_dependencies.py)用明确设定的四个时刻拆开两个空窗。工位 1 在管理侧检测前、工位 2 在检测后和登记前，各由独立互锁否决一次。工位 3 用独立时钟通过，工位 4 在登记同拍由目录拒绝。把检测推迟到登记那一刻，工位 2 改为检测前，宿主得到的结果仍逐项相同。仅将登记推迟 1 ns 会改变工位 1 的目录结果，仅将故障推迟 1 ns 才会改变它的健康判断。
 
 ### 缺证能否从目录推断
 
@@ -44,7 +44,7 @@
 
 ## 同一批 64 个到达时刻，换三种接线
 
-[归档复核程序](../../../examples/check_dependencies.py)只读 SLAM 的 `first_use_93QYHz`。16 份输入的摘要见[结果](dependencies.json)。取原始 `cnc1.1` 顺序、种子 681103、正常组重复号 0 至 63。绑定从 5,000,000,000 ns 开始，80 ms 后到期。各检查取两端到达时刻的较晚者再加 200,000 ns，范围为 5,003,658,436 至 5,010,868,242 ns。用 1 号工位刻意检验同拍边界。
+[归档复核程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/check_dependencies.py)只读 SLAM 的 `first_use_93QYHz`。16 份输入的摘要见[结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/hotplug/dependencies.json)。取原始 `cnc1.1` 顺序、种子 681103、正常组重复号 0 至 63。绑定从 5,000,000,000 ns 开始，80 ms 后到期。各检查取两端到达时刻的较晚者再加 200,000 ns，范围为 5,003,658,436 至 5,010,868,242 ns。用 1 号工位刻意检验同拍边界。
 
 每种接线各 64 个不同读端。按已选工位的 `clock` 槽找到读端，再按读端的 `feed` 槽找到上游。192 张图每张含 11 个选定端口、5 个成员。下表统一取失效至登记 1.5 ms。最后一列假设只要有故障就立刻全场停用，计入因此误拦的无关工位。
 

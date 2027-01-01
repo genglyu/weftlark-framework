@@ -25,6 +25,10 @@ This is a convention for new framework code and downstream projects. Preserve wi
 
 Rust 的 [Id::new](../src/types.rs) 对超过 32 字节的合法 token 返回 `Error::Capacity`。可选的 [Names](../crates/wire/src/names.rs) 用动态分配的符号表完整保存长名。不同表可能给不同名称分配相同编号。调用方须保留原表并在同一张表中解析句柄。跨进程传原始名称，不传本地句柄。无法容纳完整标识时拒绝接入，禁止截断。
 
+## 仓库、包与协议名
+
+[织翎仓库](repositories.md)用 `weftlark-protocol` 和 `weftlark-<language>` 区分职责，语言后缀采用 `rust`、`cpp`、`python`。仓库名不写入技能、端口、行为版本或实例身份。其他语言待确定实现范围和工具链后再建仓。
+
 ## 同一个技能怎样映射到四种语言
 
 对外传递的技能名始终是字符串 `"acme.locate-part"`。下表以实现函数和类型为例，说明代码作者可怎样命名。C++ 和 Python 当前有各自的实现范围。Lisp 一行是未来接口的设计样例，方言、包名及工具链尚待选定。

@@ -1,5 +1,7 @@
 # 在 Rust 宿主接入只读同伴观测
 
+> 下列命令在 Rust 仓运行。独立 Python 读端与跨语言对照分别在 [Python 仓](https://github.com/genglyu/weftlark-python)运行 `tools/check.sh current` 和 `tools/check.sh integration`，详见[版本选择](repositories.md)。
+
 若收到答复之后还要等待其他工位，参见[异步互助的读取与交接](assistance.zh-CN.md)。在读取之后到动作之前，需要另证同一目标一直受控。
 
 [协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/peer.md) · [端口](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/peer-ports.json) · [依赖档案](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/peer-dependencies.json) · [两工位回放](validation/peer/README.md)
@@ -65,7 +67,6 @@ fn on_delivery<H, T>(
 
 ```sh
 cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --test peer
-python3 -B -m tests.native.peer "${CARGO_TARGET_DIR:-target}/release/weftlark-peer"
 ```
 
-[接入测试](../crates/wire/tests/peer/host.rs)涵盖共享相机、成员换代、共用上游、依赖回路、缺失根和冲突重报。[跨语言检查](../tests/native/peer.py)包含 1,024 种集合组合、44 个变体和 2 个非法输入。它与[同构工位离线回放](validation/peer/README.md)分别检验逻辑和领域投影，不能相加估算真实成功率。
+[接入测试](../crates/wire/tests/peer/host.rs)涵盖共享相机、成员换代、共用上游、依赖回路、缺失根和冲突重报。[跨语言检查](https://github.com/genglyu/weftlark-python/blob/main/tests/native/peer.py)包含 1,024 种集合组合、44 个变体和 2 个非法输入。它与[同构工位离线回放](validation/peer/README.md)分别检验逻辑和领域投影，不能相加估算真实成功率。

@@ -2,7 +2,7 @@
 
 另见[雾谷接力与人工介入](interaction.md)和[物理仿真为策略模型提供参数](rail.md)。两例均独立于本次盲测。
 
-[推演器与交互回放](../../grove.zh-CN.md) · [协议](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md) · [题面](../../../examples/grove_lab/TASK.md) · [封存设计](../../../examples/grove_lab/PLAN.md) · [留出汇总](summary.json) · [原始表征与仿真成本](truth.json) · [多目标复核](grove.json) · [事后诊断](drift.json)
+[推演器与交互回放](../../grove.zh-CN.md) · [协议](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md) · [题面](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/grove_lab/TASK.md) · [封存设计](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/grove_lab/PLAN.md) · [留出汇总](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/grove/summary.json) · [原始表征与仿真成本](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/grove/truth.json) · [多目标复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/grove/grove.json) · [事后诊断](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/grove/drift.json)
 
 2027-01-01，框架从 `0cf4fd5` 开发，协议锁定 [`f17a21a`](https://github.com/genglyu/weftlark-protocol/commit/f17a21a274d42746cd873c4c0edb1153766f4085)。Linux x86-64，CPython 3.14.4、Rust 1.101.0。全为合成离线记录。一次独立建模会话提交两版程序。能复现这两份冻结程序的结果，不能保证下次请智能体写程序时还会产生同样的办法。
 
@@ -13,7 +13,7 @@
 出题会话写下世界规则、题面、六组留出及计分方法。先生成并封存全套，再向不继承研究对话的 Codex 建模子会话发材料。主持者审核交付并逐字封存。另由复核会话独立计算，Rust 枝境使用跳过预约冲突的办法，与逐拍仿真逐条比较。
 
 1. 首批只有题面和 `practice.jsonl`，含 288 个起点各自重置发运 A、B、C 共 864 条。给出了字段的普通含义、旧摘要与旧选法，说明希望判断其局限、允许弃权、要求分别提供 `summarize / decide / review`。没有指定保留哪一项、交接动力学、变化类型或怎样判定。模型有显式的事前、事后示疑接口。
-2. [首版源码](../../../examples/grove_lab/submissions/v1.py)及[说明](../../../examples/grove_lab/submissions/v1.md)交付后先在全留出集冻结评分。再向同一作者只增发 `records.jsonl`，含另 96 个起点的 288 条记录。没有披露组别、缺测真值、得分或解法。作者自行判断是否修订，交付[第二版](../../../examples/grove_lab/submissions/v2.py)和[说明](../../../examples/grove_lab/submissions/v2.md)。作者始终未见留出题。明示的长度读数是合法输入，缺测时实际长度只由评测持有。
+2. [首版源码](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/grove_lab/submissions/v1.py)及[说明](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/grove_lab/submissions/v1.md)交付后先在全留出集冻结评分。再向同一作者只增发 `records.jsonl`，含另 96 个起点的 288 条记录。没有披露组别、缺测真值、得分或解法。作者自行判断是否修订，交付[第二版](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/grove_lab/submissions/v2.py)和[说明](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/grove_lab/submissions/v2.md)。作者始终未见留出题。明示的长度读数是合法输入，缺测时实际长度只由评测持有。
 3. 每版先对全部可见输入生成摘要，再开独立进程只给摘要选择。事后才给实发路线与交付拍，不能反改提议。相同输入合并调用，调换顺序复核。每次调用最多 50,000 条作者 Python 指令，源码上限 16 KiB，摘要至多 2,048 字节。分工、输入隔离和人工审阅适用于本次可信程序，未验证恶意代码隔离。
 4. 两版产出封存后才做多目标对照及隐藏变化诊断。没有再给作者材料。实验区分作者读到记录后重写、程序运行时发出疑点、评测者事后发现错误。运行程序没有更新自身，没有独立执行新测量或求助。
 
@@ -53,7 +53,7 @@
 
 ## 换个问题，原模型还够用吗
 
-[独立导入](../../../examples/grove_lab/check_grove.py)把 1,344 场的 4,032 个分支交给[枝境仓库世界](../../../examples/rust/grove/depot.rs)复算，交付拍和四种目标的等级分别核对。6 组 × 4 种表征 × 4 种目标，共 96 张 [Abstraction 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md) 表，Rust 与 Python 输出一致。每张表是有版本的追溯问题。`scope=pass` 的对象是整份离线审查材料，包括程序拒答时保留的状态。它不表示程序可以接管该场。
+[独立导入](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/grove_lab/check_grove.py)把 1,344 场的 4,032 个分支交给[枝境仓库世界](../../../examples/rust/grove/depot.rs)复算，交付拍和四种目标的等级分别核对。6 组 × 4 种表征 × 4 种目标，共 96 张 [Abstraction 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md) 表，Rust 与 Python 输出一致。每张表是有版本的追溯问题。`scope=pass` 的对象是整份离线审查材料，包括程序拒答时保留的状态。它不表示程序可以接管该场。
 
 | 同一批起点与同一摘要 | 严格最快 | 允许并列最快 | 8 拍内 | 18 拍内 |
 | --- | --- | --- | --- | --- |
@@ -65,7 +65,7 @@
 
 ## 未提前告诉程序的规则变化
 
-[事后诊断](../../../examples/grove_lab/drift.py)固定两版与 256 个单格基准的全部事前输入。只改评测世界。先跑原规则、连续两拍、C 延后，再追加 C 免预约。两版输出一致，四组的事前疑点均为 0。每场只给所选路线一份反馈，另从同一起点重置三路作对照。括号内是告警与错选的交集。
+[事后诊断](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/grove_lab/drift.py)固定两版与 256 个单格基准的全部事前输入。只改评测世界。先跑原规则、连续两拍、C 延后，再追加 C 免预约。两版输出一致，四组的事前疑点均为 0。每场只给所选路线一份反馈，另从同一起点重置三路作对照。括号内是告警与错选的交集。
 
 | 世界变化 | 错选 / 256 | 所选路事后告警（错选） | 三路回放至少一路告警（错选） |
 | --- | ---: | ---: | ---: |
@@ -78,7 +78,7 @@
 
 ## 复现与局限
 
-用本机相同版本的 CPython 复跑指令和封存摘要。候选均为本次审过的可信源码。先按[封存设计](../../../examples/grove_lab/PLAN.md)确认范围。先构建当前锁定的 Rust 示例，再在新的输出目录中依次运行。指令统计依赖解释器版本，异版产生的摘要不可冒充原件。
+用本机相同版本的 CPython 复跑指令和封存摘要。候选均为本次审过的可信源码。先按[封存设计](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/grove_lab/PLAN.md)确认范围。先构建当前锁定的 Rust 示例，再在新的输出目录中依次运行。指令统计依赖解释器版本，异版产生的摘要不可冒充原件。
 
 ```sh
 set -eu
@@ -102,6 +102,6 @@ do
 done
 ```
 
-种子见[生成器](../../../examples/grove_lab/world.py)。首批 431711，补充 518009，行序分别 783997、548963。碰撞、新种子、三组配对、缺长的种子分别为 262307、752133、876611、554393。封存 `suite` 为 `3758755ed711951b979c287b555697d8234c88a0fc3ed8dfe903b2b917bc480c`。逐行审查材料的 SHA-256 为 `94f55cb71716f2ebb09223a06dedec90d9d659d93f7e2fb2ecd60fb1b8d5ba68`。本机原件在 `build/grove.h3i2gFtw/`，生成记录不入仓。空目录重建已核对，程序和数据的版本绑定见 [summary.json](summary.json) 及原件中的三份 `lock.json`。
+种子见[生成器](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/grove_lab/world.py)。首批 431711，补充 518009，行序分别 783997、548963。碰撞、新种子、三组配对、缺长的种子分别为 262307、752133、876611、554393。封存 `suite` 为 `3758755ed711951b979c287b555697d8234c88a0fc3ed8dfe903b2b917bc480c`。逐行审查材料的 SHA-256 为 `94f55cb71716f2ebb09223a06dedec90d9d659d93f7e2fb2ecd60fb1b8d5ba68`。本机原件在 `build/grove.h3i2gFtw/`，生成记录不入仓。空目录重建已核对，程序和数据的版本绑定见 [summary.json](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/grove/summary.json) 及原件中的三份 `lock.json`。
 
-[引擎测试](../../../crates/grove/tests/engine.rs)覆盖调度顺序、错误锁存、停止、版本退役、来源与缺测下的排序。[归巢复核](../../../tests/native/grove.py)另验 64 组安排、768 条轨迹和 192 份 Forecast 1。互动页面在本机 Chromium 离线核过四种宽度和逐拍状态。`tools/check.sh current` 包含引擎、协议对读和归巢样例。为避免绑定日常检查到某一版 CPython，分道完整复现按本节单独运行。所有分支均无真实写入、动作确认或部署授权。
+[引擎测试](../../../crates/grove/tests/engine.rs)覆盖调度顺序、错误锁存、停止、版本退役、来源与缺测下的排序。[归巢复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/native/grove.py)另验 64 组安排、768 条轨迹和 192 份 Forecast 1。互动页面在本机 Chromium 离线核过四种宽度和逐拍状态。`tools/check.sh current` 包含引擎、协议对读和归巢样例。为避免绑定日常检查到某一版 CPython，分道完整复现按本节单独运行。所有分支均无真实写入、动作确认或部署授权。

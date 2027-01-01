@@ -1,6 +1,6 @@
 # Codex 能判断旧动作何时失效吗
 
-2026-12-29 UTC · [试验约定](plan.zh-CN.md) · [原来的手写规则](../local.zh-CN.md) · [主要数据](results.json) · [反例与接管实验](stress.zh-CN.md) · [复现](reproduce.zh-CN.md)
+2026-12-29 UTC · [试验约定](plan.zh-CN.md) · [原来的手写规则](../local.zh-CN.md) · [主要数据](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/results.json) · [反例与接管实验](stress.zh-CN.md) · [复现](reproduce.zh-CN.md)
 
 **值得让 Codex 为局部技能写监测程序。** 三份能运行的程序都能在本批持续负载的 90 次失败前报警，手写主对照没有一次赶在首次违规前。给同一个备用控制器 50 ms 交接，它们分别救回 74、73、81 次。能发现危险、能否来得及接管、以后是否还要用这张动作表，须分别检验。
 
@@ -23,22 +23,22 @@
 
 ## Codex 拿到了什么，自己设计了什么
 
-在 `2fcce05` 先固定[任务说明](../../../../examples/codex_lab/guard/brief.py)、[样本](../../../../examples/codex_lab/guard/design.py)与[旧表](tables.json)。对同一说明分别调用三次 Codex CLI。提示说明了两轴独立、低阻尼、二阶位置伺服的结构，明确写出时钟、量化精度、任务验收和两个布尔输出。未提供参数、手写算法、扰动安排、旧成绩、未来目标或解决方法。**拆成两个问题是实验者的设计**，怎样估计状态、怎样预测、门槛多高、何时提出哪个请求由各程序决定。
+在 `2fcce05` 先固定[任务说明](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/guard/brief.py)、[样本](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/guard/design.py)与[旧表](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/tables.json)。对同一说明分别调用三次 Codex CLI。提示说明了两轴独立、低阻尼、二阶位置伺服的结构，明确写出时钟、量化精度、任务验收和两个布尔输出。未提供参数、手写算法、扰动安排、旧成绩、未来目标或解决方法。**拆成两个问题是实验者的设计**，怎样估计状态、怎样预测、门槛多高、何时提出哪个请求由各程序决定。
 
-三份原稿中两份可以直接通过接口测试。预先指定的首份 [A](a.py.txt) 少传一个参数，第二次调用即抛出 `TypeError`。按[评分前记录的约定](preflight.zh-CN.md)，第四次 CLI 调用只让 Codex 修正这一处。收到的[单处替换](a.repair.json)补入 `0.0`，没有提供成绩。下文 A1 仅是补测，[B](b.py.txt)、[C](c.py.txt)是原始独立交付。未把其中成绩最好的一份追认为主方案。交付封存在 `b937b91`。三次生成耗时约 252、273、240 秒，修正约 7 秒。动作过程中没有调用在线模型。
+三份原稿中两份可以直接通过接口测试。预先指定的首份 [A](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/a.py.txt) 少传一个参数，第二次调用即抛出 `TypeError`。按[评分前记录的约定](preflight.zh-CN.md)，第四次 CLI 调用只让 Codex 修正这一处。收到的[单处替换](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/a.repair.json)补入 `0.0`，没有提供成绩。下文 A1 仅是补测，[B](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/b.py.txt)、[C](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/c.py.txt)是原始独立交付。未把其中成绩最好的一份追认为主方案。交付封存在 `b937b91`。三次生成耗时约 252、273、240 秒，修正约 7 秒。动作过程中没有调用在线模型。
 
 每拍看两个轴的目标、预先定好的 20 拍指令和**截至此刻**的 10 µm 量化位置。每 50 ms 一拍，最后一次可见位置在 950 ms。三个程序都用已有的指令和运动估计每轴的振荡与衰减，按两种不同初态推演。
 
 - **判断这次是否中断**时，把眼下的残余运动算进去。沿原指令往下算位置和瞬时速度，预测是否会违反某一拍的验收。观测少、预报远时要求更强的证据。
 - **判断以后是否复练**时，用估计的动力学从静止重新推演，去掉当前扰动留下的运动，再检验较大幅度的动作。某一次偏得很远也可以不复练。三个程序都没有使用跨任务记忆库或成功率标签。
 
-[A 的说明](a.json)强调变化后的近期样本和预测误差传播，放大动作时以 12.5 mm 为参考。[B](b.json)分别估计原轨迹和额外的残余运动，按量化及估计误差提高复练门槛。[C](c.json)结合模型拟合、支持样本数和剩余时间调节门槛。B、C 使用 12 mm 参考幅度。它们都从给定的机构类型出发，未检验能否从任意机器人数据自行发现机构类型。
+[A 的说明](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/a.json)强调变化后的近期样本和预测误差传播，放大动作时以 12.5 mm 为参考。[B](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/b.json)分别估计原轨迹和额外的残余运动，按量化及估计误差提高复练门槛。[C](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/c.json)结合模型拟合、支持样本数和剩余时间调节门槛。B、C 使用 12 mm 参考幅度。它们都从给定的机构类型出发，未检验能否从任意机器人数据自行发现机构类型。
 
 ## 当场中断的成绩
 
 两台 MuJoCo 双滑台各十份旧表。每份在原标定负载与 ±6%、±12%、±17%、±23%、±32% 的变化下各做三个首轮目标。从静止零位起，每个仿真步长 2 ms。在 850、900、950、1,000 ms，两个轴均要求真实位置误差不超过 300 µm、真实瞬时速度不超过 4,000 µm/s。另有全过程采样行程约束。原动作独立跑到底作对照，实际受监督的动作不能越过强制停止点。
 
-[原手写逻辑](../../../../examples/codex_lab/watch.py)自 850 ms 起查位置。主对照 `separate` 保留位置、缺测、行程的强制停止，额外的位置舍入余量、拍间位移和末拍外推仅用于复练。还按先前版本让一部分或全部附加检查也立即求助。所有方案接受相同强制规则。只在报警严格早于第一次物理违规时算提前，报警时已经违规算迟报。误中断指原本能完成却请求退出。
+[原手写逻辑](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/watch.py)自 850 ms 起查位置。主对照 `separate` 保留位置、缺测、行程的强制停止，额外的位置舍入余量、拍间位移和末拍外推仅用于复练。还按先前版本让一部分或全部附加检查也立即求助。所有方案接受相同强制规则。只在报警严格早于第一次物理违规时算提前，报警时已经违规算迟报。误中断指原本能完成却请求退出。
 
 | 660 次持续负载 | 提前 / 迟报 / 漏报 | 误中断 | 提前量中位数 | 挽回 / 损失 | 有备用控制时通过 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -49,7 +49,7 @@
 | Codex B | 90 / 0 / 0 | 2 | 300 ms | 73 / 2 | 641 |
 | Codex C | 90 / 0 / 0 | 4 | 375 ms | 81 / 0 | 651 |
 
-[统一备用控制器](../../../../examples/codex_lab/guard/backup.py)由研究者编写，知道伺服增益与阻尼，用已发指令和量化位置估计质量与速度。请求后保持上条指令一拍，随后在原时限和限幅内逐拍修正。交接前的指令、观测和物理历史必须一致。验收仍涵盖全部已发生的运动。不同的接管器或时延会改变成绩。
+[统一备用控制器](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/guard/backup.py)由研究者编写，知道伺服增益与阻尼，用已发指令和量化位置估计质量与速度。请求后保持上条指令一拍，随后在原时限和限幅内逐拍修正。交接前的指令、观测和物理历史必须一致。验收仍涵盖全部已发生的运动。不同的接管器或时延会改变成绩。
 
 **仅允许求助时，提前退出保留未知。** 未给备用控制的 Rust 执行分支里，A1、B 各有 568 次通过和 92 次未知，C 有 566 次通过和 94 次未知。另一个对照在 250 到 600 ms 间的任一已测时刻对全部动作强制切换，能通过 660/660，需 660 次接管。A1、B 各请求 92 次，C 请求 94 次。若接管资源充足，应把每轮都运行反馈控制也列入比较。
 
@@ -85,7 +85,7 @@
 
 大动作本身足以显露失配时，手写预警已经很有用。小动作接近目标时，模型根据暂态估计的大幅运动能力有额外价值。改用原动作不受中断影响的等长读数做事后分析，A1 和 B 的后续通过数未变，C 从 1,899 升至 1,923，成本也从 868 升至 924 场。这些更长的读数不属于已退出的程序。
 
-[旧资料回放](replay.json)提供了反例。在此前 1,280 对记录的 137 次失败中，手写主对照提前 0 次，A1、B、C 提前 126、122、128 次，分别误打断 4、9、10 次，均漏报 1 次。另 140 组旧记录用一个较大目标起手。手写花 308 场完成后续 420/420，A1 花 217 场通过 406，B 花 189 场通过 397，C 花 217 场通过 398。原表一直沿用为 317。这里只复用历史证据，没有为历史动作补造接管效果。
+[旧资料回放](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/replay.json)提供了反例。在此前 1,280 对记录的 137 次失败中，手写主对照提前 0 次，A1、B、C 提前 126、122、128 次，分别误打断 4、9、10 次，均漏报 1 次。另 140 组旧记录用一个较大目标起手。手写花 308 场完成后续 420/420，A1 花 217 场通过 406，B 花 189 场通过 397，C 花 217 场通过 398。原表一直沿用为 317。这里只复用历史证据，没有为历史动作补造接管效果。
 
 ## 织翎应怎样使用这项结果
 

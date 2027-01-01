@@ -1,6 +1,6 @@
 # Weftlark · Embodied intelligence system design
 
-[Overview](../README.md) · [简体中文](architecture.zh-CN.md) · [Protocol](https://github.com/genglyu/weftlark-protocol/blob/main/README.md) · [Rust runtime](../src/runtime.rs) · [Python local feedback](control.md)
+[Overview](../README.md) · [简体中文](architecture.zh-CN.md) · [Protocol](https://github.com/genglyu/weftlark-protocol/blob/main/README.md) · [Rust runtime](../src/runtime.rs) · [Python local feedback](https://github.com/genglyu/weftlark-python/blob/main/docs/control.md)
 
 Suppose a robot watches someone knit a sweater. To make the same pattern in a different size it needs to infer which loops connect, check each new stitch and recover a dropped loop. The observed finger trajectories describe a particular pair of needles, yarn and grip.
 
@@ -14,7 +14,7 @@ A flock may schedule access to a shared nest using counts and deadlines. An indi
 
 Timely completion can support a promise about the chosen route. Another route may have improved without changing that feedback. A ranking claim needs evidence about alternatives. See [Grove](grove.zh-CN.md) and the [blinded routing study](validation/grove/README.md).
 
-Grove compares policies under explicit assumptions. For example, a fleet can compare dispatch rules across a range of settling times. If a rule works only when a loaded vehicle settles quickly, that threshold gives [MuJoCo or PhysX in Omniverse Kit](engines.zh-CN.md) a specific physical question to investigate. Reassess the policy over the resulting range and keep the vehicle configuration, load and model assumptions attached.
+Grove compares policies under explicit assumptions. For example, a fleet can compare dispatch rules across a range of settling times. If a rule works only when a loaded vehicle settles quickly, that threshold gives [MuJoCo or PhysX in Omniverse Kit](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md) a specific physical question to investigate. Reassess the policy over the resulting range and keep the vehicle configuration, load and model assumptions attached.
 
 ## From demonstration to independent performance
 
@@ -157,7 +157,7 @@ For example, compare two visually identical pens with opposite mass offsets. The
 
 ## Runnable subset
 
-The [simulated rail experiment](simulation.zh-CN.md) closes a single-resource loop across a separate rehearsal model and either MuJoCo or PhysX. The local skill extracts an early slowdown rule from its own applied commands and encoder history. A new run needs fresh authority and evidence. [Paired trials](validation/rail/README.md) include cases where the model declines to propose a continuation.
+The [simulated rail experiment](https://github.com/genglyu/weftlark-python/blob/main/docs/simulation.zh-CN.md) closes a single-resource loop across a separate rehearsal model and either MuJoCo or PhysX. The local skill extracts an early slowdown rule from its own applied commands and encoder history. A new run needs fresh authority and evidence. [Paired trials](validation/rail/README.md) include cases where the model declines to propose a continuation.
 
 The [Rust example](../examples/rust/core/skills.rs) exercises delegation, assistance, review, dispatch and acceptance. The original Python prototype assigns a resource and selects a skill using fixed rules. It generates motion references, applies local feedback, checks timing and limits, and records a decision history. Each synthetic hand or base episode uses one observation stream. Run this in the repository root.
 
@@ -171,4 +171,4 @@ assert run.decisions[4].candidate is not None
 assert run.summary()["task_outcome"] == "unknown"
 ```
 
-This example shows rejection of a stale observation and recovery on a fresh one. Independent task verification, physical sensors, a learned world model, training and hardware execution remain open. See the [control rules](control.md) and [episode tests](../tests/test_experience.py).
+This example shows rejection of a stale observation and recovery on a fresh one. Independent task verification, physical sensors, a learned world model, training and hardware execution remain open. See the [control rules](https://github.com/genglyu/weftlark-python/blob/main/docs/control.md) and [episode tests](https://github.com/genglyu/weftlark-python/blob/main/tests/test_experience.py).

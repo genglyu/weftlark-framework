@@ -8,16 +8,17 @@
 
 | 决定 | 对开发的影响 | 依据 |
 | --- | --- | --- |
+| 按实现语言分仓 | 共享协议和轨迹，各自锁定提交和工具链。Rust 为主实现，跨语言回放放在 Python 仓 | [分仓与版本](repositories.md) · [路线图](../ROADMAP.md#语言支持路线) |
 | 名称与身份分开 | 用稳定的逻辑名发现服务，调用绑定实例、依赖和代次。跨语言保持原始 token，包名与代码符号按语言映射 | [命名](naming.md) · [开发规范](../CONTRIBUTING.md) · [语言路线](../ROADMAP.md#语言支持路线) |
 | 协议独立发布，Rust 提供推荐实现 | 对外约定可观察的行为和证据。固定状态机也能接入。传输、语言、内部层数和模型可替换 | [信息流](https://github.com/genglyu/weftlark-protocol/blob/main/guides/flow.md) · [传输](https://github.com/genglyu/weftlark-protocol/blob/main/guides/transport.md) |
-| 核心、组件与示例分别构建 | 根包可单独离线使用。组件只依赖所需库，示例在外部组合。官方非实时宿主采用精简 Rust 实现，第三方运行时可按 [Component 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/component-v1.md) 接入。运行许可和退出证据仍由各自的执行端负责 | [安装](installation.zh-CN.md) · [热插拔对照](validation/components/README.md) · [接入检查](../tests/native/components.py) |
+| 核心、组件与示例分别构建 | 根包可单独离线使用。组件只依赖所需库，示例在外部组合。官方非实时宿主采用精简 Rust 实现，第三方运行时可按 [Component 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/component-v1.md) 接入。运行许可和退出证据仍由各自的执行端负责 | [安装](installation.zh-CN.md) · [热插拔对照](validation/components/README.md) · [接入检查](../tools/checks/components.py) |
 | 外部任务板给出目标，运行方负责控制权 | 技能可以提议或求助。高级智能改变计划也要核对当前委托。平台保留否决权，每个资源只有一个普通写入方 | [基础协议](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [交接](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/transition-v1.md) |
 | 能力、当前许可、实际执行、结果和退出分别取证 | 对有持续依赖的任务复核从检查到写入的保护。回执不能替代物理效果。覆盖不足留未知，换设备不能清掉旧占用 | [接入](https://github.com/genglyu/weftlark-protocol/blob/main/guides/extensions.md) · [Use 2](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.md) · [联合退出](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/joint.md) |
-| 0.2 分开声明观测与执行维度 | 无全局轴数假设，部署时检查容量。0.1 旧记录按原版回读，仍要测试现行读端拒绝旧格式 | [维度](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md) · [跨规模回归](../tests/native/dimensions.py) |
+| 0.2 分开声明观测与执行维度 | 无全局轴数假设，部署时检查容量。0.1 旧记录按原版回读，仍要测试现行读端拒绝旧格式 | [维度](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md) · [跨规模回归](https://github.com/genglyu/weftlark-python/blob/main/tests/native/dimensions.py) |
 | 程序、模型与混合策略都可贡献候选 | 推荐可审查的代码演进。高层可制工具、构造试验和建议方案。局部负责装载与执行，独立验收保留否决。固定实施可以完全关闭学习 | [程序交付](https://github.com/genglyu/weftlark-protocol/blob/main/guides/programs.md) · [工作区](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/authoring-v1.md) · [工业约束](https://github.com/genglyu/weftlark-protocol/blob/main/guides/industrial.md) |
 | 能力按任务和构型分支 | 可迁移程序、本机标定、适用条件、成员选择和采纳史分开。允许互补实现和有依据的退役。回退后仍需新运行证据 | [能力版本](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/capability-set-v1.md) · [分支](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/branches.md) · [复测](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/comparison-v1.md) |
 | 表征按问题与阶段选择 | 分开核实观测、压缩、推演和决定。旧摘要下无共同方案时区分压缩损失、原始不可辨和缺证。履约与相对排序另验。概念世界通过可选包接入 | [表征复核](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md) · [枝境](grove.zh-CN.md) · [留出与隐蔽变化](validation/grove/README.md) |
-| 枝境专注策略方针 | 用事件和显式假设比较分工、取证与恢复等策略。全量物理仿真复用 MuJoCo、Omniverse Kit 中的 PhysX 等引擎。物理条件改变时复核受影响的策略结论 | [职责分工](grove.zh-CN.md#哪些问题交给物理仿真) · [引擎接入](engines.zh-CN.md) |
+| 枝境专注策略方针 | 用事件和显式假设比较分工、取证与恢复等策略。全量物理仿真复用 MuJoCo、Omniverse Kit 中的 PhysX 等引擎。物理条件改变时复核受影响的策略结论 | [职责分工](grove.zh-CN.md#哪些问题交给物理仿真) · [引擎接入](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md) |
 | 模型设计和估参分别复用 | 人或高级智能定义事件、条件、保留量和失效判据。程序可以按冻结规则从物理仿真估参。缺变量时请求改模，行为改变时重核轨迹 | [模型与参数](grove.zh-CN.md#从物理仿真到策略模型) · [推送与求助](validation/grove/rail.md) |
 | 可选的人机交互 | 操作人与策略指向同一决定，各自按权限提议，统一受理。控制环外生成界面。枝境新场景优先复用低多边形三维部件，保留文字与无界面路径 | [协议接入](https://github.com/genglyu/weftlark-protocol/blob/main/guides/interaction.md) · [可选界面](interaction.zh-CN.md) · [雾谷接力](../examples/crossing/README.md) |
 

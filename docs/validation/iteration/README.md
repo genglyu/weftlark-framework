@@ -2,7 +2,7 @@
 
 **历史计时。** 72 行数据采自 0.1 期间的 C++ 对照工具链。工具保留供可选开发使用，当前构建结果与耗时请在指定版本和本机环境重新测量。
 
-[框架入口](../../../README.zh-CN.md) · [双资源示例](../../../examples/cpp/skills.cpp) · [原始 72 行数据](trials.csv) · [测量脚本](../../../tools/measure_edit.py)
+[框架入口](../../../README.zh-CN.md) · [双资源示例](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/cpp/skills.cpp) · [原始 72 行数据](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/iteration/trials.csv) · [测量脚本](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tools/measure_edit.py)
 
 **本页验证 C++ 对照实现的开发工具。** 官方 Rust 框架使用 [Cargo](../../../README.zh-CN.md#快速修改和完整验证)。AI Agent 可选用 FTLC 快速检查能独立编译的 C++ 示例。 保留 `clang-repl` 用于在同一进程内逐步查看状态，正式构建、运行库接入和回归验证继续走 CMake、GCC 或 Clang。这里测量了编译器能节省的时间。没有测模型推理、修改正确率、仿真或整轮 Agent 的加速比。
 
@@ -11,7 +11,7 @@
 | 正在做的事 | 建议入口 | 退出条件 |
 | --- | --- | --- |
 | 改一处技能表、判断式或求助分支 | `tools/ftlc.sh` | 检查诊断、模拟写入及验收结果。可执行文件每次都在新目录生成 |
-| 观察撤销前后的状态或试一段新输入 | [交互工作台](../../cpp.zh-CN.md#用-clang-repl-试验) | 同时检查写入次数和屏障次数 |
+| 观察撤销前后的状态或试一段新输入 | [交互工作台](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/cpp.zh-CN.md#用-clang-repl-试验) | 同时检查写入次数和屏障次数 |
 | 使用特定 C++26 特性、厂商二进制库、共享库或 ASan | [CMake 构建](../../../README.zh-CN.md#c-对照构建) | 在实际部署工具链和目标平台独立验证 |
 | 改了协议行为或控制权判据 | [基础与 Scope 1 检查](https://github.com/genglyu/weftlark-protocol/blob/main/README.md) | 对照独立实现、负例和预期轨迹，检查决策和模拟写入 |
 
@@ -27,7 +27,7 @@ tools/ftlc.sh
 python3 -B tools/measure_edit.py --ftlc "$FTLC"
 ```
 
-[启动脚本](../../../tools/ftlc.sh)直接编译当前示例。编译失败时读取标准错误中的 [JSON Lines 诊断](https://github.com/rysana-os/ftlc/blob/7773ef165f5602d729ad668c44235d5949c898c5/docs/agents.md)。`file`、`line`、`col` 定位错误，列从 1 开始按字节计。修改之前核对文件、当前内容和预期令牌。只有编译成功才执行。诊断位置有时是错误显现的位置。最初示例的局部 `send` 在两次委托调用处报告 `Resource` 到 `int` 的转换失败。将示例的辅助函数改名为 `send_event` 即可消除差异。无需修改运行时和协议。
+[启动脚本](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tools/ftlc.sh)直接编译当前示例。编译失败时读取标准错误中的 [JSON Lines 诊断](https://github.com/rysana-os/ftlc/blob/7773ef165f5602d729ad668c44235d5949c898c5/docs/agents.md)。`file`、`line`、`col` 定位错误，列从 1 开始按字节计。修改之前核对文件、当前内容和预期令牌。只有编译成功才执行。诊断位置有时是错误显现的位置。最初示例的局部 `send` 在两次委托调用处报告 `Resource` 到 `int` 的转换失败。将示例的辅助函数改名为 `send_event` 即可消除差异。无需修改运行时和协议。
 
 测量脚本在临时副本中检查模拟设备的**实际写入**。先确认首值 10，改成 11 后再检查完整输出，随后故意引入未声明的标识符。接手后为 FTLC 补了一步，按诊断的字节位置在副本中将该标识符替换为预设值 12，重编后再次检查全部写入、求助顺序、底盘成功和手部未知。这个定向修复不计入计时，也没有测试模型自主修复。
 

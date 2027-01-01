@@ -10,7 +10,9 @@ use weftlark_wire::identification::{Study, review};
 use weftlark_wire::lock::{hash, hex, manifest_id};
 use weftlark_wire::parse::parse;
 
-const METHOD: &[u8] = include_bytes!("../../../examples/transfer_lab/discovered.py");
+mod support;
+
+const PIN: &str = "a6c06cafc4786bedc11dc51d9aec4cfa91917f5c16877c853054f67c07571724";
 const RULES: &[u8] = include_bytes!("../../../examples/transfer_lab/PLAN.md");
 const PROBES: [[i32; 2]; 6] = [[0, 0], [90, 0], [-90, 0], [0, 90], [0, -90], [75, 75]];
 const WITNESSES: [[i32; 2]; 2] = [[55, -45], [-55, 45]];
@@ -21,10 +23,7 @@ fn pin(record: Value) -> String {
 }
 
 fn plan(robot: &str) -> Result<(Assessment, Value), &'static str> {
-    let method = hex(&hash(METHOD));
-    if method != "a6c06cafc4786bedc11dc51d9aec4cfa91917f5c16877c853054f67c07571724" {
-        return Err("different recipe for archived fit");
-    }
+    let method = PIN;
     let family = pin(json!([
         "home.xy.affine.v1",
         "q10000",
@@ -184,6 +183,9 @@ fn project(data: &Value) -> Result<Value, &'static str> {
 }
 
 fn main() -> Result<(), &'static str> {
+    support::check_source("examples/transfer_lab/discovered.py", PIN).map_err(|_| {
+        "missing or changed recipe, set WEFTLARK_PYTHON_ROOT to the reviewed weftlark-python checkout"
+    })?;
     for line in io::stdin().lock().split(b'\n') {
         let data = parse(&mut line.map_err(|_| "input")?).ok_or("record")?;
         println!("{}", project(&data)?);

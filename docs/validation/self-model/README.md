@@ -2,7 +2,7 @@
 
 **1,404 个样本中，初始腕相机给出的信息已足够选动作 368 次，其中 344 次仍有多个可能深度。** 另有 86 次能排除全部 28 个动作。剩下 950 次里，656 次的同一份初始输入既可能对应有解的位置，也可能对应无解的位置。其余 294 次每个位置都有解，但没有共同动作。
 
-[自我模型接入例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/self-model.md) · [试验预案](PLAN.md) · [五组逐项计数](results.csv) · [追加条件](EXTRA.md) · [追加计数](bounded.csv) · [复算程序](trial.py) · [独立复核与任务容差](REVIEW.md)
+[自我模型接入例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/self-model.md) · [试验预案](PLAN.md) · [五组逐项计数](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/self-model/results.csv) · [追加条件](EXTRA.md) · [追加计数](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/self-model/bounded.csv) · [复算程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/self-model/trial.py) · [独立复核与任务容差](REVIEW.md)
 
 这里的目标静止，位置限定在 117 个格点，手臂只检验动作中心的可达半径和末端容差。同一位置分别在两种深度先验、三种臂展和两种指距下评测。按 324 组初始输入生成可行性表和预测读数，组内每个可能位置轮流充当真值。判别器只收表和实际选中的读数。动作正确与正确排除合计为答对。排除只对这 28 项有效。
 
@@ -88,4 +88,4 @@ cargo build --manifest-path examples/Cargo.toml --target-dir target --release --
 python3 -IB "$src/coverage.py" "$out/raw" target/release/examples/branch_selection
 ```
 
-[复算程序](coverage.py)读取 `groups.jsonl` 和 `trials.csv`，检查组内视角一致、起点、配对和分母。按 `task, other` 两列投影，`current=0`，`retain=[true,false]`。两列均可参加离线复核，`checks` 仅表示这项资格。逐组核对 Rust 答复与独立集合计算。程序只接受这份标称表的三类结果，不会吞掉意外误判。复核沿用归档的几何评分，未接入设备。
+[复算程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/self-model/coverage.py)读取 `groups.jsonl` 和 `trials.csv`，检查组内视角一致、起点、配对和分母。按 `task, other` 两列投影，`current=0`，`retain=[true,false]`。两列均可参加离线复核，`checks` 仅表示这项资格。逐组核对 Rust 答复与独立集合计算。程序只接受这份标称表的三类结果，不会吞掉意外误判。复核沿用归档的几何评分，未接入设备。

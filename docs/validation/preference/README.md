@@ -1,6 +1,6 @@
 # 相同的机器人为什么会作出不同的选择
 
-2027-01-01 · [体系设计](../../architecture.zh-CN.md#统一技能后经历还能怎样影响选择) · [全部验证](../../validation.zh-CN.md) · [逐批结果](curves.csv)
+2027-01-01 · [体系设计](../../architecture.zh-CN.md#统一技能后经历还能怎样影响选择) · [全部验证](../../validation.zh-CN.md) · [逐批结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/preference/curves.csv)
 
 **在这个模型里，经历能留下可逆的选择偏好。** 两台完全相同的放置机器人分别在稳定和多变的工位练习。再统一动作、观测、估计和决策程序，只留下各自调过的一项成功奖励权重。主批 96 对和新种子复测 96 对中，所有配对都是多变工位练出来的一方更常补测。交换工位后继续学习，所有配对的次序都反了。原地继续练习的副本保持原方向。
 
@@ -37,7 +37,7 @@
 
 **哪台更常补测？** 在同一世界中，首段 V 比 S 更多、后段 SV 比 VS 更多才记作反转。换工位后第 8 批主批 54 对、复测 55 对满足，分别从第 11、12 批起到第 16 批全部满足。两批首次反转的中位数都是第 8 批，即 512 张主单。单批最多调 4，限制了适应速度。两批中每一对的 SV 都比 SS 更多，VV 都比 VS 更多，排除了只因多练 16 批而出现同样变化的解释。
 
-**在相同现环境中还能看出来历吗？** 第 16 批时仍能。为查持续时间，又做了[事后延长](continuation.py)，只给第二段增加 48 批，保留第 16 批的全部状态和原定更新规则。表中是同一工位上仍有至少一题选择不同的配对数，各行分母都是 96。
+**在相同现环境中还能看出来历吗？** 第 16 批时仍能。为查持续时间，又做了[事后延长](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/preference/continuation.py)，只给第二段增加 48 批，保留第 16 批的全部状态和原定更新规则。表中是同一工位上仍有至少一题选择不同的配对数，各行分母都是 96。
 
 | 同一现环境，来历不同 | 第 16 批 | 第 24 批 | 第 32 批 | 第 48 批 | 第 64 批 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -50,7 +50,7 @@
 
 ## 换成夹爪上提也会不同吗
 
-让另一套[上提程序](transfer.py)显式读取这一个权重，全程不再学习。夹爪已夹稳 1 千克物体，按高度和已知摩擦分布从 8、12、18、24 拍中选择。每个选择穷举 8 种摩擦余量验收，选择时看不到当次真值。
+让另一套[上提程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/preference/transfer.py)显式读取这一个权重，全程不再学习。夹爪已夹稳 1 千克物体，按高度和已知摩擦分布从 8、12、18、24 拍中选择。每个选择穷举 8 种摩擦余量验收，选择时看不到当次真值。
 
 主批世界 814000 提起 32 厘米时，S 选 8 拍，8 种余量中 1 种通过。V 选 24 拍，8 种全过。交换后 SV 选 24 拍，VS 选 12 拍，通过数分别为 8 和 5。若只提 4 厘米，所有分支都选 8 拍且全部通过。
 
@@ -61,7 +61,7 @@
 
 共同试卷上每种补测费各出现 4 次，实际取到的权重都是 4 至 64 间的 4 的倍数。因此每世界的补测数恰好等于 `w−4`。补测率只是把内部权重换成了能观察的量。上提任务提供了不同的决策条件，但两处共享权重是设计选择。
 
-[独立复算](audit.py)另构造了一个解释。把成功奖励固定为 32，改学补测能提高多少通过概率 `d`。只要 `d = w/128`，就有 `32d = w/4`。按同一外部标准每次调整 `d` 至多 1/32，连更新轨迹也能重现。1,040 组整数权重与费用组合、两批各 1,179,648 条放置练习的选择均一致。检查程序能知道原模型改了奖励，行为本身无法排除它只是对补测更有信心。
+[独立复算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/preference/audit.py)另构造了一个解释。把成功奖励固定为 32，改学补测能提高多少通过概率 `d`。只要 `d = w/128`，就有 `32d = w/4`。按同一外部标准每次调整 `d` 至多 1/32，连更新轨迹也能重现。1,040 组整数权重与费用组合、两批各 1,179,648 条放置练习的选择均一致。检查程序能知道原模型改了奖励，行为本身无法排除它只是对补测更有信心。
 
 对织翎的建议是分别保存**会做什么、相信各方案有多大把握、愿意为成功付多少代价**。分享技能可以只分享第一项，另两项按接收者的证据和任务决定是否采用。更强的辨别试验可在两个都能自行调节的模型中分别固定成功率估计和取舍权重，再给出可靠的外部概率，检查哪些分歧仍在。
 
@@ -79,4 +79,4 @@ manifest="$PWD/$dir/checksums.sha256"
 (cd "$out/run" && sha256sum -c "$manifest")
 ```
 
-[统一入口](reproduce.py)先后运行[放置](trial.py)、[独立读表](audit.py)、[上提](transfer.py)和[续练](continuation.py)。用 Python 3.14.4 在新目录重跑，33 个原始表和汇总文件逐字节相同。独立从 1,253,376 行学习分支的同题记录复算了[曲线表](curves.csv)全部 204 行。初始点和各批末均用同一份试卷，不能把时间点当作独立样本。[摘要清单](checksums.sha256)核对曲线及两批报告，报告内另含原件摘要。报告记录 Python 版本，跨版本比较时请逐项复核数据。
+[统一入口](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/preference/reproduce.py)先后运行[放置](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/preference/trial.py)、[独立读表](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/preference/audit.py)、[上提](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/preference/transfer.py)和[续练](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/preference/continuation.py)。用 Python 3.14.4 在新目录重跑，33 个原始表和汇总文件逐字节相同。独立从 1,253,376 行学习分支的同题记录复算了[曲线表](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/preference/curves.csv)全部 204 行。初始点和各批末均用同一份试卷，不能把时间点当作独立样本。[摘要清单](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/preference/checksums.sha256)核对曲线及两批报告，报告内另含原件摘要。报告记录 Python 版本，跨版本比较时请逐项复核数据。

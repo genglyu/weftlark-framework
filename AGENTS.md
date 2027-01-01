@@ -1,8 +1,8 @@
-# Weftlark framework · coding agent entry
+# Weftlark Rust · coding agent entry
 
 This is the recommended Rust implementation. The language-independent protocol is a separate repository pinned under `protocol/`. Work from the framework root. [Short index](llms.txt) · [Human walkthrough](docs/quickstart.md) · [Contribution guide](CONTRIBUTING.md).
 
-Read [repository boundaries](CONTRIBUTING.md#文件结构与依赖方向) and [extension names](docs/naming.md) before creating a file. The root crate owns `src/`. Put optional packages under `crates/`, Rust demonstrations under `examples/rust/<feature>/` and foreign runtime bridges under `bindings/`. C++ comparison sources live in `cpp/`. The Python package in `weftlark/` is independent of the native simulation module. [Language roadmap](ROADMAP.md#语言支持路线).
+Read [repository boundaries](CONTRIBUTING.md#文件结构与依赖方向) and [extension names](docs/naming.md) before creating a file. The root crate owns `src/`. Put optional packages under `crates/`, Rust demonstrations under `examples/rust/<feature>/` and foreign runtime bridges under `bindings/`. Keep Rust bridge sources here. Maintain [C++](https://github.com/genglyu/weftlark-cpp) and [Python](https://github.com/genglyu/weftlark-python) in their own repositories. Python in `tools/` supports development checks only. [Cross-language checks](docs/repositories.md) run from the Python checkout. [Language roadmap](ROADMAP.md#语言支持路线).
 
 ## Find the right boundary
 
@@ -31,7 +31,7 @@ Look at `steps[].line` and `steps[].expected`. T-09 shows a structurally valid m
 | Core only | `tools/check.sh core` |
 | Control or evidence guarantees | Read [the model](protocol/FORMAL.md) and [verification bounds](docs/verification.md). With the optional tools installed, run `python3 -B protocol/formal/mutations.py` and `tools/check.sh proofs` |
 | Reference and agent docs | `tools/check.sh docs`. For full validator checks see [the guide](docs/reference.md) |
-| File names, local links, package names and example features | `python3 -B -m unittest tests.native.layout` with Cargo and the protocol checkout |
+| File names, local links, package names and example features | `python3 -B -m unittest tools.checks.layout` with Cargo and the protocol checkout |
 | Package separation and optional installs | `tools/check.sh components` |
 | Rust and protocol integration | `tools/check.sh current` after [dependency preparation](docs/validation.zh-CN.md) |
 | Exporter or a new protocol pin | `python3 -B tools/export_reference.py --write`, review `docs/openapi.json`, then run the docs and integration checks |

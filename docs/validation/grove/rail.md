@@ -1,6 +1,6 @@
 # 用推送仿真估计枝境模型的参数
 
-[枝境](../../grove.zh-CN.md#从物理仿真到策略模型) · [协议建议](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/methods.md#从物理推演取得策略模型的参数) · [Rust 示例](../../../examples/rust/grove/rail_budget.rs) · [独立复核](rail_review.py)
+[枝境](../../grove.zh-CN.md#从物理仿真到策略模型) · [协议建议](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/methods.md#从物理推演取得策略模型的参数) · [Rust 示例](../../../examples/rust/grove/rail_budget.rs) · [独立复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/grove/rail_review.py)
 
 **两项均值都合格，逐场同时达标却只有 3/8。** 原问题是一次推送怎样到位并满足过程约束。这里另外问，如果任务还希望在 1,500 ms 内完成、求助不超过 5 次，哪种现有程序更值得继续考察？要回答这个问题，至少得保留同一次推送的耗时、求助数和结果。
 
@@ -15,7 +15,7 @@
 
 ## 数据和复算
 
-2027-01-01 在框架 `7139f65` 和协议 `b47eb27` 基础上复用[原推送实验](../rail/README.md)的[清单](../rail/manifest.json)和[逐场表](../rail/trials.csv)。批次 `a683ce89a2584aac80a6` 由框架 `f6fc3ce`、协议 0.1 的 `f7673b9` 产生。本例只读取离线数值。没有把旧报文改成现行报文，也没有新增设备回执。
+2027-01-01 在框架 `7139f65` 和协议 `b47eb27` 基础上复用[原推送实验](../rail/README.md)的[清单](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rail/manifest.json)和[逐场表](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rail/trials.csv)。批次 `a683ce89a2584aac80a6` 由框架 `f6fc3ce`、协议 0.1 的 `f7673b9` 产生。本例只读取离线数值。没有把旧报文改成现行报文，也没有新增设备回执。
 
 1. 取 MuJoCo 种子 2026122901–08，每个起点对照两种程序，共 16 条。将完成耗时按 10 ms 整除得到拍数，与同次的求助次数一起计数。记录中只有完整拍。其他时间精度需另定换算和舍入规则。
 2. 冻结两张表，对五组阈值分别评分。Rust 的 `fit` 按程序筛选原行，`estimate` 只按不同的联合结果调用评分函数，然后乘以频数。按案例标签同时固定了程序和工况。缺行、重复或不同范围由[模型接口](../../../crates/grove/src/empirical.rs)拒绝。

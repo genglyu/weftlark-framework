@@ -8,10 +8,10 @@ use serde_json::{Value, json};
 use std::io::{self, BufRead, Write};
 use weftlark::Grade;
 use weftlark::recovery::evidence::{Band, Error, forecast};
-use weftlark_wire::lock::{hash, hex};
 use weftlark_wire::parse::parse;
 
-const V3: &[u8] = include_bytes!("../../../examples/recovery_lab/policy_v3.py");
+mod support;
+
 const PIN: &str = "3cdf7dde7bb2760e84f199dc1927d023b6288b93f38a5456969bd921cf9be718";
 const SCALE: u32 = 1_000_000;
 
@@ -93,7 +93,7 @@ fn evaluate(v: Value) -> Option<Value> {
 }
 
 fn main() -> io::Result<()> {
-    assert_eq!(hex(&hash(V3)), PIN, "review the changed procedure first");
+    support::check_source("examples/recovery_lab/policy_v3.py", PIN)?;
     let mut out = io::stdout().lock();
     for line in io::stdin().lock().split(b'\n') {
         let reply = parse(&mut line?).and_then(evaluate).unwrap_or(Value::Null);

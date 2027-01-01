@@ -1,6 +1,8 @@
 # 从本地技能接入织翎
 
-[项目入口](../README.zh-CN.md) · [协议 0.2](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [Rust 接口](../src/lib.rs) · [C++ 对照](cpp.zh-CN.md) · [完整示例](../examples/rust/core/skills.rs) · [验证记录](validation.zh-CN.md)
+> 下列命令在 Rust 仓运行。独立 Python 读端与跨语言对照分别在 [Python 仓](https://github.com/genglyu/weftlark-python)运行 `tools/check.sh current` 和 `tools/check.sh integration`，详见[版本选择](repositories.md)。
+
+[项目入口](../README.zh-CN.md) · [协议 0.2](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [Rust 接口](../src/lib.rs) · [C++ 对照](https://github.com/genglyu/weftlark-cpp/blob/main/docs/cpp.zh-CN.md) · [完整示例](../examples/rust/core/skills.rs) · [验证记录](validation.zh-CN.md)
 
 这套官方推荐框架把**提议动作、最终写入、物理验收**交给不同的接口。它可以全程使用固定程序。模型推演、训练和外部任务板可以单独部署。第三方框架按[协议](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md)实现同一组行为即可参加回放检查。
 
@@ -18,7 +20,7 @@
 
 1. 由可信宿主收集当前目录。每个端点在本地注册构造函数和活性检查，复核者给出含作用域、设备实例、适用区间、证据和有效期的记录。把停机、标定、共用总线和实际时钟等约束先落实在平台侧。样例输入可由 `python3 -B protocol/conformance.py --capability --case CAP-01 --emit` 导出。
 2. 在控制循环外走 [Rust 解析器](../crates/wire/src/capability.rs)。字节入口 `capability::reply` 同时拒绝重复键。已严格解析的值用 `capability::resolve` 获取 `Plan`。`Plan::assemble` 从叶到根调用本地注册表，传入提供者 ID 和按槽名索引的子结果。接线不启动设备。`unavailable` 带失败原因，`ambiguous` 和 `budget_exhausted` 均不给候选。
-3. 核对新鲜目录、实际内容和资源占用，锁定新的运行绑定。仿真侧 [Catalog、Endpoint 和 BoundArchive](../weftlark/sim/capability.py) 通过 [Python 绑定](../bindings/python/src/discovery.rs) 调用同一套 Rust 实现。保留应用行为版本，把现场快照、接线和适配内容编入运行环境。取得许可时再次枚举，只装配当前已核实的句柄。外部任务或学习建议无权跳过此步。
+3. 核对新鲜目录、实际内容和资源占用，锁定新的运行绑定。仿真侧 [Catalog、Endpoint 和 BoundArchive](https://github.com/genglyu/weftlark-python/blob/main/weftlark/sim/capability.py) 通过 [Python 绑定](../bindings/python/src/discovery.rs) 调用同一套 Rust 实现。保留应用行为版本，把现场快照、接线和适配内容编入运行环境。取得许可时再次枚举，只装配当前已核实的句柄。外部任务或学习建议无权跳过此步。
 4. `Plan::watch` 生成同一运行专用的 [Guard](../src/capability.rs)。在观测、静默周期和普通写入前检查。只有平台确认设备、选择、工况和独占权全部仍有效，才传 `Some(Live)`。其余传 `None`。失败锁存，调用方负责立即否决、执行既定失联处置、区分在途与已回执动作并重新申请委托。重插不得复用旧许可。
 
 原生 Rust 宿主可以使用 [Catalog::discover](../crates/wire/src/capability/catalog.rs)。用 `Registration<H>` 携带逻辑端口、能力声明和任意本地句柄。独立回调按当前句柄核实证据。首次 `resolve` 后保留方案 ID，激活时重新枚举并在新目录调用 `attach`。只有新方案完全相符才会把当前句柄传给构造函数。见[原生接线测试](../crates/wire/tests/capability.rs)。
@@ -28,8 +30,6 @@
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --bin weftlark-capability
 python3 -B protocol/conformance.py --capability -- target/release/weftlark-capability
-python3 -B protocol/conformance.py --capability -- python3 -B -m weftlark.capability
-python3 -B -m tests.native.capability target/release/weftlark-capability
 ```
 
 解析器按完整方案的串行最坏耗时排序。穷举代价可能随备选数和依赖分支急剧增长。尝试预算只约束搜索步数，接入方还要限制快照大小、可用内存及墙钟时间。核心的逐次检查无堆分配，传感器轮询、总线仲裁和回调耗时另计。协议通过不能说明实际端点可在时限内完成。
@@ -42,7 +42,7 @@ python3 -B -m tests.native.capability target/release/weftlark-capability
 
 **选择本次入口。** 将独立取得的获准清单摘要、当前现场范围摘要与任务绑定，向 `capability::set::resolve(&request, revision_id, scope_id)` 传入清单、能力名和当前快照。成功取得普通 `Plan`。清单不替代实际安装检查。若原求解器优选了另一个实现，即使指定版本也在目录中，返回 `wrong_implementation`，由宿主重新审查可用目录。相同入口下的依赖允许按原有契约变化。要求固定整套组合时，另行核对当前 `Plan::record()` 中各步骤、所选记忆与运行绑定。
 
-**本地记录和 Git。** [CapabilityHistory](../weftlark/capability_set.py) 与行为学习历史共用 `Archive`。传入 `archive, checker, subject=…, world=…, domain=…, policy_for=…`，其中 `checker` 是 `weftlark-capability`。`policy_for(previous)` 从独立来源取得此范围的目标摘要，首版传入 `None`。可用 `policy_id` 对受信清单计算目标摘要。实际部署还要独立核准完整版本。
+**本地记录和 Git。** [CapabilityHistory](https://github.com/genglyu/weftlark-python/blob/main/weftlark/capability_set.py) 与行为学习历史共用 `Archive`。传入 `archive, checker, subject=…, world=…, domain=…, policy_for=…`，其中 `checker` 是 `weftlark-capability`。`policy_for(previous)` 从独立来源取得此范围的目标摘要，首版传入 `None`。可用 `policy_id` 对受信清单计算目标摘要。实际部署还要独立核准完整版本。
 
 1. 将来源清单的规范字节、当前判据、非空代码或索引、退役依据分别存入归档。实现和接口原件由安装方管理。`append(revision)` 复核上述引用，重新检查目标摘要并按前驱有条件地追加。应用须保护归档，把授权变化与发布串行处理。恢复旧内容时仍提交新前驱和最新选择。
 2. `history()` 按本机顺序返回各版。`resolve(revision_id, name, snapshot, scope_id=…)` 在匹配前后都检查本机当前版本，读取对应判据。宿主核实当前选择、条件和证据的业务含义。版本检查不进入实时内环。
@@ -50,14 +50,13 @@ python3 -B -m tests.native.capability target/release/weftlark-capability
 
 导出时使用自己可控的父目录和未占用的目标名。整条历史在临时目录构建并检查，成功后再移到目标路径。已存在的目标不会被复用。允许导出的源码须是无 NUL 的 UTF-8 文本。遇到 `not_text` 可去掉相应摘要，保留清单后重新导出。
 
-例如[排序程序用例](../tests/native/capability_set.py)将字符串键改为整数键。允许这两版源码后，在导出仓库中用 `git diff HEAD^ HEAD -- revision.json changes.json code-order.txt` 可同时看到契约、实现摘要和代码变化。是否真的排对、旧输入是否仍受支持要看独立复测。
+例如[排序程序用例](https://github.com/genglyu/weftlark-python/blob/main/tests/native/capability_set.py)将字符串键改为整数键。允许这两版源码后，在导出仓库中用 `git diff HEAD^ HEAD -- revision.json changes.json code-order.txt` 可同时看到契约、实现摘要和代码变化。是否真的排对、旧输入是否仍受支持要看独立复测。
 
 以下命令从框架根目录执行。第一组样例的摘要只用于本地核对。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --bin weftlark-capability
 python3 -B protocol/checks/test_capability_set.py -- target/release/weftlark-capability
-python3 -B -m tests.native.capability_set target/release/weftlark-capability
 ```
 
 ## 在运行中接入第三方扩展
@@ -119,7 +118,7 @@ fn request_review(frame: &Frame<'_>, reason: Id, until_ns: u64) -> Choice {
 
 ## 用仿真验证控制权
 
-[推送实验](simulation.zh-CN.md)让一个模型推演候选程序，局部技能持有减速规则，独立仪表检查工件。接线时可对照[通道与角色映射](../weftlark/sim/gate.py)和[平台推进顺序](../weftlark/sim/episode.py)。实验每拍只对 Rust 放行的设定值推进一次动力学，等待时由本实验平台保持上一设定值。任何一次仿真结束都不解除物理资源的交还义务。
+[推送实验](https://github.com/genglyu/weftlark-python/blob/main/docs/simulation.zh-CN.md)让一个模型推演候选程序，局部技能持有减速规则，独立仪表检查工件。接线时可对照[通道与角色映射](https://github.com/genglyu/weftlark-python/blob/main/weftlark/sim/gate.py)和[平台推进顺序](https://github.com/genglyu/weftlark-python/blob/main/weftlark/sim/episode.py)。实验每拍只对 Rust 放行的设定值推进一次动力学，等待时由本实验平台保持上一设定值。任何一次仿真结束都不解除物理资源的交还义务。
 
 ### 对接推演器
 
@@ -127,7 +126,7 @@ fn request_review(frame: &Frame<'_>, reason: Id, until_ns: u64) -> Choice {
 
 **比较策略方针**时，可选用[织翎·枝境](grove.zh-CN.md)。独立包 [`weftlark-grove`](../crates/grove/src/lib.rs) 提供逻辑时钟、事件队列、版本目录和 [Abstraction 1 复核](../crates/grove/src/abstraction.rs)。应用通过 `World` 描述可见信息和行动后果，策略根据 `View` 选择 `Action`。`roost` 生成离线互动回放和 Forecast 1，`depot` 负责独立核对发运时刻。控制核心不依赖这个包。
 
-**全量物理仿真**交给 [MuJoCo、Omniverse Kit 中的 PhysX 等现有引擎](engines.zh-CN.md)。两类推演可以独立运行。若要结合，由应用挑出会改变选择的物理条件，按同一任务判据核查，再把适用构型、载荷、模型版本、结果范围和不确定性作为新一轮策略比较的依据。显式约定秒与逻辑拍的换算，保留已耗预算。缺少换算或条件不符时保留未知。当前框架未提供枝境到物理引擎的自动转换，内部推演的结论只供建议。
+**全量物理仿真**交给 [MuJoCo、Omniverse Kit 中的 PhysX 等现有引擎](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md)。两类推演可以独立运行。若要结合，由应用挑出会改变选择的物理条件，按同一任务判据核查，再把适用构型、载荷、模型版本、结果范围和不确定性作为新一轮策略比较的依据。显式约定秒与逻辑拍的换算，保留已耗预算。缺少换算或条件不符时保留未知。当前框架未提供枝境到物理引擎的自动转换，内部推演的结论只供建议。
 
 需要人员参与时，可在实时环外使用 [`weftlark-view`](interaction.zh-CN.md) 发布 A2UI 只读面板或有限选项。按依赖挂载和撤下插件。接收的 `Intent` 交给应用复核。[取景示例](../examples/rust/view/inspect.rs)独立于仿真器。[雾谷接力](../examples/crossing/README.md)用 `Branch` 在决定前暂停、分支和继续，可选三维画面。普通批次直接运行 `cargo run --manifest-path examples/crossing/Cargo.toml --locked --release -- --batch`。
 
@@ -135,7 +134,7 @@ fn request_review(frame: &Frame<'_>, reason: Id, until_ns: u64) -> Choice {
 
 先读[脑内推演](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md)。把引擎调用、存储、散列和离线验证放在控制线程外。使用已有模拟器时隔离初态、随机流、时钟、回调和驱动接口。
 
-1. [Python 编排](../weftlark/forecast.py)的 `Rehearsal` 接收已经核对的 Lock 1 安装与执行时钟。每个实例持有一个当前问题。用 `ask` 提交不可变快照、方法和候选条件表。规划用 `request=0`，运行中用求助编号，截止不超过求助及委托。发布新问题或调用 `retire` 淘汰旧回复。
+1. [Python 编排](https://github.com/genglyu/weftlark-python/blob/main/weftlark/forecast.py)的 `Rehearsal` 接收已经核对的 Lock 1 安装与执行时钟。每个实例持有一个当前问题。用 `ask` 提交不可变快照、方法和候选条件表。规划用 `request=0`，运行中用求助编号，截止不超过求助及委托。发布新问题或调用 `retire` 淘汰旧回复。
 2. `predict` 只把快照字节、方法字节、候选和条件交给模型。模型返回等级和记录字节。`budget` 限制分支数，`stop` 在分支间检查中止。只要没跑完就放弃正面建议。应用另行限制单分支成本，对不可中断引擎采用独立工作进程。
 3. `accept` 核对引用和分支归属，在接收端重新读时钟并串行消费问题。模型和评分函数是应用信任的程序。内容摘要可发现字节变化，不能证明推演可信或提供进程隔离。评估证据后仍由应用决定是否使用建议。
 4. [Rust](../crates/wire/src/forecast.rs) 的 `forecast::check` 和 `weftlark-forecast` 处理离线案例。联机复核可在控制线程外用 `PendingReview::issue` 从已装载的 `Endpoint` 核对问题，替换时销毁旧值。`receive` 消费问题，核对当前求助，最多返回一条 `Advice`。交由原建议通道按实际时间送达，还要经过 `observe / resume / propose / commit`。撤销、重连或上下文切换不得重贴标签。
@@ -145,18 +144,17 @@ fn request_review(frame: &Frame<'_>, reason: Id, until_ns: u64) -> Choice {
 [Residual 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/residual-v1.md) 核对某一次实际动作造成的可测后果。可先装载传感器的有序通道、单位和误差约定。动作前冻结预测、模型版本和输入快照，将预测摘要与实际写入日志关联。核对真实下发值及回执，使用执行端对齐的后续观测。模型输出无法代替平台的写入记录。
 
 - 在已核对归属和顺序的本地通道上调用 [`residual::Window::assess`](../src/residual.rs)。接口以切片接收各维上下界，不要求分配器。调用方保管一次性身份和采样履历。只有 `Pending` 可以再等。`Inconclusive` 包含缺失、超时、质量和重叠等原因。`Contradicted` 表示至少一项可比较测量与预期分离。`Consistent` 要求所有测量区间都被预测包含。
-- [Rust 检查器](../crates/wire/src/residual.rs)及[独立 Python 实现](../weftlark/residual.py)另核对字段、摘要、源、写入和时序。仿真扩展的 `_weftlark.check_residual(packet_bytes)` 调用同一个 Rust 检查器，返回状态和原因，拒绝时抛出 `ValueError`。JSON、摘要和文件归档留在硬实时路径之外。
+- [Rust 检查器](../crates/wire/src/residual.rs)及[独立 Python 实现](https://github.com/genglyu/weftlark-python/blob/main/weftlark/residual.py)另核对字段、摘要、源、写入和时序。仿真扩展的 `_weftlark.check_residual(packet_bytes)` 调用同一个 Rust 检查器，返回状态和原因，拒绝时抛出 `ValueError`。JSON、摘要和文件归档留在硬实时路径之外。
 - 选择能判别假设的观测量。若目标会移动，可以预测末端相对于基座的变化，同时保留独立的目标距离。这里只提供比较结果。求助、局部调整、是否恢复和任务验收各有独立入口。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --bin weftlark-residual
 python3 -B protocol/conformance.py --residual -- target/release/weftlark-residual
-python3 -B protocol/conformance.py --residual -- python3 -B -m weftlark.residual
 ```
 
 ### 在仿真时触发求助
 
-[监测器](../weftlark/sim/residual.py)作为 `Run` 的 `audit` 回调，每个实例只绑定一个运行。局部程序在返回 `Action` 前用 `register` 冻结预测。回调核对实际提案、写入和回执。收到下一帧后，`compare` 要使用当前摘要、实际测量及执行时刻。没有图像时传 `None`。求助、否决、截止或结束会作废未完成的比较。求助期间不能另登记预测。该适配器选择每次普通写入都作预测，协议允许应用自行确定监测范围。
+[监测器](https://github.com/genglyu/weftlark-python/blob/main/weftlark/sim/residual.py)作为 `Run` 的 `audit` 回调，每个实例只绑定一个运行。局部程序在返回 `Action` 前用 `register` 冻结预测。回调核对实际提案、写入和回执。收到下一帧后，`compare` 要使用当前摘要、实际测量及执行时刻。没有图像时传 `None`。求助、否决、截止或结束会作废未完成的比较。求助期间不能另登记预测。该适配器选择每次普通写入都作预测，协议允许应用自行确定监测范围。
 
 在[双关节臂示例](validation/attention/README.md)中，`offer` 先将建议排队。`step` 先检查时限，下一次有效观测由 `review` 判断。即使通过，仍要等后续运行回调重新观测才能写入。等待时保持上一个位置设定值只是这个模拟器的选择。平台需按任务决定如何维持状态，持续反馈场合参见下文。
 
@@ -164,14 +162,14 @@ python3 -B protocol/conformance.py --residual -- python3 -B -m weftlark.residual
 
 ### 可选的 Codex 建议方
 
-[`weftlark.codex.Request`](../weftlark/codex.py)只需 Python 标准库。它是监督进程的外部调用适配器。普通 Rust 核心与部署的局部技能均可独立运行。[仿真机械臂求助](../examples/codex_lab/interrupt.py)和[滑台工具交付](../examples/codex_lab/slides.py)分别演示运行期与离线用法。
+[`weftlark.codex.Request`](https://github.com/genglyu/weftlark-python/blob/main/weftlark/codex.py)只需 Python 标准库。它是监督进程的外部调用适配器。普通 Rust 核心与部署的局部技能均可独立运行。[仿真机械臂求助](https://github.com/genglyu/weftlark-python/blob/main/examples/codex_lab/interrupt.py)和[滑台工具交付](https://github.com/genglyu/weftlark-python/blob/main/examples/codex_lab/slides.py)分别演示运行期与离线用法。
 
 1. 由宿主为一次求助冻结上下文，至少写入运行标识、任务、代次、求助序号、当前写入序号及可见图像摘要。用单调时钟计算剩余期限。`Request(context_bytes, prompt, schema, images, budget_ns=remaining)` 把上下文摘要、问题、回复结构、有序图像和预算绑定到同一请求。要区分重复试验，宿主需提供不同的运行标识。
 2. 在工作线程调用 `job.invoke()`。它会访问本机已配置的 Codex 服务。进程最长等待时间和允许采纳的期限分别设置。控制回调只检查异步工作是否完成。暂停、保持还是继续反馈由当前平台决定。
 3. 回复就绪后，监督进程调用 `job.take(reply, current=read_context, validate=check_answer)`。`read_context` 重新读取上下文的规范字节，`check_answer` 只解析和核对领域输入。解析前后都检查上下文和期限。过期、换代、出错或已经消费的回复都不能再次使用。票据关联一次请求，身份认证和执行授权仍由宿主负责。
 4. 只有有效的单次建议可以交给 `Run.offer`。局部复核、下一拍的新观测和 Rust 端的提交检查仍须通过。工具源码另走 [Authoring 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/authoring-v1.md) 与 [Learning 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md)。[完整示例与离线复现](validation/codex/README.md)列出了出错、超期和拒绝的实测记录。
 
-在[滑台中断与复练示例](validation/codex/guard/README.md)中，离线交付的程序每拍返回 `(interrupt_now, practice_after)`。这是该实验的局部约定。宿主另行检查缺测、行程和停稳位置，将中断请求转为 `Attention`。退出时保存复练建议。每次复练、选表和恢复需要各自的授权与证据。参见[逐拍接入](../examples/codex_lab/guard/active.py)和[独立复核](validation/codex/guard/reproduce.zh-CN.md)。普通 Rust 核心无需加载这些程序。
+在[滑台中断与复练示例](validation/codex/guard/README.md)中，离线交付的程序每拍返回 `(interrupt_now, practice_after)`。这是该实验的局部约定。宿主另行检查缺测、行程和停稳位置，将中断请求转为 `Attention`。退出时保存复练建议。每次复练、选表和恢复需要各自的授权与证据。参见[逐拍接入](https://github.com/genglyu/weftlark-python/blob/main/examples/codex_lab/guard/active.py)和[独立复核](validation/codex/guard/reproduce.zh-CN.md)。普通 Rust 核心无需加载这些程序。
 
 ### 接入可选的按需观测
 
@@ -179,12 +177,11 @@ python3 -B protocol/conformance.py --residual -- python3 -B -m weftlark.residual
 
 1. 在受信接收端核对本次绑定、观察来源、时钟和标定。按本次技能版本冻结选择、备用策略及时间预算。可在实时侧调用 [`sampling::Window::assess`](../src/sampling.rs)。它无须分配内存，输入为已经核对归属的时间和质量。无帧时传 `None`，时钟到期也要评估。只在 `Available` 时允许将这一份测量用于本次选择。先前检查合格的帧在使用时仍需复核。
 2. 应用在使用、跳过、回退、撤销或换代时关闭本机会。各路传感器及并发机会分别保留身份。`Fallback` 只说明无法依赖本次补充观测。备用技能的授权、观测和提交条件另查。原控制快照若依赖该帧，必须纳入 `Stamp::cover` 和最终写入时效检查。
-3. 在控制线程以外调用 [`weftlark-sampling`](../crates/wire/src/sampling.rs) 或 `python3 -B -m weftlark.sampling` 检查单行。用 [`SamplingLog`](../weftlark/sampling.py) 对一个已核对的装载与委托按接收顺序追加记录。检查跨帧改写、延后补记和机会复用。`counts()` 中 `help_links` 统计已关联的不同求助编号，总求助数以原执行事件为准。审核端仍需核对原始内容和事件来源。
+3. 在控制线程以外调用 [`weftlark-sampling`](../crates/wire/src/sampling.rs) 或 `python3 -B -m weftlark.sampling` 检查单行。用 [`SamplingLog`](https://github.com/genglyu/weftlark-python/blob/main/weftlark/sampling.py) 对一个已核对的装载与委托按接收顺序追加记录。检查跨帧改写、延后补记和机会复用。`counts()` 中 `help_links` 统计已关联的不同求助编号，总求助数以原执行事件为准。审核端仍需核对原始内容和事件来源。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --bin weftlark-sampling
 python3 -B protocol/conformance.py --sampling --case SAMP-01 --emit | target/release/weftlark-sampling
-python3 -B protocol/conformance.py --sampling -- python3 -B -m weftlark.sampling
 ```
 
 ## 在等待期间维持局部闭环
@@ -202,7 +199,6 @@ python3 -B protocol/conformance.py --sampling -- python3 -B -m weftlark.sampling
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --bin weftlark-transition
 python3 -B protocol/conformance.py --transition --case TR-86 --emit | target/release/weftlark-transition
-python3 -B protocol/conformance.py --transition --case TR-86 --emit | python3 -B -m weftlark.transition
 ```
 
 ## 在其他工程里使用
@@ -211,7 +207,7 @@ python3 -B protocol/conformance.py --transition --case TR-86 --emit | python3 -B
 
 ```toml
 [dependencies]
-weftlark = { path = "../weftlark-framework" }
+weftlark = { path = "../weftlark-rust" }
 ```
 
 默认[核心](../src/lib.rs)不调用操作系统或分配器，禁止 `unsafe`。在框架根目录或下游只使用此库都无需注册表缓存。[可选组件](../crates/Cargo.toml)包含使用标准库的 [JSON Lines 适配器](../crates/replay/src/main.rs)。[独立示例](../examples/README.md)按用途开启特性，应用不依赖示例。三个工作区的构建、安装和依赖关系见[安装说明](installation.zh-CN.md)。
@@ -223,7 +219,7 @@ cargo run --manifest-path examples/Cargo.toml --locked --features core --example
 cargo test --locked --test execution
 ```
 
-已有 C++ 调用方可继续链接 [`weftlark::runtime`](cpp.zh-CN.md)。两种库各用自己的原生接口。仿真实验和逐行回放可直接替换进程路径。Rust 版没有假定 C++ ABI 或厂商驱动兼容。
+已有 C++ 调用方可继续链接 [`weftlark::runtime`](https://github.com/genglyu/weftlark-cpp/blob/main/docs/cpp.zh-CN.md)。两种库各用自己的原生接口。仿真实验和逐行回放可直接替换进程路径。Rust 版没有假定 C++ ABI 或厂商驱动兼容。
 
 ## 按资源选择存储
 
@@ -257,16 +253,14 @@ JSON 回放中的角色和来源仅为合成声明。`--scope RUN` 只启用仿�
 
 [Lock 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/lock-v1.md)把对决策产生影响的内容和本次运行的设备、模型、适配与通信区分开。[通信边界](https://github.com/genglyu/weftlark-protocol/blob/main/guides/transport.md)允许进程内调用和外部通信共用相同的技能及验收器。可参考 [ROS 2 双向回放](validation/transport/README.md)校验新通道。完整工作区的 [weftlark-wire](../crates/wire) 使用标准库、serde、serde_json 和 sha2。`weftlark` 控制核心仍无第三方依赖。
 
-1. 用 [Archive](../weftlark/lock.py) 的 `publish` 保存行为，`prepare` 指定环境、资源配置和新运行号。应用在复核后单独保留批准的绑定摘要。对已装载字节计算实际清单，调用 `inspect` 复核。单机仿真可用 `claim_simulation` 在同一目录用硬链接登记一次性运行，崩溃后也不重新使用。这里没有实现跨机器互斥、持久化物理控制权或存储容灾。
+1. 用 [Archive](https://github.com/genglyu/weftlark-python/blob/main/weftlark/lock.py) 的 `publish` 保存行为，`prepare` 指定环境、资源配置和新运行号。应用在复核后单独保留批准的绑定摘要。对已装载字节计算实际清单，调用 `inspect` 复核。单机仿真可用 `claim_simulation` 在同一目录用硬链接登记一次性运行，崩溃后也不重新使用。这里没有实现跨机器互斥、持久化物理控制权或存储容灾。
 2. Rust 装载方用 `weftlark_wire::lock::verify` 核对行为清单、运行清单、受信批准值和实装摘要。返回的 `Installation` 固定初始配置。用 `open` 或 `open_with_audit` 创建 [Endpoint](../src/binding.rs)。嵌入式构建由受信启动代码提供安装结果。检查器不负责鉴权。
 3. 接收端按绑定确定 `Route`。入队时保存原始路由，出队时调用 `deliver(route, key, &event, read_clock)`。异绑定和错误来源在读时钟之前拒绝。有效事件按实际处理时刻推进。连接或环境改变后旧入口只允许收尾，不能在改回旧配置后重新接单。独立调度器仍要在无消息时调用 `tick`。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --bin weftlark-lock
 python3 -B protocol/conformance.py --lock -- target/release/weftlark-lock
-python3 -B protocol/conformance.py --lock -- python3 -B -m weftlark.lock
 cargo test --manifest-path crates/Cargo.toml --locked -p weftlark-wire --test installation
-python3 -B -m unittest tests.test_locking
 ```
 
 ## 接入一个技能
@@ -293,7 +287,7 @@ fn step_and_commit<P: Platform, A: Audit>(
 
 此例假设同一受信事件循环持有最终写入权限，并决定提交当前候选。若候选与提交分开调度，在提交端重新读取时间并沿用原任务键和序号。重新观测、撤销、否决或换代均可能使旧候选失效。执行端在提交前再次检查整个动作周期能否放入有效窗口。
 
-**技能存放在提供方。** [Program](../examples/rust/core/skills.rs) 持有本地程序表。高层可以设计、演示或训练候选版本，由应用评估后部署给局部提供方。更换建议方无需重新下发每一拍。用[学习历史](../weftlark/learning.py)的 `History.propose` 保存候选、`review` 保存复测、`packet` 和 `append` 请求采纳或回退。`append` 调用离线 Rust 检查器，根据预期的上一条选择原子追加记录。一个目录记录一个适用范围。`export_git` 可导出新的本地裸库，`selected` 保存选择历史，`reviews/*` 保留候选与复测。原始证据和模型仍需单独保存。选择方、独立评价和可恢复性由应用保证。
+**技能存放在提供方。** [Program](../examples/rust/core/skills.rs) 持有本地程序表。高层可以设计、演示或训练候选版本，由应用评估后部署给局部提供方。更换建议方无需重新下发每一拍。用[学习历史](https://github.com/genglyu/weftlark-python/blob/main/weftlark/learning.py)的 `History.propose` 保存候选、`review` 保存复测、`packet` 和 `append` 请求采纳或回退。`append` 调用离线 Rust 检查器，根据预期的上一条选择原子追加记录。一个目录记录一个适用范围。`export_git` 可导出新的本地裸库，`selected` 保存选择历史，`reviews/*` 保留候选与复测。原始证据和模型仍需单独保存。选择方、独立评价和可恢复性由应用保证。
 
 装载方可以调用 `History.resolve(选择摘要, evidence=本次证据, assess=领域判定函数)`。判定函数接收历史范围及证据的原始字节，返回 `pass / fail / unknown`。只有仍是当前选择且适用时才返回待装载的版本号。证据缺失、核对期间发生回退、文件缺失等情况都不能启用默认版本。另为本次运行准备绑定并独立检查。
 
@@ -310,12 +304,11 @@ fn step_and_commit<P: Platform, A: Audit>(
 
 原始证据对应的物理含义、时间窗和独立性仍由受信接收方核对。组摘要标识条件。宿主需按评价契约解析这些条件，检查来源是否重复以及案例是否已经披露。
 
-可以从[本地归档用例](../tests/native/comparison.py)查看排序服务的旧能力保护、证据失效和回退。从框架根目录核对两种实现时运行以下命令。
+可以从[本地归档用例](https://github.com/genglyu/weftlark-python/blob/main/tests/native/comparison.py)查看排序服务的旧能力保护、证据失效和回退。从框架根目录核对两种实现时运行以下命令。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-wire --bin weftlark-learn
 python3 -B protocol/checks/test_comparison.py -- target/release/weftlark-learn
-python3 -B -m tests.native.comparison target/release/weftlark-learn
 ```
 
 ### 多个方案中，什么时候需要再看一眼
@@ -392,7 +385,7 @@ python3 -B protocol/checks/test_achievement.py --emit | target/release/examples/
 python3 -B protocol/checks/test_achievement.py -- target/release/examples/branch_selection --achievement
 ```
 
-[试验接入](validation/achievement/replay.py)把每个工位的固定题、另抽题及当轮选择投影到[离线对读入口](../crates/wire/src/collective/achievement.rs)。实际求助、参数、独立执行与协作结果由[另一个检查程序](validation/achievement/audit.py)核对。
+[试验接入](https://github.com/genglyu/weftlark-python/blob/main/docs/validation/achievement/replay.py)把每个工位的固定题、另抽题及当轮选择投影到[离线对读入口](../crates/wire/src/collective/achievement.rs)。实际求助、参数、独立执行与协作结果由[另一个检查程序](https://github.com/genglyu/weftlark-python/blob/main/docs/validation/achievement/audit.py)核对。
 
 ### 为下一轮练习保留候选
 
@@ -460,12 +453,12 @@ cargo test --manifest-path crates/Cargo.toml --locked -p weftlark-wire --test sh
 
 ### 跨机体学习与工业审核
 
-[CollectiveHistory](../weftlark/collective.py) 为每个主体和适用范围保留独立选择史。设定固定的学习构件 `part`，由受信的 `snapshot()` 提供当前接口、构型、适配、标定和成员。保存相应内容后再初始化基线。每个成员由其历史的 `member(role)` 提供当前选择和上下文，需按角色排序。应用在读取前排除递归环和资源别名。
+[CollectiveHistory](https://github.com/genglyu/weftlark-python/blob/main/weftlark/collective.py) 为每个主体和适用范围保留独立选择史。设定固定的学习构件 `part`，由受信的 `snapshot()` 提供当前接口、构型、适配、标定和成员。保存相应内容后再初始化基线。每个成员由其历史的 `member(role)` 提供当前选择和上下文，需按角色排序。应用在读取前排除递归环和资源别名。
 
 1. 以 `share()` 产生允许共享的条目，接收端用 `Contribution.stage` 检查独立取得的来源摘要并记录映射。发送和接收均拒绝把本机拟合、适配或标定摘要直接放进共享表。发布者另查条目语义与嵌套内容。接收端先核对每一槽的字节，再把不同内容各存一份。存储中断仍可能留下部分缓存，只有完整记录才能进入后续复核。
 2. 单纯转移不得覆盖本地条目。分支发生分歧时，从完整的可信历史用 `common_base` 找共同基础，再用 `merge` 比较共享表。捕获 `Conflict` 后查阅 `choices`，按槽显式指定分支选择摘要。无法确认基础就停止此次合并。
 3. 在目标上形成 `package`、`method` 和每次试验的 `receipt`。独立比较新旧版本，群体每次还要记录单独的共同结果。授权方提供可信 `origins` 和 `ancestor`。采纳时由 [Rust 检查器](../crates/wire/src/collective.rs)检查 [Collective 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/collective-v1.md) 和 Learning 1。初始与回退沿用 Learning 1。
-4. [IndustrialHistory](../weftlark/industrial.py) 固定 `skill` 的行为树和审核规则，只接受单一 `planner` 的候选。先用 `request(packet, **pins)` 归档拟议选择并取得请求摘要。独立审核方按[工业应用约束](https://github.com/genglyu/weftlark-protocol/blob/main/guides/industrial.md)留存报告、决定和当前有效状态。`lookup(request)` 从受信来源返回决定摘要，缺批或撤回返回 `None`。经批准才可 `append(packet, **pins)`。历史记录由 `audit(selection)` 查看，不能充当现行批准。
+4. [IndustrialHistory](https://github.com/genglyu/weftlark-python/blob/main/weftlark/industrial.py) 固定 `skill` 的行为树和审核规则，只接受单一 `planner` 的候选。先用 `request(packet, **pins)` 归档拟议选择并取得请求摘要。独立审核方按[工业应用约束](https://github.com/genglyu/weftlark-protocol/blob/main/guides/industrial.md)留存报告、决定和当前有效状态。`lookup(request)` 从受信来源返回决定摘要，缺批或撤回返回 `None`。经批准才可 `append(packet, **pins)`。历史记录由 `audit(selection)` 查看，不能充当现行批准。
 5. 重新装载时先 `resolve` 再 `inspect(选择摘要, 绑定摘要, 实际构件)`。本实现要求 `configure.resource` 等于主体、`configure.context` 等于上下文摘要。新运行仍需新委托。选择、原始证据、参考实现的 `choices` 目录及独立审批账本均须妥善保存。单机硬链接用于有条件地追加，无法代替跨机一致性或人员身份核验。
 
 [可运行示例](validation/collective/README.md)使用模拟审批。多主体 `collective.export_git` 只在新目录生成本地裸库，`selected/<scope>` 保留各自主线，`reviews/<review>` 保留复测。该导出不参与执行。
@@ -478,7 +471,7 @@ cargo test --manifest-path crates/Cargo.toml --locked -p weftlark-wire --test sh
 
 ## 用 clang-repl 试验
 
-C++ 对照实现保留 [clang-repl 与 FTLC 用法](cpp.zh-CN.md#用-clang-repl-试验)。Rust 的快速反馈可用 `cargo check --locked --all-targets --message-format=json` 和 `cargo test --locked --test execution`。两者都不访问实体设备。
+C++ 对照实现保留 [clang-repl 与 FTLC 用法](https://github.com/genglyu/weftlark-cpp/blob/main/docs/cpp.zh-CN.md#用-clang-repl-试验)。Rust 的快速反馈可用 `cargo check --locked --all-targets --message-format=json` 和 `cargo test --locked --test execution`。两者都不访问实体设备。
 
 ## 自行实现协议
 

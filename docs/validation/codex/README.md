@@ -1,6 +1,6 @@
 # 把 Codex 接入织翎后，哪些工作值得交给它
 
-2026-12-29 UTC · [接入接口](../../framework.zh-CN.md#可选的-codex-建议方) · [机器人工作区](../../harness.zh-CN.md) · [试验源码](../../../examples/codex_lab/) · [离线复核](../../../tools/check_codex.sh)
+2026-12-29 UTC · [接入接口](../../framework.zh-CN.md#可选的-codex-建议方) · [机器人工作区](../../harness.zh-CN.md) · [试验源码](../../../examples/codex_lab/) · [离线复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tools/check_codex.sh)
 
 **最有用的产物是一段可以在新机体上重复使用的程序。** Codex 读了 A 台的三条阶跃轨迹，写出一个根据响应设计动作的工具。A、B 两台各自用自己的记录拟合并练习，正常测试共通过 36/36。直接交换两台的动作表只通过 3/36。负载大幅变化后，旧表通过 0/24，同一程序重新拟合后通过 24/24，全程无需再次调用模型。
 
@@ -14,13 +14,13 @@
 
 ## 调用边界
 
-- [适配器](../../../weftlark/codex.py)在监督进程使用 [Codex 非交互接口](https://developers.openai.com/codex/noninteractive/)与[命令行参数](https://developers.openai.com/codex/cli/reference/)。本机 CLI 为 0.180.0。未指定模型，回执没有确切模型标识。两种任务均只要求一轮结构化回答。启用临时只读目录，禁用子智能体、搜索、读记忆、shell 等工具，检查事件顺序和唯一最终回复。工作进程仍需可用的 CLI 与账号，模型仅收到任务文字及指定的合成数据。Rust 核心、离线回放、协议均无需账号。
+- [适配器](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/weftlark/codex.py)在监督进程使用 [Codex 非交互接口](https://developers.openai.com/codex/noninteractive/)与[命令行参数](https://developers.openai.com/codex/cli/reference/)。本机 CLI 为 0.180.0。未指定模型，回执没有确切模型标识。两种任务均只要求一轮结构化回答。启用临时只读目录，禁用子智能体、搜索、读记忆、shell 等工具，检查事件顺序和唯一最终回复。工作进程仍需可用的 CLI 与账号，模型仅收到任务文字及指定的合成数据。Rust 核心、离线回放、协议均无需账号。
 - 宿主冻结一次请求的上下文。票据绑定上下文摘要、提示词、回复格式、图片顺序和剩余期限。答复仅可取一次，领域检查前后两次复核当前上下文和单调时钟。票据用于关联，不能授予写入权。网络与进程等待在工作线程中，约束动作的时限可以先到。实测耗时包含本机启动和外部服务等待，不能作为推理时延上界。
-- [实测时的源码](https://github.com/genglyu/weftlark-framework/tree/ab219c0/examples/codex_lab)与[接口](https://github.com/genglyu/weftlark-framework/blob/ab219c0/weftlark/codex.py)保留在版本历史。后续加强事件格式检查、调用失败处理、宿主交付核对与无有效图像时拒发。[单元测试](../../../tests/test_codex.py)与[仿真接口测试](../../../tests/native/codex_lab.py)使用替身检查进程错误、错误方向、主动放弃、超期、上下文更改和证据不符。这些测试不计入实测调用。
+- [实测时的源码](https://github.com/genglyu/weftlark-rust/tree/ab219c0/examples/codex_lab)与[接口](https://github.com/genglyu/weftlark-rust/blob/ab219c0/weftlark/codex.py)保留在版本历史。后续加强事件格式检查、调用失败处理、宿主交付核对与无有效图像时拒发。[单元测试](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/test_codex.py)与[仿真接口测试](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/native/codex_lab.py)使用替身检查进程错误、错误方向、主动放弃、超期、上下文更改和证据不符。这些测试不计入实测调用。
 
 ## 求助时仿真继续运行
 
-[中断程序](../../../examples/codex_lab/interrupt.py) · [两次实测](interrupt.json) · [事件与轨迹复算](../../../examples/codex_lab/live_audit.py)
+[中断程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/interrupt.py) · [两次实测](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/interrupt.json) · [事件与轨迹复算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/live_audit.py)
 
 种子 `12201`，每拍 250 ms。第 0 拍肩关节指令增加 350 mrad，第 1 拍观测与登记的方向预测冲突，局部保持设定值并求助。第 2 拍目标移动。给 Codex 的只有前两张 RGB 图和问题。此次标定已排除外力及电机失效，安装方向有正、反两种，另允许答复无法判断。两次均答反向。此处没有授予额外试动权。
 
@@ -33,13 +33,13 @@
 
 ### 有两种物理解释时
 
-[配对问题](../../../examples/codex_lab/camera.py) · [原始答复摘要](camera.json) · [试动的实际效果](../attention/README.md)
+[配对问题](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/camera.py) · [原始答复摘要](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/camera.json) · [试动的实际效果](../attention/README.md)
 
 选用 `10303、10307、10309` 三个起点。反装与正装受短时外力时，两张可见图像逐字节相同。每个起点分别给出和省去已有反例提示，交替顺序。六次均报告顺时针并建议先做一次获准的小幅试动。耗时 8.246 至 14.623 秒，中位数 11.602 秒，六次都超过 1 秒期限。此组只记录建议，没有调用动作端口。两次早期预试分别选择直接反转与先试动，问题措辞和可用信息也不同，单列保存。无法据此把回答差异归因于某句提示。
 
 ## 一次生成，两台滑台分别形成记忆
 
-[交付请求](../../../examples/codex_lab/slides.py) · [原始程序](shape.py.txt) · [预测与限制](author.json) · [打包与隔离](../../../examples/codex_lab/package.py) · [405 场统计](results.json)
+[交付请求](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/slides.py) · [原始程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/shape.py.txt) · [预测与限制](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/author.json) · [打包与隔离](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/package.py) · [405 场统计](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/results.json)
 
 CLI 用时 85.304 秒。返回 7,917 字节的 Python 源码、可证伪的预测和适用假设。模型预测至少一张表能在 A 台三种练习条件下都合格。它从位置与指令估计各轴的二阶振荡、衰减，用卷积和数值优化安排目标增量，再考虑量化做离散微调。输入字段、表格格式、试练上限、目标与评分标准由宿主给定。模型没有看到保留集、评分真值或 B 台数据，也没有更新模型权重。
 
@@ -56,7 +56,7 @@ CLI 用时 85.304 秒。返回 7,917 字节的 Python 源码、可证伪的预�
 
 ## 同样的练习费用能得到什么
 
-[固定条件](../../../examples/codex_lab/loads.py) · [配对核对](../../../examples/codex_lab/audit_loads.py) · [同等试练结果](loads.json) · [扩大预算](budget.json)
+[固定条件](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/loads.py) · [配对核对](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/audit_loads.py) · [同等试练结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/loads.json) · [扩大预算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/budget.json)
 
 两台各用 0.8 至 2.6 倍的 10 个中心质量。每组在中心和 ±5% 采三条阶跃。保留条件为每个中心的 ±3%、±15% 与四个不同目标，共 320 个。比较两工具时按各自原序，只让双方试相同数量的表，取两者可提供数量的较小值，每组 2 至 10 张。一次练习指在一种条件下运行一张表。
 
@@ -69,11 +69,11 @@ CLI 用时 85.304 秒。返回 7,917 字节的 Python 源码、可证伪的预�
 
 两工具都实际执行的 240 个条件均通过。CLI 工具在 B 台的部分重载组只获前两个名额，没有合格表。因此要同时报告覆盖率和实际执行结果。总计 1,936 场，包括 60 次共用采样、两边各 354 次练习与 1,168 场实际测试。缺少合格表的条件不计作通过。
 
-事后将[预算上限](../../../examples/codex_lab/budget.py)从 1 张扫到 12 张，相同机体、条件、动作表可复用已有证据，补做 1,454 场，其中 366 场为练习。CLI 工具上限为 6 时通过 288/320，16 个条件未执行、16 个求助。上限 7 和 12 时均通过 320/320，分别需 420 和 720 次练习。另一工具最多给出 10 张，共 354 次练习。这个拐点是事后观察，不能当成通用推荐值。
+事后将[预算上限](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/budget.py)从 1 张扫到 12 张，相同机体、条件、动作表可复用已有证据，补做 1,454 场，其中 366 场为练习。CLI 工具上限为 6 时通过 288/320，16 个条件未执行、16 个求助。上限 7 和 12 时均通过 320/320，分别需 420 和 720 次练习。另一工具最多给出 10 张，共 354 次练习。这个拐点是事后观察，不能当成通用推荐值。
 
 ## 新条件下何时停止练习
 
-[预先固定的策略与条件](../../../examples/codex_lab/stopping.py) · [分组统计与各组实际试用数量](stopping.json)
+[预先固定的策略与条件](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/stopping.py) · [分组统计与各组实际试用数量](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/stopping.json)
 
 另取两台的 10 个中心质量，0.9 至 2.7 倍，每档相隔 0.2。阶跃和练习目标改为 (−11.2, +12.1) mm，训练仍只含中心和 ±5%。新测试采用另四个目标与三个偏差档，每档 160 个条件。排除已用于练习及上一批保留集的组合。先冻结全部选择再打开测试。策略只能依次查看已经试过的部分。
 
@@ -92,7 +92,7 @@ CLI 用时 85.304 秒。返回 7,917 字节的 Python 源码、可证伪的预�
 
 ## Rust 部署路径和证据复核
 
-[局部技能](../../../examples/codex_lab/memory.rs) · [提交检查](../../../examples/codex_lab/replay.rs) · [独立动力学复算](../../../examples/codex_lab/physics.py) · [回放统计](native.json)
+[局部技能](../../../examples/codex_lab/memory.rs) · [提交检查](../../../examples/codex_lab/replay.rs) · [独立动力学复算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/physics.py) · [回放统计](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/native.json)
 
 - 原滑台实验由 Python 选择本地动作、Rust 检查提交。另用 `LocalSkill<Inline<2>>` 仅接收动作表、目标和逐拍量化观测。两轴、20 行只在这项样例里固定。对 405 + 1,936 + 1,454 + 3,039 = 6,834 场逐拍复核，共 133,661 次写入和 1,094 次求助均一致。程序不读评分真值、模型源码或后续目标。缺少当前拍读数时，即使上次观测在资源有效期内也求助。
 - [桌面回放外壳](../../../examples/rust/wire/slide_memory.rs)使用标准库解析 JSON。控制计算和模拟写入使用固定存储及整数运算。[独立指令测试](../../../examples/codex_lab/probe.rs)将 A 台所选的 80 字节表编入无堆分配器的模块。无导入 WebAssembly 与 Cortex-M4 指令仿真各验证正常写完 20 步、第 5 拍缺测时只写 4 步、末拍预测越界时停在第 19 步。这些检查没有测设备时限。
@@ -113,7 +113,7 @@ python3 -B -m tests.native.slide_pipe target/release/examples/slide_memory
 
 ### 离线重做仿真
 
-本机 Linux，Cargo 1.101.0、Python 3.14.4、MuJoCo 3.10.0、Pillow 13.0.0、NumPy 2.5.5、SciPy 1.18.1、EGL、Bubblewrap 0.11.1 和 util-linux prlimit 2.41.3。使用已核准的本地 RoboHarness 目录。[清单](../../../examples/authoring/dex.sha256)限定此次使用的文件。仓库根执行，输出路径须未使用。
+本机 Linux，Cargo 1.101.0、Python 3.14.4、MuJoCo 3.10.0、Pillow 13.0.0、NumPy 2.5.5、SciPy 1.18.1、EGL、Bubblewrap 0.11.1 和 util-linux prlimit 2.41.3。使用已核准的本地 RoboHarness 目录。[清单](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/authoring/dex.sha256)限定此次使用的文件。仓库根执行，输出路径须未使用。
 
 ```sh
 export ROBOHARNESS_ROOT=/absolute/path/to/RoboHarness-932a6b11c04e432518743d6cabb0488d68804829
@@ -134,7 +134,7 @@ export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2
 tools/check_codex.sh build/codex-recheck --loads --watch --relearn
 ```
 
-原始数据留在本机 `build/codex-session-01`、`build/codex-loads-02`、`build/codex-stopping-04`。重跑目录为 `build/codex-replay-05`。未发布完整轨迹、工作区或账号数据。未纳入统计的尝试包括早期渲染缺失标记和未完成的预算批次。`codex-stopping-02` 和 `-03` 均在 A 台的同一处本地调用超时。该条件分开重跑两批各 96 场均完成。排查发现服务处理类的闭包会保留已关闭的评测器直到循环回收，改用[单次服务持有](../../../examples/roboharness_probe.py)后，连续 24 场残留对象从 24 降为 0。保留 5 秒超时和原始选择，丢弃中断批次的统计，整批重新运行。该现象不足以唯一确定超时原因。改用软件渲染重跑另一个[视觉试验](../visual/README.md)的 233 场，结果分组和求助数一致，总指令数由 1,514 变成 1,512。这里仍以原始图像核对给模型的输入。
+原始数据留在本机 `build/codex-session-01`、`build/codex-loads-02`、`build/codex-stopping-04`。重跑目录为 `build/codex-replay-05`。未发布完整轨迹、工作区或账号数据。未纳入统计的尝试包括早期渲染缺失标记和未完成的预算批次。`codex-stopping-02` 和 `-03` 均在 A 台的同一处本地调用超时。该条件分开重跑两批各 96 场均完成。排查发现服务处理类的闭包会保留已关闭的评测器直到循环回收，改用[单次服务持有](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/roboharness_probe.py)后，连续 24 场残留对象从 24 降为 0。保留 5 秒超时和原始选择，丢弃中断批次的统计，整批重新运行。该现象不足以唯一确定超时原因。改用软件渲染重跑另一个[视觉试验](../visual/README.md)的 233 场，结果分组和求助数一致，总指令数由 1,514 变成 1,512。这里仍以原始图像核对给模型的输入。
 
 ### 重新请求模型时
 

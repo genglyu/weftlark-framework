@@ -1,6 +1,6 @@
 # 两个相似工位，怎样识别同伴观测的局限
 
-[协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/peer.md) · [记录投影](projection.py) · [独立回放和计分](replay.py) · [输入与结果摘要](summary.json)
+[协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/peer.md) · [记录投影](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/peer/projection.py) · [独立回放和计分](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/peer/replay.py) · [输入与结果摘要](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/peer/summary.json)
 
 **一份观测可以在两种世界中得到完全相同的答复，却只在其中一种答对。** 例如 `20300-B` 的第一个输入，邻车 C 看到了 B，固定标记和工位电路都把 C 放在左室。Rust 从两个本地解中选出 `fit.0`。按左室真值评分，位置误差 0.65 mm。若车在右室、标记和电路同时错报为左室，这一答复就错了约 12 m。同一包的字节、依赖声明和判断过程都没有变化。
 

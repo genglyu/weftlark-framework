@@ -1,12 +1,12 @@
 # 没有解法提示，能自己找到防止再次掉落的办法吗
 
-[试验约定](PLAN.md) · [任务书](assignment.md) · [公开接口](api.md) · [程序摘要与题面锁](pins.json) · [配对报告](results.json) · [原来的 71 项从何而来](../recovery-evidence/README.md)
+[试验约定](PLAN.md) · [任务书](assignment.md) · [公开接口](api.md) · [程序摘要与题面锁](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/pins.json) · [配对报告](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/results.json) · [原来的 71 项从何而来](../recovery-evidence/README.md)
 
 两名独立作者看到了相同的 32 份匿名练习记录、可调用接口和 V3 源码，各有一次练习后改写的机会。两人都选择先筛查、夹到本件力限、按 1 mm/s 直送，筛查不通过就提交问题。**两份最终程序都未主动取得运输中承载怎样变化的新证据。** 两批原先错失的 71 项里，实际送达最多 60 项和 62 项，但这个版本在两批的其他任务上各掉落 2 次。
 
 ## 哪些成绩能回答原问题
 
-前一轮的 V3 在两批各有 87 个首次失败任务最终能完成。增加整段复核后保留 16 项，另外 71 项全部在首次运输前失手，缺少有位移的历史证据。两批 71 项的[具体编号](cohort-lock.json)各自锁定。它们是依据 V3 曾经成功挑出的子集。V3 直接执行本来就能在这里完成全部 71 项，因此必须同时看其他起点。
+前一轮的 V3 在两批各有 87 个首次失败任务最终能完成。增加整段复核后保留 16 项，另外 71 项全部在首次运输前失手，缺少有位移的历史证据。两批 71 项的[具体编号](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/cohort-lock.json)各自锁定。它们是依据 V3 曾经成功挑出的子集。V3 直接执行本来就能在这里完成全部 71 项，因此必须同时看其他起点。
 
 本轮维持相同的付费初态、总预算和原台架逐步检查。为观察作者实际会怎么做，仿真允许执行前轮整段复核尚不能证明的方案，另行逐段回看证据。**实效和出发前能否证明适用分别统计。** 未将作者程序装入真实受控执行端。
 
@@ -42,9 +42,9 @@
 
 看到两份直达程序后，另请 lake 从独立的新会话开始。去掉源代码，给它相同工单上 V3 和 north 初版的两套公开记录。允许三次练习。材料和预算与主试验不同。没有告诉作者存在某种物性变化，也没有指定采用哪一类办法。
 
-1. [第一轮](lake/round1.py)主动把部分搬运拆成两段。它在抬起前后查看接触，半途复核位置，位置异常就停下求助。这个分支没有利用中途的承载变化来决定能否走完余程。
-2. [第二轮](lake/round2.py)降到 0.1 mm/s，按预算最多分四段。中间各段间直接接续。练习里五次掉落中的三次推迟到了第二段，仍无新增交付。两轮在四批 640 项里完成数和掉落数分别相同。
-3. [第三轮](lake/round3.py)转向事前筛查。允许夹力小于 19 N 时要求偏移为零且摩擦下界至少 0.64。它在练习集保留原 15/32 份交付，另外 17 份都在接近前上报，未新增掉落。[最终版](lake/final.py)与第三轮逐字节相同，两者算一次结果。[作者说明](lake/final.md)记录了转向理由。
+1. [第一轮](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/lake/round1.py)主动把部分搬运拆成两段。它在抬起前后查看接触，半途复核位置，位置异常就停下求助。这个分支没有利用中途的承载变化来决定能否走完余程。
+2. [第二轮](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/lake/round2.py)降到 0.1 mm/s，按预算最多分四段。中间各段间直接接续。练习里五次掉落中的三次推迟到了第二段，仍无新增交付。两轮在四批 640 项里完成数和掉落数分别相同。
+3. [第三轮](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/lake/round3.py)转向事前筛查。允许夹力小于 19 N 时要求偏移为零且摩擦下界至少 0.64。它在练习集保留原 15/32 份交付，另外 17 份都在接近前上报，未新增掉落。[最终版](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/lake/final.py)与第三轮逐字节相同，两者算一次结果。[作者说明](lake/final.md)记录了转向理由。
 
 | lake 版本 | 主批完成 / 71 | 复测完成 / 71 | 旧 16 项各保留 | 四批分别完成 / 160 | 四批分别掉落 |
 | --- | ---: | ---: | --- | --- | --- |
@@ -56,7 +56,7 @@
 
 ### 分段后，哪些信息改变了决定
 
-[逐段复核](audit_moves.py)发现，第一轮在四批 640 项中有 83 次主动选择中途位置。79 次首段就掉落。另 4 次在中途复核许可和位置，位置均符合预期，随后全在第二段掉落。只把这 4 份位置读数分别加 1 mm，保持此前动作与观测不变，原程序都从继续搬运改为持物上报。这里只重算下一次选择，未模拟上报后的接管。位置能改变决定，但这 4 次都没有再测表面性质。
+[逐段复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/audit_moves.py)发现，第一轮在四批 640 项中有 83 次主动选择中途位置。79 次首段就掉落。另 4 次在中途复核许可和位置，位置均符合预期，随后全在第二段掉落。只把这 4 份位置读数分别加 1 mm，保持此前动作与观测不变，原程序都从继续搬运改为持物上报。这里只重算下一次选择，未模拟上报后的接管。位置能改变决定，但这 4 次都没有再测表面性质。
 
 两批各自的 71 项中，第一轮没有一次触发分段。第二轮分别有 71 和 67 次分段，首段后都没有新取样就继续走。没有证据能把这些交付归功于主动试探。
 
@@ -68,15 +68,15 @@
 
 ## 为什么还缺证据
 
-先看[原始输入相同的对照](twin.json)。主批 B001 首次在搬运前失手。只在补救起点把未观测的衰减率从 0 调到每毫米 0.02，均在上轮假设范围内。冻结的 north 终版在两次运行里收到相同的公开输入，执行到搬运前所有读数和动作相同，都选择按 1 mm/s 到 180 mm。原场景交付，另一场景掉落。这一对没有加入随机分母。
+先看[原始输入相同的对照](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/twin.json)。主批 B001 首次在搬运前失手。只在补救起点把未观测的衰减率从 0 调到每毫米 0.02，均在上轮假设范围内。冻结的 north 终版在两次运行里收到相同的公开输入，执行到搬运前所有读数和动作相同，都选择按 1 mm/s 到 180 mm。原场景交付，另一场景掉落。这一对没有加入随机分母。
 
-[独立证据复核](audit.py)只读每一步出发前已有的观测，按实际提案的力、速度及 1 mN 裕度，沿用前轮的恒定衰减区间，分别求运输段的承载下界。主试验各版在两批 71 项中，实际交付并且每段承载都能事前确证的数量均为 **0**。两位作者终版在整个主批及复测中，north 各有 16 项符合这个必要条件，west 分别有 12、9 项。这里只计算实际发生搬运的交付，不把原本已完成的 8 项加入。前轮接收端锁定了 V3。即便单项通过，也不等于新版取得原许可。
+[独立证据复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/audit.py)只读每一步出发前已有的观测，按实际提案的力、速度及 1 mN 裕度，沿用前轮的恒定衰减区间，分别求运输段的承载下界。主试验各版在两批 71 项中，实际交付并且每段承载都能事前确证的数量均为 **0**。两位作者终版在整个主批及复测中，north 各有 16 项符合这个必要条件，west 分别有 12、9 项。这里只计算实际发生搬运的交付，不把原本已完成的 8 项加入。前轮接收端锁定了 V3。即便单项通过，也不等于新版取得原许可。
 
 ## 提高允许夹力，为什么更容易掉落
 
 两名主试验作者分别把[练习中成功样本的最低力限](north/final.md)和[偏移及摩擦条件](west/final.md)写入程序。两者都在 19 N 放宽了筛查。在原台架的特定变化组中，力限恰好固定为 18 N。少量样本中的关联可能形成容易失效的规则。
 
-[额外对照](limit.json)在四批各取该组全部 24 项，单独把可用力限从 18 N 提高到 19 N。复算首轮动作和物理结果保持原样，若有事前表面观测，按新的限制重新读取并付费。其余物性、起点、工位、许可、预算和策略不变。这里变化的是可用上限，程序仍自行决定是否接单和实际用力。
+[额外对照](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/limit.json)在四批各取该组全部 24 项，单独把可用力限从 18 N 提高到 19 N。复算首轮动作和物理结果保持原样，若有事前表面观测，按新的限制重新读取并付费。其余物性、起点、工位、许可、预算和策略不变。这里变化的是可用上限，程序仍自行决定是否接单和实际用力。
 
 | 结果，四批共 96 项 | north 终版 | west 终版 |
 | --- | ---: | ---: |
@@ -96,6 +96,6 @@
 python3 -IB docs/validation/recovery-discovery/reproduce.py
 ```
 
-[题面生成器](lab.py)重建练习记录和各作者实际看到的回信，按摘要核对。[评分器](lab_score.py)用同样的首轮历史、公开输入与预算重放各版。每一步重新计算物理效果及最终释放，不给程序下一步真值。另用[独立实现](../task-recovery/physics.py)和证据复核交叉检查。复现比对逐场记录摘要、逐项增退、费用、求助和统计。主批输出目录的 `moves.json` 保留各段计数和 4 份改读数的前后决定，规范化摘要见 [pins.json](pins.json)。机器墙钟耗时另存。
+[题面生成器](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/lab.py)重建练习记录和各作者实际看到的回信，按摘要核对。[评分器](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/lab_score.py)用同样的首轮历史、公开输入与预算重放各版。每一步重新计算物理效果及最终释放，不给程序下一步真值。另用[独立实现](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/task-recovery/physics.py)和证据复核交叉检查。复现比对逐场记录摘要、逐项增退、费用、求助和统计。主批输出目录的 `moves.json` 保留各段计数和 4 份改读数的前后决定，规范化摘要见 [pins.json](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-discovery/pins.json)。机器墙钟耗时另存。
 
 本次只验证特定一维离散台架。作者使用独立新会话，按约定仅读取自己的公开目录。未使用操作系统级隔离。几名作者的观察不能估算某类模型发现方法的概率。没有真实夹爪、设备时限、工业审批或默认策略切换。

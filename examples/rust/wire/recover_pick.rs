@@ -10,7 +10,8 @@ use weftlark_wire::lock::{hash, hex, manifest_id};
 use weftlark_wire::parse::{parse, time};
 use weftlark_wire::recovery::{answer, review};
 
-const PROCEDURE: &[u8] = include_bytes!("../../../examples/recovery_lab/policy_v3.py");
+mod support;
+
 const PIN: &str = "3cdf7dde7bb2760e84f199dc1927d023b6288b93f38a5456969bd921cf9be718";
 const TICK: u64 = 1_000_000; // Logical time only.
 
@@ -107,11 +108,7 @@ fn propose(input: Value) -> Option<Value> {
 }
 
 fn main() -> io::Result<()> {
-    assert_eq!(
-        hex(&hash(PROCEDURE)),
-        PIN,
-        "review the changed procedure first"
-    );
+    support::check_source("examples/recovery_lab/policy_v3.py", PIN)?;
     let mut out = io::stdout().lock();
     for line in io::stdin().lock().split(b'\n') {
         let result = parse(&mut line?).and_then(propose).unwrap_or(Value::Null);

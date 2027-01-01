@@ -4,7 +4,7 @@
 
 ## 从一条开发反例修改规则
 
-先固定[扰动清单](replay.py)及其[摘要](results.json)，只将一个开发例交给编码智能体。夹爪第一次闭合时，编码器变化 10 mrad，间距缩短 100 µm。下一帧有一次 +45 mN 干扰。[原规则](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/routine-example.json)立即抬升，编码器报告 25 mm，随后夹力与物件高度却都是零，故执行通过、结果失败，转入求助。
+先固定[扰动清单](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/routines/feedback/replay.py)及其[摘要](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/routines/feedback/results.json)，只将一个开发例交给编码智能体。夹爪第一次闭合时，编码器变化 10 mrad，间距缩短 100 µm。下一帧有一次 +45 mN 干扰。[原规则](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/routine-example.json)立即抬升，编码器报告 25 mm，随后夹力与物件高度却都是零，故执行通过、结果失败，转入求助。
 
 [修订版](../../../../examples/routines/confirmed.json)在选择动作前多读当前相对起手的累计缩短量。夹力达 40 mN 且缩短至少 160 µm 才抬升。缩短不足时，40–59 mN 只在本夹具预设可继续闭合的条件下再闭合一拍，达到 60 mN 求助。原有在场、对准和 ≥90 mN 否决保留。动作与执行、结果判据完全相同。开发例第二次闭合后读到 50 mN、200 µm，随后抬升且两项验收通过。另以 10 个单帧输入核对 39/40、59/60、89/90 mN 和 159/160 µm 边界及在场、对准否决，均未模拟写入。
 

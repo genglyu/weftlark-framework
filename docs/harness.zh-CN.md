@@ -80,7 +80,7 @@
 
 ## 怎样接入一个 coding harness
 
-[框架](../weftlark/authoring.py)把已选的输入导出到全新目录。能读写文件、运行本地程序的 coding harness 就能在这里工作。接收端不依赖它的会话格式。Codex 可以直接打开该目录。[AGENTS.md](https://developers.openai.com/codex/guides/agents-md/) 给出项目指引，[非交互入口](https://developers.openai.com/codex/noninteractive/)适合用受控作业调用。其他开发环境可读同一份任务说明。
+[框架](https://github.com/genglyu/weftlark-python/blob/main/weftlark/authoring.py)把已选的输入导出到全新目录。能读写文件、运行本地程序的 coding harness 就能在这里工作。接收端不依赖它的会话格式。Codex 可以直接打开该目录。[AGENTS.md](https://developers.openai.com/codex/guides/agents-md/) 给出项目指引，[非交互入口](https://developers.openai.com/codex/noninteractive/)适合用受控作业调用。其他开发环境可读同一份任务说明。
 
 | 目录或文件 | 用途 |
 | --- | --- |

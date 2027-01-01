@@ -4,6 +4,8 @@
 
 **第一次接入**　从[按需安装](installation.zh-CN.md)选择最小构建，再看[本地技能](framework.zh-CN.md)和[可运行示例](../examples/README.md)。要写自己的扩展，先看[命名与接口规则](naming.md)，再接入[组件宿主](components.zh-CN.md)。
 
+[仓库选择、历史版本与跨语言检查](repositories.md) · [语言支持计划](../ROADMAP.md#语言支持路线)
+
 ## 按问题阅读
 
 | 你要判断什么 | 相关指南 |
@@ -12,9 +14,9 @@
 | 想按名称查询协议或核对保证 | [本地目录与 OpenAPI](reference.md) · [只读接口](openapi.json) · [形式化验证与边界](verification.md) |
 | 局部程序独立执行到哪一步 | [基本动作与组合](routines.zh-CN.md) · [Use 2 的持续保护](use2.zh-CN.md) · [失败后继续原任务](task-recovery.zh-CN.md) |
 | 多设备能否共用一次观察 | [机群任务](mission.zh-CN.md) · [同伴观测](peer.zh-CN.md) · [异步互助](assistance.zh-CN.md) · [多方询问](inquiry.zh-CN.md) · [恢复视野](visibility.zh-CN.md) |
-| 如何选择推演精度 | [方法选择](methods.zh-CN.md) · [枝境](grove.zh-CN.md) · [物理引擎绑定](engines.zh-CN.md) · [直线推送演练](simulation.zh-CN.md) |
+| 如何选择推演精度 | [方法选择](methods.zh-CN.md) · [枝境](grove.zh-CN.md) · [物理引擎绑定](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md) · [直线推送演练](https://github.com/genglyu/weftlark-python/blob/main/docs/simulation.zh-CN.md) |
 | 如何接入人或编码智能体 | [交互界面](interaction.zh-CN.md) · [外部策略](harness.zh-CN.md) · [编码智能体接入](robo-harness.zh-CN.md) · [方案验证](harness-safety.zh-CN.md) |
-| 如何看其他语言的实现 | [C++ 对照](cpp.zh-CN.md) · [Python 原型](control.md) · [语言支持计划](../ROADMAP.md#语言支持路线) |
+| 如何看其他语言的实现 | [C++ 对照](https://github.com/genglyu/weftlark-cpp/blob/main/docs/cpp.zh-CN.md) · [Python 原型](https://github.com/genglyu/weftlark-python/blob/main/docs/control.md) · [语言支持计划](../ROADMAP.md#语言支持路线) |
 
 ## 判断一份结果是否仍然适用
 

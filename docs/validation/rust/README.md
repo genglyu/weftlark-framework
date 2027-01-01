@@ -2,7 +2,7 @@
 
 **历史基线。** 本页的命令和计数对应迁移时期的 0.1 工作树。现行验证用[分组入口](../../validation.zh-CN.md)，不能把当时的时延与测量范围直接沿用到现在。
 
-2026-12-29 · [接入指南](../../framework.zh-CN.md) · [C++ 对照](../../cpp.zh-CN.md) · [独立协议](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [总记录](../../validation.zh-CN.md)
+2026-12-29 · [接入指南](../../framework.zh-CN.md) · [C++ 对照](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/cpp.zh-CN.md) · [独立协议](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [总记录](../../validation.zh-CN.md)
 
 本次将 [Rust 核心](../../../src/lib.rs)和 [Rust 回放程序](../../../crates/replay/src/main.rs)设为官方框架。协议仍为 0.1 和可选 Scope 1，子模块固定在 [7938efe](https://github.com/genglyu/weftlark-protocol/tree/7938efe357ac33b02d4d4cd5c306b0e215548f0d)。支持自定义实现，不要求第三方使用 Rust。C++ 的库、头文件、CMake 包、回放程序及交互工具保持独立。
 
@@ -20,18 +20,18 @@ WEFTLARK_SIM_PYTHON="$(command -v python3)" tools/check.sh
 | 检查 | 结果 |
 | --- | --- |
 | 三个独立实现 | Rust、C++、Python 各通过基础 67/67 共 560 个事件，来源 12/12 共 168 个事件 |
-| [扰动对照](../../../tests/native/differential.py) | 种子 20261229–20261252。Rust 与 Python、C++ 与 Python 分别对照 21,514 个事件，含 11,789 次拒绝和 632 次模拟写入，未发现差异 |
+| [扰动对照](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/native/differential.py) | 种子 20261229–20261252。Rust 与 Python、C++ 与 Python 分别对照 21,514 个事件，含 11,789 次拒绝和 632 次模拟写入，未发现差异 |
 | [直接接口](../../../tests/execution.rs) | 异构驱动和审计、等待期限、新观测复核、代次切换、最大时间、全宽整数步长、来源隔离、同期限仲裁和过期拒绝。未发现失败 |
 | [双资源技能](../../../examples/rust/core/skills.rs) | 同时求助，手先得到建议。各自三次模拟写入。底盘成功，手部未知，两者均已交还 |
 | 既有工具 | 协议检查器 10 项、Python 原型 19 项、仿真集成 14 项通过。C++ 启用回放、MuJoCo、clang-repl 和 FTLC 时 CTest 14/14 通过 |
 
-在 [e346278](https://github.com/genglyu/weftlark-framework/tree/e346278) 的 C++ 选择器复现同期限反例。依次注册机械臂、底盘、手，请求到期刻度为 40、40、30。只有两个名额时，手插到首位，旧实现将机械臂挤到底盘之后。[efe538c](https://github.com/genglyu/weftlark-framework/commit/efe538cf4d3eb4a3c6980ff4d33c0c9f2c254045) 改为顺移已排好的候选。两种框架均测试了手和机械臂入选。属于框架的同优先级排序约定，基础协议没有增加新要求。
+在 [e346278](https://github.com/genglyu/weftlark-rust/tree/e346278) 的 C++ 选择器复现同期限反例。依次注册机械臂、底盘、手，请求到期刻度为 40、40、30。只有两个名额时，手插到首位，旧实现将机械臂挤到底盘之后。[efe538c](https://github.com/genglyu/weftlark-rust/commit/efe538cf4d3eb4a3c6980ff4d33c0c9f2c254045) 改为顺移已排好的候选。两种框架均测试了手和机械臂入选。属于框架的同优先级排序约定，基础协议没有增加新要求。
 
 ## 历史存档与闭环仿真
 
 下方两条命令只供保有原始记录并已切换到配套 0.1 检出目录的环境使用。可按[旧记录复核方法](../../validation.zh-CN.md#怎样复核旧记录)另建独立目录，将批次路径替换为原始记录的绝对路径。两种回放程序均须由该版源码构建。
 
-先比对本机原始批次和入库的逐场表。通过[存档检查](../../../examples/check_rail.py)，为每场和每个适配器重新创建进程，仅送入本次的 JSON Lines 输入。逐条核对返回值、原有独立验收和逐场记录。以下两批覆盖 MuJoCo 和 Isaac Sim PhysX，从 C++ 实验记录中回放，未重新积分动力学。
+先比对本机原始批次和入库的逐场表。通过[存档检查](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/check_rail.py)，为每场和每个适配器重新创建进程，仅送入本次的 JSON Lines 输入。逐条核对返回值、原有独立验收和逐场记录。以下两批覆盖 MuJoCo 和 Isaac Sim PhysX，从 C++ 实验记录中回放，未重新积分动力学。
 
 | 存档 | 场数 | 事件 | 模拟写入 | 拒绝 | Rust 或 C++ 与原记录差异 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -43,18 +43,18 @@ python3 -B -m examples.check_rail build/rail-verification/a683ce89a2584aac80a6 -
 python3 -B -m examples.check_rail build/rail-recovery/993c99a5a0f24170ae43 --native --native build/full/weftlark-replay
 ```
 
-命令假设已构建 [C++ 回放程序](../../../README.zh-CN.md#c-对照构建)，并保有原始压缩记录。单独的 `--native` 选取 Cargo 发布构建，带路径的 `--native` 增加指定的实现。新检出环境可以按[仿真复现](../../simulation.zh-CN.md#复现)生成新批次。首次用默认 Rust 入口运行 MuJoCo 冒烟组，种子 424242、物理步长 1 ms，4 场筛选和 21 场评估共 14,948 个事件，2,803 次模拟写入，2 次拒绝。独立轨迹评分未发现错误放行。
+命令假设已构建 [C++ 回放程序](../../../README.zh-CN.md#c-对照构建)，并保有原始压缩记录。单独的 `--native` 选取 Cargo 发布构建，带路径的 `--native` 增加指定的实现。新检出环境可以按[仿真复现](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/simulation.zh-CN.md#复现)生成新批次。首次用默认 Rust 入口运行 MuJoCo 冒烟组，种子 424242、物理步长 1 ms，4 场筛选和 21 场评估共 14,948 个事件，2,803 次模拟写入，2 次拒绝。独立轨迹评分未发现错误放行。
 
 ### 迁移后重新运行 MuJoCo
 
-重新克隆 [e87f957](https://github.com/genglyu/weftlark-framework/commit/e87f957a7a68a437a9240cd2724e3cfccb0a4bda) 及子模块，用空 Cargo 缓存完成 `cargo fetch --locked` 后断开 Cargo 的联网功能。`tools/check.sh` 包含的 Rust、Python 及可选 MuJoCo 检查均通过。另在原工作树的同一干净提交上，以默认 Rust 执行端重新运行以下两批。仿真步长为 0.5、1 和 2 ms，Python 3.14.4，MuJoCo 3.10.0。输入版本、环境、判据及可执行文件 SHA-256 见各批清单。
+重新克隆 [e87f957](https://github.com/genglyu/weftlark-rust/commit/e87f957a7a68a437a9240cd2724e3cfccb0a4bda) 及子模块，用空 Cargo 缓存完成 `cargo fetch --locked` 后断开 Cargo 的联网功能。`tools/check.sh` 包含的 Rust、Python 及可选 MuJoCo 检查均通过。另在原工作树的同一干净提交上，以默认 Rust 执行端重新运行以下两批。仿真步长为 0.5、1 和 2 ms，Python 3.14.4，MuJoCo 3.10.0。输入版本、环境、判据及可执行文件 SHA-256 见各批清单。
 
 | 运行清单 | 种子 | 场数 | 事件 | 模拟写入 | 协议拒绝 | 误放行 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| [常规 2d96de6b8cad4acabd1a](full.json) | 2026122901–2026122912 | 4 筛选 + 756 评估 | 420,115 | 78,209 | 72 | 0 |
-| [恢复 04934729aa424eb9b369](recovery.json) | 846001–846008 | 168 评估 | 138,608 | 25,768 | 0 | 0 |
+| [常规 2d96de6b8cad4acabd1a](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rust/full.json) | 2026122901–2026122912 | 4 筛选 + 756 评估 | 420,115 | 78,209 | 72 | 0 |
+| [恢复 04934729aa424eb9b369](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rust/recovery.json) | 846001–846008 | 168 评估 | 138,608 | 25,768 | 0 | 0 |
 
-新批次的 928 场、558,723 个事件逐条通过独立 Python 与两个原生回放程序的复核。[比较脚本](compare.py)再核对原 C++ 记录中的 MuJoCo 子集。先检查批次归属及每次输入、回复的运行号，再移除各自生成的运行号。常规组的旧推演日志少两个字段，新记录必须满足 `expanded == false` 且 `initial_rmse_um == fit_rmse_um` 后才可按旧格式对照。其余记录字段、逐场表和汇总表一致，包含初态、控制观测、写入、动力学轨迹和结论。分别改变一条动作、将布尔回复替换为整数或改动两个新增字段的任一个，均触发比较失败。
+新批次的 928 场、558,723 个事件逐条通过独立 Python 与两个原生回放程序的复核。[比较脚本](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rust/compare.py)再核对原 C++ 记录中的 MuJoCo 子集。先检查批次归属及每次输入、回复的运行号，再移除各自生成的运行号。常规组的旧推演日志少两个字段，新记录必须满足 `expanded == false` 且 `initial_rmse_um == fit_rmse_um` 后才可按旧格式对照。其余记录字段、逐场表和汇总表一致，包含初态、控制观测、写入、动力学轨迹和结论。分别改变一条动作、将布尔回复替换为整数或改动两个新增字段的任一个，均触发比较失败。
 
 ```sh
 python3 -B -m examples.rail --matrix full --output build/rust-migration
@@ -83,7 +83,7 @@ tools/check_freestanding.sh
 
 ### 控制计算
 
-[benchmark](../../../examples/rust/core/benchmark.rs)用合成时间驱动观测、局部决策和最终模拟写入。Linux 7.0.0-48-generic、Intel Core Ultra 9 285K、Rust 1.101.0 release，开启溢出检查。绑定 CPU 2，未隔离系统任务。每种轴数每轮预热 10,000 拍，测量 100,000 拍。[五轮数据](benchmark.csv)中，22 轴全循环 P50 逐轮中位数为 85 ns，P99 为 95 ns。最大观测为 17,756 ns。这里不包括唤醒、JSON、设备或总线延迟。
+[benchmark](../../../examples/rust/core/benchmark.rs)用合成时间驱动观测、局部决策和最终模拟写入。Linux 7.0.0-48-generic、Intel Core Ultra 9 285K、Rust 1.101.0 release，开启溢出检查。绑定 CPU 2，未隔离系统任务。每种轴数每轮预热 10,000 拍，测量 100,000 拍。[五轮数据](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rust/benchmark.csv)中，22 轴全循环 P50 逐轮中位数为 85 ns，P99 为 95 ns。最大观测为 17,756 ns。这里不包括唤醒、JSON、设备或总线延迟。
 
 ```sh
 cargo build --locked --release --examples
@@ -96,13 +96,13 @@ taskset -c 2 target/release/examples/benchmark
 
 每轮发布 5,000 拍，22 轴、周期 1 ms，使用单调时钟与固定的计划起点，延误不改变后续计划。模拟写入需保留完整 250 µs 动作窗口，窗口末端必须严格早于下一计划时刻。醒来时已过期的拍只推进时钟。其余拍在最终提交前重新读钟。错过的拍计入分母，不追补。统计和打印均在循环后进行。
 
-| [逐轮记录](guest.csv) | 发布 | 模拟写入 | 醒来已超期 | 窗口不足 | 写入后返回超期 |
+| [逐轮记录](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rust/guest.csv) | 发布 | 模拟写入 | 醒来已超期 | 窗口不足 | 写入后返回超期 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 首五次启动 | 25,000 | 24,993 | 3 | 4 | 0 |
 | 后五次启动 | 25,000 | 24,998 | 2 | 0 | 0 |
 | 合计 | 50,000 | 49,991 | 5 | 4 | 0 |
 
-从计划时刻到处理完成，各轮 P99 为 44,401–219,645 ns，最大观测为 1,930,932 ns。最迟唤醒为 1,930,240 ns。`active_ns` 只计未跳过的拍从唤醒到完成的时长。前五轮只保存计数和分位数，后五轮增加[逐拍异常记录](exceptions.csv)，两次跳过均在其中。`missed_deadlines` 与跳过数有重叠，不能再加一次。
+从计划时刻到处理完成，各轮 P99 为 44,401–219,645 ns，最大观测为 1,930,932 ns。最迟唤醒为 1,930,240 ns。`active_ns` 只计未跳过的拍从唤醒到完成的时长。前五轮只保存计数和分位数，后五轮增加[逐拍异常记录](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rust/exceptions.csv)，两次跳过均在其中。`missed_deadlines` 与跳过数有重叠，不能再加一次。
 
 复核需要本地可读的 x86-64 实时内核镜像、KVM、QEMU、静态 BusyBox、cpio、chrt 与 glibc。脚本仅把指定的本机程序和依赖放入临时内存盘。QEMU、固件和 ROM 目录可用 `--qemu`、`--bios`、`--roms` 指定。内核与宿主独立，脚本不会安装或重启宿主内核。
 

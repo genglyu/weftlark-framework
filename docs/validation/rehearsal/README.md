@@ -1,6 +1,6 @@
 # 用成品引擎做脑内推演
 
-2026-12-29 · [Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) · [控制与验收](../../simulation.zh-CN.md) · [推演器](../../../weftlark/sim/rehearsal.py) · [逐场](runs.csv) · [逐批](predictions.csv) · [学习试验](learning.csv) · [版本记录](history.json)
+2026-12-29 · [Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) · [控制与验收](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/simulation.zh-CN.md) · [推演器](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/weftlark/sim/rehearsal.py) · [逐场](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rehearsal/runs.csv) · [逐批](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rehearsal/predictions.csv) · [学习试验](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rehearsal/learning.csv) · [版本记录](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rehearsal/history.json)
 
 **任务前可以先试几种解法。执行途中可以因误差过大再想一次。熟练后允许直接执行。** 织翎负责限制谁能发问、可见哪些输入、谁能恢复动作、如何保留经验。物理推进使用现有的 MuJoCo 或 Omniverse Kit 中的 PhysX。接入其他引擎只需实现相应任务的初始化、推进、读数和版本描述，保持可观测量与单位的对应关系。该导轨例子使用 `reset(fixture)`、`advance(target_um)` 和可选的 `advance_many(targets_um)`，其他任务可以有自己的接口。
 
@@ -12,7 +12,7 @@
 | 内部推演 | 已经施加的目标、已测编码器读数、采样周期和校准误差。返回候选、预测轨迹、评分、假设和拟合偏差 | 每条分支重置模型。MuJoCo 另建 `MjData`，只共享只读模型。PhysX 在独立 Kit 进程为每条分支重建 USD 场景。预测没有执行端引用 |
 | 验收与回放 | 发问时刻、快照、模型、分支、许可、动作、反馈和最终判据 | Rust 与 Python 分别复核 Lock 1、Forecast 1 和执行事件。回放只比较目标与时间都吻合的已执行前缀，首个不同指令处截断 |
 
-任务设置见[原推送试验](../../simulation.zh-CN.md)。物理步长 1 ms，控制周期 10 ms，工件质量 0.35 kg，初始间隙 10 mm，无初速，执行侧两项偏置为零。内部模型总以阻力系数 8 N·s/m 起步，无法读取执行环境的实际系数。发问后以输入历史逐个试算 8、28、44、56，按编码器均方根误差选解。拟合误差超过 1,000 µm 时，基础版放弃，另行装载的扩展版允许试 68、80、92、96、100。这个误差限是实验经验值。估计量为有限假设中的一个点，没有后验概率保证。
+任务设置见[原推送试验](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/simulation.zh-CN.md)。物理步长 1 ms，控制周期 10 ms，工件质量 0.35 kg，初始间隙 10 mm，无初速，执行侧两项偏置为零。内部模型总以阻力系数 8 N·s/m 起步，无法读取执行环境的实际系数。发问后以输入历史逐个试算 8、28、44、56，按编码器均方根误差选解。拟合误差超过 1,000 µm 时，基础版放弃，另行装载的扩展版允许试 68、80、92、96、100。这个误差限是实验经验值。估计量为有限假设中的一个点，没有后验概率保证。
 
 局部程序每拍最大步幅为 2,400、1,600、700 µm。扩展版另有 500 µm。推演各个程序走完余程并再静置 40 拍，根据误差、速度和预警限剔除不合格候选，再选择所需拍数最少的一项。运行中要额外预测一拍复核等待。模型、步幅、触发预警与验收规则均预设。实体设备、真实负载和跨任务泛化尚未验证。
 
@@ -50,7 +50,7 @@ PhysX 在本机以 CPU 刚体动力学、Kit 容器和跨进程批量调用运�
 
 ## 从推演中学到什么
 
-[学习实验](../../../examples/remember_rail.py)另用 MuJoCo 的两个实例执行 38 场。一次恢复后，局部程序用预警前两拍的实际跟踪误差、恢复后三拍的实际步幅提取规则。触发值为 **8,580 µm**。目标与编码器差值达到该值且未超过 9,500 µm 的预警线时，由 normal 换为 gentle。选取前两拍的算法与备选程序由人给定。上层不能直接写入局部记忆。
+[学习实验](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/remember_rail.py)另用 MuJoCo 的两个实例执行 38 场。一次恢复后，局部程序用预警前两拍的实际跟踪误差、恢复后三拍的实际步幅提取规则。触发值为 **8,580 µm**。目标与编码器差值达到该值且未超过 9,500 µm 的预警线时，由 normal 换为 gentle。选取前两拍的算法与备选程序由人给定。上层不能直接写入局部记忆。
 
 - 先在 41、45、49 三种阻力独立试用，随后固定比较计划。留出种子 `3141501–3141508`，每个种子各有普通和高阻力一对，共 32 场。两组都从已知 normal 起步，按相同的随机间隙、质量、阻力和传感器偏置配对。
 - 两版都是 16/16 成功，未知 0。运行中推演与求助从 8 次降至 0 次。普通条件下的指令数不变。总下发拍数从 2,094 增至 2,112。更少的高层计算没有消除局部观测成本。
@@ -59,7 +59,7 @@ PhysX 在本机以 CPU 刚体动力学、Kit 容器和跨进程批量调用运�
 
 ## 复现
 
-使用当前协议子模块、Cargo 发布构建和带 MuJoCo 3.10.0 的 Python。每次指定新的输出目录。本机还使用 Isaac Sim `6.3.0-rc.22+release.62219.24a273b0.gl`，容器本地 ID 为 `sha256:7c1caf570b36406db126cf1ba1627b4cd22d43607dc66e59cdb8cda8b65aa94a`。仅在已有许可且已配置的[离线容器环境](../../simulation.zh-CN.md)中加入 `--physx`。省略它会只跑四场 MuJoCo 实验。
+使用当前协议子模块、Cargo 发布构建和带 MuJoCo 3.10.0 的 Python。每次指定新的输出目录。本机还使用 Isaac Sim `6.3.0-rc.22+release.62219.24a273b0.gl`，容器本地 ID 为 `sha256:7c1caf570b36406db126cf1ba1627b4cd22d43607dc66e59cdb8cda8b65aa94a`。仅在已有许可且已配置的[离线容器环境](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/simulation.zh-CN.md)中加入 `--physx`。省略它会只跑四场 MuJoCo 实验。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --workspace --release

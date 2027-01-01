@@ -1,9 +1,0 @@
-#include "lab.hpp"
-using namespace lab;
-Rig r;
-r.send(0, r.grant);
-r.send(1, Observe{{"mono","M12",1,0},1,true,{0}});
-r.send(2, Propose{1,1,10,{10}});
-r.send(3, Revoke{});
-r.send(3, Commit{1});
-%quit

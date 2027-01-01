@@ -2,15 +2,15 @@
 
 **协议 0.1 存档。** 原运行用框架 `f6fc3ce`、协议 `f7673b9`。原始轨迹请用[配套的旧版回放程序](../../validation.zh-CN.md#怎样复核旧记录)。现行示例产生单独的 0.2 批次。
 
-[机构、控制和复现](../../simulation.zh-CN.md) · [超范围恢复的独立复测](../recovery/README.md) · [版本和参数](manifest.json) · [初次推演](cold.json) · [本地程序卡](card.json) · [按引擎汇总](summary.csv) · [逐场数据](trials.csv)
+[机构、控制和复现](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/simulation.zh-CN.md) · [超范围恢复的独立复测](../recovery/README.md) · [版本和参数](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rail/manifest.json) · [初次推演](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rail/cold.json) · [本地程序卡](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rail/card.json) · [按引擎汇总](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rail/summary.csv) · [逐场数据](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/rail/trials.csv)
 
 在同一任务和仪表模型下，局部技能凭编码器和已执行设定值学会提前减速。高阻力下，允许求助和使用局部记忆两种策略各有 72 场通过。后者把求助从 72 次降到 0 次。普通阻力下记忆没有触发，72 对逐拍轨迹均与原程序相同。阻力远超推演范围时，记忆组 72 场都未完成。该规则只展示了单一任务下的有限适应。
 
 ## 试验设计
 
-- 在[框架 f6fc3ce](https://github.com/genglyu/weftlark-framework/commit/f6fc3ce42a618f71a84f6c6cff20f0d0ec65b8dc)和[协议 f7673b9](https://github.com/genglyu/weftlark-protocol/commit/f7673b97f4d9e0529d51606ed5af93c71cf13679)的干净工作树运行。Python 3.14.4、MuJoCo 3.10.0、Isaac Sim 6.3.0 镜像内的 Kit 与 PhysX CPU。镜像实际版本为 `6.3.0-rc.22+release.62219.24a273b0.gl`，镜像 ID 见清单。离线启动时有扩展目录探测和 OmniHub 重连警告，Kit 日志中没有 `[Error]`。
+- 在[框架 f6fc3ce](https://github.com/genglyu/weftlark-rust/commit/f6fc3ce42a618f71a84f6c6cff20f0d0ec65b8dc)和[协议 f7673b9](https://github.com/genglyu/weftlark-protocol/commit/f7673b97f4d9e0529d51606ed5af93c71cf13679)的干净工作树运行。Python 3.14.4、MuJoCo 3.10.0、Isaac Sim 6.3.0 镜像内的 Kit 与 PhysX CPU。镜像实际版本为 `6.3.0-rc.22+release.62219.24a273b0.gl`，镜像 ID 见清单。离线启动时有扩展目录探测和 OmniHub 重连警告，Kit 日志中没有 `[Error]`。
 - 四次 MuJoCo 筛选独立于评估。首次受助在 160 ms 求助、190 ms 收到建议、200 ms 恢复。局部规则用 140 ms 时的滞后 8.58 mm 作为切换值，从恢复后三拍各 0.7 mm 的步幅识别慢程序。三次独立复验分别在 150、140、140 ms 触发，均零求助且通过独立验收。
-- [评估矩阵](../../../weftlark/sim/matrix.py)在运行前固定。每个种子依次抽取初始间隙 8–12 mm、质量 0.30–0.40 kg、五种阻力系数和两种传感器偏差。阻力系数范围分别为 7–10、41–49、25–34、2.7–3.3、95–100 N·s/m。所有对照共享种子和初始参数。预试用的 424242 没有进入正式批次。
+- [评估矩阵](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/weftlark/sim/matrix.py)在运行前固定。每个种子依次抽取初始间隙 8–12 mm、质量 0.30–0.40 kg、五种阻力系数和两种传感器偏差。阻力系数范围分别为 7–10、41–49、25–34、2.7–3.3、95–100 N·s/m。所有对照共享种子和初始参数。预试用的 424242 没有进入正式批次。
 - 种子 2026122901–2026122912，共 12 个。每个种子在两引擎、三档物理步长下各测 21 种条件，共 1,512 场。每行 72 场包含同一组初态的六次引擎或步长对照，不能当作 72 个独立环境。模型和阈值由预试确定，没有用这批测试结果调整本批程序。
 - 时间指仿真时钟从任务开始到完成最后一次验收或结束观测。包括等待和停稳。退出证据缺失的一组只报告实际观测时长。全程观测，没有测试降低传感器采样率。
 
@@ -50,7 +50,7 @@
 
 ## 复核与限制
 
-1. 按[运行方法](../../simulation.zh-CN.md#复现)重新生成一批独立运行。目录名及运行标识每次重建。原批次 `a683ce89a2584aac80a6` 的事件、仪表轨迹和 Kit 日志只在本机，仓库内保留清单、筛选结果和逐场统计。
+1. 按[运行方法](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/simulation.zh-CN.md#复现)重新生成一批独立运行。目录名及运行标识每次重建。原批次 `a683ce89a2584aac80a6` 的事件、仪表轨迹和 Kit 日志只在本机，仓库内保留清单、筛选结果和逐场统计。
 2. 全部 1,516 场共 836,464 条协议事件和 155,697 次模拟写入。去除筛选后为 832,980 条事件和 155,026 次写入。在线逐条比对 C++ 与 Python 响应，再用离线程序重新生成参数组合、检查证据和复算表格。两次均通过。
 3. 1,512 场中 720 场成功，216 场失败，576 场未知。成功的 720 场中没有观察到与同频外部评分冲突的放行。未知中 144 场外部评分通过，另 432 场未通过。各类故障比例由实验设计确定，整体比例不代表实际任务成功率。
 4. 两个引擎 756 对的结果、阶段、退出原因和外部通过判断全部一致。仍有 332 对跟踪误差峰值不同、27 对时长不同、3 对求助次数不同。两引擎共用简化的伺服、单轴约束、仪表与评分规则，不能据此推断引擎等价、连续时间安全、无传感器技能可靠性或真机适用性。

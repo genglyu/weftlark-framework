@@ -1,5 +1,7 @@
 # 两辆观察车各看见一半，怎样一起回答
 
+> 下列命令在 Rust 仓运行。独立 Python 读端与跨语言对照分别在 [Python 仓](https://github.com/genglyu/weftlark-python)运行 `tools/check.sh current` 和 `tools/check.sh integration`，详见[版本选择](repositories.md)。
+
 [协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/inquiry.md) · [三组两时隙](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/inquiry-example.json) · [Rust 分配函数](../src/inquiry.rs) · [档案复核](../crates/wire/src/inquiry.rs) · [SLAM 归档对照](validation/inquiry/README.md)
 
 有一张换料工单需要核实车身和料盒。D 只能看车身，E 只能看料盒。此时要解决三个问题。谁能在同一时隙取得两端的发送名额？两份观测合起来能说明什么？交回发送名额之后，工位还由谁负责？
@@ -42,7 +44,7 @@ PY
 
 ### 在本机比较固定顺序和轮换
 
-以下小环不需要 SLAM 原始档案。用[样本生成器](validation/inquiry/projection.py)构造两份独立的五批记录。每批五个新问题、两个时隙，假定端口全部可用并在槽末归还。
+以下小环不需要 SLAM 原始档案。用[样本生成器](https://github.com/genglyu/weftlark-python/blob/main/docs/validation/inquiry/projection.py)构造两份独立的五批记录。每批五个新问题、两个时隙，假定端口全部可用并在槽末归还。
 
 ```sh
 python3 -B - <<'PY' | "${CARGO_TARGET_DIR:-target}/release/weftlark-inquiry" --series
@@ -120,7 +122,6 @@ fn main() {
 
 ```sh
 cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --test inquiry
-python3 -B -m tests.native.inquiry "${CARGO_TARGET_DIR:-target}/release/weftlark-inquiry"
 ```
 
 [专项测试](../crates/wire/tests/inquiry.rs)与[独立 Python 预期](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_inquiry.py)检查投票、错批、来源重叠、时间边界、跨批占用与工位退出。上面的工位历史是单独构造的合成例。不能把它补入缺少下游记录的 [SLAM 归档](validation/inquiry/README.md)。

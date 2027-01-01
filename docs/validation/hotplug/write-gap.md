@@ -1,6 +1,6 @@
 # 目录重读与不可撤回时刻
 
-[共享时钟接入](dependencies.md) · [合成样例](../../../examples/write_gap.py) · [归档复核](../../../examples/check_write_gap.py) · [结果与输入摘要](write-gap.json)
+[共享时钟接入](dependencies.md) · [合成样例](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/write_gap.py) · [归档复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/check_write_gap.py) · [结果与输入摘要](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/hotplug/write-gap.json)
 
 **2026-12-30　单时钟域，离线合成。** 在 64 个工位共用上游、目录登记迟 1.5 ms、初查后 1 ms 才假定写入的条件下，写前重读同一目录最多仍漏过 **26** 个工位。若始终不登记，重读对这类故障没有帮助。每条样例的 `actual=null`，没有设备写入、实测延迟或生产许可。
 
@@ -44,7 +44,7 @@ b − L < f ≤ w
 
 - **独立推算。** 每个工位独用上游、每四个共用、全场共用，分别有 64、16、1 个源。81 个源 × 3 种读写间隔 × 7 种通知条件 × 2 种检查位置，共 3,402 组、126 行汇总。对每个整数纳秒的故障，从初查时间表二分查找区间 `[f − (w − c), f + L − (b − c))` 内的工位，未登记时无上界。只在集合可能变化的端点切段，覆盖从 0 到最后假定写入时刻。另在边界及相邻时刻等 50,985 个取值上按事件顺序复查。无间隔时与前轮 9 组对照各核两次。
 - **宿主复核。** 五工位覆盖 73 种情景、810 次检查。另有 64 工位的 12 种情景，每个工位比较 3 个检查位置，共 2,304 次。各情景复用同一组时刻。独立互锁假设即时可见，未验证实际互锁、跨时钟误差、持续监督或现场可靠性。
-- **历史协议记录。** 只读 SLAM 的 `first_use_93QYHz`，原归档、当前 Rust 和独立 Python 对 13 组共 33,915 条记录逐条一致。归档中的工位子集报告和 [station.json](station.json) 逐字节一致。6,196 条子集已包含在 33,915 条中，不与故障推算和宿主检查相加。
+- **历史协议记录。** 只读 SLAM 的 `first_use_93QYHz`，原归档、当前 Rust 和独立 Python 对 13 组共 33,915 条记录逐条一致。归档中的工位子集报告和 [station.json](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/hotplug/station.json) 逐字节一致。6,196 条子集已包含在 33,915 条中，不与故障推算和宿主检查相加。
 
 ## 离线复现
 

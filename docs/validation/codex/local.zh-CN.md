@@ -1,16 +1,16 @@
 # 哪些异常要中断，哪些值得重新练习
 
-2026-12-29 UTC · [Codex 原始交付和台架](README.md) · [原始程序](shape.py.txt) · [学习记录](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md) · [复现脚本](../../../tools/check_codex.sh)
+2026-12-29 UTC · [Codex 原始交付和台架](README.md) · [原始程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/shape.py.txt) · [学习记录](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md) · [复现脚本](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tools/check_codex.sh)
 
 **同一条预警适合安排复练，却可能不适合立刻打断动作。** 在一组新条件中，末拍外推打断了 23 次本来可以成功的动作。在另一组重复任务中，把这条规则用于安排下次复练，连同位置和位移检查，后续目标通过 420/420。始终保留原动作表通过 317/420。复练后的表也有适用范围，负载回到原值时继续用新表只通过 28/132。
 
-这些试验共用[同一次 Codex 生成的数值工具](author.json)，没有新的模型调用。报警规则、练习安排、版本选择算法和验收判据由研究者预设。台架是两套不同质量的 MuJoCo 双滑台，使用两个 RoboHarness 客户端。每场从静止零位独立开始，仿真可重置。以 50 ms 为一拍，所有物理验收沿用[原判据](README.md#一次生成两台滑台分别形成记忆)。标定、练习和验收可以使用独立仿真评分，执行中的判断只能读到当时可见的量化位置、目标与指令。
+这些试验共用[同一次 Codex 生成的数值工具](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/author.json)，没有新的模型调用。报警规则、练习安排、版本选择算法和验收判据由研究者预设。台架是两套不同质量的 MuJoCo 双滑台，使用两个 RoboHarness 客户端。每场从静止零位独立开始，仿真可重置。以 50 ms 为一拍，所有物理验收沿用[原判据](README.md#一次生成两台滑台分别形成记忆)。标定、练习和验收可以使用独立仿真评分，执行中的判断只能读到当时可见的量化位置、目标与指令。
 
 ## 一次求助仍可能太迟
 
-[动作与监测](../../../examples/codex_lab/memory.rs) · [逐拍接入](../../../examples/codex_lab/sim_pipe.py) · [成对试验](../../../examples/codex_lab/watch.py) · [独立核对](../../../examples/codex_lab/audit_watch.py) · [逐档统计](watch.json)
+[动作与监测](../../../examples/codex_lab/memory.rs) · [逐拍接入](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/sim_pipe.py) · [成对试验](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/watch.py) · [独立核对](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/audit_watch.py) · [逐档统计](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/watch.json)
 
-原始动作表按时间给指令，每次下发前看一次位置。最后一次观测在 950 ms，验收还会检查 1,000 ms 的位置与速度。[停练试验](stopping.json)里，预留余量后停练的表在 ±24% 的 160 个条件中有 13 次失败未求助。按位置首先越界的时间分类，9 次在最后一次写入后才越界，3 次在此之前已越界但被 10 µm 的量化舍入掩盖，还有 1 次只在速度上不合格。前两类也可能同时违反速度要求。
+原始动作表按时间给指令，每次下发前看一次位置。最后一次观测在 950 ms，验收还会检查 1,000 ms 的位置与速度。[停练试验](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/stopping.json)里，预留余量后停练的表在 ±24% 的 160 个条件中有 13 次失败未求助。按位置首先越界的时间分类，9 次在最后一次写入后才越界，3 次在此之前已越界但被 10 µm 的量化舍入掩盖，还有 1 次只在速度上不合格。前两类也可能同时违反速度要求。
 
 先用这 160 份旧记录设计检查，再换另一批条件验证。保持原有缺测、行程和位置检查。从 850 ms 起，以下任一条件满足即可追加求助。
 
@@ -31,7 +31,7 @@
 
 ## 用异常触发下一轮练习
 
-[条件、触发与拟合](../../../examples/codex_lab/relearn.py) · [独立复算](../../../examples/codex_lab/audit_relearn.py) · [1,960 场统计](relearn.json)
+[条件、触发与拟合](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/relearn.py) · [独立复算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/audit_relearn.py) · [1,960 场统计](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/relearn.json)
 
 取前述 20 组预留余量停练所得的表。每组使用中心质量和 ±9%、±20%、±30% 的偏差，共 140 组。每组的质量在首轮、复练和后三项任务间保持不变。所有策略使用相同的首轮轨迹，均按原局部监测执行。新增预警只决定是否安排下一轮练习，不影响首轮下发。首轮 100/140 成功，40 次失败均保留在记录中。
 
@@ -54,7 +54,7 @@
 
 ## 复练成功后也要保留旧版本
 
-[选表代码](../../../examples/codex_lab/versions.py) · [新旧两张表的直接对照](versions.json) · [小动作试验](../../../examples/codex_lab/small_move.py) · [小动作结果](small_move.json)
+[选表代码](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/versions.py) · [新旧两张表的直接对照](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/versions.json) · [小动作试验](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/small_move.py) · [小动作结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/small_move.json)
 
 取完整预警选中的 44 组，每组保留原表及复练后的表。比较负载维持、负载恢复和负载按相同幅度偏向另一侧。每种情况再测三个新目标。标定时用相同初态的阶跃分别记录 50 ms 和 100 ms 的两轴位置，按当时实际指令归一化并为两侧读数各留 5 µm。候选中只有一项与全部观测相容时才选表。只用第一个样本与两个都用在本批得到相同选择。
 
@@ -74,6 +74,6 @@
 
 从[复现入口](README.md#复现)运行 `--watch` 可复核逐拍读写次序和独立评分，`--relearn` 可复核触发、复练与版本选择。两者均需要停练组的选表，脚本默认重做，也能传入原始归档逐项核对。原始资料在本机 `build/codex-watch-01`、`build/codex-relearn-01`、`build/codex-versions-01` 和 `build/codex-small-02`。版本选择和试探均为本地实验，没有改变运行中的选择、设备权限或工业审批。
 
-[原 6,834 场](native.json)和[追加的 4,296 场](additional.json)都能把目标、动作表和逐拍量化读数交给独立 Rust 技能，复现 216,084 次写入与 2,312 次求助。另 1,280 场由增加检查的 Rust 技能直接运行，合计写入 25,157 次，求助 163 次。两类合计 12,410 场，包含练习、故障和对照，不能充当单一成功率的分母。桌面进程间管道只供同步仿真，不提供任何硬实时承诺。
+[原 6,834 场](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/native.json)和[追加的 4,296 场](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/additional.json)都能把目标、动作表和逐拍量化读数交给独立 Rust 技能，复现 216,084 次写入与 2,312 次求助。另 1,280 场由增加检查的 Rust 技能直接运行，合计写入 25,157 次，求助 163 次。两类合计 12,410 场，包含练习、故障和对照，不能充当单一成功率的分母。桌面进程间管道只供同步仿真，不提供任何硬实时承诺。
 
 对织翎的建议是把**本轮停止、后台复练和下次选版**作为三个分开的决定。每次触发都要记录可见证据和当时还来得及做什么。复练保留旧表及其适用范围。下次条件不明时先检查，缺乏依据则求助或重新规划。即使模型、工具和表都来自同一次交付，是否值得执行仍由当次证据和本地权限决定。

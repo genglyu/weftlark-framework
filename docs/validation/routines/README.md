@@ -6,7 +6,7 @@
 
 | 复核对象 | 证据 | 结论边界 |
 | --- | --- | --- |
-| [跨语言解释](../../../tests/native/routine.py) | [独立 Python 实现](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_routine.py)与 [Rust CLI](../../../crates/wire/src/routine.rs) 对照 1,000 条合成记录，逐字段、逐类型一致 | 807 求助、7 局部结束、7 等待观测、16 待选择、11 待写入、151 格式拒绝、1 程序版本不符。分布由反例设计决定 |
+| [跨语言解释](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/native/routine.py) | [独立 Python 实现](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_routine.py)与 [Rust CLI](../../../crates/wire/src/routine.rs) 对照 1,000 条合成记录，逐字段、逐类型一致 | 807 求助、7 局部结束、7 等待观测、16 待选择、11 待写入、151 格式拒绝、1 程序版本不符。分布由反例设计决定 |
 | [核心](../../../tests/routine.rs)和[接入](../../../crates/wire/tests/routine.rs) | 18 项核心和 3 项装载、档案测试，含两组各三路的 729 种读数组合、极端整数、129 轴零输入、撤销、串单、沉默、容量和原件重用 | 测试将缺测与冲突分开，重算正确不证明来源真实。没有设备端时限 |
 | [编码智能体改规则](feedback/README.md) | 一个开发反例，独立冻结的 56 组配对扰动，另有 10 个单帧边界。两种规则的 1,130 个历史前缀逐项一致 | 只在离散夹具上测执行与结果监督。缺证时可能实际持有仍求助，局部通过后还可能滑脱或夹错 |
 | [已归档的固定腕转笔](hand/README.md) | 整数程序和原树的 30,822 拍布尔判断一致，另一个择时模型对照固定一对时刻 | 归档能支持判断保留，未证明新规则可直接控制手或授权择时 |

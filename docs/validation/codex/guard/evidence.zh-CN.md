@@ -1,6 +1,6 @@
 # 报警后该看哪几拍
 
-2026-12-30 UTC · [主试验](README.md) · [先行约定](corroborate.zh-CN.md) · [370 行结果](corroboration.json) · [决策程序](../../../../examples/codex_lab/guard/corroborate.py) · [复现](reproduce.zh-CN.md#复核路试验)
+2026-12-30 UTC · [主试验](README.md) · [先行约定](corroborate.zh-CN.md) · [370 行结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/corroboration.json) · [决策程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/guard/corroborate.py) · [复现](reproduce.zh-CN.md#复核路试验)
 
 **一次异常可以立即唤起注意力。移交控制权还要看另一份观测能否解释异常，以及来不来得及纠正。** 在这批模拟故障中，A1 只复核报警当拍，仍误中断 120/360 次。连同上一拍一起复核，误中断降到 0/360。换成 B 并让复核路漏看两帧真实运动，同样的做法却少救回 52 场。不能把“两拍”写成织翎的统一要求。
 

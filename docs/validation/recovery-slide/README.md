@@ -1,6 +1,6 @@
 # 辨识方法过拟合后，哪些任务还可以继续
 
-**2027-01-01 · 二维滑台 · 第三轮离线合成实验**　[上一轮](../revision/README.md) · [评测设计](../../../examples/transfer_lab/RECOVERY_PLAN.md) · [冻结的新版程序](../../../examples/transfer_lab/recovered.py) · [接收端的独立检查](../../../examples/transfer_lab/coverage.py)
+**2027-01-01 · 二维滑台 · 第三轮离线合成实验**　[上一轮](../revision/README.md) · [评测设计](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/transfer_lab/RECOVERY_PLAN.md) · [冻结的新版程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/transfer_lab/recovered.py) · [接收端的独立检查](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/transfer_lab/coverage.py)
 
 **发现者在补测前就找到了旧探测程序失效的原因。** 同一批归零定位任务，旧辨识程序让 1,152 项全部停用。新程序靠本机重新探测完成 1,067 项。另做补充回放，只给没有发出命令的任务复核旧能力，又完成 57 项。两台没有得到新参数的滑台贡献了这 57 项。换回更早的条件，新程序却失去了上一版做成的 32 项。**保留新的探测方法作为候选，暂不替换默认方案。**
 
@@ -10,10 +10,10 @@
 
 | 交付顺序 | 作者可见的新增材料 | 作者的选择和可复核结论 |
 | --- | --- | --- |
-| 首次诊断 | [题面](brief.md)、[V2 程序](../../../examples/transfer_lab/revised.py)、[两台匿名记录](records.json) | [补测前](diagnosis.md)已发现采样锁在 13–16 与 44–47 两段，47 处仍异常，无法夹住边界。保留连续非线性和斜边区域等解释 |
-| 第一轮 | [作者请求](queries1.json)、[24 次回复](responses1.json) | 沿两个方向跨过原探测范围。[第一次修正](round1.md)将低边界缩到 21–24，高边界缩到 50–54 |
-| 第二轮 | [作者请求](queries2.json)、[24 次回复](responses2.json) | 低端 21 仍正常，22 开始偏移。高端 52 仍偏移，54 恢复。沿所测截面，最后一个异常整数可以是 52 或 53 |
-| 交付程序 | [第二阶段要求](assignment.md) | [V3 说明](model.md)与[代码](../../../examples/transfer_lab/recovered.py)将探测点的选择改成根据本机已见读数逐步决定，另写 `local` 提议未受影响的命令 |
+| 首次诊断 | [题面](brief.md)、[V2 程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/transfer_lab/revised.py)、[两台匿名记录](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/records.json) | [补测前](diagnosis.md)已发现采样锁在 13–16 与 44–47 两段，47 处仍异常，无法夹住边界。保留连续非线性和斜边区域等解释 |
+| 第一轮 | [作者请求](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/queries1.json)、[24 次回复](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/responses1.json) | 沿两个方向跨过原探测范围。[第一次修正](round1.md)将低边界缩到 21–24，高边界缩到 50–54 |
+| 第二轮 | [作者请求](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/queries2.json)、[24 次回复](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/responses2.json) | 低端 21 仍正常，22 开始偏移。高端 52 仍偏移，54 恢复。沿所测截面，最后一个异常整数可以是 52 或 53 |
+| 交付程序 | [第二阶段要求](assignment.md) | [V3 说明](model.md)与[代码](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/transfer_lab/recovered.py)将探测点的选择改成根据本机已见读数逐步决定，另写 `local` 提议未受影响的命令 |
 
 首次诊断时未交付局部恢复问题。作者看过 V2 的矩形假设和源代码，所以能检查它把什么写死了。场景机制、机器名、目标、评分真值及接收端算法未交给作者。盲测依靠独立上下文和读取约定，未以操作系统强制隔离。只有一位作者，不能据此估计其他智能体发现问题的概率。
 
@@ -27,7 +27,7 @@
 
 ## 预先约定的六组
 
-对同一台、同一目标和同一工况配对。前两行是同一批 36 台滑台，每台 32 项。后四行是另外 24 台滑台，每台也用同样的 32 个本机目标比较四种工况。一个机体在多种工况下重复使用。表内 5,376 个任务来自 60 台机体。完整路径各有自己的拟合和验证。前两行复用上轮 V1、V2 答卷。详见[独立复算](audit.json)。
+对同一台、同一目标和同一工况配对。前两行是同一批 36 台滑台，每台 32 项。后四行是另外 24 台滑台，每台也用同样的 32 个本机目标比较四种工况。一个机体在多种工况下重复使用。表内 5,376 个任务来自 60 台机体。完整路径各有自己的拟合和验证。前两行复用上轮 V1、V2 答卷。详见[独立复算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/audit.json)。
 
 | 条件 | 任务 | V1 成功 | V2 成功 | V3 成功 | V3 未发 | 对 V1 挽回 / 退步 | V3 新探测 / 新见证 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -47,7 +47,7 @@
 
 这里 **不采用未知的新参数**。从同一初态另问，若完整路径不可用，能否继续沿用不依赖未知变化的旧能力。三个分支分别使用当下已经拿到的材料，互不合并。V2 停用分支只给当时的 V2 读数。V3 中断分支只给至多 8 次读数，先记录所有建议，再继续采集。V3 缺见证分支给已完成的探测，仍不给新见证。两种提案都看不到未来测量和评分真值。
 
-**发现者与接收者有两套判断。** 发现者的 `local` 从测量残差推断正常点与变化点，可以另找一条不受影响的命令。接收端也可以只拿 V1 按原参数算出的那一条。二者都需通过独立的 [`Coverage`](../../../examples/transfer_lab/coverage.py) 检查。后者由评测方事先另行设计，不能算作智能体凭观测自行发现。
+**发现者与接收者有两套判断。** 发现者的 `local` 从测量残差推断正常点与变化点，可以另找一条不受影响的命令。接收端也可以只拿 V1 按原参数算出的那一条。二者都需通过独立的 [`Coverage`](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/transfer_lab/coverage.py) 检查。后者由评测方事先另行设计，不能算作智能体凭观测自行发现。
 
 接收端有一项额外先验。每轴原响应是百分之一刻度的仿射系数加整数截距，最近整数中点取偶。本轮工况稳定，至多有一个轴对齐的闭矩形，区内 x 加上某个绝对值至少为 3 的固定整数，y 和区外保持原样。噪声每轴至多 1。**只有独立依据保证这一范围，才能使用下面的推断。**
 
@@ -72,11 +72,11 @@
 
 ### 局部建议也会误判
 
-在 `new.remote` 的探测结束分支，作者提议 657 项。虽然都在真实异常区外，有一项受原标定精度影响，实际位置仍超差。接收端以位置不确定为由拦下，余下 656 项均成功，包含原本能做的 650 项和另外找命令救回的 6 项。无变化的新机上则出现相反的代价，即使 768 项全部可做，缺少见证时只支持 30 项作者建议。更多分组、拒绝原因和直接提案对照见[局部复算](local.json)。
+在 `new.remote` 的探测结束分支，作者提议 657 项。虽然都在真实异常区外，有一项受原标定精度影响，实际位置仍超差。接收端以位置不确定为由拦下，余下 656 项均成功，包含原本能做的 650 项和另外找命令救回的 6 项。无变化的新机上则出现相反的代价，即使 768 项全部可做，缺少见证时只支持 30 项作者建议。更多分组、拒绝原因和直接提案对照见[局部复算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/local.json)。
 
 ### 完整路径实际未发时的补充对照
 
-看到主试验成绩后才增加这条组合规则，使用[同批冻结的建议](fallback.py)，没有再叫作者调整。只处理 V3 未发且结果未知的任务。已经发过命令的不重试，见证明确反对的不绕过。先看原命令，再看此前封存的 `local` 建议。仅用当次探测先核一次，再加入当次新见证复核一次，两次都支持才可选。后来的见证只能否决。没有新增采样，不用真实效果选择分支。表中每项最多执行一次。
+看到主试验成绩后才增加这条组合规则，使用[同批冻结的建议](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/fallback.py)，没有再叫作者调整。只处理 V3 未发且结果未知的任务。已经发过命令的不重试，见证明确反对的不绕过。先看原命令，再看此前封存的 `local` 建议。仅用当次探测先核一次，再加入当次新见证复核一次，两次都支持才可选。后来的见证只能否决。没有新增采样，不用真实效果选择分支。表中每项最多执行一次。
 
 | 条件 | 完整路径成功 | 补用原命令 | 补用其他建议 | 合并后成功 | 仍未发 | 旧成功仍丢失 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -85,11 +85,11 @@
 | 新机，逐机换边界与方向 | 663 | 58 | 4 | 725 / 768 | 43 | 16 |
 | 新机，移到另一侧 | 0 | 627 | 29 | 656 / 768 | 112 | 54 |
 
-无变化的两组维持全成功。原停用组里恰有两台没有得出 V3 参数。`transfer.8` 原可做 32 项，补回 30 项。`transfer.16` 原可做 29 项，补回 27 项。合计 64 个请求，原本可做的 61 项中补回 57 项，未发 7 项。四组共补回 775 项，均未进入真实异常区，评分端未观察到补发后失败。条件保证缺失时不作局部补发。详见[逐机结果](fallback.json)。这组规则尚未经过新一轮留出。
+无变化的两组维持全成功。原停用组里恰有两台没有得出 V3 参数。`transfer.8` 原可做 32 项，补回 30 项。`transfer.16` 原可做 29 项，补回 27 项。合计 64 个请求，原本可做的 61 项中补回 57 项，未发 7 项。四组共补回 775 项，均未进入真实异常区，评分端未观察到补发后失败。条件保证缺失时不作局部补发。详见[逐机结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/fallback.json)。这组规则尚未经过新一轮留出。
 
 ## 回到更早的任务
 
-[补充回归](retention.py)使用上轮其余四组，沿用当时的机体、目标、阶段和噪声种子。单列这些条件，避免新场景的收益掩盖已有技能退步。[独立复算](retention_audit.py)逐项核对旧记录与新判定。
+[补充回归](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/retention.py)使用上轮其余四组，沿用当时的机体、目标、阶段和噪声种子。单列这些条件，避免新场景的收益掩盖已有技能退步。[独立复算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/retention_audit.py)逐项核对旧记录与新判定。
 
 | 条件 | 目标数 | V1 成功 | V2 成功 | V3 成功 | 相对 V2 退步 | 受退步影响的机器 | V3 未发 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -100,11 +100,11 @@
 
 四组都没有 V3 已发失败，也没有挽回 V2 未成功的项目。原 22 次失败，V2 救回 19 项，V3 只救回其中 4 项。原来 V1 成功的 410 项，V3 仍完成 393 项，另外 17 项未发。两部分相加正好解释相对 V2 少掉的 32 项。
 
-[事后定位](limits.json)显示，在最初机器的原异常区，逐个把这 32 项旧成功命令代入 V3，全部位于 V3 不能判明的边界带。无变化条件下的 12 项则集中在 `new.23`。第 17 次观测出现 4 个单位的残差，落入作者预留的 4–6 未分类范围，整台提前停止。
+[事后定位](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/limits.json)显示，在最初机器的原异常区，逐个把这 32 项旧成功命令代入 V3，全部位于 V3 不能判明的边界带。无变化条件下的 12 项则集中在 `new.23`。第 17 次观测出现 4 个单位的残差，落入作者预留的 4–6 未分类范围，整台提前停止。
 
 ## 两个不能消除的盲点
 
-- **模型范围内也能漏掉整块。** 在冻结后的补充反事实中，给 `new.clean` 加一块 u 为 [−45,−15]、v 为 [−8,22]、x 增 12 的区域。逐台核实 24 台的原拟合、V2 与 V3 所有拟合和见证位置都在区外，因此相同噪声下读数与选择不变。三版各有 21 台合计 54/768 项从成功变成已发失败。例如 `recovery.0` 的第 11 个目标 (−38,−27)，指令 (−45,−8) 的实效由 (−39,−26) 变成 (−27,−26)。这是[冻结命令的复算](gap.json)，没有将失败反馈给下一项目标。
+- **模型范围内也能漏掉整块。** 在冻结后的补充反事实中，给 `new.clean` 加一块 u 为 [−45,−15]、v 为 [−8,22]、x 增 12 的区域。逐台核实 24 台的原拟合、V2 与 V3 所有拟合和见证位置都在区外，因此相同噪声下读数与选择不变。三版各有 21 台合计 54/768 项从成功变成已发失败。例如 `recovery.0` 的第 11 个目标 (−38,−27)，指令 (−45,−8) 的实效由 (−39,−26) 变成 (−27,−26)。这是[冻结命令的复算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-slide/gap.json)，没有将失败反馈给下一项目标。
 - **模型范围本身需要依据。** 在原停用记录中，`transfer.0` 的 (−1,−14) 通过局部检查，实际到达目标 (−5,−27)。如果另有未声明的第二块异常恰好覆盖该未测命令，x 再加 12，现有读数完全一样，实际会到 (7,−27)。无法独立确认单区域假设时，接收端返回 `unproved`。
 
 [Identification 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/identification-v1.md) 仍冻结无法辨识的联合参数。局部继续只适用于另有依据的既有能力，不能据此激活新参数。这里的 `supported` 只说明当前合成模型下有足够依据做这次离线比较。连续动作还涉及整条轨迹、共享资源、时限、撤销、保护与独立结果验收。未改协议、Rust 默认行为或设备授权。

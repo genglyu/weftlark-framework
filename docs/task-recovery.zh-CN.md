@@ -49,7 +49,7 @@ python3 -B protocol/checks/test_recovery.py -- target/release/weftlark-recovery
 
 ## 接收端怎样检查作者的提案
 
-在[可运行的搬运示例](../examples/rust/wire/recover_pick.rs)中，[宿主](validation/task-recovery/gated.py)把五次新观察、原委托约束和本机模拟许可送给 Rust。Rust 端只接受核对过的流程版本，按观测独立算出应有的接触点、夹力与速度。模拟器在首次重新接近前询问接收端，此后每个动作仍要对照选定的参数。流程继续负责选择何时观察与停止。接收端另查覆盖范围和剩余预算，不能让流程自己填写许可。参见[复现方法](validation/task-recovery/reproduce.md)。
+在[可运行的搬运示例](../examples/rust/wire/recover_pick.rs)中，[宿主](https://github.com/genglyu/weftlark-python/blob/main/docs/validation/task-recovery/gated.py)把五次新观察、原委托约束和本机模拟许可送给 Rust。Rust 端只接受核对过的流程版本，按观测独立算出应有的接触点、夹力与速度。模拟器在首次重新接近前询问接收端，此后每个动作仍要对照选定的参数。流程继续负责选择何时观察与停止。接收端另查覆盖范围和剩余预算，不能让流程自己填写许可。参见[复现方法](validation/task-recovery/reproduce.md)。
 
 示例中的对象只有一个，接触和位置观测有事前约定的精度，移动前能逐步串行核实。仅这个台架使用固定的五项检查、计时和载荷公式。其他实现可用自己的领域验证器和成本上界。
 

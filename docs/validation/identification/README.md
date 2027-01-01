@@ -1,12 +1,12 @@
 # 谁来发现可调项，新机器怎样自己学会
 
-**2027-01-01 · 离线合成滑台**　[协议](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/identification-v1.md) · [设计](../../architecture.zh-CN.md#把怎样适应新机也教给新机) · [Rust 适配器](../../../examples/rust/wire/identify_slide.rs) · [作者原程序](../../../examples/transfer_lab/discovered.py) · [盲测计划](../../../examples/transfer_lab/PLAN.md)
+**2027-01-01 · 离线合成滑台**　[协议](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/identification-v1.md) · [设计](../../architecture.zh-CN.md#把怎样适应新机也教给新机) · [Rust 适配器](../../../examples/rust/wire/identify_slide.rs) · [作者原程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/transfer_lab/discovered.py) · [盲测计划](../../../examples/transfer_lab/PLAN.md)
 
 四台来源机器给出了 32 条观测。一个轻量编码智能体自行选择六项可调参数、六个探测位置和两个验证位置，交付一份程序。36 台未见过的常规新机各自运行同一份程序，得出 36 组不同的参数，各完成 12 个目标。另有 20 台异常机没有发出目标命令。一次额外的局部扰动表明，八次观测全部相同也可能漏掉足以造成失败的模型差异。
 
 ## 发现者知道什么
 
-评测方先固定[生成器、目标与评分](../../../examples/transfer_lab/bench.py)。发现方使用新上下文的 `gpt-6-luna`，只获准读[题面](task.md)与[来源表](sources.json)，一次提交源码。题面给了坐标、行程、误差、每次从原点出发、预算和函数接口，要求返回一层整数参数表，未给出运动方程、参数名称与个数、读数噪声分布、留出目标或故障类别。作者没有运行代码或读取留出数据。分工依靠独立上下文和访问约定，未建立操作系统级盲测隔离。
+评测方先固定[生成器、目标与评分](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/transfer_lab/bench.py)。发现方使用新上下文的 `gpt-6-luna`，只获准读[题面](task.md)与[来源表](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/identification/sources.json)，一次提交源码。题面给了坐标、行程、误差、每次从原点出发、预算和函数接口，要求返回一层整数参数表，未给出运动方程、参数名称与个数、读数噪声分布、留出目标或故障类别。作者没有运行代码或读取留出数据。分工依靠独立上下文和访问约定，未建立操作系统级盲测隔离。
 
 在评测前修正台架的调用顺序，先固定预测再采集验证读数，调用之间复制参数，按审核过的源码摘要读入。公开材料逐字节一致，未改变目标、故障、评分或探测预算。原程序只作了一次盲评，之后用原始记录复核。源码检查和摘要也不能隔离任意外来程序，默认回归只读固定数据。
 
@@ -36,7 +36,7 @@ y ≈ yu · u + yv · v + y0
 
 只调零点与候选共用同样的探测和验证数据。两条拟合基线用精确分数预测、逆解取整，候选用定点系数、取整预测和邻近搜索。这个比较评估整套方案，不能把差值都归给某个参数。固定来源模型只代表这一种合并策略。没有测量与逐拍大模型相比的推理时延、训练算力或普遍的学习加速比。
 
-[同批参数复核](coefficients.py)在评分后才使用隐藏系数。两项耦合的正负方向在 36 台上同时判对，四项线性系数的最大绝对误差为 0.0181 位置单位/命令单位，两项偏置的最大绝对误差为 0.9531 位置单位。每台新机在使用程序时都只见带噪声的观测。
+[同批参数复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/identification/coefficients.py)在评分后才使用隐藏系数。两项耦合的正负方向在 36 台上同时判对，四项线性系数的最大绝对误差为 0.0181 位置单位/命令单位，两项偏置的最大绝对误差为 0.9531 位置单位。每台新机在使用程序时都只见带噪声的观测。
 
 | 异常条件 | 机器数 | 每台拟合读数 + 见证 | 处理 | 直接命令原可成功的目标 |
 | --- | ---: | ---: | --- | ---: |
@@ -49,7 +49,7 @@ y ≈ yu · u + yv · v + y0
 
 ### 为什么不能只依赖拟合与两个验证点
 
-[事后配对反例](blind_spot.py)复用常规组记录，仅在两维命令都落在 [15,45] 时给横向位置加 12。六个探测和两个验证点全部在外面，两种世界提供的输入逐项相同。沿用相同目标命令，410 个目标仍成功，**15 台机器上的 22 个目标全部从成功变为失败**。这是在盲评结束后构造的局部反例，22/432 不能解释为现场失效率。
+[事后配对反例](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/identification/blind_spot.py)复用常规组记录，仅在两维命令都落在 [15,45] 时给横向位置加 12。六个探测和两个验证点全部在外面，两种世界提供的输入逐项相同。沿用相同目标命令，410 个目标仍成功，**15 台机器上的 22 个目标全部从成功变为失败**。这是在盲评结束后构造的局部反例，22/432 不能解释为现场失效率。
 
 若这种局部响应属于接收者必须考虑的条件，单靠现有记录无法区分。应增加有区分力的探测或限制适用区域，并保留执行时的独立反馈。若现有结构不能解释偏差，请上层重新设计或复核，不能通过放宽成功标准消除矛盾。
 
@@ -65,7 +65,7 @@ y ≈ yu · u + yv · v + y0
 
 ## 复核入口
 
-从框架根目录运行。第一组只读取[五份摘录](readings.ndjson)和协议案例，默认 `tools/check.sh` 已包含。协议 `bdd2603` 的 47 个案例、5 份摘录、56 份历史均通过跨语言对读。另有 [Rust 宿主测试](../../../crates/wire/tests/identification.rs)覆盖 128 参数、撤销、旧拟合、换快照与时钟回拨。默认回归、格式与 Clippy 结果留在本机 `build/identify-final.NSGDxZ/`，完整对读见 `replay-final.log`。
+从框架根目录运行。第一组只读取[五份摘录](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/identification/readings.ndjson)和协议案例，默认 `tools/check.sh` 已包含。协议 `bdd2603` 的 47 个案例、5 份摘录、56 份历史均通过跨语言对读。另有 [Rust 宿主测试](../../../crates/wire/tests/identification.rs)覆盖 128 参数、撤销、旧拟合、换快照与时钟回拨。默认回归、格式与 Clippy 结果留在本机 `build/identify-final.NSGDxZ/`，完整对读见 `replay-final.log`。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-wire --bin weftlark-identify
@@ -74,7 +74,7 @@ python3 -B protocol/checks/test_identification.py -- target/release/weftlark-ide
 python3 -IB docs/validation/identification/replay.py target/release
 ```
 
-本机原始结果在 `build/transfer-blind-0f0MrF/results`。用以下命令复查，无需执行作者源码。[审计器](audit.py)独立重建生成器、测量、见证、基线、命令效果、成对得失和汇总。它不能从记录证明作者当时的全部内部计算。
+本机原始结果在 `build/transfer-blind-0f0MrF/results`。用以下命令复查，无需执行作者源码。[审计器](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/identification/audit.py)独立重建生成器、测量、见证、基线、命令效果、成对得失和汇总。它不能从记录证明作者当时的全部内部计算。
 
 ```sh
 D=docs/validation/identification

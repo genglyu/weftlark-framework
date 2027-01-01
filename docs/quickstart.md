@@ -9,8 +9,8 @@ The examples below use a simulated writer. They need no robot, model account, RO
 ## 1. Start with the library
 
 ```sh
-git clone https://github.com/genglyu/weftlark-framework.git
-cd weftlark-framework
+git clone https://github.com/genglyu/weftlark-rust.git
+cd weftlark-rust
 cargo build --offline --locked --release
 tools/check.sh core
 ```
@@ -21,7 +21,7 @@ For a sibling Cargo project, add the following to its manifest. Use a checkout a
 
 ```toml
 [dependencies]
-weftlark = { path = "../weftlark-framework" }
+weftlark = { path = "../weftlark-rust" }
 ```
 
 ## 2. Trace a decision before writing an adapter
@@ -48,15 +48,19 @@ Both checks should pass. In `C1-01` the simulated device receives one write, ind
 | Add a skill | [LocalSkill and Frame](../src/runtime.rs), [two-resource example](../examples/rust/core/skills.rs) | Return a local decision or a request for assistance. Keep model calls and slow I/O outside the control callback |
 | Add a device | [Platform](../src/runtime.rs), [Use 2](use2.zh-CN.md) | Give one endpoint ownership of the write. Bind observations to the correct clock, frame, resource and generation |
 | Replace a service | [Component host](components.zh-CN.md), [downstream app](../examples/hotplug/README.md) | Reject stale calls, drain the retiring generation and track physical occupancy separately |
-| Compare plans | [Grove](grove.zh-CN.md), [physics bindings](engines.zh-CN.md) | Keep simulated evidence in its own run. Recheck every selected proposal on current observations |
+| Compare plans | [Grove](grove.zh-CN.md), [physics bindings](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md) | Keep simulated evidence in its own run. Recheck every selected proposal on current observations |
 | Add a user interface | [Interaction](interaction.zh-CN.md) | Display state and submit requests through the host. Bind user actions to the decision they refer to |
 
 In a platform adapter, `try_write` may return `false` only when the device was left untouched. An uncertain delivery needs reconciliation at the platform. Blindly retrying can repeat the physical action. Keep invoking `tick` on the trusted clock during silence. A `barrier` call alone cannot prove a stop or an exit.
 
 ## 4. Observe a replacement and a blocked exit
 
+This optional walkthrough uses the Python providers and a pinned Rust application. Start from a separate checkout in a new shell. The earlier Rust-only steps need no Python package.
+
 ```sh
-cargo build --locked --release --manifest-path examples/hotplug/Cargo.toml --target-dir target
+git clone --recurse-submodules https://github.com/genglyu/weftlark-python.git
+cd weftlark-python
+cargo build --locked --release --manifest-path rust/examples/hotplug/Cargo.toml --target-dir target
 python3 -B examples/hotplug/run.py target/release/example-cell protocol/guides/extensions-ports.json
 ```
 
@@ -64,6 +68,6 @@ Look for `partial` to identify the member that actually wrote. Then find `reboun
 
 ## 5. Reproduce a result
 
-Record the framework commit, protocol commit, selected Cargo workspace, feature set and command. [Validation](validation.zh-CN.md) lists cache preparation and the checks for each layer. The full `tools/check.sh current` suite includes a [RoboHarness probe](../examples/roboharness_probe.py) that binds a local Unix domain socket. In a restricted environment, check socket permissions if that test fails during setup.
+Record the framework commit, protocol commit, selected Cargo workspace, feature set and command. [Validation](validation.zh-CN.md) lists cache preparation and the checks for each layer. In the Python repository, `tools/check.sh current` includes a [RoboHarness probe](https://github.com/genglyu/weftlark-python/blob/main/examples/roboharness_probe.py) that binds a local Unix domain socket. In a restricted environment, check socket permissions if that test fails during setup.
 
 For an unexpected decision, keep the input and output through the first differing event. Read [Contributing](../CONTRIBUTING.md) before sharing a trace. The framework can test an adapter's decisions in a replay. Device timing, physical response and independent safety mechanisms need their own evidence.

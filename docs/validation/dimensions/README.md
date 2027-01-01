@@ -11,7 +11,7 @@
 | Rust、Python 和 C++ 基础回放 | 各 73/73 案例，644 事件。Scope 1 各 12/12，168 事件。Rust 和 Python 的 Lock 1 各 30/30。Rust 的 Learning 1 为 28/28 |
 | [不同维度](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.json) | M → N 为 0 → 1、1 → 52、257 → 1、33 → 33、3 → 4,097、2,049 → 17。覆盖同前缀长名、重名、输入和输出长度、末项越界和步幅超限。各组只有一次整组写入 |
 | [Rust 动态缓冲](../../../tests/dimensions.rs) | 1 → 65,537、65,537 → 1、0 → 513。非法委托、错长快照、空候选、末轴超限、重复提交均拒绝。每组完整写入一次，逐项核对 |
-| [跨进程大向量](../../../tests/native/dimensions.py) | 模拟飞行 25 路 + 8 项、接地 29 路 + 4 项以及 52 轴。65,537 路输入 → 1 轴和 3 路输入 → 65,537 项也各只写一次。最大一条回复为 459,574 字节（不计换行）。Rust 和 C++ 各自与独立 Python 比较所有返回值。仅检验报文，未宣称存在这种机构 |
+| [跨进程大向量](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/native/dimensions.py) | 模拟飞行 25 路 + 8 项、接地 29 路 + 4 项以及 52 轴。65,537 路输入 → 1 轴和 3 路输入 → 65,537 项也各只写一次。最大一条回复为 459,574 字节（不计换行）。Rust 和 C++ 各自与独立 Python 比较所有返回值。仅检验报文，未宣称存在这种机构 |
 | 观测时效 | 采样区间 [2,4] 与 [10,10] 合并，寿命 10，提交窗口到 12 时按严格时限拒绝。不同上下文或时钟不能直接合并 |
 | 注意力 | 513 个资源，运行时提供 77 个槽位。先比较期限，同期限保留注册顺序。零槽也执行到期退出，下一拍不能选中已退出的委托 |
 | 差分回放 | 种子 20261229–20261252。21,514 个事件，11,789 次拒绝、632 次写入，Rust 和 C++ 各自与 Python 对照 |
@@ -31,7 +31,7 @@ Linux 7.0.0-48-generic x86_64，Core Ultra 9 285K，rustc 1.101.0 和 GCC 15.2.0
 | 52 | 155 / 163 | 313 / 333 |
 | 257 | 413 / 432 | 778 / 825 |
 
-完整分位数见 [Rust](rust.csv) 和 [C++](cpp.csv)。另测 [22 轴周期探针](periodic.txt)，1 ms 周期，5,000 拍均按时提交，最大完成偏移 665,212 ns。这里不含传感器、外部通信、设备延迟和硬实时保证。
+完整分位数见 [Rust](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/dimensions/rust.csv) 和 [C++](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/dimensions/cpp.csv)。另测 [22 轴周期探针](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/dimensions/periodic.txt)，1 ms 周期，5,000 拍均按时提交，最大完成偏移 665,212 ns。这里不含传感器、外部通信、设备延迟和硬实时保证。
 
 ```sh
 tools/check.sh

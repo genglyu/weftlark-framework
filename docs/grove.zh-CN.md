@@ -1,5 +1,7 @@
 # 织翎·枝境　Weftlark Grove
 
+> 下列命令在 Rust 仓运行。独立 Python 读端与跨语言对照分别在 [Python 仓](https://github.com/genglyu/weftlark-python)运行 `tools/check.sh current` 和 `tools/check.sh integration`，详见[版本选择](repositories.md)。
+
 [体系设计](architecture.zh-CN.md) · [表征复核](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md) · [内部推演](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) · [Rust 接口](../crates/grove/src/lib.rs) · [分道盲测与复现](validation/grove/README.md)
 
 **枝境是织翎的策略推演器。** 它研究在什么条件下采用哪种方针。例如，信息不全时先观察还是先行动，运力紧张时怎样分工，局部失败后何时重试、改道或求助。用离散事件表达可见信息、可选行动、资源占用、代价和结果，就可以从同一起点比较多种方针，并找出让原有选择失效的条件。
@@ -13,7 +15,7 @@
 | 多车搬运 | 分批发车还是到站排队，哪一组先领用工位 | 给定载荷和地面条件下的制动距离、转弯空间与停稳时间 |
 | 夹取失败 | 在原处重试、换姿势、重新观察还是请求协助 | 给定姿态、夹持力和接触参数时，物体何时滑脱、能否保持到交接 |
 
-**判断依据是物理细节能否改变决定。** 若已有的时间或能力范围足以支持选择，枝境可以直接比较方针。若结论取决于尚未核实的运动、碰撞或接触条件，可用[物理仿真](engines.zh-CN.md)核查相关片段或完整任务。也可以直接从物理问题开始。三维画面只帮助人观察和介入，画面精细程度与推演采用的模型相互独立。
+**判断依据是物理细节能否改变决定。** 若已有的时间或能力范围足以支持选择，枝境可以直接比较方针。若结论取决于尚未核实的运动、碰撞或接触条件，可用[物理仿真](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md)核查相关片段或完整任务。也可以直接从物理问题开始。三维画面只帮助人观察和介入，画面精细程度与推演采用的模型相互独立。
 
 ## 从物理仿真到策略模型
 
@@ -52,7 +54,6 @@ mkdir -p build
 "$bin/roost"
 "$bin/roost" --html > build/roost.html
 "$bin/roost" --records > build/roost.jsonl
-python3 -B -m tests.native.grove "$bin/roost"
 ```
 
 先点 **4 只 · 2 拍**，再点 **8 只 · 4 拍**。两次都只有一个编巢位，八只鸟都采用“有位才排”。第一种安排在东南西北四种风向下分别留下 8、6、6、8 根。第二种四次都是 7 根。若验收要求每一种风向都织入 7 根，只有后者达标。再把容量改成两根，看看全员排队何时也能达标。
@@ -62,7 +63,7 @@ python3 -B -m tests.native.grove "$bin/roost"
 - 每只鸟只带一根。第一拍抵达第一批，批间隔等于批大小，同拍按鸟号依次决定。每个编巢位一拍处理一根，挡风，抵达拍也计入期限。超时的占位持续到实际处理结束。自行编织当拍完成，四个固定风向各吹落每四只里的不同一只。
 - 鸟决定是否排队时只能读到一个布尔量，下一空位是否来得及。三种规则分别是始终自行编织、始终排队、仅在来得及时排队。策略看不到风向、其他鸟的未来结果或评分。确定的预约次序与准确信号是本例假设。换成同时申报、过期目录或不同步到达时，需要另建模型。
 - 2 种编巢位容量、4 种批大小、8 种期限，合计 64 种安排。每种安排独立运行 3 个策略 × 4 个风向。各档目标共享同一批已归档的 12 条轨迹，单独生成 6、7、8 根三个 [Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) 问题。按顺序选择首个在四种风向下都通过的策略，允许空选。浏览器只回放 Rust 给出的轨迹和决定。
-- [独立复核](../tests/native/grove.py)用批内序号和容量直接计算每只鸟的完成拍，再核对全部事件、结果、轨迹摘要和 Python 读端。`--records` 中的 `twigs` 依次记录抵达、截止、完成、使用编巢台、实际织入。`stamps` 依次为逻辑拍、阶段、调度序号。图中进度按整拍结束显示。
+- [独立复核](https://github.com/genglyu/weftlark-python/blob/main/tests/native/grove.py)用批内序号和容量直接计算每只鸟的完成拍，再核对全部事件、结果、轨迹摘要和 Python 读端。`--records` 中的 `twigs` 依次记录抵达、截止、完成、使用编巢台、实际织入。`stamps` 依次为逻辑拍、阶段、调度序号。图中进度按整拍结束显示。
 
 ## 加一个世界
 
@@ -141,7 +142,7 @@ python3 -B protocol/checks/test_abstraction.py -- "$bin/abstraction"
 1. 冻结模型和选法，决定前的原始历史记作 `seen`，只交给选法的摘要记作 `key`。保留它们对应的实际内容和版本。同一原件衍生的多份转发不能算多次采集。
 2. 每个起点独立评价每个候选，给出 `pass / fail / unknown`。精确的可比数值可用 [`Objective::grades`](../crates/grove/src/abstraction.rs) 转换。`AtMost(3)` 面对 `[Some(3), None, None]` 可以确认第一路在时限内。`FirstMinimum` 对同样的输入只能给三项未知。代价区间或概率风险由应用另定判据。
 3. `abstraction::review` 核对 `Basis`、当前绑定和范围，再按摘要检查全组共同列。`common` 只证明样本内存在选法。`loss` 提示重做投影，`blind` 提示补证或改动候选，`no_plan` 提示该行没有合格候选，`unknown` 保留缺证。用 `against` 定位反证行。不同问题、模型、阶段或代次的结果不能相互沿用。
-4. [分道例](../examples/grove_lab/check_grove.py)用 [`depot`](../examples/rust/grove/depot.rs) 独立跳过预约冲突，核对原逐拍仿真。私有真值只交给评测器。变换验收条件时重新生成整张表，保持样本与三路结果不变。
+4. [分道例](https://github.com/genglyu/weftlark-python/blob/main/examples/grove_lab/check_grove.py)用 [`depot`](../examples/rust/grove/depot.rs) 独立跳过预约冲突，核对原逐拍仿真。私有真值只交给评测器。变换验收条件时重新生成整张表，保持样本与三路结果不变。
 
 ## 信任边界
 

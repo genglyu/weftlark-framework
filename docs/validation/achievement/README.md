@@ -2,7 +2,7 @@
 
 **本次没有验证“按进步选帮手最好”。** 相同求助预算下，按自己的进步选帮手，比按当单交付选人更有利于日后独做。在两批试验里，优先找愿意提供测量的帮手都更好。把进步用作记录和反馈有用，直接拿累计得分给同伴排名还缺依据。
 
-[试前方案](DESIGN.md) · [独立复核预案](REVIEW-PLAN.md) · [首批结果](primary.json) · [复测结果](replication.json) · [早期经历的影响](history.json) · [协议算例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/achievement.md)
+[试前方案](DESIGN.md) · [独立复核预案](REVIEW-PLAN.md) · [首批结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/achievement/primary.json) · [复测结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/achievement/replication.json) · [早期经历的影响](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/achievement/history.json) · [协议算例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/achievement.md)
 
 ## 三个工位，六种选法
 
@@ -68,7 +68,7 @@ C 工位的进步组在首批练习中仍拿到 198 分。独做通过 653/6,144
 
 ## 重现
 
-从框架根目录运行。生成记录时使用 Python 3.14.4 标准库。每个输出目录必须新建，原始记录不入库。[试验](trial.py)与[独立复算](audit.py)分别实现取整、选人、更新和逐题判定。复算还检查三个原件及试验源码和方案的摘要。换 Python 版本时随机抽样实现可能不同。
+从框架根目录运行。生成记录时使用 Python 3.14.4 标准库。每个输出目录必须新建，原始记录不入库。[试验](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/achievement/trial.py)与[独立复算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/achievement/audit.py)分别实现取整、选人、更新和逐题判定。复算还检查三个原件及试验源码和方案的摘要。换 Python 版本时随机抽样实现可能不同。
 
 ```sh
 d=docs/validation/achievement
@@ -88,4 +88,4 @@ do
 done
 ```
 
-[协议对读](replay.py)按世界、工位和组分别重建完整练习历史。将固定题作为检查项，本轮新抽题的严格改善作为 `check`，实际保留选择作为 `kept`。每批 1,728 条历史、31,104 轮。Python 与 Rust 返回值逐项一致，累计计分分别为 9,432 和 9,397。两批另各有 110,592 条测试记录。检查只证明这些合成记录的复算结果，没有设备、真实教学、生产权限或长期保持的证据。
+[协议对读](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/achievement/replay.py)按世界、工位和组分别重建完整练习历史。将固定题作为检查项，本轮新抽题的严格改善作为 `check`，实际保留选择作为 `kept`。每批 1,728 条历史、31,104 轮。Python 与 Rust 返回值逐项一致，累计计分分别为 9,432 和 9,397。两批另各有 110,592 条测试记录。检查只证明这些合成记录的复算结果，没有设备、真实教学、生产权限或长期保持的证据。

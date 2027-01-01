@@ -34,4 +34,4 @@ python3 -IB docs/validation/recovery-evidence/study.py --run \
   --replay build/recovery-api-check/release/weftlark-recovery --output build/reproduced_evidence.json
 ```
 
-用 `python3 -IB docs/validation/recovery-evidence/baseline.py --run --results build/reproduced_evidence.json --output build/reproduced_baseline.json` 读取刚生成的结果。输出已存在时脚本停止。完整复现使用 [reproduce.sh](reproduce.sh)，每次新建输出目录。
+用 `python3 -IB docs/validation/recovery-evidence/baseline.py --run --results build/reproduced_evidence.json --output build/reproduced_baseline.json` 读取刚生成的结果。输出已存在时脚本停止。完整复现使用 [reproduce.sh](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-evidence/reproduce.sh)，每次新建输出目录。

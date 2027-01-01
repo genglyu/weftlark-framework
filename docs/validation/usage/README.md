@@ -1,6 +1,6 @@
 # Use 2 · 写入前后的连续条件复核
 
-[协议](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.md) · [字段表](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.json) · [Rust 核心](../../../src/usage/guard.rs) · [Rust 回放](../../../crates/wire/src/usage.rs) · [Python 回放](../../../examples/lifecycle_peer.py) · [目录通知晚到的反例](../hotplug/write-gap.md)
+[协议](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.md) · [字段表](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.json) · [Rust 核心](../../../src/usage/guard.rs) · [Rust 回放](../../../crates/wire/src/usage.rs) · [Python 回放](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/lifecycle_peer.py) · [目录通知晚到的反例](../hotplug/write-gap.md)
 
 **2026-12-30　织翎 0.2，协议 `8044411`，离线合成。** 如果 50 ns 时条件成立，最迟到 60 ns 才会写入，执行端如何判断缺了哪段证据？以下检查把历史观测、未来保护、写入事实和后续监督分开核对。所有时刻和回执由案例构造，没有设备写入。协议从 `55ec57a` 到本版补充了 C3 派发和 C4 退出的核查要求，Use 2 的字段表和手工标注未变。
 
@@ -19,14 +19,14 @@
 
 ## 2　生成记录与故障组合
 
-[交叉复核程序](../../../tests/native/use2.py)保留 [Use 1 案例 USE-01](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v1-cases.json) 的事实、首用与三次监督，重新生成 Use 2 意图、守卫和证据。每项都比较两种实现返回的完整记录，拒绝重复键，区分布尔值与整数。生成过程枚举固定取值，没有随机抽样。
+[交叉复核程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/native/use2.py)保留 [Use 1 案例 USE-01](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v1-cases.json) 的事实、首用与三次监督，重新生成 Use 2 意图、守卫和证据。每项都比较两种实现返回的完整记录，拒绝重复键，区分布尔值与整数。生成过程枚举固定取值，没有随机抽样。
 
 | 分组 | 输入数 | 核对方式 |
 | --- | ---: | --- |
 | 观测和保护端点 | 108 | 三个时间偏移 × 四个检查点 × 观测终点与保护终点各取临界值及前后 1 ns。偏移为 0、2⁵³ + 1、2⁶³ − 1 − 100,000,000 ns |
 | 同源长名称 | 9 | 2、257、1,024 个同前缀长名，各加两个短名并逆序插入。分别测试全通过、最后一个长名缺证、多项故障并存 |
 | 版本或字段错误 | 4 | Use 1 记录、错误版本、重复键和未安装的名称均被拒绝 |
-| [逐字段替换](../../../tests/native/lifecycle.py) | 2,052 | 在含三个守卫的记录中逐项填入空值、布尔值、容器或数值边界等，逐条比较两种实现 |
+| [逐字段替换](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/native/lifecycle.py) | 2,052 | 在含三个守卫的记录中逐项填入空值、布尔值、容器或数值边界等，逐条比较两种实现 |
 
 以上 **2,173** 条回复一致。前三组另有独立预期，逐字段替换组只核对实现间的一致性。反向再把完整 Use 2 记录和只改回版本号的记录交给 Use 1，两种实现都拒绝这 2 条输入。
 

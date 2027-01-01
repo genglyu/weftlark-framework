@@ -1,8 +1,10 @@
 # 织翎历次实验与验证摘录
 
+> 下列命令在 Rust 仓运行。独立 Python 读端与跨语言对照分别在 [Python 仓](https://github.com/genglyu/weftlark-python)运行 `tools/check.sh current` 和 `tools/check.sh integration`，详见[版本选择](repositories.md)。
+
 **这是截至 2027-01-01 的记录汇编。** 每段数字只覆盖当时的实现、输入及判据。历史链接可能指向仍在演进的同名文件。查当前回归、独立复核和旧版重放请先看[验证入口](validation.zh-CN.md)，查沿用的设计决定见[维护方针](decisions.zh-CN.md)。
 
-**2027-01-01**　[框架接入](framework.zh-CN.md) · [协议与反例](https://github.com/genglyu/weftlark-protocol/blob/main/README.md) · [12 月 29 日逐轮统计](validation/2026-12-29-native.csv)
+**2027-01-01**　[框架接入](framework.zh-CN.md) · [协议与反例](https://github.com/genglyu/weftlark-protocol/blob/main/README.md) · [12 月 29 日逐轮统计](https://github.com/genglyu/weftlark-python/blob/main/docs/validation/2026-12-29-native.csv)
 
 ## 代码演进、扩展与最终写入
 
@@ -24,9 +26,9 @@
 
 [能力版本](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/capability-set-v1.md)用[光学工作台的合成样例](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_capability_set.py)核对 51 份版本变更和 99 份当前匹配，Rust 与预期逐字段一致，其中分别有 9 和 12 份通过。拒绝例覆盖无依据的删除、来源冒充本机前驱、跨主体选择、验收变动和安装物不符。未启用版本检查的原 Capability 1 入口也保留了 85 份原判定。
 
-[本机归档的 9 项检查](../tests/native/capability_set.py)使用合成排序服务，覆盖并发追加、恢复旧内容、当前版本匹配和三种源码披露范围。第二版含非文本源码时，导出失败后目标路径仍未创建，改为只导出清单和差异可以成功。独立复核另设来源两版、本机四版，导出的本机 Git 首版无父提交，后三版各有一个本机前驱。用新证据换掉根入口下的一项记忆依赖后仍可匹配，方案摘要改变。直接换掉清单指定的根记忆选择则拒绝。这里只验证离线声明和组合检查，未验证现场部署或任务质量。
+[本机归档的 9 项检查](https://github.com/genglyu/weftlark-python/blob/main/tests/native/capability_set.py)使用合成排序服务，覆盖并发追加、恢复旧内容、当前版本匹配和三种源码披露范围。第二版含非文本源码时，导出失败后目标路径仍未创建，改为只导出清单和差异可以成功。独立复核另设来源两版、本机四版，导出的本机 Git 首版无父提交，后三版各有一个本机前驱。用新证据换掉根入口下的一项记忆依赖后仍可匹配，方案摘要改变。直接换掉清单指定的根记忆选择则拒绝。这里只验证离线声明和组合检查，未验证现场部署或任务质量。
 
-[行为迭代的配对复核](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/comparison-v1.md)用控制和数据服务的合成记录核对协议。[Python 与 Rust](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_comparison.py)在 27 份计划摘要下逐字段核对 176 例，20 例通过，20 例未满足要求，43 例证据不足，6 例所报结论与复算不符，87 例因结构、引用等问题拒绝。[本地归档的 12 项检查](../tests/native/comparison.py)包含两轮排序规则修改。首次披露的反例可供下一轮练习，已知条件须重新取证并另设留出。反馈通过后撤销计划、遗失基线清单或独有构件均会阻止换版。这里只核对离线语义和选择历史，没有新增机器人试验或部署。
+[行为迭代的配对复核](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/comparison-v1.md)用控制和数据服务的合成记录核对协议。[Python 与 Rust](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_comparison.py)在 27 份计划摘要下逐字段核对 176 例，20 例通过，20 例未满足要求，43 例证据不足，6 例所报结论与复算不符，87 例因结构、引用等问题拒绝。[本地归档的 12 项检查](https://github.com/genglyu/weftlark-python/blob/main/tests/native/comparison.py)包含两轮排序规则修改。首次披露的反例可供下一轮练习，已知条件须重新取证并另设留出。反馈通过后撤销计划、遗失基线清单或独有构件均会阻止换版。这里只核对离线语义和选择历史，没有新增机器人试验或部署。
 
 [持物求助与最终验收](validation/recovery-exit/README.md)在原预算和逐段承载检查下放开旧代码及失败记录。U 在两批各 71 项中都交付并复核了 30 项，但另两组旧成功只保留 6/16、4/16。接手时复用已核实的旧分支，两批都恢复到 16/16。原 6 次持物求助改为拿起前上报。给 60 个已交付起点加入快速变化，58 次退回松夹仍属错放，2 次仍举物求助。仅仿真，无承重交接或部署证据。
 
@@ -86,13 +88,13 @@
 
 [先唤起注意力再复核](validation/codex/guard/evidence.zh-CN.md)比较了 360 对单帧和 240 对双帧模拟异常。复核路正确且即时可用时，两拍历史把 A1 的 232 和 139 次误中断都降到零。复核路漏看两帧真实冲击时，B 从挽回 115 次降至 63 次。两路读数由配对仿真构造，尚无两路真实传感器的证据。
 
-[原始回放](validation/codex/native.json)和[追加回放](validation/codex/additional.json)共核对 11,130 场滑台记录中的 216,084 次写入与 2,312 次求助。[独立模块](../tools/check_freestanding.sh)在 WebAssembly 和模拟 Cortex-M4 上各通过 11 项检查，其中 3 项使用本次选出的动作表。
+[原始回放](https://github.com/genglyu/weftlark-python/blob/main/docs/validation/codex/native.json)和[追加回放](https://github.com/genglyu/weftlark-python/blob/main/docs/validation/codex/additional.json)共核对 11,130 场滑台记录中的 216,084 次写入与 2,312 次求助。[独立模块](../tools/check_freestanding.sh)在 WebAssembly 和模拟 Cortex-M4 上各通过 11 项检查，其中 3 项使用本次选出的动作表。
 
 ## 动作前登记与执行后复核
 
 [注意力中断与局部记忆](validation/attention/README.md)在双关节臂仿真中让物理时钟在求助期间继续推进。使用 16 场成功纠正的经历形成局部候选。在 32 个留出的反装起点上，求助从 32 次降到 2 次，任务全部通过。手写方向判断在该组也能通过且无需高层介入。改变外力后，两类程序都可能误判。另换 32 个起点比较保持与主动试动，两拍外力下前者 0 场完成，后者 27 场完成，均不代表设备时限或实机诊断能力。
 
-[Residual 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/residual-v1.md) 的 85 个协议案例及 [5,094 组组合输入](../tests/native/residual.py)在 Rust 和 Python 中一致。[核心测试](../tests/residual.rs)覆盖 4,356 对小整数区间、极值时钟、缺回执与第 513 个通道。上述独立模块也包含 32 通道的预测反例。合成记录、链接与指令仿真检查不能证明设备时限或真实模型可靠性。
+[Residual 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/residual-v1.md) 的 85 个协议案例及 [5,094 组组合输入](https://github.com/genglyu/weftlark-python/blob/main/tests/native/residual.py)在 Rust 和 Python 中一致。[核心测试](../tests/residual.rs)覆盖 4,356 对小整数区间、极值时钟、缺回执与第 513 个通道。上述独立模块也包含 32 通道的预测反例。合成记录、链接与指令仿真检查不能证明设备时限或真实模型可靠性。
 
 ## 视觉反馈与动作预测
 
@@ -112,15 +114,15 @@
 
 **机群资料目录。** [Rust 示例](../examples/rust/wire/share_catalog.rs)用两份合成的接收方历史查找同一来源。两次均核对两项内容，缓存命中一项，另一项由内存中的来源提供。已有泊车条目的接收方需要合并。9 组[接收测试](../crates/wire/tests/sharing.rs)覆盖五类学习构件、成员角色、同源重复、冲突隔离、私有摘要别名和取件缺损。其中 16 种无效契约按两种次序抵达，均不会挤掉有效来源。可按[接入命令](framework.zh-CN.md#机群怎样找到能复用的经验)复核。未测试网络分发、实际带宽、现场适配或学习时间。
 
-[Python 发送与接收](../tests/test_collective.py)用 `python3 -B -m unittest tests.test_collective.Sharing` 复核。共享表中直接引用本机拟合、适配或标定的三种情况，两端均拒绝。末项损坏时不写入任何新对象。两个公开槽可以使用同一份内容。这里用临时归档和预置条目，只检验资料交付。真实选择史仍需另行核查。
+[Python 发送与接收](https://github.com/genglyu/weftlark-python/blob/main/tests/test_collective.py)用 `python3 -B -m unittest tests.test_collective.Sharing` 复核。共享表中直接引用本机拟合、适配或标定的三种情况，两端均拒绝。末项损坏时不写入任何新对象。两个公开槽可以使用同一份内容。这里用临时归档和预置条目，只检验资料交付。真实选择史仍需另行核查。
 
 [作业组与机群](validation/swarm/README.md)在 8 个嵌套任务中核对 45 次量规调用及 449 个原生事件。另有 1,280 场局部任务分配与 84 场封锁反馈仿真。最大组包含 1,280 个逻辑机体。四单元的失证反例中，通知共用交接位的另一侧停止求助，让不共用该交接位的任务从 10/24 恢复到 24/24。保留原占用。规模组没有运行各车的物理运动或真实网络。
 
-[跨机体试验与逐对结果](validation/collective/README.md)包含 15 条复测分支、60 对合成比较和 15 次练习。直接复制两种本体参数的分支均被拒绝。目标标定、镜像映射、双向学习及协作组合另行比较。Rust 通过 [Collective 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/collective-v1.md) 的 62 项检查。[工业审核与历史复核测试](../tests/native/collective.py)覆盖拒批、撤回、回退和成员变化。全部为隔离试验，未产生人员批准或设备权限。
+[跨机体试验与逐对结果](validation/collective/README.md)包含 15 条复测分支、60 对合成比较和 15 次练习。直接复制两种本体参数的分支均被拒绝。目标标定、镜像映射、双向学习及协作组合另行比较。Rust 通过 [Collective 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/collective-v1.md) 的 62 项检查。[工业审核与历史复核测试](https://github.com/genglyu/weftlark-python/blob/main/tests/native/collective.py)覆盖拒批、撤回、回退和成员变化。全部为隔离试验，未产生人员批准或设备权限。
 
 ## 局部采样与干预时限
 
-[Sampling 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/sampling-v1.md) 的 62 份记录在 Rust 和独立 Python 分别通过。另有 [3 项 Rust 时间检查](../tests/sampling.rs)与 [5 项跨记录审计](../tests/test_sampling.py)。同一帧反复轮询只计一次，超时后不能再记为已使用。上述检查采用合成输入。
+[Sampling 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/sampling-v1.md) 的 62 份记录在 Rust 和独立 Python 分别通过。另有 [3 项 Rust 时间检查](../tests/sampling.rs)与 [5 项跨记录审计](https://github.com/genglyu/weftlark-python/blob/main/tests/test_sampling.py)。同一帧反复轮询只计一次，超时后不能再记为已使用。上述检查采用合成输入。
 
 [灵巧手实践复核](validation/sampling/README.md)读取 Astra-hand `6a95ac8` 的 13 张仿真表。按需择时组 1,152 场里，至少 203 场已在决定接法前违规，均未拍摄。原有接法库在 10、15、25 ms 的离线延迟对照下分别通过 545、529、521 场。另核对 224 场历史交接，未追认协议成功。
 
@@ -132,13 +134,13 @@
 
 [内部推演与技能记忆](validation/rehearsal/README.md)比较了 3 种执行与预测引擎组合，另做了 38 场学习及回退试验。保留分支明细、留出条件、实际执行前缀误差和按本机耗时复核的过期结果。
 
-[Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) 的 38 项检查在 Rust 和独立 Python 各通过一次。[联机接口测试](../crates/wire/tests/installation.rs)复核了运行、窗口、撤销和无写入。[编排测试](../tests/test_forecast.py)覆盖 1,025 条稀疏分支、并发消费、替换问题、证据缺失、取消及跨重启答复。[学习历史](../tests/native/learning.py)补测适用范围缺失、范围外和评估期间改选。上述测试是合成输入。
+[Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) 的 38 项检查在 Rust 和独立 Python 各通过一次。[联机接口测试](../crates/wire/tests/installation.rs)复核了运行、窗口、撤销和无写入。[编排测试](https://github.com/genglyu/weftlark-python/blob/main/tests/test_forecast.py)覆盖 1,025 条稀疏分支、并发消费、替换问题、证据缺失、取消及跨重启答复。[学习历史](https://github.com/genglyu/weftlark-python/blob/main/tests/native/learning.py)补测适用范围缺失、范围外和评估期间改选。上述测试是合成输入。
 
 ## 原生仿真与接入
 
 [RoboHarness 接口复核](validation/roboharness/README.md)直接使用两个客户端与 Dex 评估器，测试台动作轴数和反馈维度独立配置。完成一次接口交付不产生任务成功证据。
 
-[进程内接口](engines.zh-CN.md)的 12 项测试和 Kit 的 5 项生命周期试验通过。另取 AMBAC [20fa5f9](https://github.com/genglyu/AMBAC/tree/20fa5f9) 的独立代码快照，依次把 `WEFTLARK_REPLAY` 指向 Rust、C++ 和独立 Python 接收器，运行 `python -B -m pytest -q tests/test_weftlark*.py`，三组各 54/54 通过。铁球复合转姿样例为 56 路输入、34 路输出和 30 次提交，原滑行判据通过。灵巧手 [7b683d9](https://github.com/genglyu/Astra-hand/tree/7b683d9) 的 22 路编码器与关节动作接入通过 3 项纯接口测试。未重跑手部研究批次。
+[进程内接口](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md)的 12 项测试和 Kit 的 5 项生命周期试验通过。另取 AMBAC [20fa5f9](https://github.com/genglyu/AMBAC/tree/20fa5f9) 的独立代码快照，依次把 `WEFTLARK_REPLAY` 指向 Rust、C++ 和独立 Python 接收器，运行 `python -B -m pytest -q tests/test_weftlark*.py`，三组各 54/54 通过。铁球复合转姿样例为 56 路输入、34 路输出和 30 次提交，原滑行判据通过。灵巧手 [7b683d9](https://github.com/genglyu/Astra-hand/tree/7b683d9) 的 22 路编码器与关节动作接入通过 3 项纯接口测试。未重跑手部研究批次。
 
 在 AMBAC [585a400](https://github.com/genglyu/AMBAC/tree/585a400d59cd51c8d3e60618c07e84df7a041ed2) 快照复测同组命令，新增关节程序交接等检查后，三种接收器各通过 64/64。球形机体样例的输入、输出、写入次数与验收结果保持一致。快照与结果保存在 `build/v02-verification/consumer-585a400/`，测试只读取领域项目的已有数据。
 
@@ -150,13 +152,13 @@
 
 ## 学习历史
 
-[学习记录](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md)有 28 个选择案例。Rust 的 [weftlark-learn](../crates/wire/src/learning.rs) 逐一通过。另用[本地分支与回退试验](../tests/native/learning.py)验证了进程重启、旧候选拒绝、缺失构件、保留失败分支及导出的 Git 历史。这里用的是合成记录。`tools/check.sh` 中的检查器审查材料和选择关系，不能独立核实测量真实性。
+[学习记录](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md)有 28 个选择案例。Rust 的 [weftlark-learn](../crates/wire/src/learning.rs) 逐一通过。另用[本地分支与回退试验](https://github.com/genglyu/weftlark-python/blob/main/tests/native/learning.py)验证了进程重启、旧候选拒绝、缺失构件、保留失败分支及导出的 Git 历史。这里用的是合成记录。`tools/check.sh` 中的检查器审查材料和选择关系，不能独立核实测量真实性。
 
 ## 版本锁和通信边界
 
 [ROS 2 替换验证](validation/transport/README.md)用 Jazzy 与 Lyrical 分别回放 1,054 对请求和回复。保留无效原文、长数组和时间差异，检查实际收到的字节与重新执行的回复。
 
-[协议 f99f9b5](https://github.com/genglyu/weftlark-protocol/tree/f99f9b5c50c2e0e47ebd9b457a9e0834f9284af1) 的 30 个 Lock 1 离线案例，Rust 和独立 Python 各通过 30 个。另有 [4 个入口测试](../crates/wire/tests/installation.rs)和 [5 个本地历史测试](../tests/test_locking.py)。迟到的提交按执行端时间拒绝。改变绑定、来源或运行的输入没有读取设备时钟或消费候选。改回原环境不能重新激活旧入口。更换传输、版本切换、回滚和进程重启使用合成输入与模拟写入。复现见[装载检查](framework.zh-CN.md#在执行前核对锁定的版本)。
+[协议 f99f9b5](https://github.com/genglyu/weftlark-protocol/tree/f99f9b5c50c2e0e47ebd9b457a9e0834f9284af1) 的 30 个 Lock 1 离线案例，Rust 和独立 Python 各通过 30 个。另有 [4 个入口测试](../crates/wire/tests/installation.rs)和 [5 个本地历史测试](https://github.com/genglyu/weftlark-python/blob/main/tests/test_locking.py)。迟到的提交按执行端时间拒绝。改变绑定、来源或运行的输入没有读取设备时钟或消费候选。改回原环境不能重新激活旧入口。更换传输、版本切换、回滚和进程重启使用合成输入与模拟写入。复现见[装载检查](framework.zh-CN.md#在执行前核对锁定的版本)。
 
 `tools/check.sh`、MuJoCo 集成、C++ 对照 14 项、无标准库探针和 ARM64 Linux 核心编译均通过。没有测量这次改动在真实内核上的最坏延迟。
 
@@ -170,9 +172,9 @@
 
 ## 补充验证 · 仿真闭环与来源约束
 
-[推送实验及复现](simulation.zh-CN.md) · [逐场结果](validation/rail/README.md) · [来源规范](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/scope-v1.md)
+[推送实验及复现](https://github.com/genglyu/weftlark-python/blob/main/docs/simulation.zh-CN.md) · [逐场结果](validation/rail/README.md) · [来源规范](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/scope-v1.md)
 
-在框架 `f6fc3ce` 与协议 `f7673b9` 上，基础 67 个案例、560 条事件继续通过。新增 12 个来源案例、168 条事件在 C++ 和独立 Python 端均通过。协议检查器 8 项测试通过。启用回放、`clang-repl` 和 MuJoCo 后，GCC Release、Clang Debug 及 GCC ASan/UBSan 构建分别通过 13 组 CTest。新增的 [MuJoCo 集成测试](../tests/native/simulation.py)含 12 项检查。双引擎批次独立运行，不要求常规构建安装 Isaac Sim。
+在框架 `f6fc3ce` 与协议 `f7673b9` 上，基础 67 个案例、560 条事件继续通过。新增 12 个来源案例、168 条事件在 C++ 和独立 Python 端均通过。协议检查器 8 项测试通过。启用回放、`clang-repl` 和 MuJoCo 后，GCC Release、Clang Debug 及 GCC ASan/UBSan 构建分别通过 13 组 CTest。新增的 [MuJoCo 集成测试](https://github.com/genglyu/weftlark-python/blob/main/tests/native/simulation.py)含 12 项检查。双引擎批次独立运行，不要求常规构建安装 Isaac Sim。
 
 [超范围恢复试验](validation/recovery/README.md)独立使用框架 `1687aab` 和同一个协议提交。用 8 个新种子、3 档步长、2 个引擎做了 336 场定向复测。新增技能版本隔离和恢复对照两项测试，MuJoCo 集成测试现为 14 项。GCC Release、Clang Debug 和 ASan/UBSan 仍各通过 13 组 CTest。另从改名后的 GitHub 地址重新递归克隆，验证了 C++ 安装导出、Python 包及默认仿真入口。
 
@@ -185,12 +187,12 @@
 | 检查 | 本次结果 | 复核重点 |
 | --- | --- | --- |
 | [协议检查器](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_conformance.py) | 7 项通过 | 拒绝全部请求、漏报和多报写入、输出类型错误、行数不足，都会被发现 |
-| [C++ 适配器](../cpp/tools/replay.cpp) | 67/67 案例，560 个事件 | 逐行比较代码、当前代次、阶段、退出原因、目标结果和模拟设备收到的写入 |
-| [独立 Python 实现](../examples/python_peer.py) | 同一组 67/67 案例 | 读取字段表，没有调用 C++ 或原有 Python 控制器 |
-| [额外扰动](../tests/native/differential.py) | 21,514 条逐行一致，11,789 次拒绝，632 次写入 | Python 3.14.4，种子 20261229 至 20261252。每个种子构造 40 代输入，扰动字段、重复、角色、截止、撤销和重连。两套实现一致仍可能共同出错 |
-| [原生检查](../cpp/tests/runtime.cpp) | 通过 | 拒绝重复注册、时钟域混用、过时代次和回调重入。验证设备拒写、单次提交、记录器、技能替换边界和有限注意力 |
-| [两个交互脚本](../tests/native/repl.py) | 通过 | 直接解释运行时源码，比较完整输出和错误流，设置超时 |
-| [Python 原型](../tests/)与[桥接](../examples/bridge.py) | 原有 19 项通过，两个示例分别保留 6 份观测、7 次模拟写入、2 次局部拒绝 | 手和底盘的浮点设定按 10⁶ 比例舍入为整数。候选按决策编号重新编号。没有独立物理证据，两者保持未知 |
+| [C++ 适配器](https://github.com/genglyu/weftlark-cpp/blob/main/tools/replay.cpp) | 67/67 案例，560 个事件 | 逐行比较代码、当前代次、阶段、退出原因、目标结果和模拟设备收到的写入 |
+| [独立 Python 实现](https://github.com/genglyu/weftlark-python/blob/main/examples/python_peer.py) | 同一组 67/67 案例 | 读取字段表，没有调用 C++ 或原有 Python 控制器 |
+| [额外扰动](https://github.com/genglyu/weftlark-python/blob/main/tests/native/differential.py) | 21,514 条逐行一致，11,789 次拒绝，632 次写入 | Python 3.14.4，种子 20261229 至 20261252。每个种子构造 40 代输入，扰动字段、重复、角色、截止、撤销和重连。两套实现一致仍可能共同出错 |
+| [原生检查](https://github.com/genglyu/weftlark-cpp/blob/main/tests/runtime.cpp) | 通过 | 拒绝重复注册、时钟域混用、过时代次和回调重入。验证设备拒写、单次提交、记录器、技能替换边界和有限注意力 |
+| [两个交互脚本](https://github.com/genglyu/weftlark-cpp/blob/main/tests/repl.py) | 通过 | 直接解释运行时源码，比较完整输出和错误流，设置超时 |
+| [Python 原型](../tests/)与[桥接](https://github.com/genglyu/weftlark-python/blob/main/examples/bridge.py) | 原有 19 项通过，两个示例分别保留 6 份观测、7 次模拟写入、2 次局部拒绝 | 手和底盘的浮点设定按 10⁶ 比例舍入为整数。候选按决策编号重新编号。没有独立物理证据，两者保持未知 |
 
 **重要反例。** `C2-01` 正常求助，`C3-01` 在同一答复到达前撤销，`C3-02` 在提议与提交之间撤销。`T-31` 验证与撤销同一时刻但先到的证明不能释放资源。`T-32` 和 `T-33` 分开检查正式环境版本变化和重连。`W-06` 固定字节顺序标记、原始空字节和整数负零的解析行为。
 
@@ -198,7 +200,7 @@
 
 ## 本机原生开销
 
-Linux 7.0.0-48-generic，x86_64，Intel Core Ultra 9 285K，CPU 2，系统调频策略 `powersave`，未隔离系统任务。GCC 15.2.0，C++20，`-O3 -DNDEBUG`。使用 [benchmark.cpp](../cpp/tools/benchmark.cpp) 和 `std::chrono::steady_clock`。每轮每种轴数先预热 10,000 次，再测 100,000 次，独立运行五轮。表内分位数取五个逐轮分位数的中位数，最大值取五轮全部观测的最大值。单位均为纳秒。
+Linux 7.0.0-48-generic，x86_64，Intel Core Ultra 9 285K，CPU 2，系统调频策略 `powersave`，未隔离系统任务。GCC 15.2.0，C++20，`-O3 -DNDEBUG`。使用 [benchmark.cpp](https://github.com/genglyu/weftlark-cpp/blob/main/tools/benchmark.cpp) 和 `std::chrono::steady_clock`。每轮每种轴数先预热 10,000 次，再测 100,000 次，独立运行五轮。表内分位数取五个逐轮分位数的中位数，最大值取五轮全部观测的最大值。单位均为纳秒。
 
 | 轴数及路径 | p50 | p95 | p99 | p99.9 | 最大观测 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -221,7 +223,7 @@ Linux 7.0.0-48-generic，x86_64，Intel Core Ultra 9 285K，CPU 2，系统调频
 
 ## 复核当时的 C++ 构建
 
-本节沿用前文的旧版工作树与工具链。复核现行版本请改用[当前 C++ 对照构建](../README.zh-CN.md#c-对照构建)。
+本节沿用前文的旧版工作树与工具链。复核现行版本请改用[当前 C++ 对照构建](https://github.com/genglyu/weftlark-cpp)。
 
 以下完整构建需要 Python 3.10+、CMake 3.21+、支持 C++20 或更高版本的编译器、`nlohmann_json` 3.11+ 和 `clang-repl`。JSON 依赖在 Ubuntu 可由 `nlohmann-json3-dev` 提供。本机使用解包到工作树忽略目录的工具，无需全局安装。其他平台可设 `CMAKE_PREFIX_PATH` 和 `CLANG_REPL`，或关闭相应选项。
 
@@ -235,7 +237,6 @@ cmake -S . -B build/release -DCMAKE_BUILD_TYPE=Release \
   -DWEFTLARK_TEST_REPL=ON
 cmake --build build/release --parallel
 ctest --test-dir build/release --output-on-failure
-python3 -B -m tests.native.differential build/release/weftlark-replay
 python3 -B protocol/conformance.py --case C3-02 --emit | build/release/weftlark-replay
 for n in 1 2 3 4 5
 do

@@ -1,10 +1,10 @@
 # 四车共享经验，能少练多少次停车？
 
-**2027-01-01 · 一维解析仿真**　[试验前约定](../../../examples/team_braking/PLAN.md) · [逐个场景](seeds.csv) · [各轮成功数](curves.csv) · [独立复核](audit.json) · [集群共享](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/sharing.md)
+**2027-01-01 · 一维解析仿真**　[试验前约定](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/team_braking/PLAN.md) · [逐个场景](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/seeds.csv) · [各轮成功数](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/curves.csv) · [独立复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/audit.json) · [集群共享](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/sharing.md)
 
 四辆车各练各的路面，收车后才交换这轮学到的制动规律。如果消去各车已知的标定差异后，规律确实相同，**全队平均练习 52.2 次就达到独立学习要练 188.2 次的水平，少练 72.3%**。按达标用掉的单核 CPU 时间算，提速约 **2.53 倍**。若同名路面还存在未声明的车辆差异，直接合并甚至会让所有场景都无法达标。
 
-![相同规律下共享更快，未声明的差异使共享效果反转](learning.svg)
+![相同规律下共享更快，未声明的差异使共享效果反转](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/learning.svg)
 
 ## 同样的练习和计算预算
 
@@ -26,7 +26,7 @@
 
 **能看到部分样本练习误差下降、对新目标表现变差，不能据此认定代码被优化过头。** 这轮程序、模型形式和路面固定，每轮只更新八个系数的估计。没有用验收结果挑参数。原先连续看同一套 256 题，挑出先达标又回落的时点，会放大波动。
 
-[事后复核](regression.json)冻结首次达标、之后第一次跌破门槛和第 96 轮的参数。另给每种子每车每路面抽 512 个目标，合计每种子 16,384 个，同一批目标横跨各时点和两组。用已知的仿真噪声分布积分得到停准概率，真值只用于复核。表中只含原来回落的序列。
+[事后复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/regression.json)冻结首次达标、之后第一次跌破门槛和第 96 轮的参数。另给每种子每车每路面抽 512 个目标，合计每种子 16,384 个，同一批目标横跨各时点和两组。用已知的仿真噪声分布积分得到停准概率，真值只用于复核。表中只含原来回落的序列。
 
 | 原来回落的组 | 新目标上的平均停准概率，达标 → 回落 → 末轮 | 回落时比达标差 | 在新目标上也从 ≥85% 降至 <85% | 末轮优于首次达标 |
 | --- | --- | ---: | ---: | ---: |
@@ -55,7 +55,7 @@
 
 ## 学成后，小程序能更快或更准吗？
 
-把最后一轮的估计冻结，让同一个新目标经过三种[决策实现](../../../examples/team_braking/policy.py)。枚举计算全部 226 个候选速度。直接解利用距离随速度单调增加，只比较实数解两边的整数。内化程序提前把本车标定和路面估计合成常量，生成一个只接收目标距离的 Python 函数。每车每种路面只需生成一次。
+把最后一轮的估计冻结，让同一个新目标经过三种[决策实现](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/team_braking/policy.py)。枚举计算全部 226 个候选速度。直接解利用距离随速度单调增加，只比较实数解两边的整数。内化程序提前把本车标定和路面估计合成常量，生成一个只接收目标距离的 Python 函数。每车每种路面只需生成一次。
 
 | 同一批 16,384 次请求 | 单次中位数 | P95 | 另一次计时中位数 | 停准 |
 | --- | ---: | ---: | ---: | ---: |
@@ -94,7 +94,7 @@ cmp "$out/publish/curves.csv" docs/validation/team-braking/curves.csv
 cmp "$out/luna-scores.json" docs/validation/team-braking/luna-scores.json
 ```
 
-- [参数](manifest.json)与[仿真程序](../../../examples/team_braking/trials.py)生成完整逐次记录。[独立审计](../../../examples/team_braking/audit.py)不导入估计器和控制程序，重建 196,608 次练习、49,664 份快照与对应曲线，末轮再逐案枚举。修改初始评分、重复练习、重复计时行、重复曲线或验收行都被拒绝。审计核对时间记录的一致性，无法证明计时来源。
-- [曲线表](curves.csv)以各组成功数计。[逐场表](seeds.csv)的 `affordable_round` 是各组在共同 CPU 上限内能完成的轮数，`common_round` 取四组的最小值。每个 `pass` 列分母 256。`fell_below_after_hit` 标记达标后又跌破门槛。复核 CPU 与轮数时用同一次运行的档案。
-- [计时实现](../../../examples/team_braking/timing.py) · [首轮汇总](timing.json)与[分批数据](timing.csv) · [复测汇总](timing-repeat.json)与[分批数据](timing-repeat.csv)。本机原始仿真和计时记录位于 `build/team-poc.gXZNua/`，重复计时未计为新增经验。
-- [模型输入与作答](luna.json) · [逐项评分结果](luna-scores.json) · [计时入口](../../../examples/team_braking/roundtrip.py)。以上命令只回放已存答案。另测时给新会话调用 `python3 -B -m examples.team_braking.roundtrip start "$out/turn" "$out/inputs.json"`，按题意直接判断，再以 `python3 -B -m examples.team_braking.roundtrip finish "$out/turn" "$reply"` 交回 JSON 数组。每轮使用新目录。原始等待时间和新模型作答会变。
+- [参数](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/manifest.json)与[仿真程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/team_braking/trials.py)生成完整逐次记录。[独立审计](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/team_braking/audit.py)不导入估计器和控制程序，重建 196,608 次练习、49,664 份快照与对应曲线，末轮再逐案枚举。修改初始评分、重复练习、重复计时行、重复曲线或验收行都被拒绝。审计核对时间记录的一致性，无法证明计时来源。
+- [曲线表](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/curves.csv)以各组成功数计。[逐场表](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/seeds.csv)的 `affordable_round` 是各组在共同 CPU 上限内能完成的轮数，`common_round` 取四组的最小值。每个 `pass` 列分母 256。`fell_below_after_hit` 标记达标后又跌破门槛。复核 CPU 与轮数时用同一次运行的档案。
+- [计时实现](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/team_braking/timing.py) · [首轮汇总](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/timing.json)与[分批数据](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/timing.csv) · [复测汇总](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/timing-repeat.json)与[分批数据](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/timing-repeat.csv)。本机原始仿真和计时记录位于 `build/team-poc.gXZNua/`，重复计时未计为新增经验。
+- [模型输入与作答](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/luna.json) · [逐项评分结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/team-braking/luna-scores.json) · [计时入口](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/team_braking/roundtrip.py)。以上命令只回放已存答案。另测时给新会话调用 `python3 -B -m examples.team_braking.roundtrip start "$out/turn" "$out/inputs.json"`，按题意直接判断，再以 `python3 -B -m examples.team_braking.roundtrip finish "$out/turn" "$reply"` 交回 JSON 数组。每轮使用新目录。原始等待时间和新模型作答会变。

@@ -1,6 +1,6 @@
 # 外设接入验证 · 实现前约定
 
-2026-12-30，框架基线 `ecc252a330f427e4bcc77c037a07f6c114e24f47`。[应用](../../../examples/catch/bench.py)、[练习参数](../catch/program.json)与 [原判据](../../../examples/catch/plan.py)保持原样。先冻结以下判据，再写解析器和接入实验。
+2026-12-30，框架基线 `ecc252a330f427e4bcc77c037a07f6c114e24f47`。[应用](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/catch/bench.py)、[练习参数](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/catch/program.json)与 [原判据](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/catch/plan.py)保持原样。先冻结以下判据，再写解析器和接入实验。
 
 ## 要回答的问题
 

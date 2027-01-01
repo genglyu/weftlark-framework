@@ -1,9 +1,0 @@
-scenario,lanes,messages,passed,feed,inspect,returned,job,held,reason
-nominal,6,60,6,pass,pass,pass,pass,0,
-pair_offset,6,60,6,fail,unknown,unknown,fail,9,pair_span
-missing_stow,6,60,6,pass,unknown,unknown,unknown,9,no_stow
-bad_fit,6,59,5,unknown,unknown,fail,fail,9,lane_failed
-revoked,3,30,3,unknown,unknown,unknown,unknown,9,approval_withdrawn
-lost_joint,6,60,6,pass,pass,pass,unknown,9,lot_evidence_missing
-wrong_lot,6,60,6,pass,pass,pass,fail,0,lot_mismatch
-no_clearance,6,60,6,pass,pass,pass,pass,9,site_missing

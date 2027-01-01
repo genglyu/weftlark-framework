@@ -36,7 +36,7 @@
 
 ## 复核
 
-在框架根目录运行下列命令。[脚本](review.py)通过本地 Git 读取 Astra-hand 的 `9d808cc`，禁止按需联网取件。它从冻结树、原始输入和分支验收记录重新计算，再逐起点核对 [notice.csv 和 slots.csv](https://github.com/genglyu/Astra-hand/tree/9d808cc64448de60643a0566b8588092bc297afd/reports/pen/thumb_signal)。本机使用 Git 2.53.0、Python 3.14.4，NumPy 2.3.5 和 2.5.5 的结果相同。
+在框架根目录运行下列命令。[脚本](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/routines/hand/review.py)通过本地 Git 读取 Astra-hand 的 `9d808cc`，禁止按需联网取件。它从冻结树、原始输入和分支验收记录重新计算，再逐起点核对 [notice.csv 和 slots.csv](https://github.com/genglyu/Astra-hand/tree/9d808cc64448de60643a0566b8588092bc297afd/reports/pen/thumb_signal)。本机使用 Git 2.53.0、Python 3.14.4，NumPy 2.3.5 和 2.5.5 的结果相同。
 
 ```sh
 python3 -IB docs/validation/routines/hand/review.py ../Astra-hand

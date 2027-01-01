@@ -1,6 +1,6 @@
 # 雾谷接力 · 可选操作界面复核
 
-[情境、玩法与构建](../../../examples/crossing/README.md) · [接入方法](../../interaction.zh-CN.md) · [协议说明](https://github.com/genglyu/weftlark-protocol/blob/main/guides/interaction.md) · [批次结果](crossing.csv)
+[情境、玩法与构建](../../../examples/crossing/README.md) · [接入方法](../../interaction.zh-CN.md) · [协议说明](https://github.com/genglyu/weftlark-protocol/blob/main/guides/interaction.md) · [批次结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/grove/crossing.csv)
 
 从框架 `130ce31`、协议 `f17a21a` 出发。协议 `b47eb27` 补充可选人机交互说明，基础行为仍为 0.2。以下都是离线结果。世界、成本、可用动作和三种程序在[同一份 Rust 源码](../../../examples/crossing/src/lib.rs)中固定，初态全部枚举，无随机抽样。判分只看模拟送达拍是否在该天气的期限内。
 
@@ -23,8 +23,8 @@
 | --- | --- |
 | [枝境](../../../crates/grove/tests/branch.rs) | 3 项新增与 8 项原测试通过。4 档终拍 × 6 档事件上限 × 3 档队列上限 × 2 个隐藏目标，共 144 组，与独立结果及改动前批次核对。反复读同一观察不重采，分支不补预算，终局与调度错误同现时保留错误 |
 | [面板](../../../crates/view/tests/board.rs) | 10 项覆盖依赖卸载、重挂、只读、失效、菜单更换、重复、错主体、错动作和窗口边界。选中一项后同页其他选项一起失效 |
-| [取景例](../../../tests/native/inspect_view.py) | 初版入口标识固定，重启后能误收上个进程的操作。改为每次启动新标识。日常回归跑 5 个进程。另用本机 `schema/check.sh` 核对 17 个进程，入口各异。1 个无参对照，3 次接收成功，8 个错误、3 个跨进程旧事件和 2 个超长输入均拒绝。8192 字节在换行和文件结束时均可接收，8193 均失败 |
-| [过桥例](../../../tests/native/crossing.py) | 独立 Python 按合法动作序列和已走前缀推导按钮、可见字段、收据与比较结果。无界面和启用界面的 18 行一致。全人工菜单 60 路、原策略 6 路、混合 180 路，共 246 条完整路径，分别有 12、4、24 条按期。路径包含明知会超期的选择，分母不能用于比较人机水平 |
+| [取景例](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/native/inspect_view.py) | 初版入口标识固定，重启后能误收上个进程的操作。改为每次启动新标识。日常回归跑 5 个进程。另用本机 `schema/check.sh` 核对 17 个进程，入口各异。1 个无参对照，3 次接收成功，8 个错误、3 个跨进程旧事件和 2 个超长输入均拒绝。8192 字节在换行和文件结束时均可接收，8193 均失败 |
+| [过桥例](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/native/crossing.py) | 独立 Python 按合法动作序列和已走前缀推导按钮、可见字段、收据与比较结果。无界面和启用界面的 18 行一致。全人工菜单 60 路、原策略 6 路、混合 180 路，共 246 条完整路径，分别有 12、4、24 条按期。路径包含明知会超期的选择，分母不能用于比较人机水平 |
 | [原生与 WebAssembly](../../../examples/crossing/web/check-engines.mjs) | 同一次入口和相同操作下，初始化、选项、420 次撤回、错误和长度边界等共 881 条响应逐字节一致。WebAssembly 无宿主导入 |
 | A2UI 交互 | 过桥 31 个子进程、156 页、593 条服务端消息。14 种按钮产生 125 个已受理操作，另有 4 个旧事件或只读操作被拒绝。18 对完整条件的交付拍和按期结果与无界面一致 |
 | 浏览器与 [导出复算](../../../examples/crossing/web/replay.mjs) | 本机 Chromium 153 软件渲染，桌面 1440 × 960，触控模拟宽 390 和 320。旋转、俯视、缩放、探路、暂停、退回、换情境、对照和导出可用。禁用 WebGL 可用文字送达。运行中丢失上下文时自动暂停，可用文字续行。正常与丢失两份导出记录 25/25、4/4 帧复算一致。两份各改一个结果和各重复一次点击，四份反例均拒绝。页面没有外部请求 |

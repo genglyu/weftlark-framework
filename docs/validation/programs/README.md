@@ -1,12 +1,12 @@
 # 程序改了 62 项，哪一拍会受影响？
 
-[代码演进建议](https://github.com/genglyu/weftlark-protocol/blob/main/guides/programs.md) · [原始资料和对照研究](https://github.com/genglyu/weftlark-protocol/blob/main/research/program-sources.md) · [静态复核](../../../examples/program_audit.py) · [协议回放](../../../examples/schedule_check.py) · [统计](audit.json) · [逐边拒绝](edges.json)
+[代码演进建议](https://github.com/genglyu/weftlark-protocol/blob/main/guides/programs.md) · [原始资料和对照研究](https://github.com/genglyu/weftlark-protocol/blob/main/research/program-sources.md) · [静态复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/program_audit.py) · [协议回放](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/schedule_check.py) · [统计](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/programs/audit.json) · [逐边拒绝](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/programs/edges.json)
 
 **2026-12-30　两份交付物、两批既有仿真、一次合成协议检查。** 粗笔适配版本的静态结构与原版相同。表中只改动了一部分目标，某一条相邻指令的最大跳变却增大了。在固定起点的仿真里，新版既恢复了一批失败，也使一些过去的成功变成失败。这三件事分别由源码、指令回放和逐场结果支持。
 
 ## 一　不运行策略也能回答的问题
 
-读取 [Jiayi Weng 的指定提交](https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree)中的原程序、粗笔程序和评测器。两个策略文件的 Git 文件标识分别为 `ad49608cfc0bf5d54944f3e1f78e21492303403e`、`9c5fea208a241c903de6c3a19393871f8cc6bdf2`，评测器为 `c93b0e86ba35dc68026f61cd66339c386ce01713`。本地文件与上游相同。所有输入另按 [SHA-256](audit.json) 锁定。不导入、不执行上游程序。
+读取 [Jiayi Weng 的指定提交](https://github.com/Trinkle23897/beating-neural-nets/tree/e474aa969ba603e232554e2f2ac97b1f5824fb5d/unitree)中的原程序、粗笔程序和评测器。两个策略文件的 Git 文件标识分别为 `ad49608cfc0bf5d54944f3e1f78e21492303403e`、`9c5fea208a241c903de6c3a19393871f8cc6bdf2`，评测器为 `c93b0e86ba35dc68026f61cd66339c386ce01713`。本地文件与上游相同。所有输入另按 [SHA-256](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/programs/audit.json) 锁定。不导入、不执行上游程序。
 
 - 按 UTF-8 计数，各 365 字节。解析语法树，去掉唯一的字符串常量后结构相同。按上游约定展开成 8 行、22 列的目标表。每格以 14 mrad 为一档。62/176 格发生变化，涉及 21/22 个轴，最大差为 42 mrad。
 - 从整数起拍开始，48 种起拍各查 48 拍，含周期尾到首。每版 2,304 次相邻比较。目标范围都是 −1,778 至 1,372 mrad，最大相邻差由 1,288 增到 1,302 mrad。最大从零位进入的差均为 1,778 mrad。这些量是设定值差，不能当作实际角速度、跟踪误差、力矩或接触冲击。
@@ -16,7 +16,7 @@
 
 为了让上述差异可以被两个独立实现识别，在看到两版最大步幅后特意选取 **1,300 mrad** 作合成上限。它只用于构造反例。没有采用任何硬件限制，也未连接设备。
 
-每个案例重置一个模拟资源，假设最后一次命令是上一行或全零。22 轴整数位置范围 ±2,000 mrad，周期 20 ms，观测寿命 40 ms，在合成纳秒刻度 0、1、2、3 依次委托、提供空通道且条件合格的观测、提议与尝试提交。使用 [Rust 回放器](../../../crates/replay/src/main.rs) 和[独立 Python 实现](../../../examples/python_peer.py)分别读取 32 个案例，每个案例 5 个事件。两边逐事件一致，均未作物理验收。
+每个案例重置一个模拟资源，假设最后一次命令是上一行或全零。22 轴整数位置范围 ±2,000 mrad，周期 20 ms，观测寿命 40 ms，在合成纳秒刻度 0、1、2、3 依次委托、提供空通道且条件合格的观测、提议与尝试提交。使用 [Rust 回放器](../../../crates/replay/src/main.rs) 和[独立 Python 实现](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/python_peer.py)分别读取 32 个案例，每个案例 5 个事件。两边逐事件一致，均未作物理验收。
 
 | 版本 | 上一型转到下一型，含尾首 | 从零进入各型 | 拒绝定位，轴和手型从 1 起算 |
 | --- | ---: | ---: | --- |
@@ -51,7 +51,7 @@
 
 ## 复核命令
 
-已有的两份 JSON 足以生成[交互对照](../../../examples/review_limits.py)。从框架根目录运行下列命令，用浏览器打开输出路径。切换循环或零位入口，调整统一上限，查看每条边的决定和峰值轴。只重算步幅不等式，归档的物理结果保持不变。
+已有的两份 JSON 足以生成[交互对照](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/review_limits.py)。从框架根目录运行下列命令，用浏览器打开输出路径。切换循环或零位入口，调整统一上限，查看每条边的决定和峰值轴。只重算步幅不等式，归档的物理结果保持不变。
 
 ```sh
 out=$(mktemp -d)

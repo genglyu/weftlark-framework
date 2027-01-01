@@ -4,7 +4,7 @@
 
 ## 什么时候只中断，不复练
 
-[预设条件](plan.zh-CN.md) · [逐组统计](results.json) · [接管时刻扫描](windows.zh-CN.md) · [扫描结果](windows.json)
+[预设条件](plan.zh-CN.md) · [逐组统计](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/results.json) · [接管时刻扫描](windows.zh-CN.md) · [扫描结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/windows.json)
 
 在原标定负载下，施加一拍外力，下一轮前恢复正常。前 3 组 360 场在不干预时均失败。手写主对照全部在违规后或同时报警，全部申请复练。A1、B、C 分别在 354、358、358 次失败前报警，三个程序均未申请复练。接下来的 1,080 项任务即使沿用旧表也都能通过。手写规则会额外花 2,520 个仿真场次。
 
@@ -23,7 +23,7 @@
 
 ## 外力和单帧错误的第一眼完全一样
 
-[传感器反例安排](transient.zh-CN.md) · [配对实现](../../../../examples/codex_lab/guard/transient.py) · [逐时刻结果](transient.json)
+[传感器反例安排](transient.zh-CN.md) · [配对实现](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/guard/transient.py) · [逐时刻结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/transient.json)
 
 另做 360 场不加外力的对照。只在原本第一次可能看见外力的那一拍，替换成受力组的读数。之后恢复正常。两边在这一拍为止各程序的输入、回答逐项一致。一边原本会失败，另一边原本会通过。三份程序分别有 112、116、195 次在第一帧就申请中断，均无法同时避免这批误报又在同一拍抓住真实冲击。
 
@@ -40,7 +40,7 @@
 
 ## 报警是否导致多余的动作
 
-[追加条件](mixed.zh-CN.md) · [弱外力与负载叠加结果](mixed.json)
+[追加条件](mixed.zh-CN.md) · [弱外力与负载叠加结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/mixed.json)
 
 主组可见的短时外力太强，无法检验受力后仍能顺利完成的动作。另取 300 次不加力对照，对应 2,400 次 ±3 或 ±12 mN、持续一拍的外力，后者原表通过 1,537 次。以下只数受力组。后续为原 100 个匹配负载组按各路径选择的成绩，未另跑 7,200 场。
 
@@ -57,7 +57,7 @@
 
 ## 给接管器多留几拍是否更好
 
-[延迟与新留出条件](deadline.zh-CN.md) · [交接数据](deadline.json)
+[延迟与新留出条件](deadline.zh-CN.md) · [交接数据](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/deadline.json)
 
 对同一报警，改变从提交请求到备用控制开始修正的时间。等待期间继续保持上条指令，时限不延长。以下均为直接响应报警的结果。
 
@@ -79,7 +79,7 @@
 
 ## 复练前多看一次值不值
 
-[阶跃复核设计](probe.zh-CN.md) · [阶跃结果](probe.json) · [小动作复核设计](gentle.zh-CN.md) · [小动作结果](gentle.json)
+[阶跃复核设计](probe.zh-CN.md) · [阶跃结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/probe.json) · [小动作复核设计](gentle.zh-CN.md) · [小动作结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/gentle.json)
 
 取 600 条首轮负载发生变化的路径。首轮结束后，若负载一直保持，有 162 条的原表不能完成接下来的三个目标。若在此时恢复标定负载，所有原表都能通过。首轮的每一次读数完全相同，四种策略的复练申请自然也都没变。手写主对照会多练 100 次，A1、B、C 会多练 123、120、124 次。
 
@@ -91,7 +91,7 @@
 
 ## 三份可证伪的预测
 
-[判据和配对方法](claims.zh-CN.md) · [独立计算](../../../../examples/codex_lab/guard/prediction.py) · [结果](claims.json)
+[判据和配对方法](claims.zh-CN.md) · [独立计算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/codex_lab/guard/prediction.py) · [结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/codex/guard/claims.json)
 
 - A1 在 840 个精确离散二阶系统中，有 786 个符合原稿规定的强激励和严重失败要求，全部在 750 ms 或之前提出中断。原 A 的接口故障仍保留。
 - B 指定的 29 个频率条件仅有 5 个达到其严重程度，5 个均在第 16 次调用或之前报警。分母很小。

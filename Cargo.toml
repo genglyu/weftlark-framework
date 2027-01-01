@@ -1,5 +1,5 @@
 [workspace]
-exclude = ["crates", "examples", "bindings/python", "docs/validation/languages/rust"]
+exclude = ["crates", "examples", "bindings/python"]
 resolver = "3"
 
 [package]

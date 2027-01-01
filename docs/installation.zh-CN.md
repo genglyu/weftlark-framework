@@ -10,10 +10,10 @@
 
 ```toml
 [dependencies]
-weftlark = { path = "../weftlark-framework" }
-weftlark-component = { path = "../weftlark-framework/crates/component", optional = true }
-weftlark-grove = { path = "../weftlark-framework/crates/grove", optional = true }
-weftlark-view = { path = "../weftlark-framework/crates/view", optional = true }
+weftlark = { path = "../weftlark-rust" }
+weftlark-component = { path = "../weftlark-rust/crates/component", optional = true }
+weftlark-grove = { path = "../weftlark-rust/crates/grove", optional = true }
+weftlark-view = { path = "../weftlark-rust/crates/view", optional = true }
 
 [features]
 default = []
@@ -28,7 +28,7 @@ panel = ["dep:weftlark-view"]
 | --- | --- | --- |
 | 按拍运行技能、处理委托和写入前检查 | [weftlark](../Cargo.toml) | `no_std`，默认固定存储，无第三方依赖。动态存储显式开启 `alloc` |
 | 运行时装配和撤下服务 | [weftlark-component](../crates/component/Cargo.toml) | 标准库与核心。只在协议对照测试中用到 JSON。可单独接入，无异步运行时依赖 |
-| 做策略推演 | [weftlark-grove](../crates/grove/Cargo.toml) | 标准库与核心。没有渲染器、协议解析器或物理引擎。MuJoCo 与 Omniverse 的接入另见[仿真说明](engines.zh-CN.md) |
+| 做策略推演 | [weftlark-grove](../crates/grove/Cargo.toml) | 标准库与核心。没有渲染器、协议解析器或物理引擎。MuJoCo 与 Omniverse 的接入另见[仿真说明](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md) |
 | 产生面板、核对一次性请求 | [weftlark-view](../crates/view/Cargo.toml) | 标准库、核心、[JSON 解析](../crates/json/src/lib.rs)与 `serde_json`。不依赖枝境、Wire、`sha2`、Node 或浏览器 |
 | 离线处理协议记录、装载与校验 | [weftlark-wire](../crates/wire/Cargo.toml) | 开启核心 `alloc`，使用 JSON 和摘要库。只需要一项工具时用 `--bin` 指名 |
 | 回放 JSON Lines | [weftlark-replay](../crates/replay/Cargo.toml) | 使用 Wire 和模拟写入端 |
@@ -78,7 +78,7 @@ cargo build --manifest-path examples/Cargo.toml --locked --release --target-dir 
 
 - 只有核心承诺在根目录空缓存构建。只引用核心和枝境或组件宿主的独立下游也可以空缓存构建。
 - 组件工作区可整套去掉 `examples/`。安装示例时保留组件清单，首次离线前按[验证入口](validation.zh-CN.md)预取。过桥默认只编译应用、枝境、核心，但示例工作区仍需注册表索引和 Wire 清单。
-- 协议一致性检查和读取协议夹具的示例需要 `git submodule update --init --recursive`。Python 绑定、外部热插拔样例各自锁定。C++ 对照的[示例安装](cpp.zh-CN.md#在其他工程里使用)单独选择。
+- 协议一致性检查和读取协议夹具的示例需要 `git submodule update --init --recursive`。Python 绑定、外部热插拔样例各自锁定。C++ 对照的[示例安装](https://github.com/genglyu/weftlark-cpp/blob/main/docs/cpp.zh-CN.md#在其他工程里使用)单独选择。
 
 ## Cordis 在织翎中的位置
 

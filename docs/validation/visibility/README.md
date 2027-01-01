@@ -1,6 +1,6 @@
 # 同伴可以让出视线，接收车怎样确认自己恢复了定位
 
-[协议说明](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility.md) · [请求与复采](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility-example.json) · [匹配副本](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility-view.json) · [条件起点](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility-starts.json) · [复核入口](replay.py) · [摘要](summary.json)
+[协议说明](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility.md) · [请求与复采](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility-example.json) · [匹配副本](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility-view.json) · [条件起点](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility-starts.json) · [复核入口](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/visibility/replay.py) · [摘要](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/visibility/summary.json)
 
 2026-12-30 只读核对 SLAM 合成归档 `peer_sensing_HHJqSILe`。**领单前可以改问下一辆车。领单后若退出不明，原通道继续占用。** 同伴给出视线建议，只有 C 的复采能支持恢复定位。C 一直由工位保持，定位恢复也未授权行驶、发布地图或解除工位占用。
 
@@ -20,7 +20,7 @@
 
 仅 D 领单后失联时，恢复的 66 次全部来自此前就选了 E 的 67 问。没有一次把 D 未退的通道转派给 E。D 优先时，原布局、只移 D、只移 E、两车都移分别恢复 1、64、63、64 次，分母各 64。改变次序的效果依赖布局。共同时间源失效、缺少工位保持或复核时，各 256 问均未领单。
 
-**两种退出假设分开计数。** [主动互助投影](active.py)将该组 13 种策略及下组 8 种策略送入 Rust。使用相同的请求前缀逐项核对。
+**两种退出假设分开计数。** [主动互助投影](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/visibility/active.py)将该组 13 种策略及下组 8 种策略送入 Rust。使用相同的请求前缀逐项核对。
 
 | 输入的证据 | 问数 | 通道仍被占用 | `recovered=pass` | 未知 |
 | --- | ---: | ---: | ---: | ---: |
@@ -35,14 +35,14 @@
 
 `loss-plate-seeds` 和 `loss-plate-repeat` 固定原布局，种子分别为 24200–24263、24300–24363。无薄板时，每组 64 问，原始匹配分别恢复 0、1 次。只改同伴的静态匹配副本，分别恢复 63、64 次。128 次全由 E 领单，1 次 C 采样不可用。相对位置扰动 240 mm 的副本均被拒，缺审批、范围失效、灯态未知各 128 次未领单，退出未知的 128 次继续占用。
 
-[逐头复核](scans.py)沿原回波方向与估计的 C 车身矩形求交，核对 36 mm 容差内的删点索引。重建副本并核对摘要，再按归档位姿、搜索范围和地图线段复算匹配窗口及内点。原始匹配有时在第一轮就被拒绝。为保持分母可比，下表只用原包和副本都记录到的第一轮后雷达。
+[逐头复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/visibility/scans.py)沿原回波方向与估计的 C 车身矩形求交，核对 36 mm 容差内的删点索引。重建副本并核对摘要，再按归档位姿、搜索范围和地图线段复算匹配窗口及内点。原始匹配有时在第一轮就被拒绝。为保持分母可比，下表只用原包和副本都记录到的第一轮后雷达。
 
 | 128 场合计 | 原包 → 副本点数 | 进入窗口的点数 | 每场不变的内点合计 | 由低于 75% 到达门槛的场数 | 可提出让路建议 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | D | 25,710 → 20,770 | 21,277 → 16,337 | 14,516 | 127 | 0 |
 | E | 31,787 → 27,030 | 20,915 → 16,158 | 15,389 | 123 | 128 |
 
-两端内点比例提高来自分母缩小。D 副本的 128 次拟合均报告 `weak_geometry`。另有一组在激光高度放入距车身 20 mm 的薄板。把每场两轮前后雷达的归档真值标签与[副本中的删点](copies.py)逐一比对。整场遗漏表示该场薄板的所有返回点均被删。
+两端内点比例提高来自分母缩小。D 副本的 128 次拟合均报告 `weak_geometry`。另有一组在激光高度放入距车身 20 mm 的薄板。把每场两轮前后雷达的归档真值标签与[副本中的删点](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/visibility/copies.py)逐一比对。整场遗漏表示该场薄板的所有返回点均被删。
 
 | 观察车 | 原始总点数 | 其中薄板点 | 副本删除总点数 | 其中删除薄板点 | 整场遗漏 | 可提出让路建议 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -66,7 +66,7 @@
 
 ## 守卫从何时起必须连续成立
 
-[起点复核](guards.py)与上述视线组分开。SLAM `ed5bfad` 的历史 `wire` 以框架 `5799c4b`、协议 `f58bbd0` 为基线，当前 Rust 和独立 Python 回读 1,920 份能力、896 份成员、2,176 份 Use 1，合计 4,992 份与原答复一致。换代、缺退出和退出不完整三组各 128 份均未换绑，完整退出后 128 份可换绑。504 次确认仅为模拟内存记录。该批退出信息不能用于前述视线组。
+[起点复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/visibility/guards.py)与上述视线组分开。SLAM `ed5bfad` 的历史 `wire` 以框架 `5799c4b`、协议 `f58bbd0` 为基线，当前 Rust 和独立 Python 回读 1,920 份能力、896 份成员、2,176 份 Use 1，合计 4,992 份与原答复一致。换代、缺退出和退出不完整三组各 128 份均未换绑，完整退出后 128 份可换绑。504 次确认仅为模拟内存记录。该批退出信息不能用于前述视线组。
 
 `guard-final` 来自框架 `4f6a33b`、协议 `55ec57a`。取 `metered` 的 343 轮和 `eager-cell` 的 232 轮，每轮 15 种条件。先按冻结任务、部署清单、成本记录和原 `observe.receipt` 构造去掉 `guards` 的完整候选及四项起点，再读声明。设询问从 b 开始，审查 t = b + 300 ms，区域和时钟从 b 起，保管从 b + 23 ms 起，授权从 t − 10 ms 起。23 ms 沿用原计划 25 ms 减 2 ms 误差，早于流水安排实际采用的合成下界 38 ms。
 

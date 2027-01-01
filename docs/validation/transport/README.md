@@ -1,6 +1,6 @@
 # 同一批事件经 ROS 2 传递后能否复现
 
-2026-12-29 · [协议通信边界](https://github.com/genglyu/weftlark-protocol/blob/main/guides/transport.md) · [回放程序](../../../examples/ros2_replay.py) · [Jazzy 记录](jazzy.json) · [Lyrical 记录](lyrical.json)
+2026-12-29 · [协议通信边界](https://github.com/genglyu/weftlark-protocol/blob/main/guides/transport.md) · [回放程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/ros2_replay.py) · [Jazzy 记录](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/transport/jazzy.json) · [Lyrical 记录](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/transport/lyrical.json)
 
 **两套镜像都通过 308 个案例、1,054 个请求及其回复。** 每套双向发送 2,108 条消息。最大请求 9,819,948 字节，最大回复 459,574 字节。Jazzy 使用 Linux amd64 镜像，Lyrical 使用 Linux arm64 镜像，在本机 amd64 上跨架构运行。两套均使用 `rmw_fastrtps_cpp`。已经配置的 SLAM 服务和设备没有接入。
 

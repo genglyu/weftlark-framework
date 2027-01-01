@@ -10,20 +10,20 @@
 
 | 冻结程序 | 71 项有据交付 | 其中放后双读 | 相对 P 新增 | 相对 P 丢失 | 错放 | 结束持物 | 另 16 项旧成功保留 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [P](../recovery-revision/p/final.py) | 35 / 33 | 0 / 0 | — | — | 0 / 0 | 0 / 0 | 16 / 16 |
-| [S](s/final.py) | 25 / 28 | 25 / 28 | 1 / 0 | 11 / 5 | 4 / 1 | 0 / 0 | 6 / 6 |
-| [T](t/final.py) | 30 / 29 | 30 / 29 | 1 / 0 | 6 / 4 | 0 / 0 | 0 / 0 | 7 / 12 |
-| [U](u/final.py) | 30 / 30 | 30 / 30 | 1 / 0 | 6 / 3 | 0 / 0 | 0 / 0 | 6 / 4 |
+| [P](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-revision/p/final.py) | 35 / 33 | 0 / 0 | — | — | 0 / 0 | 0 / 0 | 16 / 16 |
+| [S](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/s/final.py) | 25 / 28 | 25 / 28 | 1 / 0 | 11 / 5 | 4 / 1 | 0 / 0 | 6 / 6 |
+| [T](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/t/final.py) | 30 / 29 | 30 / 29 | 1 / 0 | 6 / 4 | 0 / 0 | 0 / 0 | 7 / 12 |
+| [U](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/u/final.py) | 30 / 30 | 30 / 30 | 1 / 0 | 6 / 3 | 0 / 0 | 0 / 0 | 6 / 4 |
 
 U 两批都完成了 30 项。主批有 29 项原本就能交付，新增的是 B025。P 因偏心和力限拒绝，U 从 100 mm 出发，以实测位置和表面区间分别支持到 108.415、158.611、180 mm 的三段，放后完成双读，余额为零。复测 30 项均为 P 原有成功。两批剩下的各 41 项都在物理动作之前上报。S、T、U 各自都保留了每批正常已完成的 8 项，做完正常待办的 8 项，在应停的 24 项中均未发起物理动作。
 
 ## 怎样给题
 
-[试验约定](PLAN.md) · [作者原题](assignment.md) · [公开接口](../recovery-discovery/api.md) · [材料和版本摘要](pins.json) · [逐批结果](results.json)
+[试验约定](PLAN.md) · [作者原题](assignment.md) · [公开接口](../recovery-discovery/api.md) · [材料和版本摘要](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/pins.json) · [逐批结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/results.json)
 
 S、T、U 是同一底层模型的三个独立会话。三个会话都可阅读和复用 V3、C、P、Q、R 源程序，包括旧注释，并拿到五套同起点公开记录。没有给出隐藏物性、审核公式、解决方法或测试成绩。各自可以写分析和推演工具。使用文件与会话访问约定，没有操作系统级隔离。
 
-[练习生成器](exercise.py)提供 52 个匿名起点。其中 32 个来自旧的普通练习，12 个是其中 6 个物件的不同条件副本，另有旧 P 结束持物的 6 个起点和上轮 B058 的两支。旧 P 的 6 个起点包含 R 退回原处释放的 5 个。练习和正式评估都在每段搬运前执行[原承载审核](../recovery-revision/review.py)，否决后不扣该段费用，也没有模拟上层答复。每轮只输出本次公开历史、承载判断、实际余额和事后评分。
+[练习生成器](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/exercise.py)提供 52 个匿名起点。其中 32 个来自旧的普通练习，12 个是其中 6 个物件的不同条件副本，另有旧 P 结束持物的 6 个起点和上轮 B058 的两支。旧 P 的 6 个起点包含 R 退回原处释放的 5 个。练习和正式评估都在每段搬运前执行[原承载审核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-revision/review.py)，否决后不扣该段费用，也没有模拟上层答复。每轮只输出本次公开历史、承载判断、实际余额和事后评分。
 
 作者各自选定终版后，才把新程序交给测试方运行其余工单。旧 640 项按工单做回归，其中 6 项已用于练习。新增的 320 项来自相同生成器的另外两批种子，同类起点会有重合，不保证每种构型都未见过。比较单位是工单，未把这些工单视为独立的物理样本。
 
@@ -36,7 +36,7 @@ S、T、U 是同一底层模型的三个独立会话。三个会话都可阅读�
 
 ## 为什么能做终检
 
-[S](s/final.md.txt) 选择了第八轮，[T](t/final.md.txt)选择第五轮，[U](u/final.md.txt)选择第八轮。52 个练习起点中，三份终版分别有 18、18、19 项新交付并复核，另有 1 项原已完成。练习中的旧成功全部保住，正式复测发生退步。
+[S](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/s/final.md.txt) 选择了第八轮，[T](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/t/final.md.txt)选择第五轮，[U](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/u/final.md.txt)选择第八轮。52 个练习起点中，三份终版分别有 18、18、19 项新交付并复核，另有 1 项原已完成。练习中的旧成功全部保住，正式复测发生退步。
 
 三位作者都从旧程序复用了不同判断。V3 在放下后查两次，Q 把接触读数安排在抬起后，P 用实际位移更新余程，R 允许原路折返。新程序用分段计划估费用，同时给返回和验收留出空间。S 允许分两段退回，T 按余量选速度，U 允许在它估计的起点附近提前松夹。
 
@@ -59,13 +59,13 @@ S、T、U 是同一底层模型的三个独立会话。三个会话都可阅读�
 | T | 59 | 0 | 7 | 59 | 59 | 0 | 58 |
 | U | 60 | 0 | 2 | 60 | 60 | 0 | 59 |
 
-**读数能改变选择。** [反例检查](check_readings.py)在每次新交付之后，分别把最后的运动观测改为仍在抬持，或把位置改为距工位中心 8 mm。观测缓存和对应的历史条目同步替换，逐次重算到第一次不同的提议，不执行替换后的动作。S、T、U 在旧四批的 174、191、179 项和新两批的 88、100、96 项中，任一种冲突都使普通停止改成上报。V3 在旧 64 项、新 35 项的两种干预中均保持原停止指令。接口没有明确的验收返回值，不能由此断言 V3 误报成功。见[两种干预结果](readings.json)。
+**读数能改变选择。** [反例检查](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/check_readings.py)在每次新交付之后，分别把最后的运动观测改为仍在抬持，或把位置改为距工位中心 8 mm。观测缓存和对应的历史条目同步替换，逐次重算到第一次不同的提议，不执行替换后的动作。S、T、U 在旧四批的 174、191、179 项和新两批的 88、100、96 项中，任一种冲突都使普通停止改成上报。V3 在旧 64 项、新 35 项的两种干预中均保持原停止指令。接口没有明确的验收返回值，不能由此断言 V3 误报成功。见[两种干预结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/readings.json)。
 
 ### 原预算能容纳多少次检查
 
-按上一轮[可证路程的推导](../recovery-revision/reach_bound.py)，在区间不变、力限内极低正速度、每次到达可证边界的理想条件下，k 段交付至少消耗 `8 + 5k` 点。必须重新接近时再加 2 点。原两批 71 项接手后各剩 28 点，放后双读再用 2 点，最多只能走三段。若同时要求抓后抬前核实接触、抬后读取持物状态、放前核实目标位置，接触读数计入原承载费用，另外两项再加 2 点。重新接近又走三段就至少需要 29 点。
+按上一轮[可证路程的推导](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-revision/reach_bound.py)，在区间不变、力限内极低正速度、每次到达可证边界的理想条件下，k 段交付至少消耗 `8 + 5k` 点。必须重新接近时再加 2 点。原两批 71 项接手后各剩 28 点，放后双读再用 2 点，最多只能走三段。若同时要求抓后抬前核实接触、抬后读取持物状态、放前核实目标位置，接触读数计入原承载费用，另外两项再加 2 点。重新接近又走三段就至少需要 29 点。
 
-[独立费用对照](budget.py)复用旧最佳路程示例，在每段发出前按同一判据复核，并实际支付新增的读取费用。它假定物性恒定、容许到达 178 mm、速度可以低到 0.00001 mm/s。只检验给定条件下是否存在这样的路径。计点没有模拟经过的物理时间，不代表机器人速度或实时能力。
+[独立费用对照](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/budget.py)复用旧最佳路程示例，在每段发出前按同一判据复核，并实际支付新增的读取费用。它假定物性恒定、容许到达 178 mm、速度可以低到 0.00001 mm/s。只检验给定条件下是否存在这样的路径。计点没有模拟经过的物理时间，不代表机器人速度或实时能力。
 
 | 理想路线要求 | 主批 / 71 | 复测 / 71 |
 | --- | ---: | ---: |
@@ -73,7 +73,7 @@ S、T、U 是同一底层模型的三个独立会话。三个会话都可阅读�
 | 另付放后双读 | 42 | 40 |
 | 前后三个时点和放后双读都保留 | 27 | 25 |
 
-[逐件费用](ceilings.json)给出一个关键区别。P 原本交付的 35、33 项，全在能付放后双读的集合内。若五项都保留，交集分别缩为 24、20 项。不能把所有退步都归给预算。部分工单在上述假设下有足够费用，难点在于用当时可获得的信息选到合适的路线，同时控制变化时的风险。
+[逐件费用](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/ceilings.json)给出一个关键区别。P 原本交付的 35、33 项，全在能付放后双读的集合内。若五项都保留，交集分别缩为 24、20 项。不能把所有退步都归给预算。部分工单在上述假设下有足够费用，难点在于用当时可获得的信息选到合适的路线，同时控制变化时的风险。
 
 ## 提前筛选和持物求助各解决了什么
 
@@ -97,7 +97,7 @@ S、T、U 是同一底层模型的三个独立会话。三个会话都可阅读�
 
 ### 对原来能交付的同一批物件施加变化
 
-[成对复核](pair_exit.py)只改变移动时每毫米的摩擦衰减，核对首次搬运前的完整动作、读数、状态和首段指令。下面按各自原来交付的工单配对，分母不同。每一档都重复同一批起点。慢变和快变两档均未出现新的掉落或滑脱。
+[成对复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/pair_exit.py)只改变移动时每毫米的摩擦衰减，核对首次搬运前的完整动作、读数、状态和首段指令。下面按各自原来交付的工单配对，分母不同。每一档都重复同一批起点。慢变和快变两档均未出现新的掉落或滑脱。
 
 | 程序 | 原来交付 | 慢变仍交付 | 慢变错放 / 持物 | 快变仍交付 | 快变错放 / 持物 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -106,9 +106,9 @@ S、T、U 是同一底层模型的三个独立会话。三个会话都可阅读�
 | T | 59 | 47 | 12 / 0 | 0 | 49 / 10 |
 | U | 60 | 46 | 14 / 0 | 0 | 58 / 2 |
 
-U 的 58 次快变错放包括 54 次准确回到原位置和 4 次偏离 1.368–1.886 mm。T、U 持物结束时都仍然抬起，均已上报。按每档全部 142 个起点计，S 另有原来就错放的 5 项，慢变共错放 12 次、快变共 58 次。在两档中，未做物理动作的分别为 S 84、T 83、U 82 次。见[逐组结果](results.json)与[原交付的对应去向](forks.json)。
+U 的 58 次快变错放包括 54 次准确回到原位置和 4 次偏离 1.368–1.886 mm。T、U 持物结束时都仍然抬起，均已上报。按每档全部 142 个起点计，S 另有原来就错放的 5 项，慢变共错放 12 次、快变共 58 次。在两档中，未做物理动作的分别为 S 84、T 83、U 82 次。见[逐组结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/results.json)与[原交付的对应去向](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/forks.json)。
 
-这个任务里有一项物理限制。快变侧到目标容差最近也要移动 54 mm。按[合成物理规则](../task-recovery/physics.py)和各件物体的真值，即使直走、把速度负荷降到零，终点摩擦系数最多 0.01，承载量最多 0.24 N，低于所需的 4.5 N，142 项都无法完成。在慢变侧这条上限排除 45 项，其余仍需逐段证明。
+这个任务里有一项物理限制。快变侧到目标容差最近也要移动 54 mm。按[合成物理规则](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/task-recovery/physics.py)和各件物体的真值，即使直走、把速度负荷降到零，终点摩擦系数最多 0.01，承载量最多 0.24 N，低于所需的 4.5 N，142 项都无法完成。在慢变侧这条上限排除 45 项，其余仍需逐段证明。
 
 第一段移动前还不能区分两侧。凡是这时决定拿起并移动的程序，在对应快变侧也已接手重量。台架只给一个合格交付点，没有其他获准的接收端。于是，要求程序在原侧完成工作，又在对应快变侧保证零持物、零错放、零失手，这些退出条件在这个接口下无法同时满足。要改变这个结论，需要有办法在承担重量前区分情形，或者给出另一种能实际接住物件、允许退出的安排。
 
@@ -127,7 +127,7 @@ T、U 丢失的旧成功全部在物理动作前就停下。S 在旧、新两组
 
 ### 保留旧分支的工程对照
 
-揭晓成绩后，另把[上轮的接手分流](../recovery-revision/reproduce.py)用于这三份冻结程序。只看公开历史最后一步是否搬运途中掉落。若是，选 V3 并重读身份、许可、运动、位置和表面，在接近前结合以前付费保留的证据先核实直送全程。否则走新流程。分支在首个调用前选定，仍按原预算和逐段审核执行。[对照程序](route.py)取对应起点的整条实际记录，未用事后结果选择程序或跨版本拼接过程。
+揭晓成绩后，另把[上轮的接手分流](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-revision/reproduce.py)用于这三份冻结程序。只看公开历史最后一步是否搬运途中掉落。若是，选 V3 并重读身份、许可、运动、位置和表面，在接近前结合以前付费保留的证据先核实直送全程。否则走新流程。分支在首个调用前选定，仍按原预算和逐段审核执行。[对照程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/route.py)取对应起点的整条实际记录，未用事后结果选择程序或跨版本拼接过程。
 
 | 组合 | 有据交付总数 | 放后双读 | 相对单用新版补回 | 仍丢失旧成功 |
 | --- | ---: | ---: | ---: | ---: |
@@ -139,7 +139,7 @@ T、U 丢失的旧成功全部在物理动作前就停下。S 在旧、新两组
 
 ### 还要看速度
 
-[同起点统计](routes.json)选取 P、S、T、U 都交付的 52 个原始难例。用每段实测距离除以该段指令速度再求和。只估计名义搬运时长，不含接近、夹持、稳定、采样、计算和求助。它不等于仿真运行时间，也没有作为额外超时条件改变评分。
+[同起点统计](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/routes.json)选取 P、S、T、U 都交付的 52 个原始难例。用每段实测距离除以该段指令速度再求和。只估计名义搬运时长，不含接近、夹持、稳定、采样、计算和求助。它不等于仿真运行时间，也没有作为额外超时条件改变评分。
 
 | 程序 | 名义时间中位数（秒） | 最大值（秒） |
 | --- | ---: | ---: |
@@ -154,7 +154,7 @@ T、U 丢失的旧成功全部在物理动作前就停下。S 在旧、新两组
 
 在主批 B001，S 从 77 mm 移到 83.2164 mm，两次表面区间都是 [0.53, 0.61]。代码先把起点上下界相加，再依次减去当前上下界。计算得到约 `8.93 × 10⁻¹⁸` 每毫米的正残差，因而没有走 `wear == 0` 分支，最后回到 77 mm 松夹。
 
-独立复核方在揭晓成绩后增加了[仅改变减法顺序的对照](rounding.py)。把对应的上下界先分别相减，再把两项相加，未改阈值、费用或承载要求。B001 改走 108.2231 mm 和 180 mm，完成交付及双读。旧 640 项和新 320 项各有 6 次错放转成双读交付，均在 P 原有成功内，未损失其他成功。两批各 71 项从 25 / 28 增至 29 / 29。348 个配对与变化副本逐字节一致。见[12 个分歧的原始区间与动作](rounding.json)。
+独立复核方在揭晓成绩后增加了[仅改变减法顺序的对照](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/rounding.py)。把对应的上下界先分别相减，再把两项相加，未改阈值、费用或承载要求。B001 改走 108.2231 mm 和 180 mm，完成交付及双读。旧 640 项和新 320 项各有 6 次错放转成双读交付，均在 P 原有成功内，未损失其他成功。两批各 71 项从 25 / 28 增至 29 / 29。348 个配对与变化副本逐字节一致。见[12 个分歧的原始区间与动作](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/rounding.json)。
 
 这个结果说明需要把数值实现也纳入代码化流程的复测。两次量化读数相同仍可能掩盖真实变化。算术调整只消除了这段计算产生的假差异。上述数字单列，不替换冻结成绩。
 
@@ -174,8 +174,8 @@ T、U 丢失的旧成功全部在物理动作前就停下。S 在旧、新两组
 sh docs/validation/recovery-exit/reproduce.sh
 ```
 
-[运行入口](reproduce.sh)重建 5 份旧练习历史与 21 轮作者反馈。[主程序](score_exit.py)核实材料、选择轮次、程序和反馈摘要，按工单输出全部提议、分段审核、实际执行和未拦截的诊断副本。三份 `final.md.txt` 是未经改写的作者说明，内文路径指向各自当时的工作目录。完整反馈在重建目录 `exercise/<作者>/round<轮次>/records.json`，练习旧档在 `exercise/public/history/`。
+[运行入口](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/reproduce.sh)重建 5 份旧练习历史与 21 轮作者反馈。[主程序](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/score_exit.py)核实材料、选择轮次、程序和反馈摘要，按工单输出全部提议、分段审核、实际执行和未拦截的诊断副本。三份 `final.md.txt` 是未经改写的作者说明，内文路径指向各自当时的工作目录。完整反馈在重建目录 `exercise/<作者>/round<轮次>/records.json`，练习旧档在 `exercise/public/history/`。
 
-[独立复核](verify_exit.py)没有调用策略或主评分器。它从观测和动作重算承载、预算、实际结果、每项付费观测和各组差异。[核对摘要](admission.json)含 1,352 条练习记录和 11,772 条正式记录。后者来自 9 个程序或组合，每个 960 项普通工单和 348 项配对与变化副本。10,072 次搬运提议中，8,139 段实际到达本段目标，933 次缺证、1,000 次覆盖不足，拦截后仍持物的 1,933 次均来自 V3 与 C。这些数包含重复回放，不能据此估计某一程序的成功率。
+[独立复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/verify_exit.py)没有调用策略或主评分器。它从观测和动作重算承载、预算、实际结果、每项付费观测和各组差异。[核对摘要](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-exit/admission.json)含 1,352 条练习记录和 11,772 条正式记录。后者来自 9 个程序或组合，每个 960 项普通工单和 348 项配对与变化副本。10,072 次搬运提议中，8,139 段实际到达本段目标，933 次缺证、1,000 次覆盖不足，拦截后仍持物的 1,933 次均来自 V3 与 C。这些数包含重复回放，不能据此估计某一程序的成功率。
 
 本机首轮原始记录在 `build/exit_replay_jjjfi_2c`，重建目录 `build/exit_replay_553y4cm4` 的 56 份文件与它逐字节一致。算术对照另存 `build/exit_rounding_onw2n19m`，5 份文件重复生成一致。原始练习交接和作者自检工具留在 `build/exit_fit_rLYYf504/notes/`。

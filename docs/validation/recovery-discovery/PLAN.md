@@ -1,6 +1,6 @@
 # 不给出解法的搬运补救评测约定
 
-框架 `c90e1e0` 与协议 `a8675fe` 为起点。复用[历史对照](../recovery-evidence/baseline.json)和原有一维台架。仅离线仿真。作者看到的内容单列，本文和评分代码不给作者。先确定口径，待两位作者的策略冻结后再打开隐藏结果。
+框架 `c90e1e0` 与协议 `a8675fe` 为起点。复用[历史对照](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery-evidence/baseline.json)和原有一维台架。仅离线仿真。作者看到的内容单列，本文和评分代码不给作者。先确定口径，待两位作者的策略冻结后再打开隐藏结果。
 
 ## 作者与练习
 

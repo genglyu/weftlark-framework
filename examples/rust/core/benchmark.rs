@@ -1,4 +1,4 @@
-//! Same signal, counts, four clock reads and checksum as cpp/tools/benchmark.cpp.
+//! Same signal, counts, four clock reads and checksum as weftlark-cpp/tools/benchmark.cpp.
 #![forbid(unsafe_code)]
 mod support;
 use std::{cell::Cell, time::Instant};

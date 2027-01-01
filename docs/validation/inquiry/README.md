@@ -1,12 +1,12 @@
 # 两辆车各看见一半，哪些问题能得到回答
 
-[共同询问](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/inquiry.md) · [格式示例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/inquiry-example.json) · [Rust 复核](../../../crates/wire/src/inquiry.rs) · [投影](projection.py) · [摘要](summary.json)
+[共同询问](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/inquiry.md) · [格式示例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/inquiry-example.json) · [Rust 复核](../../../crates/wire/src/inquiry.rs) · [投影](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/inquiry/projection.py) · [摘要](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/inquiry/summary.json)
 
 2026-12-30 只读复核 SLAM 合成归档 `peer_sensing_HHJqSILe`。**凑齐两端的发送名额、读到目标和确认目标唯一，各需独立证据。** 本批没有工位清点记录，所有 `unique` 均为未知。发送通道归还只影响后续读取。没有关联的下游工艺记录，工位是否清场、动作是否执行和共同工单是否通过均未知。
 
 ## 同码料盒能否排除
 
-两工位各 64 场，种子 23040–23071 和 23100–23131。C 停驻且本地读码器失效，D、E 已在出口侧就位。[视图复核](views.py)用归档的双雷达拟合、相机标定、工位变换和健康帧的解码读数重新配准，位置与角度容差分别为 95 mm、0.055 rad。核对双雷达采样记录，未重做激光拟合或图像渲染。
+两工位各 64 场，种子 23040–23071 和 23100–23131。C 停驻且本地读码器失效，D、E 已在出口侧就位。[视图复核](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/inquiry/views.py)用归档的双雷达拟合、相机标定、工位变换和健康帧的解码读数重新配准，位置与角度容差分别为 95 mm、0.055 rad。核对双雷达采样记录，未重做激光拟合或图像渲染。
 
 | 每种条件 128 场 | `seen` 通过 | 明确冲突 | 未知 |
 | --- | ---: | ---: | ---: |
@@ -31,7 +31,7 @@
 
 ## 两组请求同一通道
 
-[环形归档](ring.py)共 1,010 轮、70,400 问，复算 128 份分组汇总。种子 25900 留有 122 份完整轨迹，逐槽核对请求路径、分票、读取与归还，其他轮只有汇总。下表每个条件取 128 端均有局部遮挡、每跳 20 ms、两槽、种子 25900–25907，共 1,024 问。每问同时需要本地和前一组的发送名额。
+[环形归档](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/inquiry/ring.py)共 1,010 轮、70,400 问，复算 128 份分组汇总。种子 25900 留有 122 份完整轨迹，逐槽核对请求路径、分票、读取与归还，其他轮只有汇总。下表每个条件取 128 端均有局部遮挡、每跳 20 ms、两槽、种子 25900–25907，共 1,024 问。每问同时需要本地和前一组的发送名额。
 
 | 策略或条件 | 成组的问题 | 读到目标 | 片段读取次数 | 未成组的单侧暂留次数 | 末槽仍占用的通道数之和 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -44,7 +44,7 @@
 
 ## 相同吞吐量会掩盖谁一直漏单
 
-[公平性复算](order.py)用每端每槽一个名额，按相对起点的偏移先偶后奇。轮换组每批起点前移一位。48 种配置共 1,968 批、172,064 问。归档提供每端累计漏单及各配置首两批和末批的启动与漏单清单，其他批按规则重建。下表各行 127 端 × 127 批，每端每批一份新询问。
+[公平性复算](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/inquiry/order.py)用每端每槽一个名额，按相对起点的偏移先偶后奇。轮换组每批起点前移一位。48 种配置共 1,968 批、172,064 问。归档提供每端累计漏单及各配置首两批和末批的启动与漏单清单，其他批按规则重建。下表各行 127 端 × 127 批，每端每批一份新询问。
 
 | 策略 | 成组 / 16,129 问 | 每端漏单范围 | 最长连续漏批 | 成组者最长等待 | 未成组者观察窗口 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -71,7 +71,7 @@ python3 -B -m docs.validation.inquiry.replay ../SLAM-test/outputs/peer_sensing_H
 cmp "$out/summary.json" docs/validation/inquiry/summary.json
 ```
 
-[回放入口](replay.py)逐一比较 Rust 输出和独立复算的 1,663 批、66,052 问，含 896 批视图、256 批计时、3 批通道和 508 批公平性。最后 508 批再按 4 份连续历史核对每端汇总，未重复计数。`members.jsonl` 保存各配置每端明细，`paired.jsonl` 保存一对同视图例及原摘要。
+[回放入口](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/inquiry/replay.py)逐一比较 Rust 输出和独立复算的 1,663 批、66,052 问，含 896 批视图、256 批计时、3 批通道和 508 批公平性。最后 508 批再按 4 份连续历史核对每端汇总，未重复计数。`members.jsonl` 保存各配置每端明细，`paired.jsonl` 保存一对同视图例及原摘要。
 
 每批单独核对所有已成组问题对应的 D、E 归档视图和双雷达记录的原摘要，跨槽也不得重复。896 份视图例各自四项互异。128 端共同次序组核对 512 项，未还组核对 452 项，组内均无重复。这里比较整份记录，无法排除局部帧复用、共用标定或其他共因。不同投影反复使用同一批材料，分开的合成包名不能增加独立证据。
 

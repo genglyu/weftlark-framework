@@ -2,7 +2,7 @@
 
 示例是框架的下游应用。核心和组件均可在没有本目录时构建。这里的命令从**仓库根目录**运行。示例工作区需要本机组件清单和 Cargo 索引，准备方法见[安装说明](../docs/installation.zh-CN.md)。
 
-Rust 核心示例放在 [rust/core](rust/core)，对照的 [C++ 示例](cpp/skills.cpp) 通过根 CMake 清单单独构建。原有的 Cargo 目标名和命令保持不变。新项目可参考[扩展命名](../docs/naming.md)与[贡献规范](../CONTRIBUTING.md)。
+Rust 核心示例放在 [rust/core](rust/core)，对照的 [C++ 示例](https://github.com/genglyu/weftlark-cpp/blob/main/examples/skills.cpp) 在独立仓库通过 CMake 构建。原有的 Cargo 目标名和命令保持不变。新项目可参考[扩展命名](../docs/naming.md)与[贡献规范](../CONTRIBUTING.md)。
 
 ## 选一个例子
 
@@ -37,4 +37,4 @@ cargo install --locked --path examples/crossing --features view --root "$PWD/bui
 build/panel/bin/grove-crossing --watch < /dev/null
 ```
 
-[热插拔应用](hotplug/README.md)保留独立工作区和锁，示范第三方怎样在框架外扩展。Python 研究示例从检出目录运行，安装 `weftlark` Python 包不会安装 `examples`。跨语言回放、仿真依赖和历史材料分别见[验证入口](../docs/validation.zh-CN.md)。
+[热插拔应用](hotplug/README.md)保留独立工作区和锁，示范第三方怎样在框架外扩展。Python 研究示例从 [Python 仓](https://github.com/genglyu/weftlark-python)运行，安装 `weftlark` Python 包不会安装 `examples`。跨语言回放、仿真依赖和历史材料分别见[验证入口](../docs/validation.zh-CN.md)。

@@ -2,14 +2,15 @@
 
 [接入口约定](https://github.com/genglyu/weftlark-protocol/blob/main/guides/extensions.md) · [端口文件](https://github.com/genglyu/weftlark-protocol/blob/main/guides/extensions-ports.json) · [Rust 宿主](../../crates/wire/src/membership/host.rs) · [运行记录与限制](../../docs/validation/hotplug/README.md)
 
-这里有一个独立的 Cargo 应用和两个由用户编写的 Python 控制程序。应用需要把滑块移到 6 mm。它只指定端口、工位和时限。运行期间可以加入另一种控制程序、撤下原来的成员，再以同名新代次接入。应用进程保持运行。模拟电机的每次写入都经过 Rust 执行端。
+本例组合本仓的 Cargo 应用和 [Python 仓的两个外部控制程序](https://github.com/genglyu/weftlark-python/tree/main/examples/hotplug)。应用需要把滑块移到 6 mm。它只指定端口、工位和时限。运行期间可以加入另一种控制程序、撤下原来的成员，再以同名新代次接入。应用进程保持运行。模拟电机的每次写入都经过 Rust 执行端。
 
 ## 跑一次完整的更换
 
-从框架根目录用 Bash 或 Zsh 执行。需要 Rust 2024 工具链、Cargo 锁定的依赖、Python 3.10 或以上和已检出的协议子模块。请保持 Python 断言开启。无需模拟器、ROS 或设备。
+下列命令均从 Python 仓根目录用 Bash 或 Zsh 执行。需要 Rust 2024 工具链、Cargo 锁定的依赖、Python 3.10 或以上和已检出的协议子模块。请保持 Python 断言开启。无需模拟器、ROS 或设备。
 
 ```sh
-cargo build --locked --release --manifest-path examples/hotplug/Cargo.toml --target-dir target
+git submodule update --init --recursive
+cargo build --locked --release --manifest-path rust/examples/hotplug/Cargo.toml --target-dir target
 python3 -B examples/hotplug/run.py target/release/example-cell protocol/guides/extensions-ports.json
 ```
 
@@ -29,11 +30,11 @@ printf '%s\n' "$out/bench/flow.html"
 
 同一应用还有一个[独立入口](src/bin/shared-dependencies.rs)。五个工位各有一个读端，0、1、2、4 共用上游，3 单独取时。另有一个合格但较慢的备用源。这里要回答的问题是，目录仍允许访问时，某个工位能否确认自己的依赖一直有效。
 
-从框架根目录运行。只需本仓库和协议子模块。最后输出的网页可离线打开。
+沿用同一 Python 检出和锁定的 Rust、协议子模块。最后输出的网页可离线打开。
 
 ```sh
 out=$(mktemp -d)
-cargo build --locked --release --manifest-path examples/hotplug/Cargo.toml --target-dir target --bin shared-dependencies
+cargo build --locked --release --manifest-path rust/examples/hotplug/Cargo.toml --target-dir target --bin shared-dependencies
 python3 -B -m examples.shared_dependencies target/release/shared-dependencies --save "$out/five.json"
 python3 -B tools/dependency_view.py "$out/five.json" "$out/flow.html"
 printf '%s\n' "$out/flow.html"
@@ -97,14 +98,14 @@ with ExitStack() as stack:
 PY
 ```
 
-输出依次是 `{'D': (2, 1)}`、`{'D': (4, 2)}`、`{'D': (6, 3)}`。括号里的数是实读的模拟位置和这次绑定内的累计写入次数。与 [steady.py](steady.py) 和 [bounded.py](bounded.py) 比较，可以改变每拍的算法，同时保留端口语义。
+输出依次是 `{'D': (2, 1)}`、`{'D': (4, 2)}`、`{'D': (6, 3)}`。括号里的数是实读的模拟位置和这次绑定内的累计写入次数。与 [steady.py](https://github.com/genglyu/weftlark-python/blob/main/examples/hotplug/steady.py) 和 [bounded.py](https://github.com/genglyu/weftlark-python/blob/main/examples/hotplug/bounded.py) 比较，可以改变每拍的算法，同时保留端口语义。
 
 ## 自己实现一端
 
 | 位置 | 实现责任 |
 | --- | --- |
-| [安装和发现](run.py) | 只启动本地明确安装的进程。用首次握手取得能力声明，核对实现、工位和资源。平台另给复核记录。发现退出时撤下这一代，沉默到期也要处理 |
-| [端口适配](provider.py) | 从标准输入逐行收 JSON，向标准输出逐行回 JSON。首条按接入配置返回声明。随后按 `axis.increment` 接收任务、组合、实例、代次、序号、采样时间、当前位置和目标。只回请求摘要和 ±3 mm 内的整数增量 |
+| [安装和发现](https://github.com/genglyu/weftlark-python/blob/main/examples/hotplug/run.py) | 只启动本地明确安装的进程。用首次握手取得能力声明，核对实现、工位和资源。平台另给复核记录。发现退出时撤下这一代，沉默到期也要处理 |
+| [端口适配](https://github.com/genglyu/weftlark-python/blob/main/examples/hotplug/provider.py) | 从标准输入逐行收 JSON，向标准输出逐行回 JSON。首条按接入配置返回声明。随后按 `axis.increment` 接收任务、组合、实例、代次、序号、采样时间、当前位置和目标。只回请求摘要和 ±3 mm 内的整数增量 |
 | [应用](src/main.rs) | 使用 `Host` 预选、复核和绑定依赖，只为原组合接收本次未消费的回复。`axis.pair` 依赖工位 1、2 及共享交接位，两个输出分别记录 |
 | [最终写入](src/axis.rs) | 用 `Resource` 和 Use 1 在模拟写入端核实许可、观测、入口条件和时限。独立读取位置。要求完整的成员与占用退出证据后才能重用资源 |
 

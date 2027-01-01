@@ -1,6 +1,6 @@
 # 独立学习、技能迁移与群体审核
 
-**2026-12-29 · 合成试验**　[逐对结果](pairs.csv) · [试验编排](../../../examples/collective.py) · [台架与判据](../../../examples/collective_bench.py) · [集合学习](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/collective-v1.md) · [工业 AGV 规则](https://github.com/genglyu/weftlark-protocol/blob/main/guides/industrial.md)
+**2026-12-29 · 合成试验**　[逐对结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/collective/pairs.csv) · [试验编排](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/collective.py) · [台架与判据](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/examples/collective_bench.py) · [集合学习](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/collective-v1.md) · [工业 AGV 规则](https://github.com/genglyu/weftlark-protocol/blob/main/guides/industrial.md)
 
 一号车学会的工位相对偏移可以给二号车使用。两辆车的零点不同，直接复用一号车的执行参数会留下固定误差。两只手还需要交换轴序和改变方向。车队能否安全错开交接时刻又取决于成员的组合。这里用可手算的合成条件区分这三件事。
 
@@ -31,7 +31,7 @@
 2. 从共同的 31 分出 29 和 32，双方都在原容差内。缺少裁决时抛出 `Conflict`。试验预先指定一号的分支，另测 6 对。该选择不表示 29 更优。二号再把新工位规则传回一号，一号保留自己的局部标定。
 3. 固定两车的角色与选择后建立车队历史。二号单独回退，再恢复同一内容，车队原组合两次失效。一号未改选。车队在新范围重新引入旧的共享交接规则，独立复测并审核。
 4. 6 条选择历史共 21 项选择，含 6 个初始版本、13 次采纳和 2 次回退。17 次工业选择每次先在无审批状态尝试，必须被拒且历史不动，再由隔离的模拟审批记录走通。4 次手部选择按普通集合学习处理。**全部审批均为测试身份，实际人工批准 0 次，现场执行 0 次。**
-5. 工业选择固定行为树，只改变 `planner` 里的任务条目或本地适配。重复运行不会加速或省略条件。对每个节点注入否定、未知和异常，见[顺序与保持测试](../../../tests/test_collective.py)。[归档与审批测试](../../../tests/native/collective.py)另查自审、错批、撤回、成员审批缺失、旧版内容丢失、装载错配和降级打开。
+5. 工业选择固定行为树，只改变 `planner` 里的任务条目或本地适配。重复运行不会加速或省略条件。对每个节点注入否定、未知和异常，见[顺序与保持测试](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/test_collective.py)。[归档与审批测试](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/tests/native/collective.py)另查自审、错批、撤回、成员审批缺失、旧版内容丢失、装载错配和降级打开。
 
 ## 复核
 

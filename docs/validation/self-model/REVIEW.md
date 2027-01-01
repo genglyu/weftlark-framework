@@ -1,6 +1,6 @@
 # 独立复核与任务容差对照
 
-[独立预案](REVIEW-PLAN.md) · [复核脚本](audit.py) · [逐项计数](verified.json) · [主试验](README.md)
+[独立预案](REVIEW-PLAN.md) · [复核脚本](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/self-model/audit.py) · [逐项计数](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/self-model/verified.json) · [主试验](README.md)
 
 复核使用 Python 标准库，以有理数重算视线和取整，以动作集合交集、并集判定共同动作与全排除。独立枚举 ±30 mm 内的每个整数偏差。没有导入试验脚本或原判别器。
 

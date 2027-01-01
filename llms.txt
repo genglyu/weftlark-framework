@@ -1,9 +1,10 @@
-# Weftlark Framework
+# Weftlark Rust
 
 > Optional Rust implementation of the Weftlark protocol. Paths are relative to this checkout. The protocol submodule supplies the matching specification and trace corpus.
 
 ## Start
 
+- [Repositories and migration](docs/repositories.md) for independent languages, compatible pins and archived studies.
 - [Agent instructions](AGENTS.md): Locate code, query one case and select checks.
 - [Human quickstart](docs/quickstart.md): Library, simulated writer and device replacement.
 - [Read-only reference](docs/reference.md): Offline queries, static export and interpretation.
@@ -37,6 +38,6 @@
 ## Optional
 
 - [Grove](docs/grove.zh-CN.md): Discrete-event strategy rehearsal.
-- [Simulation adapters](docs/engines.zh-CN.md): MuJoCo and Omniverse Kit.
+- [Simulation adapters](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md): MuJoCo and Omniverse Kit.
 - [Validation index](docs/validation.zh-CN.md): Current checks and archived results.
 - [Roadmap](ROADMAP.md): Proposed work and acceptance criteria.

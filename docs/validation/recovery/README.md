@@ -2,13 +2,13 @@
 
 **协议 0.1 存档。** 原运行用框架 `1687aab`、协议 `f7673b9`。文末命令配对生成并检查新批次。读取本机旧记录请使用[历史版本](../../validation.zh-CN.md#怎样复核旧记录)。
 
-[原批次](../rail/README.md) · [方法与复现](../../simulation.zh-CN.md) · [版本和参数](manifest.json) · [引擎汇总](summary.csv) · [逐场结果](trials.csv)
+[原批次](../rail/README.md) · [方法与复现](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/simulation.zh-CN.md) · [版本和参数](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery/manifest.json) · [引擎汇总](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery/summary.csv) · [逐场结果](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/validation/recovery/trials.csv)
 
 **在这组极高阻力推送中，仅得到更准确的预测，或仅增加细步，都没有恢复执行。两项一起使用后，48 场均在一次求助后完成并通过验收。** 固定细步也能完成，代价是耗时更长。原批次里的未知结果仍然保留。
 
 ## 实验边界
 
-[框架 1687aab](https://github.com/genglyu/weftlark-framework/commit/1687aab03282af2c31515f18fd0c3f8f9dbfd3a8)锁定[协议 f7673b9](https://github.com/genglyu/weftlark-protocol/commit/f7673b97f4d9e0529d51606ed5af93c71cf13679)。改动属于推送技能版本 2，协议 0.1、可选来源约束、任务判据与设备配置保持一致。所有组都使用同一技能版本，通过选择推演可考虑的模型和候选做对照。没有迁移版本 1 的程序卡。
+[框架 1687aab](https://github.com/genglyu/weftlark-rust/commit/1687aab03282af2c31515f18fd0c3f8f9dbfd3a8)锁定[协议 f7673b9](https://github.com/genglyu/weftlark-protocol/commit/f7673b97f4d9e0529d51606ed5af93c71cf13679)。改动属于推送技能版本 2，协议 0.1、可选来源约束、任务判据与设备配置保持一致。所有组都使用同一技能版本，通过选择推演可考虑的模型和候选做对照。没有迁移版本 1 的程序卡。
 
 使用新种子 846001–846008，逐个配对 MuJoCo 3.10.0 和 Isaac Sim 6.3.0 镜像中的 PhysX CPU，物理步长分别取 0.5、1、2 ms。同一分组的 48 场含 8 个独立抽样初态，每个初态重复 6 种执行条件。阻力范围 95–100 N·s/m 来自前一批暴露的问题。这是定向复测，不能推断对未知物性的普遍适应能力。
 
