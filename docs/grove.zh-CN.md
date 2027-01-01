@@ -1,0 +1,106 @@
+# 织翎·枝境　Weftlark Grove
+
+[体系设计](architecture.zh-CN.md) · [表征复核](../protocol/ABSTRACTION.md) · [内部推演](../protocol/FORECAST.md) · [Rust 接口](../crates/grove/src/lib.rs) · [分道盲测与复现](validation/grove/README.md)
+
+**枝境是织翎的轻量推演器。** 先把问题缩小到策略能影响的几件事，写下看得到什么、谁能何时行动、世界如何响应、如何独立验收。规划器可以比较几种做法，练习系统可以找出旧模型漏掉的反例。需要接触或成像细节时，仍可以交给[已有仿真器](simulation.zh-CN.md)。
+
+名字取自群鸟衔枝筑巢。我们把“同一情境，换一条决策分支试试”做成可以复演的短场景。首篇《衔枝归巢》的规则、织鸟、巢和交互图形由本项目设计。[教学模拟的启发与相关研究](../protocol/REFERENCES.md#abstraction)单独列出。名称为项目工作名。
+
+## 先玩一局
+
+在仓库根目录运行，默认使用 Cargo 的 `target` 目录。网页包含全部数据，保存后可以离线打开。
+
+```sh
+cargo build --locked --release -p weftlark-grove --examples
+bin="${CARGO_TARGET_DIR:-target}/release/examples"
+mkdir -p build
+"$bin/roost"
+"$bin/roost" --html > build/roost.html
+"$bin/roost" --records > build/roost.jsonl
+python3 -B -m tests.native.grove "$bin/roost"
+```
+
+先点 **4 只 · 2 拍**，再点 **8 只 · 4 拍**。两次都只有一个编巢位，八只鸟都采用“有位才排”。第一种安排在东南西北四种风向下分别留下 8、6、6、8 根。第二种四次都是 7 根。若验收要求每一种风向都织入 7 根，只有后者达标。再把容量改成两根，看看全员排队何时也能达标。
+
+### 这局究竟模拟了什么
+
+- 每只鸟只带一根。第一拍抵达第一批，批间隔等于批大小，同拍按鸟号依次决定。每个编巢位一拍处理一根，挡风，抵达拍也计入期限。超时的占位持续到实际处理结束。自行编织当拍完成，四个固定风向各吹落每四只里的不同一只。
+- 鸟决定是否排队时只能读到一个布尔量，下一空位是否来得及。三种规则分别是始终自行编织、始终排队、仅在来得及时排队。策略看不到风向、其他鸟的未来结果或评分。确定的预约次序与准确信号是本例假设。换成同时申报、过期目录或不同步到达时，需要另建模型。
+- 2 种编巢位容量、4 种批大小、8 种期限，合计 64 种安排。每种安排独立运行 3 个策略 × 4 个风向。各档目标共享同一批已归档的 12 条轨迹，单独生成 6、7、8 根三个 [Forecast 1](../protocol/FORECAST.md) 问题。按顺序选择首个在四种风向下都通过的策略，允许空选。浏览器只回放 Rust 给出的轨迹和决定。
+- [独立复核](../tests/native/grove.py)用批内序号和容量直接计算每只鸟的完成拍，再核对全部事件、结果、轨迹摘要和 Python 读端。`--records` 中的 `twigs` 依次记录抵达、截止、完成、使用编巢台、实际织入。`stamps` 依次为逻辑拍、阶段、调度序号。图中进度按整拍结束显示。
+
+## 加一个世界
+
+应用可以直接依赖 `crates/grove`，不必修改控制核心。它是使用 `std` 的独立包。`weftlark` 核心仍可独立按 `no_std` 编译。下面的例子只做一次选择，路程是私有条件，策略只能知道能否准时。选了路以后还要等到达事件才产生模拟结果。
+
+```rust
+use weftlark_grove::{Agenda, Catalog, Limits, Stamp, World};
+
+struct Trip(u64);
+enum Event { Choose, Arrived, Declined }
+
+impl World for Trip {
+    type Event = Event;
+    type View = bool;
+    type Action = bool;
+    type Output = Option<u64>;
+
+    fn start(&mut self, q: &mut Agenda<Event>) {
+        q.at(0, 0, Event::Choose);
+    }
+    fn observe(&self, _: Stamp, e: &Event) -> Option<bool> {
+        matches!(e, Event::Choose).then_some(self.0 <= 4)
+    }
+    fn step(&mut self, e: Event, go: Option<bool>, q: &mut Agenda<Event>)
+        -> Option<Option<u64>>
+    {
+        match e {
+            Event::Choose => {
+                if go? { q.after(self.0, 1, Event::Arrived) }
+                else { q.after(0, 1, Event::Declined) }
+                None
+            }
+            Event::Arrived => Some(Some(q.tick())),
+            Event::Declined => Some(None),
+        }
+    }
+}
+
+fn main() {
+    let mut worlds = Catalog::<u64, bool, bool, Option<u64>>::default();
+    assert!(worlds.register("trip.1", |distance| Trip(*distance)));
+    let limits = Limits { through: 4, events: 2, pending: 1 };
+    let run = worlds.run("trip.1", &3, limits, |timely| timely).unwrap();
+    assert_eq!(run.outcome, Ok(Some(3)));
+    assert!(worlds.retire("trip.1"));
+    assert!(worlds.run("trip.1", &3, limits, |_| true).is_none());
+}
+```
+
+更复杂的应用可以让 `View` 带主体、可见历史和提议时限，`Action` 表示行动、询问、延后、求助或拒绝。只给观察者获准的视图。多主体共用一处工位时，让工位事件串行确认每次实际领用。若要模拟同时投票，先收齐同拍可见提议，再在后续阶段统一仲裁。显式记录占用、实际开始和退出。事后评分不能用提议次数代替。
+
+| 接口 | 保证与宿主职责 |
+| --- | --- |
+| `World::start / observe / step` | 每个分支单独构造世界。`observe` 返回 `None` 时只推进环境。`step` 返回 `Some` 才有领域结果。宿主应重置记忆、随机数流、缓存和外部状态 |
+| `Agenda::at / after` | 跳到下个事件，先拍号、后阶段、再按提交序。同拍可以追加同阶段或后续阶段。禁止回到过去。逻辑拍和真实耗时分开 |
+| `simulate / Limits` | 终拍含端点，先判断越界，再扣事件预算。待办数量单独限额。队列耗尽而无终局、超过终拍、事件或队列超限、逆序、溢出均保留不同 `Stop`。调度错误会锁存。对外都视为推演未决 |
+| `Run` | 记录调度戳、决策数和领域结果。事件内容、可见视图、动作、随机数和凭据由领域保留，单凭戳无法重建一次决策 |
+| `Catalog` | 相同输入、视图、行动与输出接口下，运行中可注册不同内部事件类型和版本。每次点名版本，新旧并存。退役后拒绝新分支，在本目录生命期内不复用原名。升级只在分支边界生效 |
+
+例如把同一问题交给解析程序和离散事件世界，各自在独立分支作答。先锁定可见输入、假设、代码与参数、误差和资源预算，再在同一起点复核两者是否改变选择。旧版退役时由宿主另行撤销未消费的问题和失效证据。目录只管理可信工厂，跨进程、重启后的版本身份和内容由宿主绑定。它不会下载程序、热换栈上代码或把旧分支状态迁入新世界。修改不可兼容的接口时另建目录和适配器，无法恢复的变量保持未知。
+
+## 检验模型保留了哪些决定
+
+```sh
+python3 -B protocol/test_abstraction.py --emit | "$bin/abstraction"
+python3 -B protocol/test_abstraction.py -- "$bin/abstraction"
+```
+
+1. 冻结模型和选法，决定前的原始历史记作 `seen`，只交给选法的摘要记作 `key`。保留它们对应的实际内容和版本。同一原件衍生的多份转发不能算多次采集。
+2. 每个起点独立评价每个候选，给出 `pass / fail / unknown`。精确的可比数值可用 [`Objective::grades`](../crates/grove/src/abstraction.rs) 转换。`AtMost(3)` 面对 `[Some(3), None, None]` 可以确认第一路在时限内。`FirstMinimum` 对同样的输入只能给三项未知。代价区间或概率风险由应用另定判据。
+3. `abstraction::review` 核对 `Basis`、当前绑定和范围，再按摘要检查全组共同列。`common` 只证明样本内存在选法。`loss` 提示重做投影，`blind` 提示补证或改动候选，`no_plan` 提示该行没有合格候选，`unknown` 保留缺证。用 `against` 定位反证行。不同问题、模型、阶段或代次的结果不能相互沿用。
+4. [分道例](../examples/grove_lab/check_grove.py)用 [`depot`](../crates/grove/examples/depot.rs) 独立跳过预约冲突，核对原逐拍仿真。私有真值只交给评测器。变换验收条件时重新生成整张表，保持样本与三路结果不变。
+
+## 信任边界
+
+[归巢示例](../crates/grove/examples/roost/main.rs)使用合成绑定与接收时刻，供离线检查。真实集成须核对原件、问题的时效和唯一消费，详见[推演器接入](framework.zh-CN.md#对接推演器)。`World` 与回调在同一进程，事件数不限制单次回调耗时、内存、系统调用或权限。对生成代码需另设隔离、资源上限和独立验收。推演线程不持有设备写入权，输出仅用于建议。控制、制动和退出仍按现场证据处理。

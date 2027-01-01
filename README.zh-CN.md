@@ -8,6 +8,8 @@
 
 维护时先看[现行方针与待验设想](docs/decisions.zh-CN.md)。日常回归用 `tools/check.sh current`，见[验证分组与记录索引](docs/validation.zh-CN.md)。[历次实验](docs/validation-history.zh-CN.md)按各自版本和条件解释。
 
+[织翎·枝境](docs/grove.zh-CN.md)提供可扩展的离散事件推演。用八只织鸟比较不同归巢安排，或复核[智能体自行简化分道模型的盲测](docs/validation/grove/README.md)。见协议 [Abstraction 1](protocol/ABSTRACTION.md)。
+
 <details>
 <summary>展开研究示例、接入方法和原始结果</summary>
 

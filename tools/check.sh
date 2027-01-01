@@ -34,6 +34,7 @@ check_current() {
     # Building the whole workspace unifies the alloc feature from the readers.
     cargo test --locked --release -p weftlark --no-default-features
     cargo build --locked --workspace --release
+    cargo build --locked --release -p weftlark-grove --examples
     cargo build --locked --release -p weftlark-wire \
         --example discriminate --example self_model --example branch_selection
     cargo test --locked --workspace --release
@@ -51,6 +52,8 @@ check_current() {
     "$PYTHON" -B protocol/test_branches.py -- "$bin/examples/branch_selection"
     "$PYTHON" -B protocol/test_coverage.py -- "$bin/examples/branch_selection" --coverage
     "$PYTHON" -B protocol/test_achievement.py -- "$bin/examples/branch_selection" --achievement
+    "$PYTHON" -B protocol/test_abstraction.py -- "$bin/examples/abstraction"
+    "$PYTHON" -B -m tests.native.grove "$bin/examples/roost"
     "$PYTHON" -B protocol/test_exchange.py -- "$bin/examples/branch_selection"
     "$PYTHON" -B -m unittest discover -s tests
     "$PYTHON" -B protocol/conformance.py -- "$PYTHON" -B examples/python_peer.py

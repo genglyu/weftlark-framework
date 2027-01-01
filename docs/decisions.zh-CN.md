@@ -14,6 +14,7 @@
 | 0.2 分开声明观测与执行维度 | 无全局轴数假设，部署时检查容量。0.1 旧记录按原版回读，仍要测试现行读端拒绝旧格式 | [维度](../protocol/DIMENSIONS.md) · [跨规模回归](../tests/native/dimensions.py) |
 | 程序、模型与混合策略都可贡献候选 | 推荐可审查的代码演进。高层可制工具、构造试验和建议方案。局部负责装载与执行，独立验收保留否决。固定实施可以完全关闭学习 | [程序交付](../protocol/PROGRAMS.md) · [工作区](../protocol/AUTHORING.md) · [工业约束](../protocol/INDUSTRIAL.md) |
 | 能力按任务和构型分支 | 可迁移程序、本机标定、适用条件、成员选择和采纳史分开。允许互补实现和有依据的退役。回退后仍需新运行证据 | [能力版本](../protocol/CAPABILITY-SET.md) · [分支](../protocol/BRANCHES.md) · [复测](../protocol/COMPARISON.md) |
+| 表征按问题与阶段选择 | 分开核实观测、压缩、推演和决定。旧摘要下无共同方案时区分压缩损失、原始不可辨和缺证。履约与相对排序另验。概念世界通过可选包接入 | [表征复核](../protocol/ABSTRACTION.md) · [枝境](grove.zh-CN.md) · [留出与隐蔽变化](validation/grove/README.md) |
 
 ## 哪些结论仍待验证
 

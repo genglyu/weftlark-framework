@@ -43,10 +43,11 @@ tools/check.sh current
 
 ## 记录索引
 
-按复核用途列出 44 个目录。某目录被脚本引用，只说明脚本使用其中的特定输入或检查程序。整批研究的成功率、算力、时延仍按原条件解读。同名功能的现行回归可独立存在。
+按复核用途列出 45 个目录。某目录被脚本引用，只说明脚本使用其中的特定输入或检查程序。整批研究的成功率、算力、时延仍按原条件解读。同名功能的现行回归可独立存在。
 
 | 用途 | 记录 |
 | --- | --- |
+| 按主题复核 · 表征与概念推演 | [枝境、分道盲测和隐藏变化](validation/grove/README.md) |
 | 记录复核 | [工作区交付](validation/harness/README.md) · [滑台辨识](validation/identification/README.md) · [推演方法](validation/methods/README.md) · [外设接线](validation/peripherals/README.md) · [程序审核](validation/programs/README.md) · [补救证据](validation/recovery-evidence/README.md) · [组合规则](validation/routines/README.md) · [原任务补救](validation/task-recovery/README.md) |
 | 仿真或示例会另取材料 | [注意力](validation/attention/README.md) · [工具制作](validation/authoring/README.md) · [光学接球](validation/catch/README.md) · [Codex](validation/codex/README.md) · [热插拔](validation/hotplug/README.md) · [车队停车](validation/team-braking/README.md) · [视觉反馈](validation/visual/README.md) |
 | 按主题复核 · 接入与执行 | [维度](validation/dimensions/README.md) · [按需观测](validation/sampling/README.md) · [首次使用](validation/usage/README.md) · [交接](validation/transition/README.md) · [推演](validation/rehearsal/README.md) · [反应时间](validation/reaction/README.md) · [通信](validation/transport/README.md) · [RoboHarness](validation/roboharness/README.md) |

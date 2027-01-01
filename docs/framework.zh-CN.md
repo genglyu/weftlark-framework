@@ -123,6 +123,8 @@ fn request_review(frame: &Frame<'_>, reason: Id, until_ns: u64) -> Choice {
 
 ### 对接推演器
 
+策略调度、资源竞争和信息获取可以先用[织翎·枝境](grove.zh-CN.md)。独立包 [`weftlark-grove`](../crates/grove/src/lib.rs) 提供逻辑时钟、事件队列、版本目录和 [Abstraction 1 复核](../crates/grove/src/abstraction.rs)。扩展者定义世界与策略可见的输入，按分支重置。`roost` 生成离线互动回放和 Forecast 1，`depot` 负责独立核对发运时刻。控制核心不依赖这个包。
+
 先明确要判断什么。[选择推演方法](methods.zh-CN.md)用 `weftlark::rehearsal::Review` 在已核准的方法间按问题、误差和预算选择。能够用解析式、区间或查表回答时可以提前结束，仍通过 Forecast 1 提交整批建议。
 
 先读[脑内推演](../protocol/FORECAST.md)。把引擎调用、存储、散列和离线验证放在控制线程外。使用已有模拟器时隔离初态、随机流、时钟、回调和驱动接口。

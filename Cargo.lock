@@ -178,6 +178,15 @@ name = "weftlark"
 version = "0.2.0"
 
 [[package]]
+name = "weftlark-grove"
+version = "0.2.0"
+dependencies = [
+ "serde_json",
+ "weftlark",
+ "weftlark-wire",
+]
+
+[[package]]
 name = "weftlark-replay"
 version = "0.2.0"
 dependencies = [

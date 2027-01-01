@@ -8,6 +8,8 @@ Start with the [control and evidence flow](protocol/FLOW.md), [build instruction
 
 Use `tools/check.sh current` for routine development. See the [maintenance decisions](docs/decisions.zh-CN.md) and [check groups and record index](docs/validation.zh-CN.md) in Chinese. [Past measurements](docs/validation-history.zh-CN.md) apply to the versions and conditions in each study.
 
+[Weftlark Grove](docs/grove.zh-CN.md) provides pluggable discrete-event worlds. Compare nesting strategies in an offline interactive replay, then inspect the [blinded routing study](docs/validation/grove/README.md) and [Abstraction 1](protocol/ABSTRACTION.md).
+
 <details>
 <summary>Integration examples and results from individual studies</summary>
 

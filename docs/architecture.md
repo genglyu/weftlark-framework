@@ -6,6 +6,14 @@ Suppose a robot watches someone knit a sweater. To make the same pattern in a di
 
 Weftlark organizes research around three questions. What does the robot believe about the current situation? What should it do next to reach the goal? What can it learn from this attempt?
 
+## What the current decision needs
+
+A flock may schedule access to a shared nest using counts and deadlines. An individual can inspect the orientation of a twig on video while a contact model predicts whether the weave will hold. Keep the observable history, its projection, the dynamics and the acceptance criterion independently versioned. A transition between representations retains commitments, elapsed time, outstanding effects and uncertainty.
+
+[Abstraction 1](../protocol/ABSTRACTION.md) groups trials by the state available to the selector. One plan must meet the criterion on every row of a group to witness sufficiency there. A counterexample even with identical full observations calls for new evidence or different options. Missing results stay unknown. The test concerns those trials only.
+
+Timely completion can support a promise about the chosen route. Another route may have improved without changing that feedback. A ranking claim needs evidence about alternatives. See [Grove](grove.zh-CN.md) and the [blinded routing study](validation/grove/README.md).
+
 ## From demonstration to independent performance
 
 | Responsibility | Knitting example | Information to share |

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衔枝归巢 · 织翎枝境</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3e9;color:#163e39;font:15px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;--ink:#163e39;--jade:#0d7561;--light:#d4e6da}
+main{max-width:1160px;margin:auto;padding:28px clamp(14px,3vw,42px)}
+header,.line,.controls,nav,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid #bccbc0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:1px}
+.kicker,small{color:#546d66;font-size:12px;letter-spacing:1.3px}
+h1{font:700 clamp(28px,4vw,43px)/1.25 Georgia,"Noto Serif CJK SC",serif;letter-spacing:2px;margin:24px 0 7px}
+p{margin:0} .intro{color:#46655d;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(326px,1fr);gap:22px}
+section,aside{min-width:0}
+figure{margin:0;background:#fffef9;border-radius:20px;border:1px solid #cbd8c9;overflow:hidden}
+#forest{display:block;width:100%;background:#d4e8de}
+.timeline{padding:14px 18px 17px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--jade)}
+button,select{border:1px solid #b6c9bd;background:#fffef9;border-radius:10px;padding:6px 10px}
+button:hover,select:hover{border-color:#106454}
+button[aria-pressed=true],#play{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e29c41;outline-offset:2px}
+input[type=range]{width:0;flex:1}output{font-variant-numeric:tabular-nums}
+.legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:13px;color:#506862;padding:6px 0 13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+nav{margin-top:12px;justify-content:flex-start;flex-wrap:wrap}
+nav button{font-size:13px;padding:4px 11px}
+nav b{margin-right:auto}#count{font-size:14px;font-weight:650}
+h2{font-size:17px;margin:0 0 12px;letter-spacing:.5px}
+.params{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{color:#4a675d;font-size:13px}
+select{display:block;margin-top:4px;font-size:15px;font-weight:600;width:100%;color:var(--ink)}
+.line{margin:20px 0 10px}.line h2{margin:0}
+.plan{width:100%;text-align:left;margin:0 0 8px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 14px;border-radius:13px}
+.plan span{font-size:12px;color:#536e62}
+.plan[aria-pressed=true] span{color:#cbe3d8}
+.plan strong{grid-column:2;grid-row:1/3;align-self:center;font:700 24px/1.25 Georgia,serif;font-variant-numeric:tabular-nums}
+.plan em{font:400 13px system-ui}
+#answer{padding:14px 16px;background:#e3ead6;border-left:4px solid #71935a;border-radius:3px 12px 12px 3px;font-size:14px}
+#pair{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:8px 4px;font-size:13px}
+#pair button{padding:4px 9px}
+#answer b{display:block;margin-bottom:3px}#insight{font-size:14px;margin:14px 4px 0;min-height:46px}
+details{border-top:1px solid #bccbc0;margin:18px 0;padding-top:14px;font-size:14px}summary{font-weight:bold;cursor:pointer}
+details p{margin-top:9px}table{width:100%;border-collapse:collapse;text-align:center;font-size:13px;margin:10px 0}td,th{border-bottom:1px solid #dbe1d5;padding:4px}
+.foot{color:#536e62;font-size:12px;flex-wrap:wrap}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.kicker{letter-spacing:.5px}.legend{gap:10px}nav{gap:6px}nav button{padding:5px 10px}.timeline{padding:10px 12px}#count{font-size:13px}main{padding-top:16px}}
+@media(max-width:440px){.kicker{font-size:10px}.brand{font-size:13px}.intro{font-size:14px}.foot{gap:6px}.params{gap:8px}.legend{font-size:12px}nav b{font-size:13px}.controls{gap:6px}nav{justify-content:space-between}nav b{margin-right:0}}
+</style>
+<main>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#163e39"/><path d="M6 25L24 7M10 21Q5 11 19 9Q20 17 10 21M15 21Q19 15 27 15Q23 24 15 21" fill="#e4d593" stroke="#e4d593"/></svg>织翎 · 枝境</div><span class="kicker">WEFTLARK GROVE　/　01</span></header>
+<h1>衔枝归巢</h1>
+<p class="intro">八只织鸟各衔一根枝。编巢台能挡风，却要排队。让它们结伴回来，还是分批回来？</p>
+<div class="grid">
+<section aria-label="策略回放">
+<figure>
+<svg id="forest" viewBox="0 0 620 400" role="img" aria-label="八只织鸟按序抵达树梢。圆环表示各自枝条的状态，巢中的金色枝条累计有效交付。">
+<defs>
+<linearGradient id="air" x2="0" y2="1"><stop stop-color="#bedfd9"/><stop offset="1" stop-color="#fbefd0"/></linearGradient>
+<linearGradient id="bark" x2=".3" y2="1"><stop stop-color="#866349"/><stop offset="1" stop-color="#4f4738"/></linearGradient>
+<g id="leaf"><path d="M0 0Q6-39 55-33Q41 5 0 0" fill="currentColor"/><path d="M0 0L41-24" stroke="#e6edc6" fill="none" opacity=".45" stroke-width="1.8"/></g>
+<g id="bird">
+<path d="M-16 3L-39-5L-33 4L-38 10L-14 12Z" fill="#225557"/>
+<path d="M-30-1Q-5 4 2-11Q10-27 23-15Q30-9 24 4Q12 26-14 13Q-22 9-30-1" fill="#174745"/>
+<path d="M-13 12Q1 20 8-5Q16-10 24-6Q27 6 10 15Q-1 20-13 12" fill="#ffedc2"/>
+<path d="M5-6Q-6-11-24 5Q2 18 8 0Z" fill="#449787"/><path d="M-21 4Q-5 8 3-1" stroke="#aecf9e" stroke-width="2" fill="none"/>
+<path d="M-1-7Q10-27 23-15L23-12Q11-16 3-6" fill="#e7b151"/>
+<circle cx="18" cy="-10" r="2.3" fill="#fff"/><path d="M24-9L35-6L25-3" fill="#e9a035"/>
+</g>
+</defs>
+<rect width="620" height="400" fill="url(#air)"/>
+<circle cx="313" cy="132" r="93" fill="#fff1bc" opacity=".7"/>
+<path d="M0 218Q135 184 220 284T455 245T620 206V400H0" fill="#95bcaa"/>
+<path d="M0 296Q121 220 308 324Q500 383 620 238V400H0" fill="#6b9e8c"/>
+<path d="M0 350Q115 290 330 357T620 302V400H0" fill="#366f65"/>
+<path d="M-10 405Q142 319 298 312Q480 300 631 351L625 379Q478 316 333 330Q144 341 15 425" fill="url(#bark)"/>
+<g color="#448573"><use href="#leaf" transform="translate(88 363) rotate(-80)"/><use href="#leaf" transform="translate(513 325) rotate(-24)"/><use href="#leaf" transform="translate(200 329) scale(-1 1)"/></g>
+<g color="#b1c566"><use href="#leaf" transform="translate(78 360) rotate(-17)"/><use href="#leaf" transform="translate(517 327) rotate(32)"/><use href="#leaf" transform="translate(444 316) rotate(-29)"/></g>
+<g stroke-linecap="round" fill="none">
+<path d="M215 247Q312 198 405 247Q401 316 310 316Q220 306 215 247" fill="#916039"/>
+<ellipse cx="310" cy="251" rx="91" ry="23" fill="#633f2d" stroke="#ca8f4a" stroke-width="8"/>
+<path d="M208 251Q298 312 412 253M224 274Q310 337 391 275M247 302Q361 292 401 260" stroke="#d19d55" stroke-width="7"/>
+<path d="M234 272L364 302M224 291L378 273M292 314L382 290" stroke="#ecc47d" stroke-width="4"/>
+<g id="twigs" stroke="#fff0a7" stroke-width="5"></g></g>
+<g id="flock"></g>
+<g text-anchor="middle" fill="#173f39"><text x="310" y="149" font-size="18">已织入</text><text id="score" x="310" y="201" font-family="Georgia,serif" font-weight="bold" font-size="52"></text></g>
+<text id="caption" x="310" y="381" text-anchor="middle" font-size="17" fill="#f5f5dc"></text>
+</svg>
+<div class="timeline">
+<div class="legend"><span><i style="background:#b8c6bc"></i>未到</span><span><i style="background:#dfa33f"></i>排队</span><span><i style="background:#19846e"></i>织入</span><span><i style="background:#bd614b"></i>超时或吹落</span></div>
+<div class="controls"><button id="play">重播</button><input id="tick" type="range" min="0" max="8" value="8" aria-label="回放进度"><output id="count"></output></div>
+<nav aria-label="回放风向"><b>风向</b><button>东</button><button>南</button><button>西</button><button>北</button></nav>
+</div>
+</figure>
+<p id="insight"></p>
+<div id="pair"><b>同样平均 7 根，哪种能保底？</b><button>4 只 · 2 拍</button><button>8 只 · 4 拍</button></div>
+</section>
+<aside>
+<h2>安排归巢</h2>
+<div class="params">
+<label>每批抵达<select id="wave"><option value="1">1 只</option><option value="2">2 只</option><option value="4" selected>4 只</option><option value="8">8 只</option></select></label>
+<label>每批期限<select id="window"></select></label>
+<label>编巢台每拍容量<select id="capacity"><option value="1">1 根</option><option value="2">2 根</option></select></label>
+<label>每种风向至少织入<select id="goal"><option value="6">6 根</option><option value="7" selected>7 根</option><option value="8">8 根</option></select></label>
+</div>
+<div class="line"><h2>选择回放策略</h2><small>四种风向均值 / 8</small></div>
+<button class="plan"><b>各自编织</b><span></span><strong></strong></button>
+<button class="plan"><b>全员排队</b><span></span><strong></strong></button>
+<button class="plan"><b>有位才排</b><span></span><strong></strong></button>
+<div id="answer" aria-live="polite"></div>
+</aside>
+</div>
+<details><summary>核对逐只记录与推演规则</summary>
+<p>每批间隔等于该批只数。第一拍抵达第一批，抵达拍计入期限。按编号依次选位，编巢台每个位置每拍能织入一根。全员排队即使超时也占位到处理完。各自编织当拍完成，每种风向固定吹落每四只中的一只。风向对决策者隐藏。</p>
+<p>“有位才排”只读此刻预约能否按期完成，来不及就各自编织。先完成全部预约，再检查当拍的结果。表格给出所选风向的整场记录。四个方向是设定情景，均值按等权计算。</p>
+<table><thead><tr><th>鸟号</th><th>抵达</th><th>截止</th><th>去处</th><th>完成</th><th>验收</th></tr></thead><tbody></tbody></table>
+<p>每次换参数都从独立起点回放。建议按上列顺序取首个四种风向全达标的策略。缺测保留未知。仅用于概念推演，无设备控制权。</p>
+</details>
+<div class="foot"><span>64 组安排 · 768 条 Rust 推演轨迹</span><span>离线回放　/　Forecast 1</span></div>
+</main>
+<script>
+"use strict";
+const scenes=__SCENES__;
+const by=id=>document.getElementById(id), names=["各自编织","全员排队","有位才排"], keys=["local","queue","reserve"];
+const plans=[...document.querySelectorAll(".plan")], winds=[...document.querySelectorAll("nav button")];
+const locations=[[72,236],[86,138],[147,58],[253,49],[367,49],[473,58],[534,138],[548,236]];
+let policy=2, gust=0, timer=null, scene;
+for(let n=1;n<=8;n++) by("window").add(new Option(n+" 拍",n,false,n===2));
+const value=id=>Number(by(id).value);
+const outcome=t=>t[4]?"织入":t[3]?"超时":"吹落";
+function frame(){
+ const tick=value("tick"), [score,twigs]=scene.views[policy*4+gust];
+ by("count").textContent="第 "+tick+" / 8 拍";
+ by("caption").textContent=names[policy]+"　·　"+winds[gust].textContent+"风";
+ let kept=0, flock="", sticks="";
+ if(twigs) twigs.forEach((t,i)=>{
+   const [a,d,f,shared,ok]=t, [x,y]=locations[i];
+   const state=tick<a?0:tick<f?1:ok?2:3;
+   const color=["#b8c6bc","#dfa33f","#19846e","#bd614b"][state];
+   const label=["未到","排队","织入",outcome(t)][state];
+   flock+='<g transform="translate('+x+' '+y+')" opacity="'+(state?1:.48)+'"><title>'+ (i+1)+' 号 · '+label+'</title><circle r="37" fill="#fffdf0" stroke="'+color+'" stroke-width="4"/><use href="#bird" transform="translate(0 -5) scale('+(x<310 ? .82 : -.82)+' .82)"/><text y="27" text-anchor="middle" fill="#163e39" font-size="16" font-weight="bold">'+(i+1)+'</text></g>';
+   if(state===2){
+     let x0=239+kept*19;
+     sticks+='<path d="M'+x0+' 256 l14 -34 m-10 24 l-6 -14"/>';
+     kept++;
+   }
+ });
+ by("flock").innerHTML=flock;by("twigs").innerHTML=sticks;
+ by("score").textContent=score===null?"?":kept+" / 8";
+ by("play").textContent=timer!==null?"暂停":tick===8?"重播":"播放";
+}
+function stop(){clearInterval(timer);timer=null;}
+function render(){
+ stop();
+ scene=scenes.find(s=>s.wave===value("wave")&&s.window===value("window")&&s.capacity===value("capacity"));
+ const goal=value("goal"), hint=scene.hints[goal-6], who=keys.indexOf(hint);
+ document.querySelectorAll("#pair button").forEach((el,i)=>el.setAttribute("aria-pressed",
+   policy===2 && scene.capacity===1 && goal===7 && scene.wave===4*(i+1) && scene.window===2*(i+1)));
+ winds.forEach((el,i)=>el.setAttribute("aria-pressed",i===gust));
+ const scores=plans.map((el,i)=>{
+   const points=scene.views.slice(4*i,4*i+4).map(v=>v[0]);
+   el.setAttribute("aria-pressed",i===policy);
+   el.querySelector("span").textContent="东南西北　"+points.map(x=>x??"?").join(" · ");
+   el.querySelector("strong").innerHTML=(points.includes(null)?"?":String(points.reduce((a,b)=>a+b)/4))+" <em>/ 8</em>";
+   return points;
+ });
+ const text=who<0?"暂无共同达标的策略":"可选「"+names[who]+"」";
+ by("answer").innerHTML="<b>"+text+"</b>要求每种风向都至少织入 "+goal+" 根。"+(who<0?"可调整抵达批次或编巢台容量，再看结果。":"若有多个策略达标，按上方顺序给出首个。");
+ const points=scores[policy], twigs=scene.views[policy*4+gust][1];
+ const notes=["各自编织不用等位，每种风向都会吹落两根。","全员排队可以避风，但超时的枝条也占用位置。","每只鸟只问一个问题，下一空位能赶上期限吗？来不及就自己编。"];
+ by("insight").textContent=notes[policy]+(points.includes(null)?" 有推演未完成。":" 四种风向下，最少织入 "+Math.min(...points)+" 根。");
+ document.querySelector("tbody").innerHTML=twigs?twigs.map((t,i)=>"<tr>"+[i+1,t[0],t[1],t[3]?"编巢台":"自行",t[2],outcome(t)].map(x=>"<td>"+x+"</td>").join("")+"</tr>").join(""):"";
+ frame();
+}
+document.querySelectorAll("select").forEach(el=>el.onchange=render);
+document.querySelectorAll("#pair button").forEach((el,i)=>el.onclick=()=>{
+ by("wave").value=4*(i+1);by("window").value=2*(i+1);by("capacity").value=1;by("goal").value=7;
+ policy=2;gust=1;by("tick").value=8;render();
+});
+winds.forEach((el,i)=>el.onclick=()=>{gust=i;render()});
+plans.forEach((el,i)=>el.onclick=()=>{policy=i;render()});
+by("tick").oninput=()=>{stop();frame()};
+by("play").onclick=()=>{
+ if(timer!==null){stop();frame();return}
+ if(value("tick")===8)by("tick").value=0;
+ timer=setInterval(()=>{by("tick").value=value("tick")+1;if(value("tick")===8)stop();frame()},650);
+ frame();
+};
+render();
+</script>
+</html>
