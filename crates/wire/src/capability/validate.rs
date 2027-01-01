@@ -47,7 +47,7 @@ fn endpoint(v: &Value) -> bool {
         && time(&v["period_ns"]).is_some_and(|t| t > 0)
 }
 
-fn need(v: &Value) -> bool {
+pub(super) fn need(v: &Value) -> bool {
     fields(v, &["port", "kinds", "period_ns", "within_ns", "limits"])
         && endpoint(v)
         && tokens(&v["kinds"])

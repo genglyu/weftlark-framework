@@ -34,6 +34,7 @@ cargo run --locked --release -p weftlark-wire --example robo_harness | diff -u d
 "$PYTHON" -B protocol/conformance.py --lock -- "$PYTHON" -B -m weftlark.lock
 "$PYTHON" -B protocol/conformance.py --capability -- "${CARGO_TARGET_DIR:-target}/release/weftlark-capability"
 "$PYTHON" -B protocol/conformance.py --capability -- "$PYTHON" -B -m weftlark.capability
+"$PYTHON" -B protocol/test_capability_set.py -- "${CARGO_TARGET_DIR:-target}/release/weftlark-capability"
 for extension in membership use; do
     "$PYTHON" -B protocol/conformance.py "--$extension" -- "${CARGO_TARGET_DIR:-target}/release/weftlark-$extension"
     "$PYTHON" -B protocol/conformance.py "--$extension" -- "$PYTHON" -B examples/lifecycle_peer.py "$extension"
@@ -64,6 +65,7 @@ methods=docs/validation/methods
 
 "$PYTHON" -B -m tests.native.dimensions "${CARGO_TARGET_DIR:-target}/release/weftlark-replay"
 "$PYTHON" -B -m tests.native.capability "${CARGO_TARGET_DIR:-target}/release/weftlark-capability"
+"$PYTHON" -B -m tests.native.capability_set "${CARGO_TARGET_DIR:-target}/release/weftlark-capability"
 "$PYTHON" -B -m tests.native.lifecycle "${CARGO_TARGET_DIR:-target}/release"
 "$PYTHON" -B -m tests.native.use2 "${CARGO_TARGET_DIR:-target}/release/weftlark-use"
 "$PYTHON" -B -m tests.native.peer "${CARGO_TARGET_DIR:-target}/release/weftlark-peer"

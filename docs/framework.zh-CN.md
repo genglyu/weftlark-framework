@@ -34,6 +34,32 @@ python3 -B -m tests.native.capability target/release/weftlark-capability
 
 解析器按完整方案的串行最坏耗时排序。穷举代价可能随备选数和依赖分支急剧增长。尝试预算只约束搜索步数，接入方还要限制快照大小、可用内存及墙钟时间。核心的逐次检查无堆分配，传感器轮询、总线仲裁和回调耗时另计。协议通过不能说明实际端点可在时限内完成。
 
+## 按主体管理能力版本
+
+可以单独采用[能力清单 Capability Set 1](../protocol/CAPABILITY-SET.md)。维护者给每项能力起一个稳定名称。要保留两种互不兼容的办法，可以分配不同名称，或按各自的适用范围维护两条历史。一次换版只更新受影响范围，源机器的历史保持独立。
+
+**复核声明。** 使用 [Rust 入口](../crates/wire/src/capability/set.rs)前以 `weftlark_wire::parse::parse` 解析输入。`capability::set::review(&packet, policy_id)` 对照接收方预先固定的要求，返回清单摘要、本机变化和未纳入的来源名称。判断同名能力是否改变承诺要看需求和判据。即使只改动参数或生成程序，也要记录相应的安装内容和源码依据。固件没有可披露源码时 `code` 允许为空。
+
+**选择本次入口。** 将独立取得的获准清单摘要、当前现场范围摘要与任务绑定，向 `capability::set::resolve(&request, revision_id, scope_id)` 传入清单、能力名和当前快照。成功取得普通 `Plan`。清单不替代实际安装检查。若原求解器优选了另一个实现，即使指定版本也在目录中，返回 `wrong_implementation`，由宿主重新审查可用目录。相同入口下的依赖允许按原有契约变化。要求固定整套组合时，另行核对当前 `Plan::record()` 中各步骤、所选记忆与运行绑定。
+
+**本地记录和 Git。** [CapabilityHistory](../weftlark/capability_set.py) 与行为学习历史共用 `Archive`。传入 `archive, checker, subject=…, world=…, domain=…, policy_for=…`，其中 `checker` 是 `weftlark-capability`。`policy_for(previous)` 从独立来源取得此范围的目标摘要，首版传入 `None`。可用 `policy_id` 对受信清单计算目标摘要。实际部署还要独立核准完整版本。
+
+1. 将来源清单的规范字节、当前判据、非空代码或索引、退役依据分别存入归档。实现和接口原件由安装方管理。`append(revision)` 复核上述引用，重新检查目标摘要并按前驱有条件地追加。应用须保护归档，把授权变化与发布串行处理。恢复旧内容时仍提交新前驱和最新选择。
+2. `history()` 按本机顺序返回各版。`resolve(revision_id, name, snapshot, scope_id=…)` 在匹配前后都检查本机当前版本，读取对应判据。宿主核实当前选择、条件和证据的业务含义。版本检查不进入实时内环。
+3. `weftlark.capability_set.export_git(history, destination)` 在新目录创建本地裸仓库。`capabilities/<范围摘要>` 上每个版本一条提交，含 `revision.json` 和 `changes.json`。默认不写源码。只有传入 `include_code={旧源码摘要, 新源码摘要}` 等明确允许的内容才会另存为 `code-能力名.txt`。这些文本不执行。摘要指向索引时只导出索引。私有构件、完整授权、证据和来源历史要在原归档另行保存。
+
+导出时使用自己可控的父目录和未占用的目标名。整条历史在临时目录构建并检查，成功后再移到目标路径。已存在的目标不会被复用。允许导出的源码须是无 NUL 的 UTF-8 文本。遇到 `not_text` 可去掉相应摘要，保留清单后重新导出。
+
+例如[排序程序用例](../tests/native/capability_set.py)将字符串键改为整数键。允许这两版源码后，在导出仓库中用 `git diff HEAD^ HEAD -- revision.json changes.json code-order.txt` 可同时看到契约、实现摘要和代码变化。是否真的排对、旧输入是否仍受支持要看独立复测。
+
+以下命令从框架根目录执行。第一组样例的摘要只用于本地核对。
+
+```sh
+cargo build --locked --release --bin weftlark-capability
+python3 -B protocol/test_capability_set.py -- target/release/weftlark-capability
+python3 -B -m tests.native.capability_set target/release/weftlark-capability
+```
+
 ## 在运行中接入第三方扩展
 
 从[协议扩展点](../protocol/EXTENSIONS.md)开始。第三方可以独立实现一种传感器、局部反馈、记忆或组合服务。已有应用只在双方理解的端口上匹配。看[可运行教程](../examples/hotplug/README.md)可在编译完成后用一份新脚本增加一种反馈行为。若需要自己写宿主，以下是推荐的调用顺序。
@@ -262,7 +288,7 @@ fn step_and_commit<P: Platform, A: Audit>(
 
 ### 复核新行为并把反例送回作者
 
-使用可选的 [Comparison 1](../protocol/COMPARISON.md) 时，沿用 Learning 1 的单构件候选、试验和选择记录。宿主先固定评价契约与比较计划。把新版本必须满足的条件写作 `must`，已经能做到且须保留的写作 `keep`，指定从失败转为成功的写作 `gain`。需要稳定表现的条件仍用 `must`，因为 `keep` 允许两次都失败。已知案例放入 `regression`，另外声明 `holdout`。每个条件独立比较，不靠总分决定。
+使用可选的 [Comparison 1](../protocol/COMPARISON.md) 时，沿用 Learning 1 的单构件候选、试验和选择记录。宿主先固定本次承诺、评价契约与比较计划。把新版本必须满足的条件写作 `must`，已经能做到且明确要保留的写作 `keep`，指定从失败转为成功的写作 `gain`。需要稳定表现的条件仍用 `must`，因为 `keep` 允许两次都失败。来源端特有的任务不自动加入 `keep`。已知案例放入 `regression`，另外声明 `holdout`。每个条件独立比较，不靠总分决定。
 
 [Rust 离线入口](../crates/wire/src/comparison.rs)使用 `weftlark_wire::parse::parse` 严格读入完整材料，再调用 `comparison::check(&input, expected_plan)`。`Review.decision` 是选择检查结果，`Review.groups` 给出各项退步和缺证。结构或引用不成立时没有组结果。`expected_plan` 来自受信配置，不能从收到的候选提取。检查在控制周期之外运行，不改变 `no_std` 内核。
 

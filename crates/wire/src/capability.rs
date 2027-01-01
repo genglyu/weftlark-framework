@@ -1,6 +1,7 @@
 //! Capability 1. Resolve an authenticated, host-collected snapshot before
 //! Lock 1. No device probing, code loading, reservations or control authority.
 mod catalog;
+pub mod set;
 mod validate;
 use crate::lock::{hex, manifest_id};
 use crate::parse::time;
@@ -386,11 +387,16 @@ pub fn resolve(input: &Value) -> Result<Plan, Failure> {
 
 /// One JSON Lines response. The parser rejects duplicate keys at any depth.
 pub fn reply(bytes: &mut [u8]) -> Value {
-    match crate::parse::parse(bytes)
-        .as_ref()
-        .ok_or(Failure::Invalid)
-        .and_then(resolve)
-    {
+    answer(
+        crate::parse::parse(bytes)
+            .as_ref()
+            .ok_or(Failure::Invalid)
+            .and_then(resolve),
+    )
+}
+
+fn answer(result: Result<Plan, Failure>) -> Value {
+    match result {
         Ok(plan) => json!({"error":null,"reasons":[],"plan":plan.record,"plan_id":hex(&plan.id)}),
         Err(e) => {
             let reasons = match &e {

@@ -42,6 +42,8 @@ In a [follow-up with advancing physics](docs/validation/attention/README.md), an
 
 The optional [Capability 1 profile](protocol/CAPABILITY.md) resolves installed drivers, verified operating ranges, services and retained skills into one typed wiring plan. The [Rust resolver](crates/wire/src/capability.rs) runs before Lock 1. A [per-use dependency check](src/capability.rs) permanently vetoes a lost or replaced path. The platform supplies discovery, trusted reviews and the physical interlock.
 
+[Capability Set 1](protocol/CAPABILITY-SET.md) tracks the commitments of each receiver across revisions. The [Rust checker](crates/wire/src/capability/set.rs) separates local changes and withdrawals from capabilities offered only by a donor, then matches a pinned entry against a current snapshot. The [offline archive](weftlark/capability_set.py) can export readable diffs to Git with optional source text.
+
 In the [MuJoCo peripheral study](docs/validation/peripherals/README.md), the same optical catch application used a switch or a three-channel range sensor through two automatically selected conversions. All 336 paired comparisons per batch retained the original decisions, motion and verdicts. Removing an active device required a new binding even with a spare available. [Replay a real inventory from the simulation](docs/validation/peripherals/catalog.json) with `cargo run --locked --release --bin weftlark-capability < docs/validation/peripherals/catalog.json`.
 
 ## Build and run

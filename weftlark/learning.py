@@ -313,12 +313,23 @@ def _git_writer(destination, branch):
         )
         return proc.stdout.decode().strip()
 
-    def commit(files, parents, message):
+    def commit(files, parents, message, *, text_files=None):
         entries = []
-        for name, record in sorted(files.items()):
-            data = (json.dumps(record, sort_keys=True, indent=2) + "\n").encode()
+        blobs = {
+            name + ".json": (json.dumps(record, sort_keys=True, indent=2) + "\n").encode()
+            for name, record in files.items()
+        }
+        for name, data in (text_files or {}).items():
+            require(name.isascii() and all(c.isalnum() or c in "_.-" for c in name), "bad_name")
+            require(b"\0" not in data, "not_text")
+            try:
+                data.decode("utf-8")
+            except UnicodeDecodeError:
+                raise Refusal("not_text") from None
+            blobs["code-" + name + ".txt"] = data
+        for name, data in sorted(blobs.items()):
             blob = git("hash-object", "-w", "--stdin", data=data)
-            entries.append(f"100644 blob {blob}\t{name}.json\n")
+            entries.append(f"100644 blob {blob}\t{name}\n")
         tree = git("mktree", data="".join(entries).encode())
         args = [item for parent in parents for item in ("-p", parent)]
         return git("commit-tree", tree, *args, "-m", message)

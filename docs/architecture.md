@@ -100,6 +100,12 @@ A hand, a robot or a swarm can each own a task, memory, skills and a selection h
 
 [Sharing within a collective](../protocol/SHARING.md) distinguishes a live observation, a delegated job, an acquired method and a joint skill. Ask what the recipient can do after the source leaves. In a [two-slide MuJoCo comparison](validation/codex/README.md), exchanging the final action tables passed 3 of 36 cases. Sharing the tool that generated them and fitting and practicing separately passed 36 of 36. This comparison does not measure time saved against learning from scratch. The [Rust directory example](../crates/wire/examples/share_catalog.rs) finds portable entries and checks their bytes before any local selection.
 
+## Capabilities can diverge
+
+An arm with a parallel gripper can reuse a suction arm's procedure for reading an obscured label. It has no obligation to offer suction. The receiver evaluates a candidate against its own retained commitments. A change from grasping objects 20–80 mm wide to 20–40 mm wide changes the contract even if the skill keeps its name. The earlier evaluation still records losses against the original target.
+
+[Capability Set 1](../protocol/CAPABILITY-SET.md) separates the local predecessor from a donor reference. Record the old and new requirements, explicit withdrawals and the implementation for each entry. A Git history can preserve both the readable changes and the old implementation. A current match still requires fresh evidence on the actual host. Retiring an entry does not release an existing obligation.
+
 ## Industrial AGVs
 
 Use a fixed, deterministic behavior tree by default. Preserve feedback, pre-commit checks, independent acceptance and the approved cycle. Repetition cannot silently speed up operations or remove checks. Consider a simplified component only after measuring a resource constraint on the target. Every iteration, including calibration changes, transfers and group policies, requires independent evaluation and explicit human approval before use. Recheck approval at loading. The [industrial policy](../protocol/INDUSTRIAL.md) applies to these deployments.
