@@ -9,6 +9,7 @@ pub mod collective;
 pub mod decode;
 pub mod forecast;
 pub mod harness;
+pub mod identification;
 pub mod inquiry;
 pub mod lock;
 pub mod membership;

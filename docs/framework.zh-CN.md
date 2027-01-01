@@ -269,6 +269,16 @@ cargo test --locked -p weftlark-wire --test sharing
 
 [调参示例](../crates/wire/examples/robo_harness.rs)使用存档答复。`cargo run --locked --release -p weftlark-wire --example robo_harness` 会分别列出新旧工况的通过数。示例不启动模型或设备。
 
+### 让接收机自行确定参数
+
+当 `Assessment::next()` 给出 `Fit`，可以使用 [Identification 1](../protocol/IDENTIFICATION.md) 和 [Rust 接收端](../crates/wire/src/identification.rs)。固定算法和编码智能体提出的方法走同一条路径。此接口只处理离线复核，不调用模型、驱动、仿真器或作者代码。
+
+1. **立项。** 宿主核对共享结构、可调项、单位和范围、原件、独立判据、现场条件及预算，给本次尝试分配一次性编号。使用 `weftlark_wire::parse::parse` 严格解析外部字节。`Study::open(plan, approved, &assessment, now)` 要求 `approved` 来自接收方的独立选择，且快照与计划吻合。请勿直接把来件自身摘要当作批准。
+2. **辨识。** 领域适配器按实际输入和观测评估可辨识性、精度、联合约束和残差，保留原始证据。`study.freeze(fit)` 消费本次尝试，成功时返回只读的 `Frozen`。按 `frozen.values()` 生成预测，先将预测与 `frozen.id()` 绑定归档，再开放新见证。`Observe` 要求补足证据，`Review` 要求复核模型。两者都不能部分交付已有参数。
+3. **交付。** 在接收端串行处理消费、撤销和最新证据。`frozen.finish(Some((&current_assessment, current_plan_id)), now, checks)` 消费冻结对象，再次核实快照和时刻。失去授权、时钟连续性或可靠状态时传 `None`。宿主另行处理重启、撤销后恢复和重复立项。`Decision::Compare(id)` 只给出可复测的候选索引。下一步对照旧技能和未练过的场景，持久改变另走选版。所有物理探测和正式执行沿用独立许可。
+
+[滑台适配器](../crates/wire/examples/identify_slide.rs)演示怎样用成对探测分别限制增益、耦合与偏置，在 Rust 端重算预测和见证。对已经产生的历史用 `weftlark-identify` 按行回读，标准输出每行一份 `{next,reason,candidate}`。回读器无法证明采集时序，`Study` 也无法判断两个文件是否引用同一次底层采集。宿主仍须查验原件和保管记录。见[五份最小样例与全批复核](validation/identification/README.md)。
+
 ### 跨机体学习与工业审核
 
 [CollectiveHistory](../weftlark/collective.py) 为每个主体和适用范围保留独立选择史。设定固定的学习构件 `part`，由受信的 `snapshot()` 提供当前接口、构型、适配、标定和成员。保存相应内容后再初始化基线。每个成员由其历史的 `member(role)` 提供当前选择和上下文，需按角色排序。应用在读取前排除递归环和资源别名。
