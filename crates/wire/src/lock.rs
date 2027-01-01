@@ -53,9 +53,10 @@ pub(crate) fn fields(v: &Value, keys: &[&str]) -> bool {
         .is_some_and(|m| m.len() == keys.len() && keys.iter().all(|k| m.contains_key(*k)))
 }
 pub(crate) fn digest(value: &Value) -> bool {
-    value
-        .as_str()
-        .is_some_and(|s| s.len() == 64 && s.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')))
+    value.as_str().is_some_and(is_digest)
+}
+pub(crate) fn is_digest(s: &str) -> bool {
+    s.len() == 64 && s.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
 }
 pub(crate) fn inventory(v: &Value, keys: &[&str]) -> bool {
     fields(v, keys)

@@ -45,6 +45,7 @@ ports=docs/validation/peripherals
 "$PYTHON" -B -m weftlark.capability < "$ports/catalog.json" | cmp - "$ports/answer.json"
 
 "$PYTHON" -B protocol/conformance.py --learning -- "${CARGO_TARGET_DIR:-target}/release/weftlark-learn"
+"$PYTHON" -B protocol/test_comparison.py -- "${CARGO_TARGET_DIR:-target}/release/weftlark-learn"
 "$PYTHON" -B protocol/conformance.py --authoring -- "${CARGO_TARGET_DIR:-target}/release/weftlark-author"
 "$PYTHON" -B protocol/conformance.py --authoring -- "$PYTHON" -B -m weftlark.authoring
 "$PYTHON" -B protocol/conformance.py --collective -- "${CARGO_TARGET_DIR:-target}/release/weftlark-collective"
@@ -80,6 +81,7 @@ feedback=docs/validation/routines/feedback
 "$PYTHON" -B -m tests.native.residual "${CARGO_TARGET_DIR:-target}/release/weftlark-residual"
 "$PYTHON" -B -m tests.native.transition "${CARGO_TARGET_DIR:-target}/release/weftlark-transition"
 "$PYTHON" -B -m tests.native.learning "${CARGO_TARGET_DIR:-target}/release/weftlark-learn"
+"$PYTHON" -B -m tests.native.comparison "${CARGO_TARGET_DIR:-target}/release/weftlark-learn"
 "$PYTHON" -B -m tests.native.authoring "${CARGO_TARGET_DIR:-target}/release"
 "$PYTHON" -B -m tests.native.collective "${CARGO_TARGET_DIR:-target}/release"
 if [ -n "${WEFTLARK_SIM_PYTHON:-}" ]; then

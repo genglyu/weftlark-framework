@@ -135,7 +135,7 @@ fn related(base: &Value, candidate: &Value, part: &Value) -> bool {
             .all(|k| (base["artifacts"][*k] != candidate["artifacts"][*k]) == (part == *k))
 }
 
-fn compare(c: &Value, r: &Value) -> Result<(), &'static str> {
+fn split(c: &Value, r: &Value) -> Result<(), &'static str> {
     let holdout = c["holdout"].as_array().ok_or(INVALID)?;
     let practice = c["practice"].as_array().ok_or(INVALID)?;
     let trials = r["trials"].as_array().ok_or(INVALID)?;
@@ -159,18 +159,11 @@ fn compare(c: &Value, r: &Value) -> Result<(), &'static str> {
             return Err("invalid_split");
         }
     }
-    if trials.iter().any(|t| t["finding"] == "fail") {
-        return Err("regression");
-    }
-    if trials.iter().any(|t| t["finding"] == "unknown") {
-        return Err("insufficient_evidence");
-    }
     Ok(())
 }
 
-/// Check one proposed selection against a consistent history snapshot. The
-/// caller must still append conditionally on the previous selection ID.
-pub fn check(input: &Value) -> Result<Digest, &'static str> {
+/// Check structure, history, bindings and trial split, without accepting findings.
+pub(crate) fn validate(input: &Value) -> Result<(), &'static str> {
     let s = &input["selection"];
     let base = &input["base"];
     let candidate = &input["candidate"];
@@ -215,7 +208,7 @@ pub fn check(input: &Value) -> Result<Digest, &'static str> {
         return Err("wrong_domain");
     }
     let Some(latest) = past.last() else {
-        return Ok(manifest_id(s));
+        return Ok(());
     };
     if s["action"] == "rollback" {
         if latest["release_id"] == s["release_id"]
@@ -236,7 +229,23 @@ pub fn check(input: &Value) -> Result<Digest, &'static str> {
         if r["change"] != id(c) || s["review"] != id(r) || r["reviewer"] == c["author"] {
             return Err("wrong_review");
         }
-        compare(c, r)?;
+        split(c, r)?;
     }
-    Ok(manifest_id(s))
+    Ok(())
+}
+
+/// Check one proposed selection against a consistent history snapshot. The
+/// caller must still append conditionally on the previous selection ID.
+pub fn check(input: &Value) -> Result<Digest, &'static str> {
+    validate(input)?;
+    if input["selection"]["action"] == "promote" {
+        let trials = input["review"]["trials"].as_array().ok_or(INVALID)?;
+        if trials.iter().any(|t| t["finding"] == "fail") {
+            return Err("regression");
+        }
+        if trials.iter().any(|t| t["finding"] == "unknown") {
+            return Err("insufficient_evidence");
+        }
+    }
+    Ok(manifest_id(&input["selection"]))
 }

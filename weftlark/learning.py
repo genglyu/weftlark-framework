@@ -12,23 +12,29 @@ def identity(record):
     return digest(canonical(record))
 
 
-def decide(checker, packet, *, selection=None):
-    """Use the independent Rust checker before publishing a default for future runs."""
+def _invoke(checker, packet, *args):
     result = subprocess.run(
-        [checker],
+        [checker, *args],
         input=canonical(packet) + b"\n",
         capture_output=True,
         check=True,
         timeout=10,
     )
-    reply = parse(result.stdout)
+    return parse(result.stdout)
+
+
+def _accepted(reply, packet, selection=None):
     if reply["error"] is not None:
         raise Refusal(reply["error"])
-    require(
-        reply["accepted"] == identity(packet["selection"] if selection is None else selection),
-        "selection_mismatch",
-    )
+    if selection is None:
+        selection = packet["selection"]
+    require(reply["accepted"] == identity(selection), "selection_mismatch")
     return reply["accepted"]
+
+
+def decide(checker, packet, *, selection=None):
+    """Use the independent Rust checker before publishing a default for future runs."""
+    return _accepted(_invoke(checker, packet), packet, selection)
 
 
 class History:
@@ -69,6 +75,12 @@ class History:
     def store(self, record):
         return self.archive.put(canonical(record))
 
+    def _check_release(self, release_id):
+        release = self.get(release_id)
+        for ref in release["artifacts"].values():
+            if ref is not None:
+                self.archive.read(ref)
+
     def history(self):
         """Load snapshots in selection order. Never accept a broken or replaced link."""
         result = []
@@ -107,10 +119,7 @@ class History:
         require(result in ("pass", "fail", "unknown"), "invalid_assessment")
         require(result != "unknown", "domain_unknown")
         require(result == "pass", "outside_domain")
-        release = self.get(release_id)
-        for ref in release["artifacts"].values():
-            if ref is not None:
-                self.archive.read(ref)
+        self._check_release(release_id)
         require(current() == release_id, "stale_selection")
         return release_id
 
@@ -176,18 +185,24 @@ class History:
     def _before_publish(self, selection):
         """Last application check before a conditional append. Never grants dispatch."""
 
-    def append(self, packet):
-        """Select once. A caller cannot replace an existing choice, even after a rollback."""
+    def _check_selection(self, packet):
+        return decide(self.checker, packet)
+
+    def _check_snapshot(self, packet):
         self._check_profile()
         s = packet["selection"]
         require(all(s[k] == v for k, v in self.scope.items()), "wrong_domain")
         require(canonical(packet["history"]) == canonical(self.history()), "stale_selection")
-        accepted = decide(self.checker, packet)
+
+    def append(self, packet):
+        """Select once. A caller cannot replace an existing choice, even after a rollback."""
+        self._check_snapshot(packet)
+        s = packet["selection"]
+        accepted = self._check_selection(packet)
         # Re-read artifacts after review. A missing archive object blocks rollback too.
-        release = self.get(s["release_id"])
-        for ref in [s["domain"], s["reason"], *release["artifacts"].values()]:
-            if ref is not None:
-                self.archive.read(ref)
+        self._check_release(s["release_id"])
+        self.archive.read(s["domain"])
+        self.archive.read(s["reason"])
         if s["review"] is not None:
             r = self.get(s["review"])
             c = self.get(r["change"])
@@ -206,6 +221,71 @@ class History:
         except FileExistsError:
             raise Refusal("stale_selection") from None
         return accepted
+
+
+class ComparedHistory(History):
+    """Require Comparison 1 on every promotion in a new learning history.
+
+    plan_for(parent) returns the plan digest pinned independently for this scope.
+    The host authenticates the reviewer, opens the original sources and serializes
+    changes of policy with publication. A pin is not an approval to actuate.
+    """
+
+    def __init__(self, archive, checker, *, plan_for, **scope):
+        super().__init__(archive, checker, **scope)
+        self._profile.update(comparison="1")
+        self.plan_for = plan_for
+
+    def _pin(self, parent, expected):
+        pin = self.plan_for(parent)
+        require(isinstance(pin, str) and pin == expected, "wrong_plan")
+        return pin
+
+    def _comparison(self, packet):
+        require(packet["selection"]["action"] == "promote", "invalid_comparison")
+        change, review = packet.get("change"), packet.get("review")
+        require(
+            isinstance(change, dict)
+            and isinstance(change.get("plan"), str)
+            and isinstance(review, dict)
+            and isinstance(review.get("report"), str),
+            "invalid_learning",
+        )
+        pin = self._pin(packet["selection"]["previous"], change["plan"])
+        plan = self.get(pin)
+        report = self.get(review["report"])
+        reply = _invoke(
+            self.checker,
+            dict(learning=packet, plan=plan, report=report),
+            "--comparison",
+            pin,
+        )
+        if reply["groups"] is not None:
+            self.archive.read(plan["criteria"])
+            for pair in report["groups"].values():
+                for side in pair.values():
+                    self.archive.read(side["evidence"])
+        return reply
+
+    def feedback(self, packet):
+        """Return per-condition diagnostics without publishing a selection."""
+        self._check_snapshot(packet)
+        reply = self._comparison(packet)
+        return {"error": reply["error"], "groups": reply["groups"]}
+
+    def _check_selection(self, packet):
+        if packet["selection"]["action"] != "promote":
+            return super()._check_selection(packet)
+        return _accepted(self._comparison(packet), packet)
+
+    def _before_publish(self, selection):
+        if selection["action"] != "promote":
+            return
+        review = self.get(selection["review"])
+        change = self.get(review["change"])
+        # The submitted base snapshot cannot establish that rollback is still possible.
+        self._check_release(self.get(change["parent"])["release_id"])
+        self._pin(selection["previous"], change["plan"])
 
 
 def _git_writer(destination, branch):

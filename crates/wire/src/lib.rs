@@ -6,6 +6,7 @@ pub mod assistance;
 pub mod authoring;
 pub mod capability;
 pub mod collective;
+pub mod comparison;
 pub mod decode;
 pub mod forecast;
 pub mod harness;

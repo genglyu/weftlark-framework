@@ -260,6 +260,27 @@ fn step_and_commit<P: Platform, A: Audit>(
 
 装载方可以调用 `History.resolve(选择摘要, evidence=本次证据, assess=领域判定函数)`。判定函数接收历史范围及证据的原始字节，返回 `pass / fail / unknown`。只有仍是当前选择且适用时才返回待装载的版本号。证据缺失、核对期间发生回退、文件缺失等情况都不能启用默认版本。另为本次运行准备绑定并独立检查。
 
+### 复核新行为并把反例送回作者
+
+使用可选的 [Comparison 1](../protocol/COMPARISON.md) 时，沿用 Learning 1 的单构件候选、试验和选择记录。宿主先固定评价契约与比较计划。把新版本必须满足的条件写作 `must`，已经能做到且须保留的写作 `keep`，指定从失败转为成功的写作 `gain`。需要稳定表现的条件仍用 `must`，因为 `keep` 允许两次都失败。已知案例放入 `regression`，另外声明 `holdout`。每个条件独立比较，不靠总分决定。
+
+[Rust 离线入口](../crates/wire/src/comparison.rs)使用 `weftlark_wire::parse::parse` 严格读入完整材料，再调用 `comparison::check(&input, expected_plan)`。`Review.decision` 是选择检查结果，`Review.groups` 给出各项退步和缺证。结构或引用不成立时没有组结果。`expected_plan` 来自受信配置，不能从收到的候选提取。检查在控制周期之外运行，不改变 `no_std` 内核。
+
+本地归档可从新范围的首条选择开始用 `weftlark.learning.ComparedHistory(archive, checker, plan_for=lookup, **scope)`。`checker` 指向 `weftlark-learn`。`lookup(parent)` 根据本范围受信的父选择返回独立固定的计划摘要。把 `canonical(plan)` 交给 `propose`，把 `canonical(report)` 交给 `review`。评价契约和全部原件需另存入 `Archive`。构造 `packet` 后分两步处理。
+
+1. `feedback(packet)` 只返回 `error` 和 `groups`。取得分组结论时会回读评价契约和双方复测证据。它不检查完整发布材料，也不会追加选择。验收方决定哪些信息可以提供给作者。看到并用于调整的留出案例须在下一轮按已知案例处理，新旧两侧都要重跑。宿主维护真实来源关系和披露历史。
+2. 选择方独立决定是否调用 `append(packet)`。该入口重做比较，回读方法、练习证据、基线和候选的清单与构件，并在追加前再查计划摘要。若复测后基线原件丢失，仍能查看反馈，但不能换版。宿主负责持续保存原件、串行处理策略授权变更与发布。普通 `History` 不能绕过已标记的历史直接追加或装载。原有历史不会自动迁入。工业与机群的独立审批仍须另外完成。
+
+原始证据对应的物理含义、时间窗和独立性仍由受信接收方核对。组摘要标识条件。宿主需按评价契约解析这些条件，检查来源是否重复以及案例是否已经披露。
+
+可以从[本地归档用例](../tests/native/comparison.py)查看排序服务的旧能力保护、证据失效和回退。从框架根目录核对两种实现时运行以下命令。
+
+```sh
+cargo build --locked --release -p weftlark-wire --bin weftlark-learn
+python3 -B protocol/test_comparison.py -- target/release/weftlark-learn
+python3 -B -m tests.native.comparison target/release/weftlark-learn
+```
+
 ### 机群怎样找到能复用的经验
 
 先问本次需要什么。请求现场读数走[同伴观测](peer.zh-CN.md)，请别的成员代做走[任务组合](mission.zh-CN.md)。希望成员在下次独立完成时，可以检索[共享条目](../protocol/SHARING.md)。若目标是把生成新技能的工具交给接收方练习，还可走[工作区交付](../protocol/AUTHORING.md)。

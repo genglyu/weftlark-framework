@@ -108,6 +108,14 @@ Use a fixed, deterministic behavior tree by default. Preserve feedback, pre-comm
 
 A local skill can request an image without asking a planner for help. [Sampling 1](../protocol/SAMPLING.md) separates predicted sensor quality, timely arrival and remaining opportunities to affect the result. Record exposure, arrival, processing and actual use separately. Check both the decision cutoff and the time left for an action to have an effect. An agent may skip images because it already knows enough, because a correction is no longer possible or because it misjudged the risk. Compare paired gains and losses alongside independent acceptance.
 
+## Learning from counterexamples
+
+The choice of a skill, the timing of an observation and the decision to ask for help can each change while the skills themselves stay fixed. Record what the decision maker could know at the first point where the two versions diverged. If indistinguishable situations require incompatible actions and no timely observation can separate them, changing the selector alone cannot guarantee success. Revisit the available capabilities or the scope of the task.
+
+In the [handoff study](validation/recovery-exit/README.md), six requests for help while holding an object became requests before pickup. To assess handoff, start both versions with the object already held. The same distinction matters for a service that rejects requests before a write begins. Measure recovery separately from admission.
+
+[Comparison 1](../protocol/COMPARISON.md) pairs a candidate with its baseline under a plan fixed by the receiver. Keep the history of selected versions and the evidence from rejected candidates. Once a disclosed failure informs a revision, retest that case as a known regression and use fresh conditions for the holdout. Selection for a future run still requires a separate decision.
+
 ## Skill learning
 
 A testable interpretation of muscle memory is that a practiced skill could retain success and recovery on unfamiliar cases while requiring fewer high-level interventions and fewer live images.
