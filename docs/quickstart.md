@@ -58,8 +58,10 @@ cargo build --locked --release --manifest-path examples/hotplug/Cargo.toml --tar
 python3 -B examples/hotplug/run.py target/release/example-cell protocol/extension-ports.json
 ```
 
-Look for `partial` to identify the member that actually wrote. Then find `rebound_pair` and `held`. The new pair can work while another resource remains held because the host still lacks exit evidence. This offline exercise requires local process communication. A restricted runner that blocks local sockets may need a suitable host environment.
+Look for `partial` to identify the member that actually wrote. Then find `rebound_pair` and `held`. The new pair can work while another resource remains held because the host still lacks exit evidence. The supervisor exchanges records with its child processes over standard input and output.
 
 ## 5. Reproduce a result
 
-Record the framework commit, protocol commit, selected Cargo workspace, feature set and command. [Validation](validation.zh-CN.md) lists cache preparation and the checks for each layer. For an unexpected decision, keep the input and output through the first differing event. Read [Contributing](../CONTRIBUTING.md) before sharing a trace. The framework can test an adapter's decisions in a replay. Device timing, physical response and independent safety mechanisms need their own evidence.
+Record the framework commit, protocol commit, selected Cargo workspace, feature set and command. [Validation](validation.zh-CN.md) lists cache preparation and the checks for each layer. The full `tools/check.sh current` suite includes a [RoboHarness probe](../examples/roboharness_probe.py) that binds a local Unix domain socket. In a restricted environment, check socket permissions if that test fails during setup.
+
+For an unexpected decision, keep the input and output through the first differing event. Read [Contributing](../CONTRIBUTING.md) before sharing a trace. The framework can test an adapter's decisions in a replay. Device timing, physical response and independent safety mechanisms need their own evidence.
