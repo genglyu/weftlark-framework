@@ -1,0 +1,116 @@
+{
+  "fixture": "67db0ce7fe3469be5a0620169c607a3074a37d8e53d5548ae3540f596dd0d591",
+  "urdf": "19e8b02065aa0f67a933cf2e6087966d285cfe29b58fdd27a1f88601e411b2cf",
+  "geometry": {
+    "scored": 459,
+    "visible": 187,
+    "ambiguous": 16,
+    "ambiguous_cases": 46,
+    "scores": {
+      "point": {
+        "correct": 399,
+        "false_pass": 30,
+        "false_fail": 30,
+        "unknown": 0
+      },
+      "coarse": {
+        "correct": 243,
+        "false_pass": 0,
+        "false_fail": 0,
+        "unknown": 216
+      },
+      "staged": {
+        "correct": 413,
+        "false_pass": 0,
+        "false_fail": 0,
+        "unknown": 46
+      },
+      "direct": {
+        "correct": 405,
+        "false_pass": 0,
+        "false_fail": 0,
+        "unknown": 54
+      }
+    },
+    "staged_calls": {
+      "first": 187,
+      "second": 88
+    },
+    "second_if_per_case": 216,
+    "assumed_ms": {
+      "staged": 539,
+      "direct": 748
+    }
+  },
+  "queue": {
+    "scored": 63,
+    "visible": 63,
+    "ambiguous": 0,
+    "ambiguous_cases": 0,
+    "scores": {
+      "coarse": {
+        "correct": 9,
+        "false_pass": 0,
+        "false_fail": 0,
+        "unknown": 54
+      },
+      "staged": {
+        "correct": 63,
+        "false_pass": 0,
+        "false_fail": 0,
+        "unknown": 0
+      },
+      "direct": {
+        "correct": 63,
+        "false_pass": 0,
+        "false_fail": 0,
+        "unknown": 0
+      }
+    },
+    "staged_calls": {
+      "first": 63,
+      "second": 54
+    },
+    "second_if_per_case": 54,
+    "assumed_ms": {
+      "staged": 279,
+      "direct": 252
+    }
+  },
+  "disjoint": {
+    "free_mm": 106,
+    "actual_mm": 112,
+    "gauge_mm": 111,
+    "predicted_mm": [
+      6,
+      6
+    ],
+    "true_mm": -6,
+    "gauge_only": "fail"
+  },
+  "same_visible": {
+    "free_mm": 104,
+    "actual_mm": 106,
+    "gauge_mm": 105,
+    "predicted_mm": [
+      4,
+      4
+    ],
+    "true_mm": -2,
+    "gauge_only": "unknown"
+  },
+  "regression": {
+    "same_grade": 250,
+    "queue_sum_only": 63,
+    "short_deadline": [
+      "unknown",
+      "fail"
+    ]
+  },
+  "forecast": {
+    "outputs": 514,
+    "stale_rejections": 256,
+    "distinct_stale": 252,
+    "forced_choices_rejected": 260
+  }
+}

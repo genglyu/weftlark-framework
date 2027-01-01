@@ -33,6 +33,7 @@ mod registry;
 pub use registry::*;
 pub mod capability;
 pub mod inquiry;
+pub mod rehearsal;
 pub mod residual;
 pub mod routine;
 pub mod sampling;

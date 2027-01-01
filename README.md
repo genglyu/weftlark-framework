@@ -20,6 +20,8 @@ The optional [Use 2 profile](protocol/USE2.md) separates continuous evidence thr
 
 [Routine 1](protocol/ROUTINES.md) composes local actions with a bounded rule table. A [Rust example](crates/wire/examples/routine_pick.rs) separates dispatch, measured execution, local outcome and independent task inspection. The [paired replay](docs/validation/routines/feedback/README.md) checks a rule revision against missed picks and premature completion.
 
+[Choosing a forecast method](protocol/METHODS.md) uses one [Rust reviewer](src/rehearsal.rs) for a sliding tool and a serial job queue. The [offline comparison](docs/validation/methods/README.md) shows when a cheap calculation is enough, when it wastes the remaining budget and when the inputs cannot resolve the question.
+
 The [language-independent protocol](https://github.com/genglyu/weftlark-protocol) has its own repository and release cycle. This checkout pins it under `protocol/`. Third parties can use the [conformance runner](protocol/conformance.py) without Cargo. The [C++ runtime](include/weftlark/runtime.hpp) stays available for comparison. The [independent Python peer](examples/python_peer.py) and Python research package remain usable.
 
 **Protocol 0.2** derives the size and order of observations and actions from independent [input and output tables](protocol/DIMENSIONS.md). A single signal can drive a whole hand. Multiple sensors can guide one joint. Drivers must admit the complete resource before execution. Old 0.1 traces require the corresponding historical checkout.

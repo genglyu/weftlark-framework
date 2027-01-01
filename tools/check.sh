@@ -37,6 +37,10 @@ ports=docs/validation/peripherals
 "$PYTHON" -B protocol/conformance.py --collective -- "${CARGO_TARGET_DIR:-target}/release/weftlark-collective"
 "$PYTHON" -B protocol/conformance.py --forecast -- "${CARGO_TARGET_DIR:-target}/release/weftlark-forecast"
 "$PYTHON" -B protocol/conformance.py --forecast -- "$PYTHON" -B -m weftlark.forecast
+cargo build --locked --release -p weftlark-wire --example method_choice
+methods=docs/validation/methods
+"$PYTHON" -IB "$methods/check.py" "${CARGO_TARGET_DIR:-target}/release/examples/method_choice" \
+    "${CARGO_TARGET_DIR:-target}/release/weftlark-forecast" | diff -u "$methods/results.json" -
 "$PYTHON" -B protocol/conformance.py --residual -- "${CARGO_TARGET_DIR:-target}/release/weftlark-residual"
 "$PYTHON" -B protocol/conformance.py --residual -- "$PYTHON" -B -m weftlark.residual
 "$PYTHON" -B protocol/conformance.py --sampling -- "${CARGO_TARGET_DIR:-target}/release/weftlark-sampling"

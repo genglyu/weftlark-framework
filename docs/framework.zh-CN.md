@@ -77,6 +77,8 @@ python3 -B -m tests.native.capability target/release/weftlark-capability
 
 ### 对接推演器
 
+先明确要判断什么。[选择推演方法](methods.zh-CN.md)用 `weftlark::rehearsal::Review` 在已核准的方法间按问题、误差和预算选择。能够用解析式、区间或查表回答时可以提前结束，仍通过 Forecast 1 提交整批建议。
+
 先读[脑内推演](../protocol/FORECAST.md)。把引擎调用、存储、散列和离线验证放在控制线程外。使用已有模拟器时隔离初态、随机流、时钟、回调和驱动接口。
 
 1. [Python 编排](../weftlark/forecast.py)的 `Rehearsal` 接收已经核对的 Lock 1 安装与执行时钟。每个实例持有一个当前问题。用 `ask` 提交不可变快照、方法和候选条件表。规划用 `request=0`，运行中用求助编号，截止不超过求助及委托。发布新问题或调用 `retire` 淘汰旧回复。
