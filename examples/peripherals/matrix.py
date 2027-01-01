@@ -19,16 +19,19 @@ NEW = tuple(
 SCENES = plan.HOLDOUT + NEW
 SEEDS = (20261230, 90017)
 ROUTES = ("original", "direct", "converted", "both", "fallback")
+# The later timing study imports the application, never the reverse.
+# Check its exact contents without adding it to the historical release.
+TIMING_STUDY = "examples/catch/reaction.py"
+TIMING_SHA = "1bffb232445326f80f1eb4d0033a2927b3f00873c0505e4f2762132d72f42f81"
 
 
 def unchanged():
     files = parse((DOC / "application.json").read_bytes())
-    require(
-        set(files)
-        == {str(p.relative_to(BASE)) for p in (BASE / "examples/catch").glob("*.py")}
-        | {str(PROGRAM.relative_to(BASE))},
-        "application_inventory",
-    )
+    inventory = {str(p.relative_to(BASE)) for p in (BASE / "examples/catch").glob("*.py")}
+    if TIMING_STUDY in inventory:
+        require(digest((BASE / TIMING_STUDY).read_bytes()) == TIMING_SHA, "timing_study_changed")
+        inventory.remove(TIMING_STUDY)
+    require(set(files) == inventory | {str(PROGRAM.relative_to(BASE))}, "application_inventory")
     for path, expected in files.items():
         require(digest((BASE / path).read_bytes()) == expected, "application_changed")
     return files

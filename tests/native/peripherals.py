@@ -4,10 +4,49 @@ import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from shutil import copyfile
+from unittest.mock import patch
 
 from examples.peripherals import audit, controls, drivers, matrix, review_controls, study
 from examples.peripherals.hardware import ARRAY, DEPTH, SWITCH, Module, Plant
 from weftlark.lock import Archive, Refusal, canonical, parse
+
+
+class ApplicationInventory(unittest.TestCase):
+    def test_only_the_unchanged_timing_study_can_accompany_the_original_application(self):
+        source = matrix.BASE
+        timing = "examples/catch/reaction.py"
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            docs = root / "docs/validation/peripherals"
+            docs.mkdir(parents=True)
+            copyfile(matrix.DOC / "application.json", docs / "application.json")
+            original = parse((docs / "application.json").read_bytes())
+            self.assertEqual(len(original), 13)
+            self.assertNotIn(timing, original)
+            for name in original:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                copyfile(source / name, root / name)
+
+            program = root / "docs/validation/catch/program.json"
+            with patch.multiple(matrix, BASE=root, DOC=docs, PROGRAM=program):
+                self.assertEqual(matrix.unchanged(), original)
+                script = root / timing
+                copyfile(source / timing, script)
+                self.assertEqual(matrix.unchanged(), original)
+
+                extra = script.with_name("extra.py")
+                copyfile(script, extra)
+                with self.assertRaisesRegex(Refusal, "^application_inventory$"):
+                    matrix.unchanged()
+                extra.unlink()
+                script.write_bytes(script.read_bytes() + b"\n")
+                with self.assertRaisesRegex(Refusal, "^timing_study_changed$"):
+                    matrix.unchanged()
+                copyfile(source / timing, script)
+                program.write_bytes(program.read_bytes() + b"\n")
+                with self.assertRaisesRegex(Refusal, "^application_changed$"):
+                    matrix.unchanged()
 
 
 class Peripherals(unittest.TestCase):
