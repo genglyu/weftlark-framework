@@ -23,7 +23,7 @@ tools/check.sh current
 | `tools/check.sh core` | 核心离线构建、默认存储与 `alloc` 两组测试 | 根清单、锁、源码和测试。无需协议、Python、组件及示例 |
 | [`tools/check.sh components`](../tests/native/components.py) | 裁剪后核心、下游应用、组件依赖和示例按需安装 | Rust、Python、组件与示例的本机 Cargo 缓存。全程离线 |
 | [`tools/check.sh current`](../tools/check.sh) | Rust 无默认特性、工作区、协议、独立 Python、原型及扩展示例 | 锁定源码和依赖，可创建本地套接字。无需 `docs/validation/`、模拟器或模型账号 |
-| `tools/check.sh records` | 用当前实现复核选定原件和预期输出，检查生成程序退出状态 | 索引首行的 8 个目录中的指定材料。不会重新练习或调用编码智能体 |
+| `tools/check.sh records` | 用当前实现复核选定原件和预期输出，检查生成程序退出状态 | 索引中“记录复核”所列材料及枝境的[复核脚本](validation/grove/rail_review.py)和[推送归档](validation/rail/README.md)。不会重新练习或调用编码智能体 |
 | `WEFTLARK_SIM_PYTHON=/path/to/python tools/check.sh sim` | 原生绑定、监督、发现、外设接入、交接与推演 | 带 MuJoCo 的 Python、[绑定的独立构建依赖](engines.zh-CN.md)和示例输入 |
 | `tools/check.sh` | 依次执行 `current` 和 `records`。设置非空 `WEFTLARK_SIM_PYTHON` 时追加 `sim` | 保留原来的默认覆盖范围。各组也可单独从空构建目录启动 |
 | [C++ 对照](../README.zh-CN.md#c-对照构建) | 独立 CTest。打开 `WEFTLARK_BUILD_REPLAY` 后增加跨语言回放、扰动和维度检查 | CMake、C++20、Python，回放还需 `nlohmann_json`。`python.records` 单列归档检查 |
@@ -66,7 +66,7 @@ tools/check.sh current
 
 | 用途 | 记录 |
 | --- | --- |
-| 按主题复核 · 表征与概念推演 | [枝境、分道盲测和隐藏变化](validation/grove/README.md) · [雾谷接力、操作界面与三维资产](validation/grove/interaction.md) |
+| 按主题复核 · 表征与概念推演 | [枝境、分道盲测和隐藏变化](validation/grove/README.md) · [雾谷接力、操作界面与三维资产](validation/grove/interaction.md) · [复用物理仿真的时间与求助参数](validation/grove/rail.md) |
 | 记录复核 | [工作区交付](validation/harness/README.md) · [滑台辨识](validation/identification/README.md) · [推演方法](validation/methods/README.md) · [外设接线](validation/peripherals/README.md) · [程序审核](validation/programs/README.md) · [补救证据](validation/recovery-evidence/README.md) · [组合规则](validation/routines/README.md) · [原任务补救](validation/task-recovery/README.md) |
 | 仿真或示例会另取材料 | [注意力](validation/attention/README.md) · [工具制作](validation/authoring/README.md) · [光学接球](validation/catch/README.md) · [Codex](validation/codex/README.md) · [热插拔](validation/hotplug/README.md) · [车队停车](validation/team-braking/README.md) · [视觉反馈](validation/visual/README.md) |
 | 按主题复核 · 接入与执行 | [维度](validation/dimensions/README.md) · [按需观测](validation/sampling/README.md) · [首次使用](validation/usage/README.md) · [交接](validation/transition/README.md) · [推演](validation/rehearsal/README.md) · [反应时间](validation/reaction/README.md) · [通信](validation/transport/README.md) · [RoboHarness](validation/roboharness/README.md) |

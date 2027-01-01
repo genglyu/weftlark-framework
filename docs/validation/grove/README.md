@@ -1,6 +1,6 @@
 # 枝境 · 能否自己发现世界模型漏掉了什么
 
-另见[雾谷接力与人工介入](interaction.md)。该例使用固定策略，交互路径不计入本次盲测。
+另见[雾谷接力与人工介入](interaction.md)和[物理仿真为策略模型提供参数](rail.md)。两例均独立于本次盲测。
 
 [推演器与交互回放](../../grove.zh-CN.md) · [协议](../../../protocol/ABSTRACTION.md) · [题面](../../../examples/grove_lab/TASK.md) · [封存设计](../../../examples/grove_lab/PLAN.md) · [留出汇总](summary.json) · [原始表征与仿真成本](truth.json) · [多目标复核](grove.json) · [事后诊断](drift.json)
 

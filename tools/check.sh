@@ -149,6 +149,8 @@ check_records() (
     cargo build --manifest-path examples/Cargo.toml --locked --release --features wire \
         --example identify_slide --example recover_pick --example recover_evidence \
         --example method_choice --example robo_harness
+    cargo build --manifest-path examples/Cargo.toml --locked --release --features grove --example rail_budget
+    "$PYTHON" -IB docs/validation/grove/rail_review.py "$bin/examples/rail_budget"
     "$PYTHON" -B -m unittest tests.native.program_record
     compare_record docs/validation/harness/author-run.json "$bin/examples/robo_harness"
     "$PYTHON" -IB docs/validation/task-recovery/recover_pick_test.py "$bin/examples/recover_pick"

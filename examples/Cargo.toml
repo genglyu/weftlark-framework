@@ -70,6 +70,11 @@ path = "rust/grove/depot.rs"
 required-features = ["grove"]
 
 [[example]]
+name = "rail_budget"
+path = "rust/grove/rail_budget.rs"
+required-features = ["grove"]
+
+[[example]]
 name = "branch_selection"
 path = "rust/wire/branch_selection.rs"
 required-features = ["wire"]

@@ -20,7 +20,7 @@ build/demo/bin/skills
 | --- | --- | --- |
 | `core` | `skills`、`benchmark`、`periodic` | 双资源调度、内存循环、周期探针 |
 | `view` | [`inspect`](rust/view/inspect.rs) | 取景面板与一次性请求，不用枝境 |
-| `grove` | `roost`、`abstraction`、`depot` | [枝境](../docs/grove.zh-CN.md)的策略比较和世界模型。演示程序另外用到 JSON 与 Wire |
+| `grove` | `roost`、`abstraction`、`depot`、[`rail_budget`](../docs/validation/grove/rail.md) | [枝境](../docs/grove.zh-CN.md)的策略比较、世界模型和物理仿真参数复用。演示程序另外用到 JSON 与 Wire |
 | `wire` | `branch_selection`、`discriminate`、`identify_slide`、`method_choice`、`plan_review`、`recover_evidence`、`recover_pick`、`robo_harness`、`routine_pick`、`self_model`、`share_catalog`、`slide_memory`、`transition_lab` | [协议与应用对照](rust/wire)。全组编译前初始化协议子模块，`share_catalog` 会读取协议夹具 |
 
 ## 选独立应用
