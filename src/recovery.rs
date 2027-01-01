@@ -6,6 +6,8 @@
 //! Replay the complete trusted prefix after restart. A timeout, an invalid
 //! record or a silent peer must never disable independent physical protection.
 
+pub mod evidence;
+
 use crate::{Digest, Grade, MAX_TIME};
 use Grade::{Fail, Pass, Unknown};
 

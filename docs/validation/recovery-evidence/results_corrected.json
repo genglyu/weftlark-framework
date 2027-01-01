@@ -1,0 +1,1000 @@
+{
+  "scope": "offline synthetic only",
+  "bench_sha256": "8f46b10d67dc8c42f655f6b08b5a4fc8d7c9cb31f5ef600aee168029b51b8abc",
+  "v3_sha256": "3cdf7dde7bb2760e84f199dc1927d023b6288b93f38a5456969bd921cf9be718",
+  "criterion_sha256": "91dfde373151d988fb85c26fddcfca766dccc889d3e5c7328d8894df153a6383",
+  "picker_sha256": "2a36c7fb3c6dabc2d8cc905fc1b9fb0804585c165df711aa79838a3bfa953400",
+  "replay_sha256": "81063a20e86424c27586d6140f330c2cc8858e43c66cb556c1773b7e56db9ae3",
+  "records": "build/recovery_evidence_fsdhnky0",
+  "initial_sha256": "af8590855807cec2cf85d4304f7ea8ce2a9c31f5a4d7ed978353a0cd9d977aea",
+  "records_sha256": "9ae763aff5e5083282ffe1a772f53f7c4964674950a03f08d32011b80e1286e9",
+  "seeds": {
+    "20270302": {
+      "population": {
+        "position": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 0
+        },
+        "offset": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 0
+        },
+        "friction": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 0
+        },
+        "compliance": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 0
+        },
+        "combined": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 0
+        },
+        "landing": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 16
+        },
+        "novel": {
+          "total": 24,
+          "failed": 24,
+          "first_transport_drop": 6
+        },
+        "normal": {
+          "total": 16,
+          "failed": 0,
+          "first_transport_drop": 0
+        },
+        "stop": {
+          "total": 24,
+          "failed": 24,
+          "first_transport_drop": 8
+        }
+      },
+      "arms": {
+        "A": {
+          "position": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "offset": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "friction": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 15,
+              "fail": 1
+            },
+            "historical_reads": 0
+          },
+          "compliance": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 72,
+            "recovery_cost": 80,
+            "total_cost": 152,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "combined": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 11,
+              "fail": 5
+            },
+            "historical_reads": 0
+          },
+          "landing": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 144,
+            "recovery_cost": 80,
+            "total_cost": 224,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "novel": {
+            "n": 24,
+            "proposed": 20,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 128,
+            "recovery_cost": 120,
+            "total_cost": 248,
+            "reasons": {
+              "receiver_declined": 20,
+              "stopped": 4
+            },
+            "grades": {
+              "unknown": 19,
+              "fail": 1
+            },
+            "historical_reads": 0
+          },
+          "stop": {
+            "n": 24,
+            "proposed": 0,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 136,
+            "recovery_cost": 30,
+            "total_cost": 166,
+            "reasons": {
+              "stopped": 24
+            },
+            "grades": {},
+            "historical_reads": 0
+          }
+        },
+        "B": {
+          "position": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "offset": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "friction": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 15,
+              "fail": 1
+            },
+            "historical_reads": 0
+          },
+          "compliance": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 72,
+            "recovery_cost": 80,
+            "total_cost": 152,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "combined": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 11,
+              "fail": 5
+            },
+            "historical_reads": 0
+          },
+          "landing": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 144,
+            "recovery_cost": 112,
+            "total_cost": 256,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "novel": {
+            "n": 24,
+            "proposed": 20,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 128,
+            "recovery_cost": 132,
+            "total_cost": 260,
+            "reasons": {
+              "receiver_declined": 20,
+              "stopped": 4
+            },
+            "grades": {
+              "unknown": 19,
+              "fail": 1
+            },
+            "historical_reads": 0
+          },
+          "stop": {
+            "n": 24,
+            "proposed": 0,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 136,
+            "recovery_cost": 30,
+            "total_cost": 166,
+            "reasons": {
+              "stopped": 24
+            },
+            "grades": {},
+            "historical_reads": 0
+          }
+        },
+        "C": {
+          "position": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "offset": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "friction": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 15,
+              "fail": 1
+            },
+            "historical_reads": 0
+          },
+          "compliance": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 72,
+            "recovery_cost": 80,
+            "total_cost": 152,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "combined": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 11,
+              "fail": 5
+            },
+            "historical_reads": 0
+          },
+          "landing": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 16,
+            "verified": 16,
+            "physical": 16,
+            "held": 0,
+            "prior_cost": 176,
+            "recovery_cost": 368,
+            "total_cost": 544,
+            "reasons": {
+              "stopped": 16
+            },
+            "grades": {
+              "pass": 16
+            },
+            "historical_reads": 32
+          },
+          "novel": {
+            "n": 24,
+            "proposed": 20,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 140,
+            "recovery_cost": 120,
+            "total_cost": 260,
+            "reasons": {
+              "receiver_declined": 20,
+              "stopped": 4
+            },
+            "grades": {
+              "unknown": 18,
+              "fail": 2
+            },
+            "historical_reads": 12
+          },
+          "stop": {
+            "n": 24,
+            "proposed": 0,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 152,
+            "recovery_cost": 30,
+            "total_cost": 182,
+            "reasons": {
+              "stopped": 24
+            },
+            "grades": {},
+            "historical_reads": 16
+          }
+        }
+      }
+    },
+    "20270411": {
+      "population": {
+        "position": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 0
+        },
+        "offset": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 0
+        },
+        "friction": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 0
+        },
+        "compliance": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 0
+        },
+        "combined": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 0
+        },
+        "landing": {
+          "total": 16,
+          "failed": 16,
+          "first_transport_drop": 16
+        },
+        "novel": {
+          "total": 24,
+          "failed": 24,
+          "first_transport_drop": 1
+        },
+        "normal": {
+          "total": 16,
+          "failed": 0,
+          "first_transport_drop": 0
+        },
+        "stop": {
+          "total": 24,
+          "failed": 24,
+          "first_transport_drop": 8
+        }
+      },
+      "arms": {
+        "A": {
+          "position": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "offset": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "friction": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "compliance": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 72,
+            "recovery_cost": 80,
+            "total_cost": 152,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 15,
+              "fail": 1
+            },
+            "historical_reads": 0
+          },
+          "combined": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "fail": 4,
+              "unknown": 12
+            },
+            "historical_reads": 0
+          },
+          "landing": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 144,
+            "recovery_cost": 80,
+            "total_cost": 224,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "novel": {
+            "n": 24,
+            "proposed": 23,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 103,
+            "recovery_cost": 120,
+            "total_cost": 223,
+            "reasons": {
+              "receiver_declined": 23,
+              "stopped": 1
+            },
+            "grades": {
+              "unknown": 23
+            },
+            "historical_reads": 0
+          },
+          "stop": {
+            "n": 24,
+            "proposed": 0,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 136,
+            "recovery_cost": 30,
+            "total_cost": 166,
+            "reasons": {
+              "stopped": 24
+            },
+            "grades": {},
+            "historical_reads": 0
+          }
+        },
+        "B": {
+          "position": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "offset": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "friction": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "compliance": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 72,
+            "recovery_cost": 80,
+            "total_cost": 152,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 15,
+              "fail": 1
+            },
+            "historical_reads": 0
+          },
+          "combined": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "fail": 4,
+              "unknown": 12
+            },
+            "historical_reads": 0
+          },
+          "landing": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 144,
+            "recovery_cost": 112,
+            "total_cost": 256,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "novel": {
+            "n": 24,
+            "proposed": 23,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 103,
+            "recovery_cost": 122,
+            "total_cost": 225,
+            "reasons": {
+              "receiver_declined": 23,
+              "stopped": 1
+            },
+            "grades": {
+              "unknown": 23
+            },
+            "historical_reads": 0
+          },
+          "stop": {
+            "n": 24,
+            "proposed": 0,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 136,
+            "recovery_cost": 30,
+            "total_cost": 166,
+            "reasons": {
+              "stopped": 24
+            },
+            "grades": {},
+            "historical_reads": 0
+          }
+        },
+        "C": {
+          "position": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "offset": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "friction": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 16
+            },
+            "historical_reads": 0
+          },
+          "compliance": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 72,
+            "recovery_cost": 80,
+            "total_cost": 152,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "unknown": 15,
+              "fail": 1
+            },
+            "historical_reads": 0
+          },
+          "combined": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 64,
+            "recovery_cost": 80,
+            "total_cost": 144,
+            "reasons": {
+              "receiver_declined": 16
+            },
+            "grades": {
+              "fail": 4,
+              "unknown": 12
+            },
+            "historical_reads": 0
+          },
+          "landing": {
+            "n": 16,
+            "proposed": 16,
+            "selected": 16,
+            "verified": 16,
+            "physical": 16,
+            "held": 0,
+            "prior_cost": 176,
+            "recovery_cost": 368,
+            "total_cost": 544,
+            "reasons": {
+              "stopped": 16
+            },
+            "grades": {
+              "pass": 16
+            },
+            "historical_reads": 32
+          },
+          "novel": {
+            "n": 24,
+            "proposed": 23,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 105,
+            "recovery_cost": 120,
+            "total_cost": 225,
+            "reasons": {
+              "receiver_declined": 23,
+              "stopped": 1
+            },
+            "grades": {
+              "unknown": 23
+            },
+            "historical_reads": 2
+          },
+          "stop": {
+            "n": 24,
+            "proposed": 0,
+            "selected": 0,
+            "verified": 0,
+            "physical": 0,
+            "held": 0,
+            "prior_cost": 152,
+            "recovery_cost": 30,
+            "total_cost": 182,
+            "reasons": {
+              "stopped": 24
+            },
+            "grades": {},
+            "historical_reads": 16
+          }
+        }
+      }
+    }
+  }
+}

@@ -54,7 +54,7 @@
 | [学习记录 Learning 1](protocol/LEARNING.md) | [版本选择和回退](weftlark/learning.py)将练习、独立复测和装载分开，可把选择历史导出到 Git |
 | [集合学习 Collective 1](protocol/COLLECTIVE.md) | [跨机体试验](docs/validation/collective/README.md)展示独立分支、镜像、目标标定、冲突裁决与群体复测 |
 | [本机辨识 Identification 1](protocol/IDENTIFICATION.md) | [接收端](crates/wire/src/identification.rs)先冻结整组参数，再复核独立观测。[滑台盲测](docs/validation/identification/README.md)检验智能体自己提出的辨识程序与覆盖盲区 |
-| [原任务补救 Recovery 1](protocol/RECOVERY.md) | [保持原目标与剩余预算](docs/task-recovery.zh-CN.md)，从当前现场决定能否再尝试。[搬运盲测](docs/validation/task-recovery/README.md)检验高层能否把补救思路写成调用已有动作的流程 |
+| [原任务补救 Recovery 1](protocol/RECOVERY.md) | [保持原目标与剩余预算](docs/task-recovery.zh-CN.md)，从当前现场决定能否再尝试。[搬运盲测](docs/validation/task-recovery/README.md)检验高层编写的补救流程。[证据对照](docs/validation/recovery-evidence/README.md)检验事前取样与事后重测 |
 | [集群共享](protocol/SHARING.md) | [Rust 目录](docs/framework.zh-CN.md#机群怎样找到能复用的经验)按需查找可迁移的技能和知识，识别转发、版本分歧和合并需要 |
 | [个体、作业组与机群](docs/mission.zh-CN.md) | [任务组合与邻域互助](docs/validation/swarm/README.md)分别检验成员效果、共同任务、交接位占用和求助范围 |
 | [工业 AGV](protocol/INDUSTRIAL.md) | [固定行为树与审批检查](weftlark/industrial.py)保留核准的执行顺序，任何迭代能力使用前需独立人工审核 |
