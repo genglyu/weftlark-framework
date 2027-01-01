@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>雾谷接力 · 织翎枝境</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i class="feather" aria-hidden="true"></i>织翎<span>枝境</span></div>
+  <div class="tools"><span class="state">本地仿真</span><button id="save" disabled>导出记录</button></div>
+</header>
+<main>
+  <div class="headline">
+    <h1>雾谷接力</h1>
+    <div id="lessons" class="tabs" aria-label="选择情境"></div>
+  </div>
+  <p id="story">织鸟带着包裹从西边出发，两座旧桥只有一座完好。让它按时抵达东边的巢台。</p>
+  <div id="error" role="alert" hidden></div>
+  <div class="workspace">
+    <div id="viewport">
+      <div class="branch"><span id="branch"></span><span id="seat"></span></div>
+      <div id="map" aria-label="三维场景">
+        <div id="fallback" hidden>三维场景需要 WebGL 2。可继续用文字面板选择动作、对照分支和导出记录。</div>
+        <div class="tag" id="dock" hidden>出发台</div>
+        <div class="tag" id="nest" hidden>交付巢台</div>
+        <button class="tag path" id="north" hidden>北岸</button>
+        <button class="tag path" id="south" hidden>南岸</button>
+      </div>
+      <div class="maptools">
+        <span id="gesture">拖动旋转 · 滚轮缩放</span>
+        <div><button id="above">俯视</button><button id="resetCamera">复位</button><button id="out" aria-label="缩小">−</button><button id="in" aria-label="放大">＋</button></div>
+      </div>
+    </div>
+    <aside>
+      <section id="observer" aria-live="polite"></section>
+      <section id="choices"></section>
+      <div id="result" hidden></div>
+      <section id="transport"></section>
+      <section id="other"></section>
+    </aside>
+  </div>
+  <div class="audit">
+    <div class="strip"><h2>分支对照</h2><span id="metric"></span></div>
+    <div id="timeline"></div>
+    <p id="note"></p>
+  </div>
+  <details>
+    <summary>推演规则与操作说明</summary>
+    <p>每个情境有两个起点，只有完好的桥所在方向不同。走到任一岸耗一拍，到岸后才确认通路。最后交付再用一拍。断桥可以花两拍修复，或花一拍回出发台，最多折回一次。超过期限仍会记录实际送达。</p>
+    <p>晴谷能直接看清桥面。双岔雾中侦察耗一拍。逆风口侦察耗两拍，也可以在出发前花一拍携带折叠桥，过断桥时直接使用。切换视角不会揭开未观测的桥。</p>
+    <p>原策略在未知时先走北岸，遇断桥会修复。点岸边路标或人工选项，会从当前决定分叉。退回只复原推演，先前发生的操作仍留在导出记录里。完成后才展示从第一次人工决定前复算的原策略。三种情境使用固定程序。</p>
+  </details>
+  <footer><span>WEFTLARK GROVE  /  02</span><span>本地推演 · 无设备连接</span></footer>
+</main>
+<!--THREE-->
+<script type="application/octet-stream" id="guest">/*WASM*/</script>
+<script>/*JS*/</script>
+</body></html>

@@ -47,7 +47,7 @@ tools/check.sh current
 
 | 用途 | 记录 |
 | --- | --- |
-| 按主题复核 · 表征与概念推演 | [枝境、分道盲测和隐藏变化](validation/grove/README.md) |
+| 按主题复核 · 表征与概念推演 | [枝境、分道盲测和隐藏变化](validation/grove/README.md) · [雾谷接力、操作界面与三维资产](validation/grove/interaction.md) |
 | 记录复核 | [工作区交付](validation/harness/README.md) · [滑台辨识](validation/identification/README.md) · [推演方法](validation/methods/README.md) · [外设接线](validation/peripherals/README.md) · [程序审核](validation/programs/README.md) · [补救证据](validation/recovery-evidence/README.md) · [组合规则](validation/routines/README.md) · [原任务补救](validation/task-recovery/README.md) |
 | 仿真或示例会另取材料 | [注意力](validation/attention/README.md) · [工具制作](validation/authoring/README.md) · [光学接球](validation/catch/README.md) · [Codex](validation/codex/README.md) · [热插拔](validation/hotplug/README.md) · [车队停车](validation/team-braking/README.md) · [视觉反馈](validation/visual/README.md) |
 | 按主题复核 · 接入与执行 | [维度](validation/dimensions/README.md) · [按需观测](validation/sampling/README.md) · [首次使用](validation/usage/README.md) · [交接](validation/transition/README.md) · [推演](validation/rehearsal/README.md) · [反应时间](validation/reaction/README.md) · [通信](validation/transport/README.md) · [RoboHarness](validation/roboharness/README.md) |

@@ -53,6 +53,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "grove-crossing"
+version = "0.2.0"
+dependencies = [
+ "serde_json",
+ "weftlark-grove",
+ "weftlark-view",
+]
+
+[[package]]
 name = "hybrid-array"
 version = "0.4.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -188,6 +197,15 @@ dependencies = [
 
 [[package]]
 name = "weftlark-replay"
+version = "0.2.0"
+dependencies = [
+ "serde_json",
+ "weftlark",
+ "weftlark-wire",
+]
+
+[[package]]
+name = "weftlark-view"
 version = "0.2.0"
 dependencies = [
  "serde_json",

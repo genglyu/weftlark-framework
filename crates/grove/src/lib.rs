@@ -39,6 +39,7 @@ pub enum Stop {
     Overflow,
 }
 
+#[derive(Clone)]
 pub struct Agenda<E> {
     queue: BTreeMap<Stamp, E>,
     now: Option<Stamp>,
@@ -116,61 +117,148 @@ pub struct Run<T> {
     pub decisions: usize,
 }
 
+/// A suspended branch. It owns the private world, pending event and remaining
+/// budgets. A pending view is obtained once. Reading it never advances time.
+/// Clone only worlds whose mutable state (including randomness) forks cleanly.
+/// Any external policy memory has to be forked by the host at the same point.
+#[derive(Clone)]
+pub struct Branch<W: World> {
+    world: W,
+    limits: Limits,
+    agenda: Agenda<W::Event>,
+    trace: Vec<Stamp>,
+    decisions: usize,
+    waiting: Option<(Stamp, W::Event, W::View)>,
+    result: Option<Result<W::Output, Stop>>,
+}
+
+impl<W: World> Branch<W> {
+    pub fn new(mut world: W, limits: Limits) -> Self {
+        let mut agenda = Agenda {
+            queue: BTreeMap::new(),
+            now: None,
+            serial: 0,
+            pending: limits.pending,
+            fault: None,
+        };
+        world.start(&mut agenda);
+        let mut run = Self {
+            world,
+            limits,
+            agenda,
+            trace: Vec::new(),
+            decisions: 0,
+            waiting: None,
+            result: None,
+        };
+        run.advance();
+        run
+    }
+
+    /// For the evaluator. Give the policy the view alone unless the world
+    /// explicitly makes the tick and order observable.
+    pub fn pending(&self) -> Option<(Stamp, &W::View)> {
+        self.waiting.as_ref().map(|(stamp, _, view)| (*stamp, view))
+    }
+
+    pub fn outcome(&self) -> Option<&Result<W::Output, Stop>> {
+        self.result.as_ref()
+    }
+    pub fn trace(&self) -> &[Stamp] {
+        &self.trace
+    }
+    pub fn decisions(&self) -> usize {
+        self.decisions
+    }
+
+    /// Consume one decision and run autonomous events up to the next choice.
+    /// True means the choice was submitted, not that the domain accepted it.
+    pub fn decide(&mut self, action: W::Action) -> bool {
+        let Some((_, event, _)) = self.waiting.take() else {
+            return false;
+        };
+        self.resume(event, action);
+        true
+    }
+
+    fn resume(&mut self, event: W::Event, action: W::Action) {
+        self.decisions += 1;
+        self.apply(event, Some(action));
+        self.advance();
+    }
+
+    fn apply(&mut self, event: W::Event, action: Option<W::Action>) {
+        let output = self.world.step(event, action, &mut self.agenda);
+        self.result = match self.agenda.fault {
+            Some(stop) => Some(Err(stop)),
+            None => output.map(Ok),
+        };
+    }
+
+    fn advance(&mut self) {
+        while self.result.is_none() {
+            let (at, event) = match self.next_event() {
+                Ok(v) => v,
+                Err(stop) => {
+                    self.result = Some(Err(stop));
+                    break;
+                }
+            };
+            self.agenda.now = Some(at);
+            self.trace.push(at);
+            if let Some(view) = self.world.observe(at, &event) {
+                self.waiting = Some((at, event, view));
+                return;
+            }
+            self.apply(event, None);
+        }
+    }
+
+    fn next_event(&mut self) -> Result<(Stamp, W::Event), Stop> {
+        if let Some(stop) = self.agenda.fault {
+            return Err(stop);
+        }
+        let (at, event) = self.agenda.queue.pop_first().ok_or(Stop::Empty)?;
+        if at.tick > self.limits.through {
+            return Err(Stop::Horizon);
+        }
+        if self.trace.len() >= self.limits.events {
+            return Err(Stop::EventLimit);
+        }
+        Ok((at, event))
+    }
+
+    /// Continue from the current point without requiring a clone or a display.
+    pub fn finish(mut self, mut policy: impl FnMut(W::View) -> W::Action) -> Run<W::Output> {
+        while let Some((_, event, view)) = self.waiting.take() {
+            self.resume(event, policy(view));
+        }
+        Run {
+            outcome: self.result.expect("no pending choice"),
+            trace: self.trace,
+            decisions: self.decisions,
+        }
+    }
+}
+
 /// Run the branch to an explicit terminal verdict or an inconclusive stop.
 /// Trace length is bounded by `limits.events`. No real-time clock is advanced.
 /// If the next event is too late and out of budget, `Horizon` takes priority.
 pub fn simulate<W: World>(
-    mut world: W,
+    world: W,
     limits: Limits,
-    mut policy: impl FnMut(W::View) -> W::Action,
+    policy: impl FnMut(W::View) -> W::Action,
 ) -> Run<W::Output> {
-    let mut agenda = Agenda {
-        queue: BTreeMap::new(),
-        now: None,
-        serial: 0,
-        pending: limits.pending,
-        fault: None,
-    };
-    let mut trace = Vec::new();
-    let mut decisions = 0;
-    world.start(&mut agenda);
-    let outcome = loop {
-        if let Some(fault) = agenda.fault {
-            break Err(fault);
-        }
-        let Some((at, event)) = agenda.queue.pop_first() else {
-            break Err(Stop::Empty);
-        };
-        if at.tick > limits.through {
-            break Err(Stop::Horizon);
-        }
-        if trace.len() >= limits.events {
-            break Err(Stop::EventLimit);
-        }
-        agenda.now = Some(at);
-        trace.push(at);
-        let action = world.observe(at, &event).map(|view| {
-            decisions += 1;
-            policy(view)
-        });
-        if let Some(answer) = world.step(event, action, &mut agenda) {
-            break agenda.fault.map_or(Ok(answer), Err);
-        }
-    };
-    Run {
-        outcome,
-        trace,
-        decisions,
-    }
+    Branch::new(world, limits).finish(policy)
 }
 
-type Branch<I, V, A, O> = Box<dyn Fn(&I, Limits, &mut dyn FnMut(V) -> A) -> Run<O>>;
+type Factory<I, V, A, O> = Box<dyn Fn(&I, Limits, &mut dyn FnMut(V) -> A) -> Run<O>>;
 
 /// A host can register different world implementations (even with different
 /// event types) at runtime. Revisions coexist. Retired IDs cannot be reused
 /// during the lifetime of the catalog. No implicit fallback to a newer model.
 pub struct Catalog<I, V, A, O> {
-    branches: BTreeMap<String, Option<Branch<I, V, A, O>>>,
+    branches: BTreeMap<String, Option<Factory<I, V, A, O>>>,
 }
 
 impl<I, V, A, O> Default for Catalog<I, V, A, O> {

@@ -1,5 +1,7 @@
 # 枝境 · 能否自己发现世界模型漏掉了什么
 
+另见[雾谷接力与人工介入](interaction.md)。该例使用固定策略，交互路径不计入本次盲测。
+
 [推演器与交互回放](../../grove.zh-CN.md) · [协议](../../../protocol/ABSTRACTION.md) · [题面](../../../examples/grove_lab/TASK.md) · [封存设计](../../../examples/grove_lab/PLAN.md) · [留出汇总](summary.json) · [原始表征与仿真成本](truth.json) · [多目标复核](grove.json) · [事后诊断](drift.json)
 
 2027-01-01，框架从 `0cf4fd5` 开发，协议锁定 [`f17a21a`](https://github.com/genglyu/weftlark-protocol/commit/f17a21a274d42746cd873c4c0edb1153766f4085)。Linux x86-64，CPython 3.14.4、Rust 1.101.0。全为合成离线记录。一次独立建模会话提交两版程序。能复现这两份冻结程序的结果，不能保证下次请智能体写程序时还会产生同样的办法。

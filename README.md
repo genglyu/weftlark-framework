@@ -10,6 +10,8 @@ Use `tools/check.sh current` for routine development. See the [maintenance decis
 
 [Weftlark Grove](docs/grove.zh-CN.md) provides pluggable discrete-event worlds. Compare nesting strategies in an offline interactive replay, then inspect the [blinded routing study](docs/validation/grove/README.md) and [Abstraction 1](protocol/ABSTRACTION.md).
 
+Try [Grove Crossing](examples/crossing/README.md) as a headless batch or a standalone low-poly 3D scene. Choose when to scout, branch from the same decision and compare delivery times. The [optional view crate](crates/view/src/lib.rs) also serves ordinary applications through A2UI panels. The host reviews every intent.
+
 <details>
 <summary>Integration examples and results from individual studies</summary>
 

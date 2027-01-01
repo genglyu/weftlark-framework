@@ -35,6 +35,10 @@ check_current() {
     cargo test --locked --release -p weftlark --no-default-features
     cargo build --locked --workspace --release
     cargo build --locked --release -p weftlark-grove --examples
+    cargo build --locked --release -p weftlark-view --example inspect
+    # Keep the workspace binary headless for comparison. No browser or Node required.
+    view_target="${CARGO_TARGET_DIR:-target}/crossing-view"
+    cargo build --locked --release --target-dir "$view_target" -p grove-crossing --features view
     cargo build --locked --release -p weftlark-wire \
         --example discriminate --example self_model --example branch_selection
     cargo test --locked --workspace --release
@@ -54,6 +58,8 @@ check_current() {
     "$PYTHON" -B protocol/test_achievement.py -- "$bin/examples/branch_selection" --achievement
     "$PYTHON" -B protocol/test_abstraction.py -- "$bin/examples/abstraction"
     "$PYTHON" -B -m tests.native.grove "$bin/examples/roost"
+    "$PYTHON" -B -m tests.native.inspect_view "$bin/examples/inspect"
+    "$PYTHON" -B -m tests.native.crossing "$bin/grove-crossing" "$view_target/release/grove-crossing"
     "$PYTHON" -B protocol/test_exchange.py -- "$bin/examples/branch_selection"
     "$PYTHON" -B -m unittest discover -s tests
     "$PYTHON" -B protocol/conformance.py -- "$PYTHON" -B examples/python_peer.py
