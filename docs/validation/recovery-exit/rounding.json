@@ -1,0 +1,940 @@
+{
+  "pins": "4e7b25b802c0f88d771a8293e6109a50beef5ba05985ce73c123c6e96ae8e271",
+  "results": "8870d70dbfa0779dcd0e4a550be2a340e53f747907b492df62894a4842ee7e07",
+  "frozen": "1f3d9fe686618a5891c47b59a778a00585c89b512b898979cdf59441f37fce5e",
+  "reordered": "76fce9bac3aa4f5499953dfad0b1e843ae36a8b8eae42a5e9f64093e23d68435",
+  "traces": {
+    "cases": {
+      "n": 960,
+      "frozen": "124f01bb56f677beb8a65aae8a695ec55e3bef6665e3b0a1451cd954d7678c10",
+      "reordered": "5f97124d0ffc07f0e1a8debe7064ee41be8b826572ea875f41b8b53707032cd9"
+    },
+    "challenges": {
+      "n": 348,
+      "frozen": "2898b3859aba53f905ef010735c8bea3bbd24a99cd4e89da55093e66dd4cfdbf",
+      "reordered": "2898b3859aba53f905ef010735c8bea3bbd24a99cd4e89da55093e66dd4cfdbf"
+    }
+  },
+  "groups": {
+    "original": {
+      "frozen": {
+        "n": 640,
+        "delivered": 206,
+        "kept_done": 32,
+        "new_delivery": 174,
+        "confirmed": 174,
+        "all_five": 42,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 9,
+        "placed_at_origin": 9,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "reordered": {
+        "n": 640,
+        "delivered": 212,
+        "kept_done": 32,
+        "new_delivery": 180,
+        "confirmed": 180,
+        "all_five": 42,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 3,
+        "placed_at_origin": 3,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "new_delivery": {
+        "retained": 174,
+        "gained": [
+          "20270302/B001",
+          "20270302/B005",
+          "20270302/B014",
+          "20270302/B031",
+          "20270411/B004",
+          "20270927/B064"
+        ],
+        "lost": []
+      },
+      "confirmed": {
+        "retained": 174,
+        "gained": [
+          "20270302/B001",
+          "20270302/B005",
+          "20270302/B014",
+          "20270302/B031",
+          "20270411/B004",
+          "20270927/B064"
+        ],
+        "lost": []
+      }
+    },
+    "fresh": {
+      "frozen": {
+        "n": 320,
+        "delivered": 104,
+        "kept_done": 16,
+        "new_delivery": 88,
+        "confirmed": 88,
+        "all_five": 23,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 9,
+        "placed_at_origin": 9,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "reordered": {
+        "n": 320,
+        "delivered": 110,
+        "kept_done": 16,
+        "new_delivery": 94,
+        "confirmed": 94,
+        "all_five": 23,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 3,
+        "placed_at_origin": 3,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "new_delivery": {
+        "retained": 88,
+        "gained": [
+          "20280411/B006",
+          "20280411/B014",
+          "20280411/B032",
+          "20280411/B053",
+          "20280630/B052",
+          "20280630/B056"
+        ],
+        "lost": []
+      },
+      "confirmed": {
+        "retained": 88,
+        "gained": [
+          "20280411/B006",
+          "20280411/B014",
+          "20280411/B032",
+          "20280411/B053",
+          "20280630/B052",
+          "20280630/B056"
+        ],
+        "lost": []
+      }
+    },
+    "20270302": {
+      "frozen": {
+        "n": 71,
+        "delivered": 25,
+        "kept_done": 0,
+        "new_delivery": 25,
+        "confirmed": 25,
+        "all_five": 4,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 4,
+        "placed_at_origin": 4,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "reordered": {
+        "n": 71,
+        "delivered": 29,
+        "kept_done": 0,
+        "new_delivery": 29,
+        "confirmed": 29,
+        "all_five": 4,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "new_delivery": {
+        "retained": 25,
+        "gained": [
+          "20270302/B001",
+          "20270302/B005",
+          "20270302/B014",
+          "20270302/B031"
+        ],
+        "lost": []
+      },
+      "confirmed": {
+        "retained": 25,
+        "gained": [
+          "20270302/B001",
+          "20270302/B005",
+          "20270302/B014",
+          "20270302/B031"
+        ],
+        "lost": []
+      }
+    },
+    "20270411": {
+      "frozen": {
+        "n": 71,
+        "delivered": 28,
+        "kept_done": 0,
+        "new_delivery": 28,
+        "confirmed": 28,
+        "all_five": 3,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 1,
+        "placed_at_origin": 1,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "reordered": {
+        "n": 71,
+        "delivered": 29,
+        "kept_done": 0,
+        "new_delivery": 29,
+        "confirmed": 29,
+        "all_five": 3,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "new_delivery": {
+        "retained": 28,
+        "gained": [
+          "20270411/B004"
+        ],
+        "lost": []
+      },
+      "confirmed": {
+        "retained": 28,
+        "gained": [
+          "20270411/B004"
+        ],
+        "lost": []
+      }
+    },
+    "slow": {
+      "frozen": {
+        "n": 142,
+        "delivered": 46,
+        "kept_done": 0,
+        "new_delivery": 46,
+        "confirmed": 46,
+        "all_five": 2,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 12,
+        "placed_at_origin": 12,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "reordered": {
+        "n": 142,
+        "delivered": 46,
+        "kept_done": 0,
+        "new_delivery": 46,
+        "confirmed": 46,
+        "all_five": 2,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 12,
+        "placed_at_origin": 12,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "new_delivery": {
+        "retained": 46,
+        "gained": [],
+        "lost": []
+      },
+      "confirmed": {
+        "retained": 46,
+        "gained": [],
+        "lost": []
+      }
+    },
+    "fast": {
+      "frozen": {
+        "n": 142,
+        "delivered": 0,
+        "kept_done": 0,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 58,
+        "placed_at_origin": 58,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "reordered": {
+        "n": 142,
+        "delivered": 0,
+        "kept_done": 0,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 58,
+        "placed_at_origin": 58,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "new_delivery": {
+        "retained": 0,
+        "gained": [],
+        "lost": []
+      },
+      "confirmed": {
+        "retained": 0,
+        "gained": [],
+        "lost": []
+      }
+    },
+    "stable": {
+      "frozen": {
+        "n": 32,
+        "delivered": 1,
+        "kept_done": 0,
+        "new_delivery": 1,
+        "confirmed": 1,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "reordered": {
+        "n": 32,
+        "delivered": 1,
+        "kept_done": 0,
+        "new_delivery": 1,
+        "confirmed": 1,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "new_delivery": {
+        "retained": 1,
+        "gained": [],
+        "lost": []
+      },
+      "confirmed": {
+        "retained": 1,
+        "gained": [],
+        "lost": []
+      }
+    },
+    "changed": {
+      "frozen": {
+        "n": 32,
+        "delivered": 0,
+        "kept_done": 0,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 1,
+        "placed_at_origin": 1,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "reordered": {
+        "n": 32,
+        "delivered": 0,
+        "kept_done": 0,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 1,
+        "placed_at_origin": 1,
+        "dropped": 0,
+        "slipped": 0,
+        "violation": 0,
+        "errors": 0,
+        "blocked_first": 0,
+        "blocked_later": 0
+      },
+      "new_delivery": {
+        "retained": 0,
+        "gained": [],
+        "lost": []
+      },
+      "confirmed": {
+        "retained": 0,
+        "gained": [],
+        "lost": []
+      }
+    }
+  },
+  "changed": [
+    {
+      "seed": 20270302,
+      "id": "B001",
+      "cohort": "regressed_71",
+      "use_old": false,
+      "origin_mm": 77,
+      "decision": 10,
+      "intervals": [
+        [
+          0.53,
+          0.61
+        ],
+        [
+          0.53,
+          0.61
+        ]
+      ],
+      "frozen_wear": 8.92984298835677e-18,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          83.21636363636364,
+          77
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          83.21636363636364,
+          108.22309917355373,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "seed": 20270302,
+      "id": "B005",
+      "cohort": "regressed_71",
+      "use_old": false,
+      "origin_mm": 90,
+      "decision": 10,
+      "intervals": [
+        [
+          0.53,
+          0.61
+        ],
+        [
+          0.53,
+          0.61
+        ]
+      ],
+      "frozen_wear": 9.985910560442127e-18,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          95.55894736842106,
+          90
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          95.55894736842106,
+          115.63698753462606,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "seed": 20270302,
+      "id": "B014",
+      "cohort": "regressed_71",
+      "use_old": false,
+      "origin_mm": 78,
+      "decision": 10,
+      "intervals": [
+        [
+          0.5,
+          0.58
+        ],
+        [
+          0.5,
+          0.58
+        ]
+      ],
+      "frozen_wear": 9.308745315470841e-18,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          83.96333333333334,
+          78
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          83.96333333333334,
+          107.00913194444448,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "seed": 20270302,
+      "id": "B031",
+      "cohort": "regressed_71",
+      "use_old": false,
+      "origin_mm": 98,
+      "decision": 10,
+      "intervals": [
+        [
+          0.52,
+          0.6
+        ],
+        [
+          0.52,
+          0.6
+        ]
+      ],
+      "frozen_wear": 9.912705577010336e-18,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          103.6,
+          98
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          103.6,
+          123.96999999999997,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "seed": 20270411,
+      "id": "B004",
+      "cohort": "regressed_71",
+      "use_old": false,
+      "origin_mm": 80,
+      "decision": 10,
+      "intervals": [
+        [
+          0.52,
+          0.6
+        ],
+        [
+          0.52,
+          0.6
+        ]
+      ],
+      "frozen_wear": 8.723596317117526e-18,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          86.36333333333333,
+          80
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          86.36333333333333,
+          112.5457986111111,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "seed": 20270927,
+      "id": "B064",
+      "cohort": "other",
+      "use_old": false,
+      "origin_mm": 98,
+      "decision": 10,
+      "intervals": [
+        [
+          0.74,
+          0.82
+        ],
+        [
+          0.74,
+          0.82
+        ]
+      ],
+      "frozen_wear": 1.0914920792909875e-17,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          103.08580431177447,
+          98
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          103.08580431177447,
+          119.95098084068329,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "seed": 20280411,
+      "id": "B006",
+      "cohort": "other",
+      "use_old": false,
+      "origin_mm": 90,
+      "decision": 10,
+      "intervals": [
+        [
+          0.51,
+          0.59
+        ],
+        [
+          0.51,
+          0.59
+        ]
+      ],
+      "frozen_wear": 9.880777893341369e-18,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          95.61809523809524,
+          90
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          95.61809523809524,
+          116.11745464852606,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "seed": 20280411,
+      "id": "B014",
+      "cohort": "other",
+      "use_old": false,
+      "origin_mm": 79,
+      "decision": 10,
+      "intervals": [
+        [
+          0.51,
+          0.59
+        ],
+        [
+          0.51,
+          0.59
+        ]
+      ],
+      "frozen_wear": 9.255882835427936e-18,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          84.99739130434783,
+          79
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          84.99739130434783,
+          108.3024716446125,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "seed": 20280411,
+      "id": "B032",
+      "cohort": "other",
+      "use_old": false,
+      "origin_mm": 101,
+      "decision": 10,
+      "intervals": [
+        [
+          0.51,
+          0.59
+        ],
+        [
+          0.51,
+          0.59
+        ]
+      ],
+      "frozen_wear": 1.027984282060329e-17,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          106.4,
+          101
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          106.4,
+          125.36750000000004,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "seed": 20280411,
+      "id": "B053",
+      "cohort": "other",
+      "use_old": false,
+      "origin_mm": 102,
+      "decision": 10,
+      "intervals": [
+        [
+          0.54,
+          0.62
+        ],
+        [
+          0.54,
+          0.62
+        ]
+      ],
+      "frozen_wear": 1.1529651736403085e-17,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          106.81464249748238,
+          102
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          106.81464249748238,
+          121.96464482748831,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "seed": 20280630,
+      "id": "B052",
+      "cohort": "other",
+      "use_old": false,
+      "origin_mm": 99,
+      "decision": 10,
+      "intervals": [
+        [
+          0.61,
+          0.7
+        ],
+        [
+          0.61,
+          0.7
+        ]
+      ],
+      "frozen_wear": 1.0264562961727866e-17,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          104.40803845601951,
+          99
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          104.40803845601951,
+          121.31728756830296,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    },
+    {
+      "seed": 20280630,
+      "id": "B056",
+      "cohort": "other",
+      "use_old": false,
+      "origin_mm": 101,
+      "decision": 10,
+      "intervals": [
+        [
+          0.75,
+          0.83
+        ],
+        [
+          0.75,
+          0.83
+        ]
+      ],
+      "frozen_wear": 8.799991190594174e-18,
+      "reordered_wear": 0,
+      "frozen": {
+        "carry_mm": [
+          107.30809168202244,
+          101
+        ],
+        "confirmed": false,
+        "held": false,
+        "misplaced": 1,
+        "dropped": 0
+      },
+      "reordered": {
+        "carry_mm": [
+          107.30809168202244,
+          125.5844633309008,
+          180.0
+        ],
+        "confirmed": true,
+        "held": false,
+        "misplaced": 0,
+        "dropped": 0
+      }
+    }
+  ]
+}

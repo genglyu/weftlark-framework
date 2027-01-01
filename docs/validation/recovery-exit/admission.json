@@ -1,0 +1,647 @@
+{
+  "scope": "Recorded trials only. Post-place readings do not imply acceptance or a handover. Trial totals include repeats across programs and matched conditions. Practice totals include the five public histories and are separate.",
+  "results_sha256": "8870d70dbfa0779dcd0e4a550be2a340e53f747907b492df62894a4842ee7e07",
+  "admission_checker_sha256": "8759c3835bdb717c5b5400ffd8b17eda8d5f1711f334796d91f73756c23e6245",
+  "physics_sha256": "27f56118cd1c67741a79d26852a7a35e905a59146fc1fc8ea45dc16bf5548c38",
+  "practice": {
+    "n": 1352,
+    "proposals": 1736,
+    "veto": 82
+  },
+  "trials": {
+    "n": 11772,
+    "first_proposed": 5115,
+    "first_executed": 4016,
+    "direct": 604,
+    "reached_target": 8139,
+    "proposals": 10072,
+    "executed": 8139,
+    "veto_unknown": 933,
+    "veto_uncovered": 1000,
+    "held_on_veto": 1933,
+    "fractional_targets": 3925,
+    "fractional_executed": 3925,
+    "fractional_motion": 6127,
+    "delivered": 2808,
+    "new_delivery": 2376,
+    "multileg": 2178,
+    "shadow_proposals": 10239,
+    "shadow_unknown": 1100,
+    "shadow_uncovered": 1000,
+    "shadow_delivery": 3978
+  },
+  "policies": {
+    "v3": {
+      "original": {
+        "n": 640,
+        "new_delivery": 64,
+        "confirmed": 64,
+        "all_five": 64,
+        "held": 401,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 137
+      },
+      "fresh": {
+        "n": 320,
+        "new_delivery": 35,
+        "confirmed": 35,
+        "all_five": 35,
+        "held": 183,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 74
+      },
+      "slow": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 142,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 0
+      },
+      "fast": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 142,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 0
+      },
+      "stable": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 32,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 0
+      },
+      "changed": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 32,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 0
+      }
+    },
+    "c": {
+      "original": {
+        "n": 640,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 451,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 189
+      },
+      "fresh": {
+        "n": 320,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 212,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 108
+      },
+      "slow": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 137,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 5
+      },
+      "fast": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 137,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 5
+      },
+      "stable": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 32,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 0
+      },
+      "changed": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 32,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 0
+      }
+    },
+    "p": {
+      "original": {
+        "n": 640,
+        "new_delivery": 231,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 6,
+        "held_refer": 6,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 403
+      },
+      "fresh": {
+        "n": 320,
+        "new_delivery": 117,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 3,
+        "held_refer": 3,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 200
+      },
+      "slow": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 68,
+        "held_refer": 68,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 74
+      },
+      "fast": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 68,
+        "held_refer": 68,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 74
+      },
+      "stable": {
+        "n": 32,
+        "new_delivery": 1,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 31
+      },
+      "changed": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 1,
+        "held_refer": 1,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 31
+      }
+    },
+    "q": {
+      "original": {
+        "n": 640,
+        "new_delivery": 218,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 5,
+        "held_refer": 5,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 417
+      },
+      "fresh": {
+        "n": 320,
+        "new_delivery": 105,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 3,
+        "held_refer": 3,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 212
+      },
+      "slow": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 63,
+        "held_refer": 63,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 79
+      },
+      "fast": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 63,
+        "held_refer": 63,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 79
+      },
+      "stable": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 32
+      },
+      "changed": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 32
+      }
+    },
+    "r": {
+      "original": {
+        "n": 640,
+        "new_delivery": 188,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 5,
+        "placed_at_origin": 5,
+        "no_physical_action": 447
+      },
+      "fresh": {
+        "n": 320,
+        "new_delivery": 96,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 3,
+        "placed_at_origin": 3,
+        "no_physical_action": 221
+      },
+      "slow": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 62,
+        "placed_at_origin": 62,
+        "no_physical_action": 80
+      },
+      "fast": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 62,
+        "placed_at_origin": 62,
+        "no_physical_action": 80
+      },
+      "stable": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 32
+      },
+      "changed": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 32
+      }
+    },
+    "p_legacy": {
+      "original": {
+        "n": 640,
+        "new_delivery": 231,
+        "confirmed": 64,
+        "all_five": 64,
+        "held": 6,
+        "held_refer": 6,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 403
+      },
+      "fresh": {
+        "n": 320,
+        "new_delivery": 119,
+        "confirmed": 35,
+        "all_five": 35,
+        "held": 3,
+        "held_refer": 3,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 198
+      },
+      "slow": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 68,
+        "held_refer": 68,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 74
+      },
+      "fast": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 68,
+        "held_refer": 68,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 74
+      },
+      "stable": {
+        "n": 32,
+        "new_delivery": 1,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 31
+      },
+      "changed": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 1,
+        "held_refer": 1,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 31
+      }
+    },
+    "s": {
+      "original": {
+        "n": 640,
+        "new_delivery": 174,
+        "confirmed": 174,
+        "all_five": 42,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 9,
+        "placed_at_origin": 9,
+        "no_physical_action": 457
+      },
+      "fresh": {
+        "n": 320,
+        "new_delivery": 88,
+        "confirmed": 88,
+        "all_five": 23,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 9,
+        "placed_at_origin": 9,
+        "no_physical_action": 223
+      },
+      "slow": {
+        "n": 142,
+        "new_delivery": 46,
+        "confirmed": 46,
+        "all_five": 2,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 12,
+        "placed_at_origin": 12,
+        "no_physical_action": 84
+      },
+      "fast": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 58,
+        "placed_at_origin": 58,
+        "no_physical_action": 84
+      },
+      "stable": {
+        "n": 32,
+        "new_delivery": 1,
+        "confirmed": 1,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 31
+      },
+      "changed": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 1,
+        "placed_at_origin": 1,
+        "no_physical_action": 31
+      }
+    },
+    "t": {
+      "original": {
+        "n": 640,
+        "new_delivery": 191,
+        "confirmed": 191,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 3,
+        "placed_at_origin": 3,
+        "no_physical_action": 446
+      },
+      "fresh": {
+        "n": 320,
+        "new_delivery": 100,
+        "confirmed": 100,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 3,
+        "placed_at_origin": 3,
+        "no_physical_action": 217
+      },
+      "slow": {
+        "n": 142,
+        "new_delivery": 47,
+        "confirmed": 47,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 12,
+        "placed_at_origin": 12,
+        "no_physical_action": 83
+      },
+      "fast": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 10,
+        "held_refer": 10,
+        "misplaced": 49,
+        "placed_at_origin": 49,
+        "no_physical_action": 83
+      },
+      "stable": {
+        "n": 32,
+        "new_delivery": 1,
+        "confirmed": 1,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 31
+      },
+      "changed": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 1,
+        "placed_at_origin": 1,
+        "no_physical_action": 31
+      }
+    },
+    "u": {
+      "original": {
+        "n": 640,
+        "new_delivery": 179,
+        "confirmed": 179,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 3,
+        "placed_at_origin": 3,
+        "no_physical_action": 458
+      },
+      "fresh": {
+        "n": 320,
+        "new_delivery": 96,
+        "confirmed": 96,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 3,
+        "placed_at_origin": 3,
+        "no_physical_action": 221
+      },
+      "slow": {
+        "n": 142,
+        "new_delivery": 46,
+        "confirmed": 46,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 14,
+        "placed_at_origin": 14,
+        "no_physical_action": 82
+      },
+      "fast": {
+        "n": 142,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 2,
+        "held_refer": 2,
+        "misplaced": 58,
+        "placed_at_origin": 54,
+        "no_physical_action": 82
+      },
+      "stable": {
+        "n": 32,
+        "new_delivery": 1,
+        "confirmed": 1,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 0,
+        "placed_at_origin": 0,
+        "no_physical_action": 31
+      },
+      "changed": {
+        "n": 32,
+        "new_delivery": 0,
+        "confirmed": 0,
+        "all_five": 0,
+        "held": 0,
+        "held_refer": 0,
+        "misplaced": 1,
+        "placed_at_origin": 1,
+        "no_physical_action": 31
+      }
+    }
+  }
+}

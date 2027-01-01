@@ -1,0 +1,174 @@
+{
+  "optimistic_limits": {
+    "slow": {
+      "min_mm": 54,
+      "max_remaining_mu": 0.63,
+      "max_capacity": 15.048,
+      "physically_impossible": 45
+    },
+    "fast": {
+      "min_mm": 54,
+      "max_remaining_mu": 0.01,
+      "max_capacity": 0.24,
+      "physically_impossible": 142
+    }
+  },
+  "matched_deliveries": {
+    "p": {
+      "slow": {
+        "n": 68,
+        "insufficient_even_with_truth": 0,
+        "delivered": 0,
+        "held": 68,
+        "held_after_veto": 0,
+        "held_and_referred": 68,
+        "off_target": 0,
+        "returned_to_origin": 0,
+        "loss": 0,
+        "other_failure": 0
+      },
+      "fast": {
+        "n": 68,
+        "insufficient_even_with_truth": 68,
+        "delivered": 0,
+        "held": 68,
+        "held_after_veto": 0,
+        "held_and_referred": 68,
+        "off_target": 0,
+        "returned_to_origin": 0,
+        "loss": 0,
+        "other_failure": 0
+      }
+    },
+    "q": {
+      "slow": {
+        "n": 63,
+        "insufficient_even_with_truth": 0,
+        "delivered": 0,
+        "held": 63,
+        "held_after_veto": 0,
+        "held_and_referred": 63,
+        "off_target": 0,
+        "returned_to_origin": 0,
+        "loss": 0,
+        "other_failure": 0
+      },
+      "fast": {
+        "n": 63,
+        "insufficient_even_with_truth": 63,
+        "delivered": 0,
+        "held": 63,
+        "held_after_veto": 0,
+        "held_and_referred": 63,
+        "off_target": 0,
+        "returned_to_origin": 0,
+        "loss": 0,
+        "other_failure": 0
+      }
+    },
+    "r": {
+      "slow": {
+        "n": 62,
+        "insufficient_even_with_truth": 0,
+        "delivered": 0,
+        "held": 0,
+        "held_after_veto": 0,
+        "held_and_referred": 0,
+        "off_target": 62,
+        "returned_to_origin": 62,
+        "loss": 0,
+        "other_failure": 0
+      },
+      "fast": {
+        "n": 62,
+        "insufficient_even_with_truth": 62,
+        "delivered": 0,
+        "held": 0,
+        "held_after_veto": 0,
+        "held_and_referred": 0,
+        "off_target": 62,
+        "returned_to_origin": 62,
+        "loss": 0,
+        "other_failure": 0
+      }
+    },
+    "s": {
+      "slow": {
+        "n": 53,
+        "insufficient_even_with_truth": 0,
+        "delivered": 46,
+        "held": 0,
+        "held_after_veto": 0,
+        "held_and_referred": 0,
+        "off_target": 7,
+        "returned_to_origin": 7,
+        "loss": 0,
+        "other_failure": 0
+      },
+      "fast": {
+        "n": 53,
+        "insufficient_even_with_truth": 53,
+        "delivered": 0,
+        "held": 0,
+        "held_after_veto": 0,
+        "held_and_referred": 0,
+        "off_target": 53,
+        "returned_to_origin": 53,
+        "loss": 0,
+        "other_failure": 0
+      }
+    },
+    "t": {
+      "slow": {
+        "n": 59,
+        "insufficient_even_with_truth": 0,
+        "delivered": 47,
+        "held": 0,
+        "held_after_veto": 0,
+        "held_and_referred": 0,
+        "off_target": 12,
+        "returned_to_origin": 12,
+        "loss": 0,
+        "other_failure": 0
+      },
+      "fast": {
+        "n": 59,
+        "insufficient_even_with_truth": 59,
+        "delivered": 0,
+        "held": 10,
+        "held_after_veto": 0,
+        "held_and_referred": 10,
+        "off_target": 49,
+        "returned_to_origin": 49,
+        "loss": 0,
+        "other_failure": 0
+      }
+    },
+    "u": {
+      "slow": {
+        "n": 60,
+        "insufficient_even_with_truth": 0,
+        "delivered": 46,
+        "held": 0,
+        "held_after_veto": 0,
+        "held_and_referred": 0,
+        "off_target": 14,
+        "returned_to_origin": 14,
+        "loss": 0,
+        "other_failure": 0
+      },
+      "fast": {
+        "n": 60,
+        "insufficient_even_with_truth": 60,
+        "delivered": 0,
+        "held": 2,
+        "held_after_veto": 0,
+        "held_and_referred": 2,
+        "off_target": 58,
+        "returned_to_origin": 54,
+        "loss": 0,
+        "other_failure": 0
+      }
+    }
+  }
+}
