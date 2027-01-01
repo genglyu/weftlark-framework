@@ -307,6 +307,31 @@ python3 -B protocol/test_comparison.py -- target/release/weftlark-learn
 python3 -B -m tests.native.comparison target/release/weftlark-learn
 ```
 
+### 腕部相机如何切换夹爪参数
+
+按[构型与分支示例](../protocol/BRANCHES.md)，先在运行周期之外取得本机已核准的选择及其实际内容。相同程序可用于多套参数。选定后才关联本次安装与采集。以下两个阶段可以分别使用。
+
+1. [`weftlark_wire::collective::sharing::load_body`](../crates/wire/src/collective/sharing.rs) 接收本机 Collective 1 的 `origin` 形状记录、独立取得的选择摘要以及技能族、投影程序、本机参数三份原件。核对 `selection / release / unit / context` 与内容摘要，生成 `Variant`。如果传入的是索引，装载方还要核对各个文件。槽名见协议示例。只需固定控制的宿主可自行准备同等核实的表。
+2. [`weftlark::visibility::body`](../src/visibility/body.rs) 不依赖分配器。用 `select(approved, family, context)` 按当前构型取得唯一分支。以 `Guard::new(selected, installed, since_ns)` 对照实际装配。宿主保证每次拆装使用新身份并连续监视变化。`tick(now, None)` 表示中途失去连续性，原实例随即失效。不能靠下一帧重用旧身份恢复。
+
+`review` 按输入的采集、状态覆盖、计算就绪和截止时刻生成 `View`。`Footprint::span` 对单行单段做区间判断。调用方负责镜头模型、坐标转换、多指分段、深度配准、运动和遮挡的保守界。`View::classify` 只比较提供的范围，无法从摘要证明投影确实来自这次装配。`Projected` 为单目预测，`Consistent` 为深度相容。两者都不能认定像素只属于自身。保留原始采集和状态证据。缓存结果实际使用时要重新 `recheck`，不会延长截止。
+
+见[本机分支装载](../crates/wire/tests/body_variant.rs)和[曝光、换装与近处物体](../tests/body_view.rs)。这两项检查均不需要相机驱动。
+
+### 为下一轮练习保留候选
+
+[`weftlark_wire::collective::branches`](../crates/wire/src/collective/branches.rs) 在控制循环外处理练习结果。按严格 JSON 入口解析后调用 `review` 复算一批，或用 `review_series` 核对从第一轮开始的整条练习记录。后者会检查任务、构型和前代资格，拒绝重用旧结果。每轮候选两两比较，时间开销按候选数平方乘以指标数增长。宿主控制批次和计算预算，另查数据来源、同等试验机会和未上报的失败。
+
+选择结果只有继续练习、被其他分支超过、约束未满足或证据不足四种。使用外部生成器时，将保留项的制品按获准范围交给作者，另存本轮试验记录。下一轮 `parents` 引用实际采用的父候选。最终候选仍走本机学习复核。示例不会自行生成代码、训练模型或改变现场选择。
+
+```sh
+cargo test --locked --release -p weftlark --test body_view
+cargo test --locked --release -p weftlark-wire --test body_variant
+cargo build --locked --release -p weftlark-wire --example branch_selection
+python3 -B protocol/test_branches.py --emit | target/release/examples/branch_selection
+python3 -B protocol/test_branches.py -- target/release/examples/branch_selection
+```
+
 ### 机群怎样找到能复用的经验
 
 先问本次需要什么。请求现场读数走[同伴观测](peer.zh-CN.md)，请别的成员代做走[任务组合](mission.zh-CN.md)。希望成员在下次独立完成时，可以检索[共享条目](../protocol/SHARING.md)。若目标是把生成新技能的工具交给接收方练习，还可走[工作区交付](../protocol/AUTHORING.md)。

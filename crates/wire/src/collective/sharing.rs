@@ -7,6 +7,43 @@ use crate::lock::{hash, hex, manifest_id, valid_contract};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 use weftlark::Digest;
+use weftlark::visibility::body::Variant;
+
+/// Example local layout for a selected Collective 1 memory. The receiver
+/// supplies the approved selection for this context and opens the actual
+/// bytes (or indexes). This cannot approve a donor's selection or execute code.
+/// Match against the independently observed context with body::select next.
+pub fn load_body(
+    record: &Value,
+    expected_selection: Digest,
+    family: &[u8],
+    program: &[u8],
+    parameters: &[u8],
+) -> Result<Variant, &'static str> {
+    if !origin(record) || !valid_contract(&record["release"]["contract"]) {
+        return Err("invalid_collective");
+    }
+    if manifest_id(&record["selection"]) != expected_selection
+        || !super::linked_unit(record, "memory")
+    {
+        return Err("wrong_selection");
+    }
+    let variant = Variant {
+        family: hash(family),
+        context: manifest_id(&record["context"]),
+        program: hash(program),
+        parameters: hash(parameters),
+        selection: expected_selection,
+    };
+    let unit = &record["unit"];
+    if unit["portable"]["body.family"] != hex(&variant.family)
+        || unit["portable"]["body.project"] != hex(&variant.program)
+        || unit["local"] != hex(&variant.parameters)
+    {
+        return Err("wrong_artifact");
+    }
+    Ok(variant)
+}
 
 /// Which Collective 1 comparison to consider, before fitting and review.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

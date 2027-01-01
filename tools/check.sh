@@ -14,6 +14,7 @@ cargo build --locked --release -p weftlark-wire --example identify_slide
 cargo build --locked --release -p weftlark-wire --example recover_pick
 cargo build --locked --release -p weftlark-wire --example recover_evidence
 cargo build --locked --release -p weftlark-wire --example discriminate
+cargo build --locked --release -p weftlark-wire --example branch_selection
 cargo test --locked --workspace --release
 cargo test --locked --release -p weftlark-wire --example plan_review
 cargo run --locked --release --example skills
@@ -24,6 +25,7 @@ cargo run --locked --release -p weftlark-wire --example robo_harness | diff -u d
 "$PYTHON" -B protocol/test_identification.py -- "${CARGO_TARGET_DIR:-target}/release/weftlark-identify"
 "$PYTHON" -B protocol/test_recovery.py -- "${CARGO_TARGET_DIR:-target}/release/weftlark-recovery"
 "$PYTHON" -B protocol/test_discrimination.py -- "${CARGO_TARGET_DIR:-target}/release/examples/discriminate"
+"$PYTHON" -B protocol/test_branches.py -- "${CARGO_TARGET_DIR:-target}/release/examples/branch_selection"
 "$PYTHON" -IB docs/validation/task-recovery/recover_pick_test.py "${CARGO_TARGET_DIR:-target}/release/examples/recover_pick"
 "$PYTHON" -IB docs/validation/recovery-evidence/test_evidence.py "${CARGO_TARGET_DIR:-target}/release/examples/recover_evidence"
 "$PYTHON" -IB docs/validation/identification/replay.py "${CARGO_TARGET_DIR:-target}/release"

@@ -7,6 +7,7 @@ use serde_json::Value;
 use std::collections::BTreeSet;
 use weftlark::{Digest, Id};
 
+pub mod branches;
 pub mod sharing;
 
 pub const VERSION: &str = "1";
@@ -145,16 +146,21 @@ fn valid_context(ctx: &Value, selection: &Value) -> bool {
         && valid_members(ctx)
 }
 
-// Both the advisory directory and the promotion checker use this exact chain.
-fn linked_origin(o: &Value, target: &Value, part: &str) -> bool {
+// Local loading and cross-subject sharing use the same content chain.
+fn linked_unit(o: &Value, part: &str) -> bool {
     let choice = &o["selection"];
     let source = &o["context"];
-    choice["world"] == target["world"]
-        && (choice["subject"] != target["subject"] || choice["domain"] != target["domain"])
-        && valid_context(source, choice)
+    valid_context(source, choice)
         && o["unit"]["context"] == id(source)
         && choice["release_id"] == id(&o["release"])
         && o["release"]["artifacts"][part] == id(&o["unit"])
+}
+
+fn linked_origin(o: &Value, target: &Value, part: &str) -> bool {
+    let choice = &o["selection"];
+    choice["world"] == target["world"]
+        && (choice["subject"] != target["subject"] || choice["domain"] != target["domain"])
+        && linked_unit(o, part)
 }
 
 fn check_sources(v: &Value, part: &str) -> Check {

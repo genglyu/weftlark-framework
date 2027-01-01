@@ -106,6 +106,12 @@ An arm with a parallel gripper can reuse a suction arm's procedure for reading a
 
 [Capability Set 1](../protocol/CAPABILITY-SET.md) separates the local predecessor from a donor reference. Record the old and new requirements, explicit withdrawals and the implementation for each entry. A Git history can preserve both the readable changes and the old implementation. A current match still requires fresh evidence on the actual host. Retiring an entry does not release an existing obligation.
 
+### Shared methods, local parameters and competing branches
+
+Two grippers can use one wrist-camera projection program. Each attachment needs verified geometry and calibration. A forecast of self-occlusion depends on motion throughout exposure. A closer object can occupy a pixel inside the predicted silhouette. Keep the original image and treat a monocular projection as a hint about where to look first. A new attachment invalidates old frames even when the original tool returns.
+
+The [practice example](../protocol/BRANCHES.md) tracks candidate ancestry separately from selections for use. Within one task, configuration and budget, reject violations and set aside incomplete evaluations before comparing trade-offs. Faster and gentler variants can both contribute to another generation. The host chooses how to generate candidates and must evaluate the final choice on fresh conditions before adoption.
+
 ## Industrial AGVs
 
 Use a fixed, deterministic behavior tree by default. Preserve feedback, pre-commit checks, independent acceptance and the approved cycle. Repetition cannot silently speed up operations or remove checks. Consider a simplified component only after measuring a resource constraint on the target. Every iteration, including calibration changes, transfers and group policies, requires independent evaluation and explicit human approval before use. Recheck approval at loading. The [industrial policy](../protocol/INDUSTRIAL.md) applies to these deployments.

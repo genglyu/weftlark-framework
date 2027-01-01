@@ -4,6 +4,8 @@
 
 use crate::{Digest, Grade};
 
+pub mod body;
+
 /// An observation checked for one purpose cannot answer a different question.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Purpose {
