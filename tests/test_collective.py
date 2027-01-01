@@ -2,11 +2,14 @@
 
 import itertools
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from examples.collective_bench import Axes
-from weftlark.collective import Conflict, merge
+from weftlark.collective import CollectiveHistory, Conflict, Contribution, merge
 from weftlark.industrial import SEQUENCE, cycle
-from weftlark.lock import Refusal, digest
+from weftlark.lock import Archive, Refusal, canonical, digest
 
 
 class Portable(unittest.TestCase):
@@ -54,6 +57,85 @@ class Portable(unittest.TestCase):
         for order, signs in [((1, 1), (1, -1)), ((1, 0), (0, 1))]:
             with self.assertRaises(ValueError):
                 Axes(order, signs, (-3, 2))
+
+
+class Sharing(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        donor = Archive(Path(tmp.name) / "donor")
+        self.receiver = Archive(Path(tmp.name) / "receiver")
+        self.history = CollectiveHistory(
+            donor,
+            "unused",
+            "unused",
+            part="memory",
+            snapshot=lambda: self.record["context"],
+            subject="cart.one",
+            world="simulation",
+            domain=b"dock",
+        )
+        self.entries = {"gate": b"approach", "alias": b"approach", "recheck": b"probe"}
+        self.record = {
+            "context": {
+                "adapter": donor.put(b"adapter"),
+                "calibration": donor.put(b"calibration"),
+            },
+            "unit": {
+                "local": donor.put(b"local"),
+                "portable": {name: donor.put(data) for name, data in self.entries.items()},
+            },
+        }
+        # Isolate disclosure from the separate selection and review gates.
+        self.history.selected = lambda: self.record
+
+    def stage(self, contribution):
+        return contribution.stage(
+            self.receiver,
+            expected=digest(canonical(self.record)),
+            relation="same",
+            mapping=b"map",
+        )
+
+    def reject_before_write(self, entries, error):
+        with patch.object(self.receiver, "put", wraps=self.receiver.put) as put:
+            with self.assertRaisesRegex(Refusal, f"^{error}$"):
+                self.stage(Contribution(canonical(self.record), entries))
+            put.assert_not_called()
+        self.assertEqual(list(self.receiver.root.iterdir()), [])
+
+    def test_private_bytes_cannot_leave_or_enter_as_portable(self):
+        for field in ("local", "adapter", "calibration"):
+            private = field.encode()
+            self.record["unit"]["portable"]["recheck"] = digest(private)
+            with self.subTest(field=field, side="sender"):
+                with self.assertRaisesRegex(Refusal, "^private_reference$"):
+                    self.history.share()
+            with self.subTest(field=field, side="receiver"):
+                entries = self.entries | {"recheck": private}
+                self.reject_before_write(entries, "private_reference")
+
+    def test_bad_final_item_or_bad_duplicate_leaves_no_partial_objects(self):
+        for slot in ("recheck", "alias", "gate"):
+            with self.subTest(slot=slot):
+                self.reject_before_write(self.entries | {slot: b"corrupt"}, "artifact_mismatch")
+
+    def test_two_public_slots_can_share_one_object(self):
+        donor = self.history.archive
+        with patch.object(donor, "read", wraps=donor.read) as read:
+            sent = self.history.share()
+            self.assertEqual(read.call_count, 2)
+        self.assertEqual(sent.entries, self.entries)
+        with patch.object(self.receiver, "put", wraps=self.receiver.put) as put:
+            staged = self.stage(sent)
+            self.assertEqual(put.call_count, 4)  # Two objects, the origin and the mapping.
+        self.assertEqual(self.receiver.read(staged["origin"]), canonical(self.record))
+        self.assertEqual(self.receiver.read(staged["mapping"]), b"map")
+        expected = {staged["origin"], staged["mapping"]}
+        for data in self.entries.values():
+            self.assertEqual(self.receiver.read(digest(data)), data)
+            expected.add(digest(data))
+        self.assertEqual({p.name for p in self.receiver.root.iterdir()}, expected)
 
 
 class IndustrialTree(unittest.TestCase):

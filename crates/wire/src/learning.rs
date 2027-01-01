@@ -59,6 +59,10 @@ fn observation(o: &Value) -> bool {
     token(&o["run"]) && digest(&o["evidence"])
 }
 
+pub(crate) fn learnable(part: &str) -> bool {
+    matches!(part, "memory" | "model" | "skill" | "arbiter" | "planner")
+}
+
 fn change(c: &Value) -> bool {
     record(
         c,
@@ -75,10 +79,8 @@ fn change(c: &Value) -> bool {
             "plan",
             "holdout",
         ],
-    ) && matches!(
-        c["part"].as_str(),
-        Some("memory" | "model" | "skill" | "arbiter" | "planner")
-    ) && token(&c["author"])
+    ) && c["part"].as_str().is_some_and(learnable)
+        && token(&c["author"])
         && ["parent", "candidate", "method", "plan"]
             .iter()
             .all(|k| digest(&c[*k]))

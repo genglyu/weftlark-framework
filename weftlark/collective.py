@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .learning import History, decide, identity
-from .lock import DIGEST, TOKEN, Archive, Refusal, canonical, parse, require
+from .lock import DIGEST, TOKEN, Archive, Refusal, canonical, digest, parse, require
 
 
 def _digest(s):
@@ -25,6 +25,19 @@ def _table(slots):
         isinstance(slots, dict) and all(_token(k) and _digest(v) for k, v in slots.items()),
         "invalid_collective",
     )
+
+
+def _shared_entries(record):
+    """Apply the same direct-reference disclosure check as the Rust catalog."""
+    require(isinstance(record, dict), "wrong_origin")
+    unit, ctx = record.get("unit"), record.get("context")
+    require(isinstance(unit, dict) and isinstance(ctx, dict), "wrong_origin")
+    table = unit.get("portable")
+    _table(table)
+    private = (unit.get("local"), ctx.get("adapter"), ctx.get("calibration"))
+    require(all(map(_digest, private)), "wrong_origin")
+    require(set(private).isdisjoint(table.values()), "private_reference")
+    return table
 
 
 class Conflict(Refusal):
@@ -105,18 +118,30 @@ class Contribution:
 
     def stage(self, archive: Archive, *, expected, relation, mapping: bytes):
         """Check a separately approved origin ID. Staging confers no selection."""
+        require(isinstance(self.origin, bytes), "wrong_origin")
         record = parse(self.origin)
         require(
             canonical(record) == self.origin and identity(record) == expected, "wrong_origin"
         )
-        table = record["unit"]["portable"]
-        _table(table)
-        require(table.keys() == self.entries.keys(), "wrong_origin")
-        for slot, value in self.entries.items():
-            require(archive.put(value) == table[slot], "artifact_mismatch")
-        return dict(
-            origin=archive.put(self.origin), relation=relation, mapping=archive.put(mapping)
+        table = _shared_entries(record)
+        require(isinstance(self.entries, dict), "wrong_origin")
+        entries = self.entries.copy()
+        require(table.keys() == entries.keys(), "wrong_origin")
+        require(
+            relation in ("same", "mirror", "adapt") and isinstance(mapping, bytes),
+            "wrong_method",
         )
+        # Verify every slot before storing any incoming bytes. Two names may
+        # refer to the same content, but each delivered copy must still match.
+        objects = {}
+        for slot, key in table.items():
+            value = entries[slot]
+            require(isinstance(value, bytes) and digest(value) == key, "artifact_mismatch")
+            objects[key] = value
+        for key, value in objects.items():
+            require(archive.put(value) == key, "artifact_mismatch")
+        mapping_id = archive.put(mapping)
+        return dict(origin=archive.put(self.origin), relation=relation, mapping=mapping_id)
 
 
 def method(archive, kind, algorithm: bytes, *, sources=(), ancestor=None, resolve=None):
@@ -258,9 +283,10 @@ class CollectiveHistory(History):
 
     def share(self):
         active = self.selected()
-        items = active["unit"]["portable"]
+        items = _shared_entries(active)
+        objects = {key: self.archive.read(key) for key in dict.fromkeys(items.values())}
         return Contribution(
-            canonical(active), {k: self.archive.read(v) for k, v in items.items()}
+            canonical(active), {slot: objects[key] for slot, key in items.items()}
         )
 
     def _expand(self, packet, ctx, origins, ancestor):
@@ -273,7 +299,7 @@ class CollectiveHistory(History):
             require(item["origin"] in origins, "wrong_origin")
             source = self.get(item["origin"])
             self.archive.read(item["mapping"])
-            for value in source["unit"]["portable"].values():
+            for value in _shared_entries(source).values():
                 self.archive.read(value)
             proofs.append(source)
         if how["kind"] == "merge":

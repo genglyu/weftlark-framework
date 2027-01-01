@@ -67,6 +67,7 @@ In the [two-resource example](examples/skills.rs) a hand and a mobile base reque
 | [Authoring 1](protocol/AUTHORING.md) | [Export a workspace](weftlark/authoring.py) and check returned artifacts with the [Rust receiver](crates/wire/src/authoring.rs). A receipt grants no execution or promotion rights. |
 | [Learning 1](protocol/LEARNING.md) | [Review, select and roll back](weftlark/learning.py) a local behavior. Require evidence of applicability for reuse. Export the small history records as Git branches if needed. |
 | [Collective 1](protocol/COLLECTIVE.md) | [Transfer and merge](docs/validation/collective/README.md) portable skills, fit each body separately and qualify groups against joint evidence. |
+| [Sharing within a collective](protocol/SHARING.md) | [Look up portable entries](crates/wire/examples/share_catalog.rs), deduplicate relays, check bytes on demand and flag transfers that would erase local work. |
 | [Nested missions](docs/mission.zh-CN.md) | [Local coordination trials](docs/validation/swarm/README.md) separate member outcomes, group assessment, shared resource release and neighborhood requests. |
 | [Industrial AGVs](protocol/INDUSTRIAL.md) | [Deterministic behavior tree and review gate](weftlark/industrial.py). Every change requires independent human approval before use. |
 | [weftlark-replay](crates/replay/src/main.rs) | JSON Lines process using `std`, serde and a simulated writer. The `--scope RUN` receiver binds to a single simulation run. |

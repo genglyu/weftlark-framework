@@ -100,6 +100,45 @@ pub fn contract(configure: &Value) -> Result<Value, Failure> {
     Ok(out)
 }
 
+/// Can this static contract be projected from any valid base profile?
+/// Only the fields omitted by `contract` are free. Use the lower limit as a
+/// witness for each initial value and discard the whole profile immediately.
+/// This yields no binding, observation, equipment identity or installation.
+pub(crate) fn valid_contract(spec: &Value) -> bool {
+    let mut example = spec.clone();
+    let Some(fields) = example.as_object_mut() else {
+        return false;
+    };
+    let Some(axes) = fields.get_mut("axes").and_then(Value::as_array_mut) else {
+        return false;
+    };
+    for axis in axes {
+        let Some(fields) = axis.as_object_mut() else {
+            return false;
+        };
+        let Some(min) = fields.get("min").cloned() else {
+            return false;
+        };
+        if fields.insert("initial".into(), min).is_some() {
+            return false;
+        }
+    }
+    for (key, value) in [
+        ("v", Value::from(PROTOCOL_VERSION)),
+        ("op", Value::from("configure")),
+        ("resource", Value::from("resource")),
+        ("clock", Value::from("clock")),
+        ("context", Value::from("context")),
+        ("epoch", Value::from(1)),
+        ("floor", Value::from(0)),
+    ] {
+        if fields.insert(key.into(), value).is_some() {
+            return false;
+        }
+    }
+    matches!(decode(&example, &mut crate::Names::default()), Ok(Packet::Configure(p)) if p.valid())
+}
+
 /// Check the offline test record. A live loader must instead supply the trusted
 /// pin and independently measured inventory to [`verify`].
 pub fn preflight(

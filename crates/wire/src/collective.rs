@@ -7,6 +7,8 @@ use serde_json::Value;
 use std::collections::BTreeSet;
 use weftlark::{Digest, Id};
 
+pub mod sharing;
+
 pub const VERSION: &str = "1";
 const INVALID: &str = "invalid_collective";
 type Check = Result<(), &'static str>;
@@ -84,6 +86,14 @@ fn method(v: &Value) -> bool {
                 && matches!(s["relation"].as_str(), Some("same" | "mirror" | "adapt"))
         })
 }
+fn origin(o: &Value) -> bool {
+    fields(o, &["selection", "release", "context", "unit"])
+        && learning::selection(&o["selection"])
+        && learning::release(&o["release"])
+        && context(&o["context"])
+        && unit(&o["unit"])
+}
+
 fn shape(v: &Value) -> bool {
     fields(
         v,
@@ -103,13 +113,7 @@ fn shape(v: &Value) -> bool {
         && unit(&v["base_unit"])
         && unit(&v["unit"])
         && method(&v["method"])
-        && all(&v["origins"], |o| {
-            fields(o, &["selection", "release", "context", "unit"])
-                && learning::selection(&o["selection"])
-                && learning::release(&o["release"])
-                && context(&o["context"])
-                && unit(&o["unit"])
-        })
+        && all(&v["origins"], origin)
         && all(&v["evidence"], |e| {
             fields(
                 e,
@@ -122,21 +126,35 @@ fn shape(v: &Value) -> bool {
 
 // A group's materialized snapshot names one accepted choice per required role.
 // Sorting by role makes the identity independent of discovery order.
-fn valid_context(ctx: &Value, selection: &Value) -> bool {
+fn valid_members(ctx: &Value) -> bool {
     let mut subjects = BTreeSet::from([ctx["subject"].as_str()]);
     let mut previous = None;
+    all(&ctx["members"], |m| {
+        let choice = &m["selection"];
+        let role = m["role"].as_str();
+        let ordered = previous < role;
+        previous = role;
+        ordered && choice["world"] == ctx["world"] && subjects.insert(choice["subject"].as_str())
+    })
+}
+
+fn valid_context(ctx: &Value, selection: &Value) -> bool {
     ["subject", "domain", "world"]
         .iter()
         .all(|k| ctx[*k] == selection[*k])
-        && all(&ctx["members"], |m| {
-            let choice = &m["selection"];
-            let role = m["role"].as_str();
-            let ordered = previous < role;
-            previous = role;
-            ordered
-                && choice["world"] == ctx["world"]
-                && subjects.insert(choice["subject"].as_str())
-        })
+        && valid_members(ctx)
+}
+
+// Both the advisory directory and the promotion checker use this exact chain.
+fn linked_origin(o: &Value, target: &Value, part: &str) -> bool {
+    let choice = &o["selection"];
+    let source = &o["context"];
+    choice["world"] == target["world"]
+        && (choice["subject"] != target["subject"] || choice["domain"] != target["domain"])
+        && valid_context(source, choice)
+        && o["unit"]["context"] == id(source)
+        && choice["release_id"] == id(&o["release"])
+        && o["release"]["artifacts"][part] == id(&o["unit"])
 }
 
 fn check_sources(v: &Value, part: &str) -> Check {
@@ -150,15 +168,7 @@ fn check_sources(v: &Value, part: &str) -> Check {
     for (o, s) in origins.iter().zip(sources) {
         let choice = &o["selection"];
         let source = &o["context"];
-        if s["origin"] != id(o)
-            || choice["world"] != ctx["world"]
-            || (choice["subject"] == ctx["subject"] && choice["domain"] == ctx["domain"])
-            || !selected.insert(id(choice))
-            || !valid_context(source, choice)
-            || o["unit"]["context"] != id(source)
-            || choice["release_id"] != id(&o["release"])
-            || o["release"]["artifacts"][part] != id(&o["unit"])
-        {
+        if s["origin"] != id(o) || !selected.insert(id(choice)) || !linked_origin(o, ctx, part) {
             return Err("wrong_origin");
         }
         if ctx["interface"] != source["interface"]
@@ -236,6 +246,11 @@ fn merge(v: &Value) -> Check {
     Ok(())
 }
 
+fn retains_base(base: &Value, shared: &Value) -> bool {
+    base.as_object()
+        .is_some_and(|slots| slots.iter().all(|(k, value)| &shared[k] == value))
+}
+
 fn check_method(v: &Value, part: &str) -> Check {
     let d = &v["decision"];
     let m = &v["method"];
@@ -259,8 +274,7 @@ fn check_method(v: &Value, part: &str) -> Check {
         (Some("local"), []) => Ok(()),
         (Some("transfer"), [one]) => {
             let shared = &one["unit"]["portable"];
-            let previous = v["base_unit"]["portable"].as_object().ok_or(INVALID)?;
-            if previous.iter().any(|(k, value)| &shared[k] != value) {
+            if !retains_base(&v["base_unit"]["portable"], shared) {
                 return Err("merge_required");
             }
             if shared != &v["unit"]["portable"] {

@@ -240,11 +240,29 @@ fn step_and_commit<P: Platform, A: Audit>(
 
 装载方可以调用 `History.resolve(选择摘要, evidence=本次证据, assess=领域判定函数)`。判定函数接收历史范围及证据的原始字节，返回 `pass / fail / unknown`。只有仍是当前选择且适用时才返回待装载的版本号。证据缺失、核对期间发生回退、文件缺失等情况都不能启用默认版本。另为本次运行准备绑定并独立检查。
 
+### 机群怎样找到能复用的经验
+
+先问本次需要什么。请求现场读数走[同伴观测](peer.zh-CN.md)，请别的成员代做走[任务组合](mission.zh-CN.md)。希望成员在下次独立完成时，可以检索[共享条目](../protocol/SHARING.md)。若目标是把生成新技能的工具交给接收方练习，还可走[工作区交付](../protocol/AUTHORING.md)。
+
+在控制循环之外使用 [`weftlark_wire::collective::sharing::Catalog`](../crates/wire/src/collective/sharing.rs)。它借用一份当前快照，在本地按槽名索引各来源，不依赖 ROS 2、中心服务或共享文件系统。
+
+1. 用 `Catalog::new(&context, &base_unit, part)` 固定接收方、现有单元和一个构件。宿主独立取得当前来源清单、认可的摘要及允许读取的范围。按 [Lock 1](../protocol/LOCK.md) 核实真实版本和记录。目录只做静态契约检查，不能核实实际安装。
+2. 通过 `weftlark_wire::parse::parse` 严格解析各份 `origin`，逐份调用 `offer(&origin, expected)`。不得从收到的原件自行生成认可摘要。保留每份拒绝，处理完本次完整快照再查询。`conflicting_origin` 会搁置同一主体同一范围的所有槽，补送旧副本不能解除。来源、许可或本机选择改变时重建快照。
+3. `lookup("gate")` 返回同一世界、同一任务接口下可供评估的来源。按主体和范围排序，次序不表示优劣。`same_structure()` 仅比较结构。`Route::Transfer` 表示原有共享项都能保留。`Route::Merge` 提醒直接替换会丢失或覆盖本地条目。两者都未裁决，均须另核映射、内容、依赖和复测。
+4. 调用 `offer.fetch(read)`，由应用按内容摘要从缓存或获准的数据源返回原始字节。先限制读取量和等待时间。每个不同摘要只读一次，核对成功后得到整个共享表的内容，按摘要索引。再次按 `offer.origin()["unit"]["portable"]` 取各槽对应内容，如有嵌套索引还须展开核实。控制器不会自动装载或执行收来的内容。
+
+[运行示例](../crates/wire/examples/share_catalog.rs)中甲发布相对工位偏移和遮挡复查规则。乙已缓存复查规则，两条路径交付同一原件，只需取回一件。换成乙还会泊车的起点时，甲的表缺少泊车条目，建议从直接迁移改为合并。两个起点都只做离线检索。
+
+```sh
+cargo run --locked --release -p weftlark-wire --example share_catalog
+cargo test --locked -p weftlark-wire --test sharing
+```
+
 ### 跨机体学习与工业审核
 
 [CollectiveHistory](../weftlark/collective.py) 为每个主体和适用范围保留独立选择史。设定固定的学习构件 `part`，由受信的 `snapshot()` 提供当前接口、构型、适配、标定和成员。保存相应内容后再初始化基线。每个成员由其历史的 `member(role)` 提供当前选择和上下文，需按角色排序。应用在读取前排除递归环和资源别名。
 
-1. 以 `share()` 产生允许共享的条目，接收端用 `Contribution.stage` 检查独立取得的来源摘要并记录映射。来源包只有索引和共享字节。标定、私有拟合及历史轨迹不会随包安装。
+1. 以 `share()` 产生允许共享的条目，接收端用 `Contribution.stage` 检查独立取得的来源摘要并记录映射。发送和接收均拒绝把本机拟合、适配或标定摘要直接放进共享表。发布者另查条目语义与嵌套内容。接收端先核对每一槽的字节，再把不同内容各存一份。存储中断仍可能留下部分缓存，只有完整记录才能进入后续复核。
 2. 单纯转移不得覆盖本地条目。分支发生分歧时，从完整的可信历史用 `common_base` 找共同基础，再用 `merge` 比较共享表。捕获 `Conflict` 后查阅 `choices`，按槽显式指定分支选择摘要。无法确认基础就停止此次合并。
 3. 在目标上形成 `package`、`method` 和每次试验的 `receipt`。独立比较新旧版本，群体每次还要记录单独的共同结果。授权方提供可信 `origins` 和 `ancestor`。采纳时由 [Rust 检查器](../crates/wire/src/collective.rs)检查 [Collective 1](../protocol/COLLECTIVE.md) 和 Learning 1。初始与回退沿用 Learning 1。
 4. [IndustrialHistory](../weftlark/industrial.py) 固定 `skill` 的行为树和审核规则，只接受单一 `planner` 的候选。先用 `request(packet, **pins)` 归档拟议选择并取得请求摘要。独立审核方按[工业应用约束](../protocol/INDUSTRIAL.md)留存报告、决定和当前有效状态。`lookup(request)` 从受信来源返回决定摘要，缺批或撤回返回 `None`。经批准才可 `append(packet, **pins)`。历史记录由 `audit(selection)` 查看，不能充当现行批准。

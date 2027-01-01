@@ -25,6 +25,14 @@ A single model can help plan the current task, invent a diagnostic tool, propose
 
 Use an existing coding harness such as Codex at the center of the editable workspace. [Authoring 1](../protocol/AUTHORING.md) standardizes the handoff to the receiving provider. It leaves tool design, programming language and model choice open. The [simulation study](validation/authoring/README.md) separates reusing a design tool from copying the resulting motion. A verifier can initiate another design task even when the local monitor never asked for help.
 
+## Reusing ways to solve new problems
+
+Weftlark takes its name from two images, a bird building a nest and a knitter combining familiar stitches into a new pattern. Move the nest to a different fork. The old twig positions may be useless, but the builder can still reuse ways of securing a first twig and checking its support.
+
+Consider an experienced paper folder designing a new bird. Finger movements, a straightedge technique and a crane diagram each save different work. A method for designing crease patterns can produce a new diagram. A habit of testing an uncertain fold on scrap paper can guide the designer across many shapes. Check the fold on different paper, test the design method on unseen shapes, and include wasted paper and rework when evaluating the choice to experiment. These are different claims about reuse, with no fixed number of control layers.
+
+A planner may introduce an information-gathering goal during ordinary work, before a fault or an interrupt. An obscured right wrist view may prompt a request for a side view from the left wrist. The reusable part might be how to identify what is missing, obtain evidence and decide when to stop looking. Another robot may use a different sensor. A hypothesis remains a proposal until checked, and a physical probe needs its own authority.
+
 ## System boundaries
 
 - **Perception and state estimation** maintain estimates of the body, objects, space and contacts. Keep capture and arrival times. During an occlusion, retain the age of the last measurement and label predictions separately.
@@ -89,6 +97,8 @@ An execution environment supplies measurements for its own run. An internal mode
 A hand, a robot or a swarm can each own a task, memory, skills and a selection history. A collective can itself fill a role in a larger collective. Members may learn independently, share a candidate, refuse a task or roll back locally. Each resource retains its own final writer. A fleet must demonstrate its joint outcome. Two vehicles can both follow their schedules and still occupy the same crossing.
 
 [Collective 1](../protocol/COLLECTIVE.md) separates transferable task entries from the recipient's private fit. Transferring a left-hand skill may require a reflection, a joint permutation and new zeros. Two AGVs of the same design can require different mounting corrections. Compatible chassis behavior does not establish arm capability or clearance. Merge relative to a known common selection, explicitly resolve divergent edits and qualify the result on the recipient. A change of member selection invalidates the old group combination, including a return to previously selected content. See the [synthetic comparisons](validation/collective/README.md).
+
+[Sharing within a collective](../protocol/SHARING.md) distinguishes a live observation, a delegated job, an acquired method and a joint skill. Ask what the recipient can do after the source leaves. In a [two-slide MuJoCo comparison](validation/codex/README.md), exchanging the final action tables passed 3 of 36 cases. Sharing the tool that generated them and fitting and practicing separately passed 36 of 36. This comparison does not measure time saved against learning from scratch. The [Rust directory example](../crates/wire/examples/share_catalog.rs) finds portable entries and checks their bytes before any local selection.
 
 ## Industrial AGVs
 
