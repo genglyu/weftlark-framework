@@ -6,6 +6,8 @@
 
 [接球案例](validation/catch/README.md)在两种引擎的原生步进中使用同一份局部记忆和验收器。练习与版本选择可以在 MuJoCo 上完成。
 
+**怎样选择推演细节。** 比较路线时，枝境可以只保留下一段能否接续。若跨栏后起步失稳，回到物理引擎核对落脚与支撑。若问题是新目标来不及到达，再考察采样、固件计算、总线排队和旧目标保持。[zLLM 步态案例与对照设计](../protocol/CO-SIMULATION.md)给出这几种判断的依据。文中的 QEMU 与电气联合仿真来自外部项目，当前织翎适配器没有接入该链路。
+
 ## 运行方式
 
 这是可选的、同步的仿真入口。装载时用独立的 [PyO3 工作区](../bindings/python/Cargo.toml)把 Rust 编译成 Python 模块。构建和测试使用 Linux x86_64，扩展采用 [CPython 的稳定 ABI](https://pyo3.rs/v0.30.1/building-and-distribution.html)。控制周期内由同一进程的仿真适配器调 Rust。普通 Rust 核心、JSON Lines 工具和可选仿真绑定分别构建。
