@@ -1,0 +1,139 @@
+{
+  "compilation": {
+    "mean_ns": 154.181640625,
+    "median_ns": 139.0,
+    "n": 2048,
+    "p95_ns": 239
+  },
+  "distinct_compilations": 2048,
+  "environment": {
+    "cpu_affinity": [
+      4
+    ],
+    "cpu_count": 24,
+    "cpu_model": "Intel(R) Core(TM) Ultra 9 285K",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "perf_counter": {
+      "adjustable": false,
+      "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+      "monotonic": true,
+      "resolution": 1e-09
+    },
+    "pid": 2,
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "process_time": {
+      "adjustable": false,
+      "implementation": "clock_gettime(CLOCK_PROCESS_CPUTIME_ID)",
+      "monotonic": true,
+      "resolution": 1e-09
+    },
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "gc_disabled_during_measurement": true,
+  "hot_raw": {
+    "compiled": {
+      "mean_ns": 193.86595662434897,
+      "median_ns": 184.0,
+      "n": 98304,
+      "p95_ns": 277
+    },
+    "direct": {
+      "mean_ns": 258.5896504720052,
+      "median_ns": 255.0,
+      "n": 98304,
+      "p95_ns": 297
+    },
+    "search": {
+      "mean_ns": 5360.117828369141,
+      "median_ns": 5253.0,
+      "n": 98304,
+      "p95_ns": 6242
+    },
+    "timer": {
+      "mean_ns": 49.05547078450521,
+      "median_ns": 47.0,
+      "n": 98304,
+      "p95_ns": 62
+    }
+  },
+  "mismatch_examples": [],
+  "repeats": 6,
+  "requests": 16384,
+  "sampling": "All frozen round 96 matched/shared holdout requests, one per holdout row. All worlds and arms checked for action and outcome equivalence.",
+  "timing_note": "Raw per-call wall times include timer and dispatch overhead; timer is an empty function control. Batch CPU and wall times include loop overhead. Compilation measured once per distinct (k_hat, gain), after verification has warmed the interpreter.",
+  "verification": [
+    {
+      "action_disagreements": 0,
+      "arm": "coordinated",
+      "compiled_pass": 16093,
+      "direct_pass": 16093,
+      "n": 16384,
+      "search_pass": 16093,
+      "world": "matched"
+    },
+    {
+      "action_disagreements": 0,
+      "arm": "independent",
+      "compiled_pass": 15323,
+      "direct_pass": 15323,
+      "n": 16384,
+      "search_pass": 15323,
+      "world": "matched"
+    },
+    {
+      "action_disagreements": 0,
+      "arm": "shared",
+      "compiled_pass": 16078,
+      "direct_pass": 16078,
+      "n": 16384,
+      "search_pass": 16078,
+      "world": "matched"
+    },
+    {
+      "action_disagreements": 0,
+      "arm": "staggered",
+      "compiled_pass": 15347,
+      "direct_pass": 15347,
+      "n": 16384,
+      "search_pass": 15347,
+      "world": "matched"
+    },
+    {
+      "action_disagreements": 0,
+      "arm": "coordinated",
+      "compiled_pass": 5066,
+      "direct_pass": 5066,
+      "n": 16384,
+      "search_pass": 5066,
+      "world": "shifted"
+    },
+    {
+      "action_disagreements": 0,
+      "arm": "independent",
+      "compiled_pass": 15323,
+      "direct_pass": 15323,
+      "n": 16384,
+      "search_pass": 15323,
+      "world": "shifted"
+    },
+    {
+      "action_disagreements": 0,
+      "arm": "shared",
+      "compiled_pass": 5059,
+      "direct_pass": 5059,
+      "n": 16384,
+      "search_pass": 5059,
+      "world": "shifted"
+    },
+    {
+      "action_disagreements": 0,
+      "arm": "staggered",
+      "compiled_pass": 15365,
+      "direct_pass": 15365,
+      "n": 16384,
+      "search_pass": 15365,
+      "world": "shifted"
+    }
+  ]
+}

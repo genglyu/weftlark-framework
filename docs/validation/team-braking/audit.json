@@ -1,0 +1,351 @@
+{
+  "checks": {
+    "curves": 49664,
+    "snapshots": 49664,
+    "trials": 196608
+  },
+  "deployment": {
+    "matched/coordinated": {
+      "n": 16384,
+      "passed": 16093
+    },
+    "matched/independent": {
+      "n": 16384,
+      "passed": 15323
+    },
+    "matched/shared": {
+      "n": 16384,
+      "passed": 16078
+    },
+    "matched/staggered": {
+      "n": 16384,
+      "passed": 15347
+    },
+    "shifted/coordinated": {
+      "n": 16384,
+      "passed": 5066
+    },
+    "shifted/independent": {
+      "n": 16384,
+      "passed": 15323
+    },
+    "shifted/shared": {
+      "n": 16384,
+      "passed": 5059
+    },
+    "shifted/staggered": {
+      "n": 16384,
+      "passed": 15365
+    }
+  },
+  "deployment_timing": {
+    "matched_shared_action_checksum": 2079344,
+    "note": "Timing observations checked for dimensions and batch checksums, not remeasured.",
+    "repeats": 6,
+    "reported_hot_raw": {
+      "compiled": {
+        "mean_ns": 192.65913899739584,
+        "median_ns": 182.0,
+        "n": 98304,
+        "p95_ns": 280
+      },
+      "direct": {
+        "mean_ns": 262.37335205078125,
+        "median_ns": 259.0,
+        "n": 98304,
+        "p95_ns": 304
+      },
+      "search": {
+        "mean_ns": 5908.20610555013,
+        "median_ns": 5814.0,
+        "n": 98304,
+        "p95_ns": 6763
+      },
+      "timer": {
+        "mean_ns": 48.215352376302086,
+        "median_ns": 46.0,
+        "n": 98304,
+        "p95_ns": 61
+      }
+    },
+    "requests": 16384
+  },
+  "worlds": {
+    "matched": {
+      "arms": {
+        "coordinated": {
+          "achieved": 64,
+          "censored_mean_practice": 56.25,
+          "checkpoints": {
+            "24": {
+              "mean_passed_of_256": 239.234375,
+              "mean_weakest_car_passed_of_64": 57.609375
+            },
+            "48": {
+              "mean_passed_of_256": 248.625,
+              "mean_weakest_car_passed_of_64": 60.609375
+            },
+            "96": {
+              "mean_passed_of_256": 251.453125,
+              "mean_weakest_car_passed_of_64": 61.71875
+            }
+          },
+          "full_training_cpu_ns": {
+            "mean": 365764.546875,
+            "n": 64
+          },
+          "seeds": 64
+        },
+        "independent": {
+          "achieved": 64,
+          "censored_mean_practice": 188.1875,
+          "checkpoints": {
+            "24": {
+              "mean_passed_of_256": 191.59375,
+              "mean_weakest_car_passed_of_64": 40.359375
+            },
+            "48": {
+              "mean_passed_of_256": 221.40625,
+              "mean_weakest_car_passed_of_64": 50.59375
+            },
+            "96": {
+              "mean_passed_of_256": 239.421875,
+              "mean_weakest_car_passed_of_64": 56.78125
+            }
+          },
+          "full_training_cpu_ns": {
+            "mean": 265041.234375,
+            "n": 64
+          },
+          "seeds": 64
+        },
+        "shared": {
+          "achieved": 64,
+          "censored_mean_practice": 52.1875,
+          "checkpoints": {
+            "24": {
+              "mean_passed_of_256": 239.53125,
+              "mean_weakest_car_passed_of_64": 58.015625
+            },
+            "48": {
+              "mean_passed_of_256": 247.09375,
+              "mean_weakest_car_passed_of_64": 60.328125
+            },
+            "96": {
+              "mean_passed_of_256": 251.21875,
+              "mean_weakest_car_passed_of_64": 61.59375
+            }
+          },
+          "full_training_cpu_ns": {
+            "mean": 364966.9375,
+            "n": 64
+          },
+          "seeds": 64
+        },
+        "staggered": {
+          "achieved": 64,
+          "censored_mean_practice": 178.125,
+          "checkpoints": {
+            "24": {
+              "mean_passed_of_256": 192.25,
+              "mean_weakest_car_passed_of_64": 40.671875
+            },
+            "48": {
+              "mean_passed_of_256": 222.90625,
+              "mean_weakest_car_passed_of_64": 50.125
+            },
+            "96": {
+              "mean_passed_of_256": 239.796875,
+              "mean_weakest_car_passed_of_64": 56.953125
+            }
+          },
+          "full_training_cpu_ns": {
+            "mean": 264406.421875,
+            "n": 64
+          },
+          "seeds": 64
+        }
+      },
+      "comparisons": {
+        "independent_over_shared": {
+          "both_achieved": 64,
+          "cpu_ratio_of_means": 2.5293457509504127,
+          "practice": {
+            "ci95": [
+              3.2554301285130918,
+              3.9867733592997445
+            ],
+            "ratio": 3.605988023952096
+          }
+        },
+        "staggered_over_coordinated": {
+          "both_achieved": 64,
+          "cpu_ratio_of_means": 2.2346864459294338,
+          "practice": {
+            "ci95": [
+              2.820712330558896,
+              3.5751290451834916
+            ],
+            "ratio": 3.1666666666666665
+          }
+        }
+      },
+      "equal_cpu_and_practice": {
+        "coordinated": {
+          "mean_passed_of_256": 250.0,
+          "mean_round": 69.25
+        },
+        "independent": {
+          "mean_passed_of_256": 239.296875,
+          "mean_round": 95.15625
+        },
+        "shared": {
+          "mean_passed_of_256": 249.84375,
+          "mean_round": 69.46875
+        },
+        "staggered": {
+          "mean_passed_of_256": 239.875,
+          "mean_round": 95.453125
+        }
+      }
+    },
+    "shifted": {
+      "arms": {
+        "coordinated": {
+          "achieved": 0,
+          "censored_mean_practice": 384.0,
+          "checkpoints": {
+            "24": {
+              "mean_passed_of_256": 81.265625,
+              "mean_weakest_car_passed_of_64": 10.90625
+            },
+            "48": {
+              "mean_passed_of_256": 79.546875,
+              "mean_weakest_car_passed_of_64": 11.03125
+            },
+            "96": {
+              "mean_passed_of_256": 79.15625,
+              "mean_weakest_car_passed_of_64": 11.328125
+            }
+          },
+          "full_training_cpu_ns": {
+            "mean": 363442.9375,
+            "n": 64
+          },
+          "seeds": 64
+        },
+        "independent": {
+          "achieved": 64,
+          "censored_mean_practice": 186.0625,
+          "checkpoints": {
+            "24": {
+              "mean_passed_of_256": 191.140625,
+              "mean_weakest_car_passed_of_64": 40.09375
+            },
+            "48": {
+              "mean_passed_of_256": 221.109375,
+              "mean_weakest_car_passed_of_64": 50.203125
+            },
+            "96": {
+              "mean_passed_of_256": 239.421875,
+              "mean_weakest_car_passed_of_64": 56.640625
+            }
+          },
+          "full_training_cpu_ns": {
+            "mean": 262701.359375,
+            "n": 64
+          },
+          "seeds": 64
+        },
+        "shared": {
+          "achieved": 0,
+          "censored_mean_practice": 384.0,
+          "checkpoints": {
+            "24": {
+              "mean_passed_of_256": 81.96875,
+              "mean_weakest_car_passed_of_64": 10.90625
+            },
+            "48": {
+              "mean_passed_of_256": 79.984375,
+              "mean_weakest_car_passed_of_64": 10.671875
+            },
+            "96": {
+              "mean_passed_of_256": 79.046875,
+              "mean_weakest_car_passed_of_64": 10.890625
+            }
+          },
+          "full_training_cpu_ns": {
+            "mean": 362409.375,
+            "n": 64
+          },
+          "seeds": 64
+        },
+        "staggered": {
+          "achieved": 64,
+          "censored_mean_practice": 177.5625,
+          "checkpoints": {
+            "24": {
+              "mean_passed_of_256": 192.265625,
+              "mean_weakest_car_passed_of_64": 40.625
+            },
+            "48": {
+              "mean_passed_of_256": 222.59375,
+              "mean_weakest_car_passed_of_64": 50.0625
+            },
+            "96": {
+              "mean_passed_of_256": 240.078125,
+              "mean_weakest_car_passed_of_64": 57.15625
+            }
+          },
+          "full_training_cpu_ns": {
+            "mean": 262388.390625,
+            "n": 64
+          },
+          "seeds": 64
+        }
+      },
+      "comparisons": {
+        "independent_over_shared": {
+          "both_achieved": 0,
+          "cpu_ratio_of_means": null,
+          "practice": {
+            "ci95": [
+              0.45458577473958334,
+              0.5148111979166666
+            ],
+            "ratio": 0.4845377604166667
+          }
+        },
+        "staggered_over_coordinated": {
+          "both_achieved": 0,
+          "cpu_ratio_of_means": null,
+          "practice": {
+            "ci95": [
+              0.435546875,
+              0.4895833333333333
+            ],
+            "ratio": 0.46240234375
+          }
+        }
+      },
+      "equal_cpu_and_practice": {
+        "coordinated": {
+          "mean_passed_of_256": 78.46875,
+          "mean_round": 69.078125
+        },
+        "independent": {
+          "mean_passed_of_256": 239.359375,
+          "mean_round": 95.1875
+        },
+        "shared": {
+          "mean_passed_of_256": 79.484375,
+          "mean_round": 69.28125
+        },
+        "staggered": {
+          "mean_passed_of_256": 240.078125,
+          "mean_round": 95.28125
+        }
+      }
+    }
+  }
+}

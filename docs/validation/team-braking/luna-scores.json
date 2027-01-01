@@ -1,0 +1,61 @@
+{
+  "n": 32,
+  "input_mismatches": [],
+  "scores": {
+    "oracle": {
+      "optimal": 32,
+      "physical_pass": 31,
+      "invalid": 0,
+      "errors": []
+    },
+    "compiled": {
+      "optimal": 32,
+      "physical_pass": 31,
+      "invalid": 0,
+      "errors": []
+    },
+    "no_tools": {
+      "optimal": 32,
+      "physical_pass": 31,
+      "invalid": 0,
+      "errors": []
+    },
+    "python_allowed": {
+      "optimal": 32,
+      "physical_pass": 31,
+      "invalid": 0,
+      "errors": []
+    },
+    "turn1": {
+      "optimal": 32,
+      "physical_pass": 31,
+      "invalid": 0,
+      "errors": []
+    },
+    "turn2": {
+      "optimal": 31,
+      "physical_pass": 31,
+      "invalid": 0,
+      "errors": [
+        {
+          "i": 5,
+          "action": 163,
+          "optimal": 164
+        }
+      ]
+    }
+  },
+  "oracle_misses": [
+    {
+      "seed": 41031,
+      "car": 3,
+      "surface": 7,
+      "case": 7,
+      "u": 132,
+      "target": 0.8105429561621007,
+      "predicted": 0.81398454984,
+      "actual": 0.8617573246537822,
+      "error_fraction": 0.06318526131444058
+    }
+  ]
+}
