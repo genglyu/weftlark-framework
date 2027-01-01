@@ -1,6 +1,6 @@
 # 什么时候值得先粗算
 
-同一套[推演方法选择](../../../protocol/METHODS.md)用于滑台余量和队列耗时。**先粗算在滑台上少调用了 99 次量具算法，在队列上只省了 9 次求和，额外粗算的代价超过了节省。** 本例给两步分别指定 1、4 ms 的逻辑成本，所有时间均为假设。量具读数已经采集，跳过算法不节省采样。
+同一套[推演方法选择](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/methods.md)用于滑台余量和队列耗时。**先粗算在滑台上少调用了 99 次量具算法，在队列上只省了 9 次求和，额外粗算的代价超过了节省。** 本例给两步分别指定 1、4 ms 的逻辑成本，所有时间均为假设。量具读数已经采集，跳过算法不节省采样。
 
 ## 滑台的末端会不会越过挡板
 
@@ -37,7 +37,7 @@
 
 ## 复核
 
-从框架根目录运行。[脚本](check.py)核对[示例](../../../examples/rust/wire/method_choice.rs)的快照、运行绑定、方法、分支、调用时间、跳过原因、轨迹及 [Forecast 1](../../../protocol/FORECAST.md) 答复。[结果](results.json)共 514 条原输出，每版各 250 个格点和 7 个演示例。四个演示例重复格点。原有效的 256 份答复涉及 252 个不同问题，换到修订版一律失效。另将 260 条失败或未知答复强行指定为推荐，均被拒绝。两个读端同读合计 1,030 条。
+从框架根目录运行。[脚本](check.py)核对[示例](../../../examples/rust/wire/method_choice.rs)的快照、运行绑定、方法、分支、调用时间、跳过原因、轨迹及 [Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) 答复。[结果](results.json)共 514 条原输出，每版各 250 个格点和 7 个演示例。四个演示例重复格点。原有效的 256 份答复涉及 252 个不同问题，换到修订版一律失效。另将 260 条失败或未知答复强行指定为推荐，均被拒绝。两个读端同读合计 1,030 条。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --offline --release --bin weftlark-forecast

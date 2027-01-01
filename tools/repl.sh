@@ -13,4 +13,4 @@ if [ -z "${CLANG_REPL:-}" ]; then
 fi
 : "${CLANG_REPL:?Set CLANG_REPL to the path of clang-repl (tested with 21)}"
 exec "$CLANG_REPL" "--Xcc=-std=c++${WEFTLARK_CXX_STANDARD:-26}" \
-    --Xcc="-I$root/include" --Xcc="-I$root/tools" "$@"
+    --Xcc="-I$root/cpp/include" --Xcc="-I$root/cpp/tools" "$@"

@@ -2,6 +2,8 @@
 
 示例是框架的下游应用。核心和组件均可在没有本目录时构建。这里的命令从**仓库根目录**运行。示例工作区需要本机组件清单和 Cargo 索引，准备方法见[安装说明](../docs/installation.zh-CN.md)。
 
+Rust 核心示例放在 [rust/core](rust/core)，对照的 [C++ 示例](cpp/skills.cpp) 通过根 CMake 清单单独构建。原有的 Cargo 目标名和命令保持不变。新项目可参考[扩展命名](../docs/naming.md)与[贡献规范](../CONTRIBUTING.md)。
+
 ## 选一个例子
 
 临时运行用 `cargo run`。保留可执行程序用 [`cargo install`](https://doc.rust-lang.org/cargo/commands/cargo-install.html) 选定名称和安装前缀。
@@ -12,7 +14,7 @@ cargo install --locked --path examples --features core --example skills --root "
 build/demo/bin/skills
 ```
 
-[双资源例](skills.rs)里手部和底盘争用一个注意力名额。两者都交还了资源，只有底盘有足够的成功证据。
+[双资源例](rust/core/skills.rs)里手部和底盘争用一个注意力名额。两者都交还了资源，只有底盘有足够的成功证据。
 
 [清单](Cargo.toml)用 [`required-features`](https://doc.rust-lang.org/cargo/reference/cargo-targets.html#the-required-features-field) 声明每个目标所需的特性。没有默认开启的组。按组编译可用 `cargo build --manifest-path examples/Cargo.toml --locked --features grove --examples`。
 

@@ -1,4 +1,4 @@
-//! Receiver-owned Robo Harness for the optional ADAPTATION.md example.
+//! Receiver-owned Robo Harness for the optional protocol/examples/learning/adaptation.md example.
 //!
 //! This runs outside the control loop. The host verifies the complete source,
 //! mapping, evidence, current context and authorization before building a

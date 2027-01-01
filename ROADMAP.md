@@ -10,7 +10,26 @@ The framework implements the language-independent protocol. The priorities below
 - **扩展**　[组件宿主](docs/components.zh-CN.md)管理服务调用和退场。[外部应用](examples/hotplug/README.md)展示同名成员换代。软件清理与设备退出分别记录。
 - **研究工具**　[枝境](docs/grove.zh-CN.md)比较策略，[物理引擎](docs/engines.zh-CN.md)检验物理过程。[交互界面](docs/interaction.zh-CN.md)可选。当前结果按对应实验的初态、证据与时限解释。
 - **互操作**　[协议](https://github.com/genglyu/weftlark-protocol/blob/main/README.md)独立维护，框架固定其提交。Rust 与独立 Python 实现可对读基础轨迹，保留的 C++ 实现供对照。
-- **形式化验证**　[数学语义](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b0603382c5256579bf9340bf9c/FORMAL.md)覆盖单资源控制权与验收的部分性质。[Rust 有界验证](docs/verification.md)直接检查公开 API，保留实现与模型之间尚未证明的假设。
+- **形式化验证**　[数学语义](https://github.com/genglyu/weftlark-protocol/blob/7c6974bf0d8d9cf3ed77f7ecc0dfe76d19ebbfb5/FORMAL.md)覆盖单资源控制权与验收的部分性质。[Rust 有界验证](docs/verification.md)直接检查公开 API，保留实现与模型之间尚未证明的假设。
+
+## 语言支持路线
+
+**Rust 是当前主实现。** 后续分别评估 C++、Python 和 Lisp 的正式支持。每条路线独立声明覆盖的协议、工具链、平台与限制。各语言可以独立推进，共用协议轨迹和验收口径，尚无排期。新语言不增加 Rust 最小安装的依赖。
+
+| 语言 | 当前状态 | 下一步与验收 |
+| --- | --- | --- |
+| Rust | `no_std` 核心、可选组件和回放工具 | 持续验证空缓存构建、无分配器和 `alloc` 两条路径。以独立下游工程复核公开 API、设备换代、撤销和退出 |
+| C++ | [保留的对照实现](docs/cpp.zh-CN.md)，支持离线基础版与 Scope 对读 | 评估扩展原生库或增加薄绑定。先用独立 CMake 工程从安装目录链接并跑同一组轨迹，再验证跨编译、异常边界、对象寿命和厂商驱动集成 |
+| Python | [Python 原型](docs/control.md)和[仿真绑定](bindings/python/Cargo.toml)各自构建。[独立对读示例](examples/python_peer.py)随源码提供，读取子模块中的 `base/wire.json`，不在 Python 安装包内 | 规划可单独安装的开发包，明确纯 Python 路径和可选原生加速范围。在空环境导入、检查类型和错误、比较回放，验证取消与资源释放。保持独立读端用于对照 |
+| Lisp | 研究选项，尚无官方实现，方言未定 | 先比较目标运行时的包管理、数值、字符串和外部调用。首个原型从离线 JSON Lines 读取器和规则组合开始，核对大小写、时间精度、缺证和撤销，再决定是否需要原生绑定 |
+
+### 何时标记为支持
+
+1. **可复现的独立客户端。** 给出干净环境安装、最小调用、清理和移除方法。写明是独立实现、语言绑定还是外部进程适配器。用[同一套名称](docs/naming.md)跨语言往返，不丢 token、单位、整数精度或未知值。
+2. **按版本声明范围。** 提交支持矩阵和持续集成入口。基础轨迹至少包含成功、求助后撤销、角色拒绝和回执后未知。可选约定逐项列版本和未覆盖条件。共用同一个底层库的两个绑定只能检验转换与调用边界，独立性另用不同实现复核。
+3. **部署前另行评估。** 进程、线程、内存、异常、取消、垃圾回收和实时边界按目标平台测量。只有明确获得授权的执行端才能写入。离线对读通过不授予硬件权限。
+
+Multi-language support is planned per language and per protocol profile. Rust remains the primary framework. The C++ comparison, Python prototype and simulation bindings have limited scope. Lisp is exploratory. No release date or dialect has been selected.
 
 ## 第一阶段 · 让独立项目容易接入
 

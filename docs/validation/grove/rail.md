@@ -1,6 +1,6 @@
 # 用推送仿真估计枝境模型的参数
 
-[枝境](../../grove.zh-CN.md#从物理仿真到策略模型) · [协议建议](../../../protocol/METHODS.md#从物理推演取得策略模型的参数) · [Rust 示例](../../../examples/rust/grove/rail_budget.rs) · [独立复核](rail_review.py)
+[枝境](../../grove.zh-CN.md#从物理仿真到策略模型) · [协议建议](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/methods.md#从物理推演取得策略模型的参数) · [Rust 示例](../../../examples/rust/grove/rail_budget.rs) · [独立复核](rail_review.py)
 
 **两项均值都合格，逐场同时达标却只有 3/8。** 原问题是一次推送怎样到位并满足过程约束。这里另外问，如果任务还希望在 1,500 ms 内完成、求助不超过 5 次，哪种现有程序更值得继续考察？要回答这个问题，至少得保留同一次推送的耗时、求助数和结果。
 
@@ -11,7 +11,7 @@
 - **事件**从任务开始到完成原验收，包含等待和停稳。仅在 `outcome=success`、`cause=finished`、`phase=closed` 且 `target / history / constraints` 全部通过时产生完成事件。明确失败单列，其他记录保留未知。之后按时限和求助数计分。
 - **条件**固定为原实验的中阻力组、1 ms 物理步长、10 ms 控制拍、原控制与验收版本。`medium` 是实验分组。实际部署若没有辨识这种工况的依据，就不能按这个标签选表。
 - **候选**为 `medium.quality` 和 `medium.retained`。前者只按任务质量筛选推演方案，可在执行中多次求助。后者带已经保留的局部减速规则。在这批记录里后者没有求助。求助数是请求次数，无法推出注意力耗时或多人排队次序。
-- **选法**只用于排列下一步值得研究的候选。在相同的 8 个标定起点上优先选择同时达标次数多的程序。正数相同优先用局部规则，两项都为零则不选。没有要求它在全部起点上通过。要求全组通过时应使用[另一种判据](../../../protocol/ABSTRACTION.md#有限样本判据)。
+- **选法**只用于排列下一步值得研究的候选。在相同的 8 个标定起点上优先选择同时达标次数多的程序。正数相同优先用局部规则，两项都为零则不选。没有要求它在全部起点上通过。要求全组通过时应使用[另一种判据](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md#有限样本判据)。
 
 ## 数据和复算
 

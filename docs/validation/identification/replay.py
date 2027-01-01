@@ -64,7 +64,7 @@ def main():
     target = Path(sys.argv[1]).resolve()
     packets = invoke([str(target / "examples/identify_slide")], samples)
     answers = invoke([str(target / "weftlark-identify")], packets)
-    reference = invoke([sys.executable, "-IB", str(ROOT / "protocol/test_identification.py"), "--stdin"], packets)
+    reference = invoke([sys.executable, "-IB", str(ROOT / "protocol/checks/test_identification.py"), "--stdin"], packets)
     require(answers == reference, "Rust/Python disagreement")
     indices = SAMPLE_IDS if len(samples) == 56 else range(5)
     require(all(answers[i]["next"] == expected for i, expected in zip(indices, EXPECTED)),

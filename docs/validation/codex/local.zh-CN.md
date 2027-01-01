@@ -1,6 +1,6 @@
 # 哪些异常要中断，哪些值得重新练习
 
-2026-12-29 UTC · [Codex 原始交付和台架](README.md) · [原始程序](shape.py.txt) · [学习记录](../../../protocol/LEARNING.md) · [复现脚本](../../../tools/check_codex.sh)
+2026-12-29 UTC · [Codex 原始交付和台架](README.md) · [原始程序](shape.py.txt) · [学习记录](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md) · [复现脚本](../../../tools/check_codex.sh)
 
 **同一条预警适合安排复练，却可能不适合立刻打断动作。** 在一组新条件中，末拍外推打断了 23 次本来可以成功的动作。在另一组重复任务中，把这条规则用于安排下次复练，连同位置和位移检查，后续目标通过 420/420。始终保留原动作表通过 317/420。复练后的表也有适用范围，负载回到原值时继续用新表只通过 28/132。
 

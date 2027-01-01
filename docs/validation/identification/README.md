@@ -1,6 +1,6 @@
 # 谁来发现可调项，新机器怎样自己学会
 
-**2027-01-01 · 离线合成滑台**　[协议](../../../protocol/IDENTIFICATION.md) · [设计](../../architecture.zh-CN.md#把怎样适应新机也教给新机) · [Rust 适配器](../../../examples/rust/wire/identify_slide.rs) · [作者原程序](../../../examples/transfer_lab/discovered.py) · [盲测计划](../../../examples/transfer_lab/PLAN.md)
+**2027-01-01 · 离线合成滑台**　[协议](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/identification-v1.md) · [设计](../../architecture.zh-CN.md#把怎样适应新机也教给新机) · [Rust 适配器](../../../examples/rust/wire/identify_slide.rs) · [作者原程序](../../../examples/transfer_lab/discovered.py) · [盲测计划](../../../examples/transfer_lab/PLAN.md)
 
 四台来源机器给出了 32 条观测。一个轻量编码智能体自行选择六项可调参数、六个探测位置和两个验证位置，交付一份程序。36 台未见过的常规新机各自运行同一份程序，得出 36 组不同的参数，各完成 12 个目标。另有 20 台异常机没有发出目标命令。一次额外的局部扰动表明，八次观测全部相同也可能漏掉足以造成失败的模型差异。
 
@@ -70,7 +70,7 @@ y ≈ yu · u + yv · v + y0
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-wire --bin weftlark-identify
 cargo build --manifest-path examples/Cargo.toml --target-dir target --locked --release --features wire --example identify_slide
-python3 -B protocol/test_identification.py -- target/release/weftlark-identify
+python3 -B protocol/checks/test_identification.py -- target/release/weftlark-identify
 python3 -IB docs/validation/identification/replay.py target/release
 ```
 

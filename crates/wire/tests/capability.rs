@@ -6,8 +6,10 @@ use weftlark_wire::{
 };
 
 fn snapshot() -> Value {
-    let vectors: Value =
-        serde_json::from_str(include_str!("../../../protocol/capability-cases.json")).unwrap();
+    let vectors: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/runtime/capability-v1-cases.json"
+    ))
+    .unwrap();
     let mut d = vectors["sample"].clone();
     for (name, offer) in vectors["sample"]["offers"].as_object().unwrap() {
         let check = &mut d["checks"][name];

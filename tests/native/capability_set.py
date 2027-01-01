@@ -49,7 +49,7 @@ class Revisions(unittest.TestCase):
         self.archive = Archive(self.root / "objects")
         self.pins = {}
         self.h = self.reopen()
-        seed = parse((ROOT / "protocol/learning-cases.json").read_bytes())["sample"]["seed"]
+        seed = parse((ROOT / "protocol/profiles/learning/learning-v1-cases.json").read_bytes())["sample"]["seed"]
         memory = entry(
             self.archive, "cache", None, kind="memory", selection=seed | self.h.scope
         )
@@ -116,7 +116,7 @@ class Revisions(unittest.TestCase):
         self.assertEqual(self.reopen().history(), [self.first])
 
     def test_match_needs_the_current_revision_and_implementation(self):
-        sample = parse((ROOT / "protocol/capability-cases.json").read_bytes())["sample"]
+        sample = parse((ROOT / "protocol/profiles/runtime/capability-v1-cases.json").read_bytes())["sample"]
         scope = sample["scope"] | {"host": self.h.scope["subject"]}
         pin = identity(scope)
 

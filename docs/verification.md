@@ -1,8 +1,8 @@
 # What the Weftlark proofs establish
 
-[中文说明](#怎样复核一次控制权交接) · [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b0603382c5256579bf9340bf9c/FORMAL.md) · [Rust proof harnesses](../tools/verification/src/proofs.rs) · [Validation groups](validation.zh-CN.md)
+[中文说明](#怎样复核一次控制权交接) · [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/7c6974bf0d8d9cf3ed77f7ecc0dfe76d19ebbfb5/FORMAL.md) · [Rust proof harnesses](../tools/verification/src/proofs.rs) · [Validation groups](validation.zh-CN.md)
 
-The [protocol](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b0603382c5256579bf9340bf9c/SPEC.md) defines observable behavior. Its Lean proofs quantify over arbitrary finite paths in two projections. This repository uses [Kani](https://model-checking.github.io/kani/) to check bounded scenarios against the actual public `Resource::receive` implementation. Each harness calls [the runtime](../src/runtime.rs) with symbolic inputs and a recording platform. There is no alternate implementation of the gate.
+The [protocol](https://github.com/genglyu/weftlark-protocol/blob/7c6974bf0d8d9cf3ed77f7ecc0dfe76d19ebbfb5/SPEC.md) defines observable behavior. Its Lean proofs quantify over arbitrary finite paths in two projections. This repository uses [Kani](https://model-checking.github.io/kani/) to check bounded scenarios against the actual public `Resource::receive` implementation. Each harness calls [the runtime](../src/runtime.rs) with symbolic inputs and a recording platform. There is no alternate implementation of the gate.
 
 **A concrete distinction**. A verifier can establish that a task has already failed while the resource still has a valid pending command. When a condition also calls for immediate interruption, the platform must enforce it. The [paired test](../tests/execution.rs) runs the same sequence with and without a veto. Both end in `failure`. Only the path without a veto invokes the simulated writer.
 
@@ -10,10 +10,10 @@ The [protocol](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b
 
 | Rust harness | Variables and independent check | Related protocol property |
 | --- | --- | --- |
-| `commit_window` | Vary tick, TTL, expiry, deadline, arrival, commit time, sample and error within the clock domain. Vary clear, initial and requested `i32` values and positive step. Compare permission with signed `i128` time and `i64` distance arithmetic. Check the callback, returned command and retry at the exact end. | [C1 and C3](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b0603382c5256579bf9340bf9c/formal/Control.lean) · `entire_tick`, `ordered_writes` |
-| `help_and_review` | Vary measurement time, uncertainty, clearance and review time after advice at 2. Resume requires the earliest sample to be later than 2, unexpired and clear, with the request still open. No retry may reuse the old candidate. | [C2](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b0603382c5256579bf9340bf9c/formal/Control.lean) · `pending_only_running`, `proposal_origin`. The Rust check also exercises the actual clock guards. |
-| `barrier_and_regrant` | Vary both nonzero `u32` generations, including exhaustion. Revoke or veto then lift the veto. Try granting before and after exit, reuse the task and sequence, send the previous key first. Check the actual writer count and key. | [C3](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b0603382c5256579bf9340bf9c/formal/Control.lean) · `no_return`, `ordered_writes` |
-| `evidence_and_exit` | Vary delivery order at time 3, another barrier, the exit flag, prior violation and all three grades. Test acknowledgement, exit before verification, and a violation after judgement. | [C4](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b0603382c5256579bf9340bf9c/formal/Evidence.lean) · `need_new_effect`, `success_origin`, `failure_sticks` |
+| `commit_window` | Vary tick, TTL, expiry, deadline, arrival, commit time, sample and error within the clock domain. Vary clear, initial and requested `i32` values and positive step. Compare permission with signed `i128` time and `i64` distance arithmetic. Check the callback, returned command and retry at the exact end. | [C1 and C3](https://github.com/genglyu/weftlark-protocol/blob/7c6974bf0d8d9cf3ed77f7ecc0dfe76d19ebbfb5/formal/Control.lean) · `entire_tick`, `ordered_writes` |
+| `help_and_review` | Vary measurement time, uncertainty, clearance and review time after advice at 2. Resume requires the earliest sample to be later than 2, unexpired and clear, with the request still open. No retry may reuse the old candidate. | [C2](https://github.com/genglyu/weftlark-protocol/blob/7c6974bf0d8d9cf3ed77f7ecc0dfe76d19ebbfb5/formal/Control.lean) · `pending_only_running`, `proposal_origin`. The Rust check also exercises the actual clock guards. |
+| `barrier_and_regrant` | Vary both nonzero `u32` generations, including exhaustion. Revoke or veto then lift the veto. Try granting before and after exit, reuse the task and sequence, send the previous key first. Check the actual writer count and key. | [C3](https://github.com/genglyu/weftlark-protocol/blob/7c6974bf0d8d9cf3ed77f7ecc0dfe76d19ebbfb5/formal/Control.lean) · `no_return`, `ordered_writes` |
+| `evidence_and_exit` | Vary delivery order at time 3, another barrier, the exit flag, prior violation and all three grades. Test acknowledgement, exit before verification, and a violation after judgement. | [C4](https://github.com/genglyu/weftlark-protocol/blob/7c6974bf0d8d9cf3ed77f7ecc0dfe76d19ebbfb5/formal/Evidence.lean) · `need_new_effect`, `success_origin`, `failure_sticks` |
 
 Each harness also requires two reachable cases. For instance, `evidence_and_exit` must exhibit both success without exit and exit with an unknown outcome. These witnesses guard against accidentally excluding meaningful inputs. The checks do not establish equivalence of Rust and Lean for every event stream.
 
@@ -31,7 +31,7 @@ tools/check.sh proofs
 
 For a single question, use `python3 -B tools/verification/check.py --only evidence_and_exit`. The [runner](../tools/verification/check.py) checks the verifier version, exact harness name, process result, verification status and both cover goals. It sets Cargo offline for verification. Give different checkouts separate target directories if you override `CARGO_TARGET_DIR`.
 
-For comparison with the pinned model and ordinary tests, run these separately. The Lean command requires [Lean 4.24.0](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b0603382c5256579bf9340bf9c/formal/lean-toolchain). The replay command requires the optional tools workspace dependencies.
+For comparison with the pinned model and ordinary tests, run these separately. The Lean command requires [Lean 4.24.0](https://github.com/genglyu/weftlark-protocol/blob/7c6974bf0d8d9cf3ed77f7ecc0dfe76d19ebbfb5/formal/lean-toolchain). The replay command requires the optional tools workspace dependencies.
 
 ```sh
 git submodule status -- protocol
@@ -49,7 +49,7 @@ cargo test --locked --manifest-path crates/Cargo.toml -p weftlark-replay --test 
 
 ## 怎样复核一次控制权交接
 
-先看[协议数学表达](https://github.com/genglyu/weftlark-protocol/blob/a6b13d2d3fede4b0603382c5256579bf9340bf9c/FORMAL.md)中的假设，再按问题挑选上表的一项 Rust 验证。模型回答任意有限路径上哪些性质成立。实现检查把一段具体的交互顺序固定下来，在声明的输入范围内用符号变量覆盖不同取值，核对实际调用和返回。普通回放继续负责检查报文、拒绝码和跨实现的一致性。
+先看[协议数学表达](https://github.com/genglyu/weftlark-protocol/blob/7c6974bf0d8d9cf3ed77f7ecc0dfe76d19ebbfb5/FORMAL.md)中的假设，再按问题挑选上表的一项 Rust 验证。模型回答任意有限路径上哪些性质成立。实现检查把一段具体的交互顺序固定下来，在声明的输入范围内用符号变量覆盖不同取值，核对实际调用和返回。普通回放继续负责检查报文、拒绝码和跨实现的一致性。
 
 例如同一时刻先收到效果记录再结束任务，旧记录不能用于这次验收。交换交付顺序，若采样下界也足够晚，任务可以成功，资源仍可处于退出中。运行 `python3 -B tools/verification/check.py --only evidence_and_exit` 核对这条路径。只想看消息格式可运行 `python3 -B protocol/reference.py --case T-31`。
 

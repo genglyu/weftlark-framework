@@ -2,7 +2,7 @@
 
 **建议先接 Pi RPC，保留 dsh ACP 入口，把 Cordis 用在工作区内部。** 织翎内置的是接收方的任务、证据和版本约束。Pi、dsh 和已有的 [Codex 对照](validation/codex/README.md)都能作为作者。固定技能不依赖其中任何一个进程在线。
 
-[协议接入例](../protocol/ADAPTATION.md) · [Rust 接收端](../crates/wire/src/harness.rs) · [合成调参](../examples/rust/wire/robo_harness.rs) · [本机握手与隔离实测](validation/harness/README.md)
+[协议接入例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/adaptation.md) · [Rust 接收端](../crates/wire/src/harness.rs) · [合成调参](../examples/rust/wire/robo_harness.rs) · [本机握手与隔离实测](validation/harness/README.md)
 
 模型交付后，见[机器人工作区与安全围栏的设计对照](harness-safety.zh-CN.md)。其中的[离线检查器](../examples/rust/wire/plan_review.rs)给出路径冲突位置和缺少的证据。[接球试验](validation/reaction/README.md)将计算变快、改变动作时刻和减少观测分开复核。
 
@@ -21,7 +21,7 @@
 | 当前任务的高层咨询 | 新观察意图、限时计划、一次性动作建议 | 预算足够才发出 `ask`。建议经重新取证、恢复检查和最终写入检查，失效的答复不能补发 |
 | 异步代码制作 | 工具、推演程序、诊断、技能或拟合参数候选 | 在另一个工作区试验。独立复测、选择、装载和本次执行许可分开。事后验收也能发起工作 |
 
-本机先用执行时钟从最迟有效干预时刻扣除重观测、复核、写入到生效及钟差的保守上界。没有可证明的剩余窗口就不能把保护寄托于这次答复。允许继续保持、转入哪条退路、能否在动作中途切换，由已验证的 [Transition](../protocol/TRANSITION.md) 与 [Use 2](../protocol/USE2.md) 决定。智能体进程退出、授权撤销、写入已停止和机构已停稳需要各自的证据。
+本机先用执行时钟从最迟有效干预时刻扣除重观测、复核、写入到生效及钟差的保守上界。没有可证明的剩余窗口就不能把保护寄托于这次答复。允许继续保持、转入哪条退路、能否在动作中途切换，由已验证的 [Transition](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/transition-v1.md) 与 [Use 2](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.md) 决定。智能体进程退出、授权撤销、写入已停止和机构已停稳需要各自的证据。
 
 ## 为什么先选 Pi，怎样保留 Cordis
 

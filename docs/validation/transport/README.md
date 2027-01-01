@@ -1,6 +1,6 @@
 # 同一批事件经 ROS 2 传递后能否复现
 
-2026-12-29 · [协议通信边界](../../../protocol/TRANSPORT.md) · [回放程序](../../../examples/ros2_replay.py) · [Jazzy 记录](jazzy.json) · [Lyrical 记录](lyrical.json)
+2026-12-29 · [协议通信边界](https://github.com/genglyu/weftlark-protocol/blob/main/guides/transport.md) · [回放程序](../../../examples/ros2_replay.py) · [Jazzy 记录](jazzy.json) · [Lyrical 记录](lyrical.json)
 
 **两套镜像都通过 308 个案例、1,054 个请求及其回复。** 每套双向发送 2,108 条消息。最大请求 9,819,948 字节，最大回复 459,574 字节。Jazzy 使用 Linux amd64 镜像，Lyrical 使用 Linux arm64 镜像，在本机 amd64 上跨架构运行。两套均使用 `rmw_fastrtps_cpp`。已经配置的 SLAM 服务和设备没有接入。
 
@@ -9,7 +9,7 @@
 3. 容器禁用外部网络，只读挂载中继脚本。两个本地 ROS 2 节点经两个话题交替传递原始请求和对应的原始回复，每次只允许一条在途。`UInt8MultiArray` 保留空字节、重复字段和其他不合法的 JSON 样本，接收端仍能按协议判断。
 4. 比较双向原始字节流，重启 Rust 接收器，重新处理从 ROS 2 取回的每条请求。再次比较全部回复。过程中任务、技能和授权逻辑没有导入 ROS 2。
 
-这是本机回放，未测多主机网络、真实重连或负载下的时限。相同的决策要求输入顺序、授权和实际到达条件等价。真实执行不能照抄回放者的身份与时刻，应由受信接收端绑定角色、读取时钟，独立处理静默和超时。见[通信边界](../../../protocol/TRANSPORT.md)。
+这是本机回放，未测多主机网络、真实重连或负载下的时限。相同的决策要求输入顺序、授权和实际到达条件等价。真实执行不能照抄回放者的身份与时刻，应由受信接收端绑定角色、读取时钟，独立处理静默和超时。见[通信边界](https://github.com/genglyu/weftlark-protocol/blob/main/guides/transport.md)。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --workspace --release

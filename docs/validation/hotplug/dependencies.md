@@ -6,7 +6,7 @@
 
 **2026-12-30　协议 0.2，子模块 `f58bbd0`。** 64 个工位各有自己的时钟适配器，却可能同时依赖一个上游。上游在 1 号工位检查时失效。27 个工位已经检查过，余下 37 个都应否决。故障到登记相隔 1.5 ms 时，`Host::access` 对其中 22 个仍返回 `ok`。如果只坏 1 号工位的读端，全场停用会多拦 36 个。
 
-这两种情况都需要知道**这次绑定实际选中了哪些端口，以及这些端口的连续证据覆盖到什么时候**。沿用 [Membership 1](../../../protocol/MEMBERSHIP.md) 和 [Use 1](../../../protocol/USE.md) 的职责划分。没有修改协议和宿主运行逻辑。本次只检验合成单时钟域内的接入判断。所有 `actual` 都是 `null`，没有设备写入、生产授权或时延实测。
+这两种情况都需要知道**这次绑定实际选中了哪些端口，以及这些端口的连续证据覆盖到什么时候**。沿用 [Membership 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/membership-v1.md) 和 [Use 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v1.md) 的职责划分。没有修改协议和宿主运行逻辑。本次只检验合成单时钟域内的接入判断。所有 `actual` 都是 `null`，没有设备写入、生产授权或时延实测。
 
 ## 四个时刻各回答一个问题
 

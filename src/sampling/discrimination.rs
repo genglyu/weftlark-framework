@@ -3,7 +3,7 @@
 //! Every alternative is an envelope over possible **reported** values,
 //! including instrument error. Each grade concerns the same next decision.
 //! This helper can narrow that set, never delegate, write, or release.
-//! See protocol/DISCRIMINATION.md for the host's evidence obligations.
+//! See protocol/examples/decisions/discrimination.md for the host's evidence obligations.
 
 use super::{Frame, Status, Window};
 use crate::residual::{Band, valid};

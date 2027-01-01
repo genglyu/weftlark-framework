@@ -11,7 +11,7 @@ from weftlark.residual import check
 
 
 def records():
-    base = parse(Path("protocol/residual-cases.json").read_bytes())["sample"]
+    base = parse(Path("protocol/profiles/execution/residual-v1-cases.json").read_bytes())["sample"]
     top = 2**63 - 1
     for offset, t, error, ready, now, ack, quality in itertools.product(
         (0, top - 36),

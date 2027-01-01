@@ -22,10 +22,14 @@ fn context(subject: &str) -> Value {
 }
 
 fn origin(subject: &str, parameters: &[u8]) -> Value {
-    let mut lock: Value =
-        serde_json::from_str(include_str!("../../../protocol/lock-cases.json")).unwrap();
-    let mut learning: Value =
-        serde_json::from_str(include_str!("../../../protocol/learning-cases.json")).unwrap();
+    let mut lock: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/runtime/lock-v1-cases.json"
+    ))
+    .unwrap();
+    let mut learning: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/learning/learning-v1-cases.json"
+    ))
+    .unwrap();
     let ctx = context(subject);
     let unit = json!({
         "collective":"1", "context":hex(&manifest_id(&ctx)), "local":key(parameters),

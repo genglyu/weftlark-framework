@@ -25,16 +25,22 @@ python3 -B protocol/reference.py --case C4-01
 
 用 `--case C1-01` 对比有独立效果记录的完整路径。用 `--case T-09` 定位角色出错的提交。用 `--case W-02` 检查异常输入。这里读取的是规范预期。要判断自己的适配器是否给出同样的答复，按[快速入门](quickstart.md)构建离线接收器再运行检查器。
 
+## 按主题找文件
+
+`python3 -B protocol/reference.py --topic use-v2` 返回 `document`、`assets`、`checks` 和 `related`。所有路径相对 `protocol/`。需要枚举时用 `--topics` 或读取 [topics.json](https://github.com/genglyu/weftlark-protocol/blob/main/reference/topics.json)。主题 ID 便于跨目录调整查询。扩展版本与依赖以正文为准。这里的主题查询只在本地提供，静态 OpenAPI 仍限于基础回放。
+
+[扩展命名](naming.md)区分服务名、技能版本、设备实例与代码符号。[协议路径迁移说明](https://github.com/genglyu/weftlark-protocol/blob/main/CONTRIBUTING.md#路径迁移)列出旧路径读端需要改动的地方。
+
 ## 给智能体最少的输入
 
-1. 用 [短索引](../llms.txt) 找到 [AGENTS.md](../AGENTS.md) 和[操作速查表](../protocol/reference/OPERATIONS.md)。知道操作名时直接传给 `--operation`，不必先加载整套案例。
+1. 用 [短索引](../llms.txt) 找到 [AGENTS.md](../AGENTS.md) 和[操作速查表](https://github.com/genglyu/weftlark-protocol/blob/main/reference/OPERATIONS.md)。知道操作名时直接传给 `--operation`，不必先加载整套案例。
 2. 未知操作名或案例编号时运行 `python3 -B protocol/reference.py --catalog`。目录的 `format` 是资料格式版本，`base` 是基础协议版本。可选扩展的封装和案例仍在各自文档里。
 3. `--case` 返回 `steps`。每步的 `line` 是保留原始拼写的字符串。送给测试适配器时只加换行，避免重排键或消除重复键。`expected` 是独立预期，不能当成现场回执。
-4. 先核对原始 JSON，再校验[输入结构](../protocol/reference/event.schema.json)和[答复结构](../protocol/reference/reply.schema.json)。之后仍需重放完整前缀，核对角色、代次、时钟与状态。JSON Schema 无法恢复已被解析器丢弃的重复键或区分全部数字字面量。
+4. 先核对原始 JSON，再校验[输入结构](https://github.com/genglyu/weftlark-protocol/blob/main/reference/event.schema.json)和[答复结构](https://github.com/genglyu/weftlark-protocol/blob/main/reference/reply.schema.json)。之后仍需重放完整前缀，核对角色、代次、时钟与状态。JSON Schema 无法恢复已被解析器丢弃的重复键或区分全部数字字面量。
 
 ## 可选的静态 HTTP 接口
 
-[OpenAPI](https://spec.openapis.org/oas/v3.1.2.html)描述 HTTP 操作。织翎的[控制与通信边界](../protocol/TRANSPORT.md)允许进程内调用或不同的消息传输。这里把 OpenAPI 限定在文档查询一侧。导出的 `openapi.json` 和所有响应放在同一个目录，导出工具本身不启动服务。
+[OpenAPI](https://spec.openapis.org/oas/v3.1.2.html)描述 HTTP 操作。织翎的[控制与通信边界](https://github.com/genglyu/weftlark-protocol/blob/main/guides/transport.md)允许进程内调用或不同的消息传输。这里把 OpenAPI 限定在文档查询一侧。导出的 `openapi.json` 和所有响应放在同一个目录，导出工具本身不启动服务。
 
 ```sh
 python3 -B tools/export_reference.py --output build/reference-demo
@@ -70,7 +76,7 @@ PYTHON="$PWD/build/docs-venv/bin/python" tools/check.sh docs
 
 第一次检查只需要标准库，会明确跳过没有安装的外部校验器。第二次还会按 OpenAPI 和 JSON Schema 校验导出结果。CI 单独安装开发依赖，默认核心、查询、导出均不依赖这些包。
 
-修改基础字段或案例时，在协议仓按[生成说明](../protocol/GETTING_STARTED.md)更新派生文件和独立测试。框架更新子模块后，运行 `python3 -B tools/export_reference.py --write` 刷新 [docs/openapi.json](openapi.json)，检查差异和文档测试。生成过程不更新控制器、不替换协议提交、不发布网页。
+修改基础字段或案例时，在协议仓按[生成说明](https://github.com/genglyu/weftlark-protocol/blob/main/guides/getting-started.md)更新派生文件和独立测试。框架更新子模块后，运行 `python3 -B tools/export_reference.py --write` 刷新 [docs/openapi.json](openapi.json)，检查差异和文档测试。生成过程不更新控制器、不替换协议提交、不发布网页。
 
 ## English summary
 

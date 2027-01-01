@@ -32,10 +32,14 @@ fn unit(ctx: &Value, shared: Value, fit: &[u8]) -> Value {
 
 fn publication() -> Value {
     // Build the synthetic sender's original record from the protocol fixtures.
-    let lock: Value =
-        serde_json::from_str(include_str!("../../../protocol/lock-cases.json")).unwrap();
-    let learning: Value =
-        serde_json::from_str(include_str!("../../../protocol/learning-cases.json")).unwrap();
+    let lock: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/runtime/lock-v1-cases.json"
+    ))
+    .unwrap();
+    let learning: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/learning/learning-v1-cases.json"
+    ))
+    .unwrap();
     let ctx = context("A");
     let shared = json!({"gate":key(GATE), "recheck":key(RECHECK)});
     let memory = unit(&ctx, shared, b"A.zero=4");

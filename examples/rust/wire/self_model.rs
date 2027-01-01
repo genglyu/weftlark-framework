@@ -1,4 +1,4 @@
-//! One JSON line per calculation in protocol/SELF-MODEL.md.
+//! One JSON line per calculation in protocol/examples/decisions/self-model.md.
 #![forbid(unsafe_code)]
 use serde_json::{Value, json};
 use std::io::{self, BufRead, Write};

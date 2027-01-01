@@ -1,6 +1,6 @@
 # 邻车帮忙读到标签，工位何时还能用
 
-[异步互助](../../../protocol/ASSISTANCE.md) · [整包格式](../../../protocol/assistance-example.json) · [Rust 复核](../../../crates/wire/src/assistance.rs) · [档案核对](archive.py) · [投影](projection.py) · [回放与计分](replay.py) · [结果摘要](summary.json)
+[异步互助](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/assistance.md) · [整包格式](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/assistance-example.json) · [Rust 复核](../../../crates/wire/src/assistance.rs) · [档案核对](archive.py) · [投影](projection.py) · [回放与计分](replay.py) · [结果摘要](summary.json)
 
 **读到了什么、何时采用、之后托盘是否仍是原来那一件，须分别证明。** 2026-12-30 只读复核 SLAM 合成归档 `peer_sensing_HHJqSILe`。C 的本地读码器失效，请 D 观察。读端以查询开始为零点，须在 270 ms 前或当时就绪，末查要给使用留出 2 ms，最迟使用必须严格早于 273 ms。工位在 300 ms 决定是否引用结论。此时原始观测已经过期。
 

@@ -1,6 +1,6 @@
 # 织翎的实现语言、设备依赖和局部反馈
 
-[框架接入](../../framework.zh-CN.md) · [协议设计先例](../../../protocol/REFERENCES.md) · [Agent 快速编译](../iteration/README.md) · [原始推送实验](../rail/README.md)
+[框架接入](../../framework.zh-CN.md) · [协议设计先例](https://github.com/genglyu/weftlark-protocol/blob/main/research/references.md) · [Agent 快速编译](../iteration/README.md) · [原始推送实验](../rail/README.md)
 
 **建议把平台访问与决策分开。** 平台提供带时间、单位、坐标系、误差和来源的观测，技能返回候选或求助。最终写入方在提交时重新检查控制权和时效。平台负责执行、拒绝和超时处置。协议允许替换技能的实现语言，新的设备仍要核对能力和测量条件。
 
@@ -9,7 +9,7 @@
 | [Python](https://packaging.python.org/en/latest/tutorials/installing-packages/) | 规划、模型推演、训练、离线对照和普通技能。仓库已有 [pyproject.toml](../../../pyproject.toml) 和独立实现 | 虚拟环境、包安装和原生扩展有各自的平台条件。先量完整循环，再决定是否迁移 |
 | Rust 与 [Cargo](https://doc.rust-lang.org/cargo/guide/) | 官方[控制核心](../../../src/lib.rs)与[回放适配器](../../../crates/replay/src/main.rs)已采用 Rust。可将不依赖系统服务的决策编成 [no_std](https://doc.rust-lang.org/embedded-book/intro/no-std.html) | 要明确可用的依赖、内存策略、错误处理和设备适配。跨语言边界还需约定数据布局与生命周期 |
 | [Blood](https://github.com/anomalyco/blood) | 试验可替换的观测服务、差分验证和独立技能。自带 `blood pkg` 和锁文件 | 官方标为 early pre-alpha，1.0 前不承诺向后兼容，所有权检查仍有已知缺口。当前只用于可复验的独立试验 |
-| C++ | 保留[独立控制权与最终写入对照](../../../include/weftlark/runtime.hpp)和现有厂商 SDK 接入方式。可用 FTLC 加快独立示例迭代 | 目标工具链、标准库与部署平台需要配套。保持公开头文件的最低要求，避免把库内部对象当成跨语言协议 |
+| C++ | 保留[独立控制权与最终写入对照](../../../cpp/include/weftlark/runtime.hpp)和现有厂商 SDK 接入方式。可用 FTLC 加快独立示例迭代 | 目标工具链、标准库与部署平台需要配套。保持公开头文件的最低要求，避免把库内部对象当成跨语言协议 |
 
 ## Rust 在机器人中的使用
 
@@ -41,7 +41,7 @@
 
 [差分测试](blood/boundary_tests.blood)的参考值由固定状态下的三个预期结果直接给出。使用 [verify](https://github.com/anomalyco/blood/tree/5e39bf1df33b6f948a10ad29dc8060682bf0233d/pkg/verify) 和种子 20261229，在 ±11,000 µm 内抽取 4,096 个滞后，得到 `Sampled`。另一项测试故意把触发点推迟到 9,500 µm，在 0–11,000 µm 内查找分歧，并将反例缩至 8,580 µm。测试同时核对失败类别和双方候选。固定状态的抽样不保证所有轨迹均正确。
 
-[锁文件](blood/package.lock)把测试依赖固定到 Blood v0.0.26 对应的提交。它与协议[参考文献第 23 项](../../../protocol/REFERENCES.md#tools)阅读的源码快照不同。单独试用 Blood 只需运行以下命令，首次获取依赖需要联网。
+[锁文件](blood/package.lock)把测试依赖固定到 Blood v0.0.26 对应的提交。它与协议[参考文献第 23 项](https://github.com/genglyu/weftlark-protocol/blob/main/research/references.md#tools)阅读的源码快照不同。单独试用 Blood 只需运行以下命令，首次获取依赖需要联网。
 
 ```sh
 cd docs/validation/languages/blood

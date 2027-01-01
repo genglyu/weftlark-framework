@@ -14,7 +14,7 @@ BIN=${CARGO_TARGET_DIR:-target}/release
 
 cargo build --manifest-path crates/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release --bin weftlark-recovery
 cargo build --manifest-path examples/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release --features wire --example recover_pick
-python3 -B protocol/test_recovery.py -- "$BIN/weftlark-recovery"
+python3 -B protocol/checks/test_recovery.py -- "$BIN/weftlark-recovery"
 python3 -IB "$D/recover_pick_test.py" "$BIN/examples/recover_pick"
 
 # Check the frozen inputs before executing the supplied candidates.

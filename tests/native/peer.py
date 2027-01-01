@@ -9,7 +9,7 @@ from pathlib import Path
 # Use the pinned protocol's standalone test imports, just as unittest discover does.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "protocol"))
 import conformance as c
-import test_peer
+from checks import test_peer
 
 sys.path.pop(0)
 
@@ -57,7 +57,7 @@ def variants(sample):
 def check(binary):
     cases = list(test_peer.support_cases())
     matrix = len(cases)
-    sample = c.read("peer-example.json")
+    sample = c.read("examples/cooperation/peer-example.json")
     cases.extend((x, test_peer.review(x)) for x in variants(sample))
     lines = [c.dump(data) for data, _ in cases]
     lines.extend(

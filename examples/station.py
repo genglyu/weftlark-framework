@@ -15,7 +15,7 @@ from examples.lifecycle_peer import membership, use
 from protocol.conformance import read
 from weftlark.capability import resolve
 
-PORTS = read("joint-ports.json")
+PORTS = read("examples/cooperation/joint-ports.json")
 EXIT = PORTS["exit"]
 SCOPE = dict(
     membership="1", world="simulation", owner="host", run="example", clock="site", clock_epoch=1
@@ -26,7 +26,7 @@ NOW = 65_000_000
 
 
 def port(fields):
-    return {k: fields[k] for k in read("capability.json")["port"] if k != "schema"} | {
+    return {k: fields[k] for k in read("profiles/runtime/capability-v1.json")["port"] if k != "schema"} | {
         "schema": digest(fields)
     }
 

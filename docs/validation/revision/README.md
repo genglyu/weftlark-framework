@@ -73,7 +73,7 @@
 
 两维异常区间同时变为 [22,52] 时，拟合所需的边界证据不再齐备。作者把精细探测点集中在 13 至 16 和 44 至 47，无法从相邻读数夹住两个新边界。36 台都在拟合阶段返回未知，没有进入新见证。整台机器只使用一个参数组，局部不确定性因此阻断全部目标。这是实际服务能力的损失。不能把零误发当成迁移成功，也不能在新条件下直接重启未经验证的旧策略。
 
-**对织翎的含义。** 接收方需要保留探测覆盖、可辨识范围和拒绝的作用范围。拟合失败后，可由上层提出新的探测与适用范围。若要让未受影响的任务继续，应独立证明这些任务仍满足条件。沿用 [Identification 1](../../../protocol/IDENTIFICATION.md) 和 [Learning 1](../../../protocol/LEARNING.md) 的候选与选版区分。本次只是配对研究，未签发协议授权、覆盖默认技能或连接真实设备。
+**对织翎的含义。** 接收方需要保留探测覆盖、可辨识范围和拒绝的作用范围。拟合失败后，可由上层提出新的探测与适用范围。若要让未受影响的任务继续，应独立证明这些任务仍满足条件。沿用 [Identification 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/identification-v1.md) 和 [Learning 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md) 的候选与选版区分。本次只是配对研究，未签发协议授权、覆盖默认技能或连接真实设备。
 
 ## 复查方法
 

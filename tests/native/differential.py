@@ -11,7 +11,7 @@ from examples.python_peer import Peer
 from weftlark.lock import canonical, parse
 
 ROOT = Path(__file__).resolve().parents[2]
-FRAMES = json.loads((ROOT / "protocol/suite.json").read_text())["frames"]
+FRAMES = json.loads((ROOT / "protocol/base/suite.json").read_text())["frames"]
 SEED = 20261229
 
 

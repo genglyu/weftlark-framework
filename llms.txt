@@ -9,9 +9,14 @@
 - [Read-only reference](docs/reference.md): Offline queries, static export and interpretation.
 - [OpenAPI 3.1](docs/openapi.json): Four GET operations for an exported documentation directory.
 - [Protocol repository](https://github.com/genglyu/weftlark-protocol): Independent specification project. Use the pin for reproduction.
+- [Repository layout](CONTRIBUTING.md): Choose the core, an optional crate, a language bridge or a downstream application.
+- [Naming extensions](docs/naming.md): Keep wire tokens, language identifiers and instances distinct.
+- [Guide index](docs/README.md): Guides by task, language plans and validation boundaries.
 
 ## Pinned interfaces
 
+- [Topic index](protocol/reference/topics.json): Read one topic with `python3 -B protocol/reference.py --topic use-v2`.
+- [Protocol naming rules](protocol/CONTRIBUTING.md): Behavior changes and versioning.
 - [Base specification](protocol/SPEC.md): Delegation, execution and evidence.
 - [Formal semantics](protocol/FORMAL.md): Mathematical statements, assumptions and Lean proofs.
 - [Operation table](protocol/reference/OPERATIONS.md): Required fields, roles and one-based example locations.
@@ -28,7 +33,6 @@
 - [Component host](crates/component/src/lib.rs): Instance lifetime and cleanup.
 - [Replay adapter](crates/replay/src/main.rs): JSON Lines with simulated writes.
 - [Downstream example](examples/hotplug/README.md): Runtime replacement without modifying the core.
-- [Contributing](CONTRIBUTING.md): Review and verification requirements.
 
 ## Optional
 

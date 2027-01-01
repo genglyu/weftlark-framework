@@ -7,7 +7,7 @@ from copy import deepcopy
 
 from archive import BASE, MS, digest
 
-EXAMPLE = json.loads((BASE / "protocol/assistance-example.json").read_bytes())
+EXAMPLE = json.loads((BASE / "protocol/examples/cooperation/assistance-example.json").read_bytes())
 
 
 def acquisition(run, role, row, captures, config):

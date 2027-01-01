@@ -1,4 +1,4 @@
-//! JSON Lines adapter for the pure comparison in DISCRIMINATION.md.
+//! JSON Lines adapter for the pure comparison in protocol/examples/decisions/discrimination.md.
 #![forbid(unsafe_code)]
 use serde_json::{Value, json};
 use std::io::{self, BufRead, Write};

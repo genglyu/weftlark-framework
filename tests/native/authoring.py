@@ -27,7 +27,7 @@ class Workspace(unittest.TestCase):
         self.h = History(
             self.a, BIN / "weftlark-learn", subject="bench", world="simulation", domain=b"v1"
         )
-        sample = parse((ROOT / "protocol/lock-cases.json").read_bytes())["sample"]
+        sample = parse((ROOT / "protocol/profiles/runtime/lock-v1-cases.json").read_bytes())["sample"]
         behavior = {k: None if k in OPTIONAL else k.encode() for k in BEHAVIOR}
         release = self.a.publish(sample["binding"]["configure"], behavior)
         self.parent = self.h.append(

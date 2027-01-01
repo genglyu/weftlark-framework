@@ -1,6 +1,6 @@
 # 程序改了 62 项，哪一拍会受影响？
 
-[代码演进建议](../../../protocol/PROGRAMS.md) · [原始资料和对照研究](../../../protocol/PROGRAM_SOURCES.md) · [静态复核](../../../examples/program_audit.py) · [协议回放](../../../examples/schedule_check.py) · [统计](audit.json) · [逐边拒绝](edges.json)
+[代码演进建议](https://github.com/genglyu/weftlark-protocol/blob/main/guides/programs.md) · [原始资料和对照研究](https://github.com/genglyu/weftlark-protocol/blob/main/research/program-sources.md) · [静态复核](../../../examples/program_audit.py) · [协议回放](../../../examples/schedule_check.py) · [统计](audit.json) · [逐边拒绝](edges.json)
 
 **2026-12-30　两份交付物、两批既有仿真、一次合成协议检查。** 粗笔适配版本的静态结构与原版相同。表中只改动了一部分目标，某一条相邻指令的最大跳变却增大了。在固定起点的仿真里，新版既恢复了一批失败，也使一些过去的成功变成失败。这三件事分别由源码、指令回放和逐场结果支持。
 
@@ -45,7 +45,7 @@
 
 ## 四　如何把这种策略交给织翎
 
-建议让作者交付**可读表、参数解释、转换工具和反例**。运行时可以用紧凑表或编译后的实现。用 [Authoring 1](../../../protocol/AUTHORING.md) 和 [Learning 1](../../../protocol/LEARNING.md) 关联交付与局部采纳，按 [Lock 1](../../../protocol/LOCK.md) 核对实际装载。评估当前姿态能否进入、周期内每一拍能否维持、外部何时必须中断。
+建议让作者交付**可读表、参数解释、转换工具和反例**。运行时可以用紧凑表或编译后的实现。用 [Authoring 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/authoring-v1.md) 和 [Learning 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md) 关联交付与局部采纳，按 [Lock 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/lock-v1.md) 核对实际装载。评估当前姿态能否进入、周期内每一拍能否维持、外部何时必须中断。
 
 本策略在第一次读数后看不到笔滑落。若需要在线识别失败，必须另配能提供证据的观测端和独立监视，或缩小授权范围。缺少这一通道时只能承诺按时产生候选，无法声称已知仍在转笔。运行时也不能用仿真评测器的隐藏轨迹冒充传感输入。
 

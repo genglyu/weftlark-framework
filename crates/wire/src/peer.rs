@@ -12,7 +12,7 @@ use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet as Set};
 use weftlark::MAX_TIME;
 
-/// Capability 1 port from the application descriptors in peer-ports.json.
+/// Capability 1 port from the application descriptors in protocol/examples/cooperation/peer-ports.json.
 /// No vendor API, fixed set of sensors or protocol checkout at build time.
 pub fn port(role: &str) -> Option<Value> {
     let (result, meaning) = match role {

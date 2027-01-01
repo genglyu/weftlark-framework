@@ -10,7 +10,7 @@ from weftlark.sampling import SamplingLog, check
 
 class Sampling(TestCase):
     def setUp(self):
-        example = Path(__file__).parents[1] / "protocol/sampling-cases.json"
+        example = Path(__file__).parents[1] / "protocol/profiles/execution/sampling-v1-cases.json"
         self.packet = parse(example.read_bytes())["sample"]
         i, f = self.packet["intent"], self.packet["frame"]
         b = SAMPLE["binding"]

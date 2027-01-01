@@ -1,6 +1,6 @@
 # 织翎的全仿真验证 · 直线推送
 
-[两种内部推演引擎与版本化学习](validation/rehearsal/README.md) · [实验结果](validation/rail/README.md) · [补充恢复试验](validation/recovery/README.md) · [体系设计](architecture.zh-CN.md) · [来源约束](../protocol/SCOPE.md) · [执行入口](../examples/rail.py) · [逐场复核](../examples/check_rail.py)
+[两种内部推演引擎与版本化学习](validation/rehearsal/README.md) · [实验结果](validation/rail/README.md) · [补充恢复试验](validation/recovery/README.md) · [体系设计](architecture.zh-CN.md) · [来源约束](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/scope-v1.md) · [执行入口](../examples/rail.py) · [逐场复核](../examples/check_rail.py)
 
 **问题**　一次高层协助结束后，局部技能能否凭自己的观测提前调整，在熟悉条件下减少求助，同时在失败或证据不足时保留求助与拒绝的能力？
 
@@ -21,11 +21,11 @@
 | [局部记忆](../weftlark/sim/qualification.py) | 从成功恢复的已执行轨迹提取一个本地切换条件。三次复验后才允许在新任务加载它。 |
 | [离线审计](../weftlark/sim/audit.py) | 重建传感器读数、局部提议、建议、复核、写入与回执的配对，检查屏障期间设定值、独立验收和事后评分。 |
 
-这一条闭环只有一个资源。多个请求争用注意力由[双资源示例](../examples/skills.rs)单独检验。规划、技能、平台和评分使用 Python 编排，控制权和最终写入默认由 Rust 把关。两种协议实现对同一条事件作出判断，仿真只推进一次。
+这一条闭环只有一个资源。多个请求争用注意力由[双资源示例](../examples/rust/core/skills.rs)单独检验。规划、技能、平台和评分使用 Python 编排，控制权和最终写入默认由 Rust 把关。两种协议实现对同一条事件作出判断，仿真只推进一次。
 
 ## 为什么同一程序可以进入另一个环境
 
-[基础协议 0.2](../protocol/SPEC.md)处理委托与执行。[可选的 Scope 1](../protocol/SCOPE.md)在基础时钟前检查 `world / run / source`。推演只能建议，真值和历史回放没有在线操作权限。仿真回执只属于产生它的运行。机内预测、仿真执行、实体执行之间不能搬用许可、候选、观测、回执、验收结论或退出证明。
+[基础协议 0.2](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md)处理委托与执行。[可选的 Scope 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/scope-v1.md)在基础时钟前检查 `world / run / source`。推演只能建议，真值和历史回放没有在线操作权限。仿真回执只属于产生它的运行。机内预测、仿真执行、实体执行之间不能搬用许可、候选、观测、回执、验收结论或退出证明。
 
 本例复用的是一个带版本和适用条件的局部程序。MuJoCo 和 PhysX 各自建立运行、重新签发仿真委托、重新观测和验收。仿真到实体也可按这个边界组织。目标设备的轴、单位、时钟、测量误差、控制稳定性、制动方式和动力学差异仍要在该设备上验证。明文标签依赖可信通道，程序卡也不构成授权凭证。
 

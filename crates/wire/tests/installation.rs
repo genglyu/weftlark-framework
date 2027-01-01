@@ -6,8 +6,10 @@ use weftlark_wire::{
 };
 
 fn sample() -> Value {
-    let mut data: Value =
-        serde_json::from_str(include_str!("../../../protocol/lock-cases.json")).unwrap();
+    let mut data: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/runtime/lock-v1-cases.json"
+    ))
+    .unwrap();
     data["sample"].take()
 }
 
@@ -34,7 +36,8 @@ fn route(i: &Installation<Dynamic>, by: Role, source: Source) -> Route {
 }
 
 fn frame(name: &str) -> (Input, Event<Dynamic>) {
-    let data: Value = serde_json::from_str(include_str!("../../../protocol/suite.json")).unwrap();
+    let data: Value =
+        serde_json::from_str(include_str!("../../../protocol/base/suite.json")).unwrap();
     let Packet::Timed(i, e) = decode(&data["frames"][name], &mut Default::default()).unwrap()
     else {
         panic!()
@@ -196,8 +199,10 @@ fn review_only_returns_advice_for_a_live_question() {
     let i = lock::preflight(&sample(), &mut names).unwrap();
     let mut device = Mock::default();
     let mut ep = i.clone().open(&mut device).unwrap();
-    let data: Value =
-        serde_json::from_str(include_str!("../../../protocol/forecast-cases.json")).unwrap();
+    let data: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/planning/forecast-v1-cases.json"
+    ))
+    .unwrap();
     let mut q = data["sample"]["query"].clone();
     let mut r = data["sample"]["reply"].clone();
     send(&mut ep, &i, "grant", 0).unwrap();

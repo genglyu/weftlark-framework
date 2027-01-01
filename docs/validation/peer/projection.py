@@ -324,7 +324,7 @@ def packet(example, bundle, view, witness, shared):
 
 
 def questions(archive):
-    example = json.loads((PROTOCOL / "peer-example.json").read_bytes())
+    example = json.loads((PROTOCOL / "examples/cooperation/peer-example.json").read_bytes())
     return {
         (case, idx, station, shared): packet(example, bundle, view, bay_name, shared)
         for case, bundle in archive.items()

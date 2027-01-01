@@ -1,6 +1,6 @@
 # 同伴可以让出视线，接收车怎样确认自己恢复了定位
 
-[协议说明](../../../protocol/VISIBILITY.md) · [请求与复采](../../../protocol/visibility-example.json) · [匹配副本](../../../protocol/visibility-view.json) · [条件起点](../../../protocol/visibility-starts.json) · [复核入口](replay.py) · [摘要](summary.json)
+[协议说明](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility.md) · [请求与复采](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility-example.json) · [匹配副本](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility-view.json) · [条件起点](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility-starts.json) · [复核入口](replay.py) · [摘要](summary.json)
 
 2026-12-30 只读核对 SLAM 合成归档 `peer_sensing_HHJqSILe`。**领单前可以改问下一辆车。领单后若退出不明，原通道继续占用。** 同伴给出视线建议，只有 C 的复采能支持恢复定位。C 一直由工位保持，定位恢复也未授权行驶、发布地图或解除工位占用。
 

@@ -1,6 +1,6 @@
 # 掉落以后，能否把原任务做完
 
-**2027-01-01 · 一维合成搬运 · 仿真与离线回放**　[任务层设计](../../task-recovery.zh-CN.md) · [Recovery 1](../../../protocol/RECOVERY.md) · [复现](reproduce.md)
+**2027-01-01 · 一维合成搬运 · 仿真与离线回放**　[任务层设计](../../task-recovery.zh-CN.md) · [Recovery 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/recovery-v1.md) · [复现](reproduce.md)
 
 一名编码智能体在不知道台架规则的条件下，先调查失败，再写出[可复用流程](../../../examples/recovery_lab/policy_v3.py)。换一个执行进程，只给它现场观测和已有基本动作，6 例的物理动作与逐例方案全部相同，4 例交付、1 例主动停止、1 例再次失持。**形成了可以复用的上层补救方法。** 本次没有训练夹爪控制器。
 
@@ -81,4 +81,4 @@
 - 新工况的 4 例由作者程序主动停止，20 份提议均未选中。对主试验 116 份提议分别撤去试验许可、移除稳定保证，两组都没有选中。模拟台架的即时动作没有在途队列。
 - [另一次独立回放](projection.json)有 1,448 份 Rust 与 Python 同读记录。原轨迹只投影首次事实和未获批准的候选。另起的受控分支由独立规则再观察和选力，80 个新尝试通过，另 8 个本已完成。撤去许可时 80 个均保留等待。与上面的 V3 试验分开计数。
 
-[115 个协议案例](../../../protocol/recovery-cases.json)、[5 项核心测试](../../../tests/recovery.rs)和[23 项示例边界](recover_pick_test.py)覆盖乱序、旧证、终态违规、未退出、许可、入口和覆盖等情况。严格原件核验、持久仲裁、撤销时序、设备授权和实际安全均由部署方独立验证。本次没有切换默认版本或访问设备。
+[115 个协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/recovery-v1-cases.json)、[5 项核心测试](../../../tests/recovery.rs)和[23 项示例边界](recover_pick_test.py)覆盖乱序、旧证、终态违规、未退出、许可、入口和覆盖等情况。严格原件核验、持久仲裁、撤销时序、设备授权和实际安全均由部署方独立验证。本次没有切换默认版本或访问设备。

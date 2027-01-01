@@ -1,6 +1,6 @@
 # From a clean checkout to a simulated write
 
-[中文安装与裁剪](installation.zh-CN.md) · [中文接入指南](framework.zh-CN.md) · [Protocol walkthrough](https://github.com/genglyu/weftlark-protocol/blob/main/GETTING_STARTED.md) · [Roadmap](../ROADMAP.md)
+[中文安装与裁剪](installation.zh-CN.md) · [中文接入指南](framework.zh-CN.md) · [Protocol walkthrough](https://github.com/genglyu/weftlark-protocol/blob/main/guides/getting-started.md) · [Roadmap](../ROADMAP.md)
 
 Weftlark gives a local skill bounded authority over one resource. The skill can propose a command or ask for assistance. The platform owns the final write. A separate evidence path determines whether the task succeeded and whether the resource can be released.
 
@@ -45,7 +45,7 @@ Both checks should pass. In `C1-01` the simulated device receives one write, ind
 
 | Goal | Start here | Check before integrating |
 | --- | --- | --- |
-| Add a skill | [LocalSkill and Frame](../src/runtime.rs), [two-resource example](../examples/skills.rs) | Return a local decision or a request for assistance. Keep model calls and slow I/O outside the control callback |
+| Add a skill | [LocalSkill and Frame](../src/runtime.rs), [two-resource example](../examples/rust/core/skills.rs) | Return a local decision or a request for assistance. Keep model calls and slow I/O outside the control callback |
 | Add a device | [Platform](../src/runtime.rs), [Use 2](use2.zh-CN.md) | Give one endpoint ownership of the write. Bind observations to the correct clock, frame, resource and generation |
 | Replace a service | [Component host](components.zh-CN.md), [downstream app](../examples/hotplug/README.md) | Reject stale calls, drain the retiring generation and track physical occupancy separately |
 | Compare plans | [Grove](grove.zh-CN.md), [physics bindings](engines.zh-CN.md) | Keep simulated evidence in its own run. Recheck every selected proposal on current observations |
@@ -57,7 +57,7 @@ In a platform adapter, `try_write` may return `false` only when the device was l
 
 ```sh
 cargo build --locked --release --manifest-path examples/hotplug/Cargo.toml --target-dir target
-python3 -B examples/hotplug/run.py target/release/example-cell protocol/extension-ports.json
+python3 -B examples/hotplug/run.py target/release/example-cell protocol/guides/extensions-ports.json
 ```
 
 Look for `partial` to identify the member that actually wrote. Then find `rebound_pair` and `held`. The new pair can work while another resource remains held because the host still lacks exit evidence. The supervisor exchanges records with its child processes over standard input and output.

@@ -1,6 +1,6 @@
 # 把持续依赖接到最终写入端
 
-[协议 Use 2](../protocol/USE2.md) · [端口的发现与安装](framework.zh-CN.md#在运行中接入第三方扩展) · [Rust 宿主](../crates/wire/src/membership/host/guarded.rs) · [无分配核心](../src/usage/guard.rs) · [接入测试](../crates/wire/tests/guarded_host.rs)
+[协议 Use 2](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.md) · [端口的发现与安装](framework.zh-CN.md#在运行中接入第三方扩展) · [Rust 宿主](../crates/wire/src/membership/host/guarded.rs) · [无分配核心](../src/usage/guard.rs) · [接入测试](../crates/wire/tests/guarded_host.rs)
 
 一个夹爪使用光束传感器。换算器把光束读数换成触发信号，驱动执行抓握。此时传感器仍在目录里，驱动也能访问。如果上游时钟已经失效，通知还在路上，应用靠多查一次目录仍可能放过这个动作。
 
@@ -8,7 +8,7 @@
 
 ## 1　从已选端口建立约定
 
-先完成 [Capability 1](../protocol/CAPABILITY.md) 的解析和 [Membership 1](../protocol/MEMBERSHIP.md) 的 `Host::bind`。保留 `Lease<T>`、完整目录证据、所选方案与成员清单。先查端口版本与现场条件，要求 Use 2 的一侧不能因为缺证而改用 Use 1。
+先完成 [Capability 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/capability-v1.md) 的解析和 [Membership 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/membership-v1.md) 的 `Host::bind`。保留 `Lease<T>`、完整目录证据、所选方案与成员清单。先查端口版本与现场条件，要求 Use 2 的一侧不能因为缺证而改用 Use 1。
 
 在实时循环外调用 `Host::prepare_use(&lease, approved, &intent, classify)`。传入经过独立核准的完整意图摘要，不能让来件同时充当批准者。接收原始 JSON 可先使用 [`weftlark_wire::parse::parse`](../crates/wire/src/parse.rs) 拒绝重复键等非法形式。安装器再核对完整字段、保护约定及以下绑定。
 
@@ -34,7 +34,7 @@
 
 ### 从注册到提交
 
-1. 在 `join` 后、首次委托前，以 `host.writer(member, incarnation, endpoint, names)` 接管空闲端点。传入建立该 [Lock 1](../protocol/LOCK.md) 端点时使用的名字表。宿主核实成员实例、运行、执行时钟和仿真或物理域。同一成员实例的同一资源只能安装一次。丢弃写入对象后不能借重装把序号归零。新实例须重新接入。
+1. 在 `join` 后、首次委托前，以 `host.writer(member, incarnation, endpoint, names)` 接管空闲端点。传入建立该 [Lock 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/lock-v1.md) 端点时使用的名字表。宿主核实成员实例、运行、执行时钟和仿真或物理域。同一成员实例的同一资源只能安装一次。丢弃写入对象后不能借重装把序号归零。新实例须重新接入。
 2. 通过 `writer.deliver` 交付有来源的委托、观测、提议和其他事件，也可用 `writer.step` 调用局部技能。普通入口拒绝 `Event::Commit`。在控制循环外准备本次意图，以 `writer.start(&mut prepared)` 对照已经存在的待提交候选。用 `writer.endpoint()` 可以只读查看接收状态。
 3. 安装器核对绑定摘要、成员实例、资源、任务、委托代次、连接代次、序号、受理时刻、候选与委托截止、周期，并按原始轴序计算整组控制值的摘要。另一个候选即使动作接近，也不能借用当前批准。开始后只会取消原键和原序号。新观测、替换提议或撤销等通过 `attempt.deliver` 交付。
 4. 在本次检查时刻 b 驱动 `host.tick(b)`，处理到期和撤销。调用 `attempt.commit(&host, &lease, check, evidence, facts, read_clock)`。时钟回调在附加检查通过后读取本机派发时刻 d。`b ≤ d ≤ U` 且 C3 原始控制样本必须覆盖至 `U + tick_ns`。提交前再核实组合，随后由原 C3 复查限制、序号和占用。平台要把最终使用前所有剩余开销算入上界，独立阻断失效动作。
@@ -85,7 +85,7 @@ cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire
 
 **证据的两个方向。** 假设在 50 ns 最后核实，最坏再需 10 ns。观测必须一直覆盖到 50 ns。若使用独立互锁，其保护需持续至 60 ns 之后。将观测的结束时刻写为 60 ns 等同于提前声称看到了未来。把互锁的排他终点填成 60 ns 又少覆盖了最后一刻。只有实际不可分割的检查和使用才能声明 `atomic`。授权不能选用 `invariant`。
 
-**监督与回收。** 在 `decision.next_ns`、`host.next_deadline()`、委托、互锁与设备端其他截止中取最早者，留足唤醒、判断和响应时间。对失效或未知立即执行平台约定的保护，保留在途动作与占用。续期、恢复、重新插入同型号设备和丢弃 Rust 对象均不能复活这次尝试或证明物理清场。按 [C4](../protocol/SPEC.md) 和原组合的[逐项退出](../protocol/JOINT.md)另行核实。
+**监督与回收。** 在 `decision.next_ns`、`host.next_deadline()`、委托、互锁与设备端其他截止中取最早者，留足唤醒、判断和响应时间。对失效或未知立即执行平台约定的保护，保留在途动作与占用。续期、恢复、重新插入同型号设备和丢弃 Rust 对象均不能复活这次尝试或证明物理清场。按 [C4](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) 和原组合的[逐项退出](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/joint.md)另行核实。
 
 ## 4　接入边界
 
@@ -95,7 +95,7 @@ cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire
 
 ## 5　只核对历史时
 
-下面两种实现读同一套[协议案例](../protocol/use2-cases.json)。可以只运行其中一种，不需要启动设备或仿真器。
+下面两种实现读同一套[协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2-cases.json)。可以只运行其中一种，不需要启动设备或仿真器。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release -p weftlark-wire --bin weftlark-use

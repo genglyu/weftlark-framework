@@ -10,7 +10,7 @@ from weftlark.transition import Consult, check
 
 
 def sample():
-    path = Path(__file__).parents[1] / "protocol/transition-cases.json"
+    path = Path(__file__).parents[1] / "protocol/profiles/execution/transition-v1-cases.json"
     trace = parse(path.read_bytes())["sample"]
     key = digest(canonical(trace["intent"]))
     for item in trace["checks"]:

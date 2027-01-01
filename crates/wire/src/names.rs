@@ -37,6 +37,20 @@ impl Names {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn language_identifiers_do_not_merge_distinct_wire_names() {
+        let mut names = Names::default();
+        for prefix in ["acme.camera.", "acme.production.cell-14.inspection.camera."] {
+            let tokens = ["wrist-left", "wrist_left", "Wrist-Left"].map(|s| format!("{prefix}{s}"));
+            let ids = tokens.each_ref().map(|s| names.intern(s).unwrap());
+            for (token, id) in tokens.iter().zip(&ids) {
+                assert_eq!(names.resolve(id), Some(token.as_str()));
+                assert_eq!(names.intern(token), Ok(*id));
+            }
+        }
+    }
+
     #[test]
     fn long_and_short_names_round_trip_without_aliasing() {
         let mut names = Names::default();

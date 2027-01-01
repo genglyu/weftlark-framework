@@ -14,8 +14,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CORE = ("src/types.cpp", "src/runtime.cpp")
-EXAMPLE = "examples/skills.cpp"
+CORE = ("cpp/src/types.cpp", "cpp/src/runtime.cpp")
+EXAMPLE = "examples/cpp/skills.cpp"
 BROKEN = "missing_policy_value"
 
 
@@ -63,11 +63,11 @@ def trial(compiler, whole, root, source, standard):
     for key in ("FTLC_CACHE_DIR", "XDG_CACHE_HOME", "TMPDIR", "HOME"):
         (root / key).mkdir()
         env[key] = str(root / key)
-    (root / "examples").mkdir()
-    (root / "src").mkdir()
+    (root / EXAMPLE).parent.mkdir(parents=True)
+    (root / CORE[0]).parent.mkdir(parents=True)
     for path in CORE:
         shutil.copyfile(ROOT / path, root / path)
-    shutil.copytree(ROOT / "include", root / "include")
+    shutil.copytree(ROOT / "cpp/include", root / "include")
     exe = root / "demo"
     flags = ["--diagnostics-format=json"] if whole else [f"-std=c++{standard}"]
     compile_cmd = [compiler, "-O0", "-Iinclude", *flags]

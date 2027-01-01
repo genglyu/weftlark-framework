@@ -1,6 +1,6 @@
 # 雾谷接力 · 可选操作界面复核
 
-[情境、玩法与构建](../../../examples/crossing/README.md) · [接入方法](../../interaction.zh-CN.md) · [协议说明](../../../protocol/INTERACTION.md) · [批次结果](crossing.csv)
+[情境、玩法与构建](../../../examples/crossing/README.md) · [接入方法](../../interaction.zh-CN.md) · [协议说明](https://github.com/genglyu/weftlark-protocol/blob/main/guides/interaction.md) · [批次结果](crossing.csv)
 
 从框架 `130ce31`、协议 `f17a21a` 出发。协议 `b47eb27` 补充可选人机交互说明，基础行为仍为 0.2。以下都是离线结果。世界、成本、可用动作和三种程序在[同一份 Rust 源码](../../../examples/crossing/src/lib.rs)中固定，初态全部枚举，无随机抽样。判分只看模拟送达拍是否在该天气的期限内。
 

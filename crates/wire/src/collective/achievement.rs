@@ -1,4 +1,4 @@
-//! Offline practice history in protocol/ACHIEVEMENT.md.
+//! Offline practice history in protocol/examples/learning/achievement.md.
 use crate::lock::fields;
 use crate::parse::{grade, grade_name};
 use serde_json::{Value, json};

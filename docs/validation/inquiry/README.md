@@ -1,6 +1,6 @@
 # 两辆车各看见一半，哪些问题能得到回答
 
-[共同询问](../../../protocol/INQUIRY.md) · [格式示例](../../../protocol/inquiry-example.json) · [Rust 复核](../../../crates/wire/src/inquiry.rs) · [投影](projection.py) · [摘要](summary.json)
+[共同询问](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/inquiry.md) · [格式示例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/inquiry-example.json) · [Rust 复核](../../../crates/wire/src/inquiry.rs) · [投影](projection.py) · [摘要](summary.json)
 
 2026-12-30 只读复核 SLAM 合成归档 `peer_sensing_HHJqSILe`。**凑齐两端的发送名额、读到目标和确认目标唯一，各需独立证据。** 本批没有工位清点记录，所有 `unique` 均为未知。发送通道归还只影响后续读取。没有关联的下游工艺记录，工位是否清场、动作是否执行和共同工单是否通过均未知。
 

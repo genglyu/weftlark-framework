@@ -15,7 +15,7 @@ class Forecast(TestCase):
         self.addCleanup(tmp.cleanup)
         self.archive = Archive(tmp.name)
         self.now = 3
-        config = parse((Path(__file__).parents[1] / "protocol/lock-cases.json").read_bytes())[
+        config = parse((Path(__file__).parents[1] / "protocol/profiles/runtime/lock-v1-cases.json").read_bytes())[
             "sample"
         ]["binding"]["configure"]
         b = {k: k.encode() for k in BEHAVIOR}

@@ -223,8 +223,10 @@ fn patch(packet: &mut Value, changes: &Value) {
 
 #[test]
 fn independent_protocol_cases_match_wire_replies() {
-    let table: Value =
-        serde_json::from_str(include_str!("../../../protocol/identification-cases.json")).unwrap();
+    let table: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/learning/identification-v1-cases.json"
+    ))
+    .unwrap();
     let cases = table["cases"].as_array().unwrap();
     assert!(cases.len() >= 20);
     for case in cases {

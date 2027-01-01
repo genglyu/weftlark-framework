@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "protocol"))
 import conformance
-import test_routine
+from checks import test_routine
 
 ROOT = Path(sys.path.pop(0)).parent
 

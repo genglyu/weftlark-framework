@@ -1,6 +1,6 @@
 # 协议 0.2 在不同规模下的行为
 
-**2026-12-29**　[行为规范](../../../protocol/SPEC.md) · [规模与组合](../../../protocol/DIMENSIONS.md) · [接入](../../framework.zh-CN.md)
+**2026-12-29**　[行为规范](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [规模与组合](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md) · [接入](../../framework.zh-CN.md)
 
 [协议 ae52e95](https://github.com/genglyu/weftlark-protocol/tree/ae52e95acf9794b0d54dca21925ad437ebf83741) 使用独立的 M 路数值输入和 N 路输出。二者都由能力表确定。以下都是离线试验和模拟写入，未驱动硬件。增加规模不增加权限。
 
@@ -9,7 +9,7 @@
 | 试验 | 结果 |
 | --- | --- |
 | Rust、Python 和 C++ 基础回放 | 各 73/73 案例，644 事件。Scope 1 各 12/12，168 事件。Rust 和 Python 的 Lock 1 各 30/30。Rust 的 Learning 1 为 28/28 |
-| [不同维度](../../../protocol/dimensions.json) | M → N 为 0 → 1、1 → 52、257 → 1、33 → 33、3 → 4,097、2,049 → 17。覆盖同前缀长名、重名、输入和输出长度、末项越界和步幅超限。各组只有一次整组写入 |
+| [不同维度](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.json) | M → N 为 0 → 1、1 → 52、257 → 1、33 → 33、3 → 4,097、2,049 → 17。覆盖同前缀长名、重名、输入和输出长度、末项越界和步幅超限。各组只有一次整组写入 |
 | [Rust 动态缓冲](../../../tests/dimensions.rs) | 1 → 65,537、65,537 → 1、0 → 513。非法委托、错长快照、空候选、末轴超限、重复提交均拒绝。每组完整写入一次，逐项核对 |
 | [跨进程大向量](../../../tests/native/dimensions.py) | 模拟飞行 25 路 + 8 项、接地 29 路 + 4 项以及 52 轴。65,537 路输入 → 1 轴和 3 路输入 → 65,537 项也各只写一次。最大一条回复为 459,574 字节（不计换行）。Rust 和 C++ 各自与独立 Python 比较所有返回值。仅检验报文，未宣称存在这种机构 |
 | 观测时效 | 采样区间 [2,4] 与 [10,10] 合并，寿命 10，提交窗口到 12 时按严格时限拒绝。不同上下文或时钟不能直接合并 |

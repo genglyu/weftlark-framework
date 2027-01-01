@@ -16,7 +16,7 @@ class MonitorEvents(unittest.TestCase):
         self.archive = Archive(directory.name)
         self.log = []
         self.watch = Monitor(self.archive, self.log.append)
-        fixture = parse(Path("protocol/residual-cases.json").read_bytes())["sample"]
+        fixture = parse(Path("protocol/profiles/execution/residual-v1-cases.json").read_bytes())["sample"]
         self.p = fixture["prediction"] | dict(action=digest(canonical([20])))
         self.frame = fixture["frame"]
         self.pin = self.p["pin"]

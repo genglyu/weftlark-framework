@@ -8,8 +8,14 @@ const E_FACT: &str = "/attempts/1/fact/proof";
 
 fn samples() -> (Value, Value) {
     (
-        serde_json::from_str(include_str!("../../../../protocol/visibility-example.json")).unwrap(),
-        serde_json::from_str(include_str!("../../../../protocol/visibility-view.json")).unwrap(),
+        serde_json::from_str(include_str!(
+            "../../../../protocol/examples/cooperation/visibility-example.json"
+        ))
+        .unwrap(),
+        serde_json::from_str(include_str!(
+            "../../../../protocol/examples/cooperation/visibility-view.json"
+        ))
+        .unwrap(),
     )
 }
 

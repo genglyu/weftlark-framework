@@ -17,8 +17,10 @@ use weftlark_wire::{
 const UPSTREAM: &str = "upstream.camera.calibrated-clock.phase";
 
 fn catalog() -> Value {
-    let mut vectors: Value =
-        serde_json::from_str(include_str!("../../../protocol/capability-cases.json")).unwrap();
+    let mut vectors: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/runtime/capability-v1-cases.json"
+    ))
+    .unwrap();
     vectors["sample"].take()
 }
 

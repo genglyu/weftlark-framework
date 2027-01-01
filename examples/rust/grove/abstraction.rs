@@ -1,4 +1,4 @@
-//! Independent JSON Lines adapter for protocol/ABSTRACTION.md.
+//! Independent JSON Lines adapter for protocol/profiles/planning/abstraction-v1.md.
 #![forbid(unsafe_code)]
 use serde_json::{Value, json};
 use std::io::{self, BufRead, Write};

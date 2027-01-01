@@ -2,10 +2,12 @@
 
 This is the recommended Rust implementation. The language-independent protocol is a separate repository pinned under `protocol/`. Work from the framework root. [Short index](llms.txt) · [Human walkthrough](docs/quickstart.md) · [Contribution guide](CONTRIBUTING.md).
 
+Read [repository boundaries](CONTRIBUTING.md#文件结构与依赖方向) and [extension names](docs/naming.md) before creating a file. The root crate owns `src/`. Put optional packages under `crates/`, Rust demonstrations under `examples/rust/<feature>/` and foreign runtime bridges under `bindings/`. C++ comparison sources live in `cpp/`. The Python package in `weftlark/` is independent of the native simulation module. [Language roadmap](ROADMAP.md#语言支持路线).
+
 ## Find the right boundary
 
 - Local skills propose. The [resource and platform](src/runtime.rs) serialize the final write. Acknowledgement, measured effect, task outcome and exit are independent facts. A missing reply cannot prove that an action never reached the platform.
-- [Components](crates/component/src/lib.rs) manage calls and cleanup. Device replacement also needs [membership](protocol/MEMBERSHIP.md) and [use checks](protocol/USE2.md). A new instance cannot inherit an earlier instance's authorization.
+- [Components](crates/component/src/lib.rs) manage calls and cleanup. Device replacement also needs [membership](protocol/profiles/runtime/membership-v1.md) and [use checks](protocol/profiles/execution/use-v2.md). A new instance cannot inherit an earlier instance's authorization.
 - Keep blocking I/O, allocating helpers and model calls outside control callbacks. The default crate stays dependency-free and `no_std`. Tools, simulations, examples and UI have separate manifests.
 - For interface questions, inspect [the pinned specification](protocol/SPEC.md) and [protocol instructions](protocol/AGENTS.md). Change shared semantics and independent fixtures there first. Check the exact submodule diff before committing a framework update.
 
@@ -14,6 +16,7 @@ This is the recommended Rust implementation. The language-independent protocol i
 Run `git submodule status -- protocol`. An uninitialized checkout needs `git submodule update --init --recursive`. Preserve intentional local submodule edits. Record both revisions when comparing implementations.
 
 ```sh
+python3 -B protocol/reference.py --topic use-v2
 python3 -B protocol/reference.py --operation commit
 python3 -B protocol/reference.py --case T-09
 python3 -B protocol/reference.py --case C4-01
@@ -28,6 +31,7 @@ Look at `steps[].line` and `steps[].expected`. T-09 shows a structurally valid m
 | Core only | `tools/check.sh core` |
 | Control or evidence guarantees | Read [the model](protocol/FORMAL.md) and [verification bounds](docs/verification.md). With the optional tools installed, run `python3 -B protocol/formal/mutations.py` and `tools/check.sh proofs` |
 | Reference and agent docs | `tools/check.sh docs`. For full validator checks see [the guide](docs/reference.md) |
+| File names, local links, package names and example features | `python3 -B -m unittest tests.native.layout` with Cargo and the protocol checkout |
 | Package separation and optional installs | `tools/check.sh components` |
 | Rust and protocol integration | `tools/check.sh current` after [dependency preparation](docs/validation.zh-CN.md) |
 | Exporter or a new protocol pin | `python3 -B tools/export_reference.py --write`, review `docs/openapi.json`, then run the docs and integration checks |

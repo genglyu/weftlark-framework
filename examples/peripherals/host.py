@@ -24,7 +24,7 @@ def content(obj):
 
 
 def contracts(archive):
-    schemas = parse((matrix.BASE / "protocol/optical-ports.json").read_bytes())["ports"]
+    schemas = parse((matrix.BASE / "protocol/profiles/runtime/capability-v1-optical-ports.json").read_bytes())["ports"]
     config = bench.configuration()
     proof = schemas["catch"]["assessment"]
     require(

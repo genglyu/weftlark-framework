@@ -86,7 +86,7 @@ def trials(release, wide):
         for key, _, incoming, expected in source():
             yield label, key, command, incoming, expected
     command = [str(release / "weftlark-replay")]
-    frames = c.read("suite.json")["frames"]
+    frames = c.read("base/suite.json")["frames"]
     for at in ("3", "8"):
         lines = [c.dump(frames[k]) for k in ("config", "grant", "o1", "p1")]
         lines.append(c.dump(frames["c1"] | {"at_ns": at}))

@@ -30,7 +30,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 
 `report.py` 核对原件摘要、练习与考核帧去重、计量、批处理与逆序单帧检查、配对增损。`lineage.py` 用本地程序再生成各代候选、选择与状态，首次运行带 `--save`，此后去掉该参数核对原记录。`audit.py` 用独立的计分逻辑复算图像命中和同伴混合系数。`check_scores.py` 共享作者的图像特征提取，另外实现整批匹配和损失计算。`review.html` 生成后可离线打开，原图由仿真数组直接显示。
 
-[计划摘要](plans.json)固定了[主计划](PLAN.md)和作者、生成器、公开说明、评测器 `design / workers / run` 的字节以及练习安排。主批在开始前生成，补测在启动后根据预定的工具和种子另算。`exchange.py` 按[练习交换示例](../../../protocol/EXCHANGE.md)从主批或补测的实际记录投影，每轮 `batch` 绑定确定性样本索引、步种子、帧数和换装标记。`run` 取实际步骤 JSON 紧凑字节的摘要。先用原生复核程序打开原件。Rust 核对投递、前驱和预算，不判断图像内容。修改实验需要另立计划，不应从结果自动替换已有摘要。
+[计划摘要](plans.json)固定了[主计划](PLAN.md)和作者、生成器、公开说明、评测器 `design / workers / run` 的字节以及练习安排。主批在开始前生成，补测在启动后根据预定的工具和种子另算。`exchange.py` 按[练习交换示例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/exchange.md)从主批或补测的实际记录投影，每轮 `batch` 绑定确定性样本索引、步种子、帧数和换装标记。`run` 取实际步骤 JSON 紧凑字节的摘要。先用原生复核程序打开原件。Rust 核对投递、前驱和预算，不判断图像内容。修改实验需要另立计划，不应从结果自动替换已有摘要。
 
 ## 机制对照及补测
 

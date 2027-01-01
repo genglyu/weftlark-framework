@@ -1,6 +1,6 @@
 # 何时值得看一眼
 
-2026-12-29 · [Sampling 1](../../../protocol/SAMPLING.md) · [独立复算程序](../../../examples/hand_sampling.py) · [配对结果与输入摘要](hand.json) · [Astra-hand 快照](https://github.com/genglyu/Astra-hand/tree/6a95ac857c041f40cb310d4553a8762cc5bd59eb)
+2026-12-29 · [Sampling 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/sampling-v1.md) · [独立复算程序](../../../examples/hand_sampling.py) · [配对结果与输入摘要](hand.json) · [Astra-hand 快照](https://github.com/genglyu/Astra-hand/tree/6a95ac857c041f40cb310d4553a8762cc5bd59eb)
 
 **先问剩余动作能改变什么，再解释采样次数。** 固定腕转笔的 1,152 场中，至少 203 场在决定接法前已不可逆违规。局部程序对这些场次全部跳过拍摄。这个下界来自事后检查，不能作为模型当时已知道违规的证据。
 

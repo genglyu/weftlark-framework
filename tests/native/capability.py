@@ -12,7 +12,7 @@ from weftlark.lock import canonical, parse
 
 
 def fixture():
-    return parse(Path("protocol/capability-cases.json").read_bytes())["sample"]
+    return parse(Path("protocol/profiles/runtime/capability-v1-cases.json").read_bytes())["sample"]
 
 
 def link(d):

@@ -4,11 +4,11 @@ The [MIT License](LICENSE) covers the original Weftlark framework code, examples
 
 | Material | What this checkout contains | Where to check terms |
 | --- | --- | --- |
-| [Weftlark Protocol](https://github.com/genglyu/weftlark-protocol) | A pinned Git submodule with its own version history | [Protocol license](protocol/LICENSE) at the recorded revision |
+| [Weftlark Protocol](https://github.com/genglyu/weftlark-protocol) | A pinned Git submodule with its own version history | [Protocol license](https://github.com/genglyu/weftlark-protocol/blob/main/LICENSE) at the recorded revision |
 | Rust and Python packages | A dependency-free default Rust library, optional package manifests and version locks | [Tools](crates/Cargo.lock), [examples](examples/Cargo.lock), [Python binding](bindings/python/Cargo.lock), [Python package](pyproject.toml) and each resolved dependency's notices |
 | Grove crossing viewer | Project scene and application sources. The [builder](examples/crossing/web/build.mjs) reads the installed Three.js license for the generated page | [Web package lock](examples/crossing/web/package-lock.json), [Three.js r174 license](https://github.com/mrdoob/three.js/blob/r174/LICENSE) and the notices embedded by the build |
 | Simulation and visual tools | [Bindings](docs/engines.zh-CN.md) and setup instructions. Vendor runtimes, drivers, images and credentials are supplied separately | [MuJoCo](https://github.com/google-deepmind/mujoco), [Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/) and the chosen runtime distribution |
-| Publications and comparative studies | Citations, original analysis, small test cases, references to external projects and summaries | [Bibliography](protocol/REFERENCES.md), [program sources](protocol/PROGRAM_SOURCES.md), [component study](docs/validation/components/README.md) and the linked upstream sources |
+| Publications and comparative studies | Citations, original analysis, small test cases, references to external projects and summaries | [Bibliography](https://github.com/genglyu/weftlark-protocol/blob/main/research/references.md), [program sources](https://github.com/genglyu/weftlark-protocol/blob/main/research/program-sources.md), [component study](docs/validation/components/README.md) and the linked upstream sources |
 
 **复现边界。** 部分[历史记录](docs/validation-history.zh-CN.md)引用实验机上的目录、外部程序或其他项目的合成数据。公开仓库记录了选定结果和摘要。未附带的现场数据、原始采集、私有仓库和完整实验环境不属于下载内容，也不影响默认核心的构建。复核旧项目时应明确区分查阅结果、回放已有记录和重新运行实验。
 

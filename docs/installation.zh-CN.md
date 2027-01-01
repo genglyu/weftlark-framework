@@ -82,7 +82,7 @@ cargo build --manifest-path examples/Cargo.toml --locked --release --target-dir 
 
 ## Cordis 在织翎中的位置
 
-**官方推荐在非实时侧按需使用 [Rust 组件宿主](components.zh-CN.md)。** Cordis 等已有运行时可以在应用侧接入，适配器负责保留 [Component 1](../protocol/COMPONENT.md) 需要的实例、依赖、调用和清理记录。安装决定交付哪些代码。生命周期管理决定当前有哪些服务可用。织翎的委托和证据决定哪个执行端此刻能做什么。三者分别核对。
+**官方推荐在非实时侧按需使用 [Rust 组件宿主](components.zh-CN.md)。** Cordis 等已有运行时可以在应用侧接入，适配器负责保留 [Component 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/component-v1.md) 需要的实例、依赖、调用和清理记录。安装决定交付哪些代码。生命周期管理决定当前有哪些服务可用。织翎的委托和证据决定哪个执行端此刻能做什么。三者分别核对。
 
 以插入一只新相机为例。操作台可以等相机服务就绪再显示取景面板。相机断开时撤下该面板和依赖它的功能，已发布的旧操作作废。另一台相机即使用同名服务补位，原有外参、观察用途和旧授权都不能自动沿用。相关执行端要重新核对来源、成员代次与时限。旧相机仍在途的动作和退出义务单独处理。无关的能力可以继续运行。
 

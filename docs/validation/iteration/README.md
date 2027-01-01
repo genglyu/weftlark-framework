@@ -2,7 +2,7 @@
 
 **历史计时。** 72 行数据采自 0.1 期间的 C++ 对照工具链。工具保留供可选开发使用，当前构建结果与耗时请在指定版本和本机环境重新测量。
 
-[框架入口](../../../README.zh-CN.md) · [双资源示例](../../../examples/skills.cpp) · [原始 72 行数据](trials.csv) · [测量脚本](../../../tools/measure_edit.py)
+[框架入口](../../../README.zh-CN.md) · [双资源示例](../../../examples/cpp/skills.cpp) · [原始 72 行数据](trials.csv) · [测量脚本](../../../tools/measure_edit.py)
 
 **本页验证 C++ 对照实现的开发工具。** 官方 Rust 框架使用 [Cargo](../../../README.zh-CN.md#快速修改和完整验证)。AI Agent 可选用 FTLC 快速检查能独立编译的 C++ 示例。 保留 `clang-repl` 用于在同一进程内逐步查看状态，正式构建、运行库接入和回归验证继续走 CMake、GCC 或 Clang。这里测量了编译器能节省的时间。没有测模型推理、修改正确率、仿真或整轮 Agent 的加速比。
 
@@ -13,7 +13,7 @@
 | 改一处技能表、判断式或求助分支 | `tools/ftlc.sh` | 检查诊断、模拟写入及验收结果。可执行文件每次都在新目录生成 |
 | 观察撤销前后的状态或试一段新输入 | [交互工作台](../../cpp.zh-CN.md#用-clang-repl-试验) | 同时检查写入次数和屏障次数 |
 | 使用特定 C++26 特性、厂商二进制库、共享库或 ASan | [CMake 构建](../../../README.zh-CN.md#c-对照构建) | 在实际部署工具链和目标平台独立验证 |
-| 改了协议行为或控制权判据 | [基础与 Scope 1 检查](../../../protocol/README.md) | 对照独立实现、负例和预期轨迹，检查决策和模拟写入 |
+| 改了协议行为或控制权判据 | [基础与 Scope 1 检查](https://github.com/genglyu/weftlark-protocol/blob/main/README.md) | 对照独立实现、负例和预期轨迹，检查决策和模拟写入 |
 
 FTLC 0.5.4 的默认 C++ 模式是 C++23。其 [C++26 模式与库差异](https://github.com/rysana-os/ftlc/blob/7773ef165f5602d729ad668c44235d5949c898c5/docs/differences.md)包括实验性契约和不同的标准库实现。它将所需源码一起编译，在本机生成静态 Linux 可执行文件，不能直接链接预编译的 `.o`、`.a` 或 `.so`。无需把它设成整个工程的 `CXX`。使用自己的运行库仍有目标平台约束。
 
@@ -66,12 +66,12 @@ mkdir -p build/iteration
 export JSON_INCLUDE=/absolute/path/to/include
 for opt in 0 3
 do
-  "$FTLC" -O"$opt" -Iinclude src/types.cpp src/runtime.cpp \
+  "$FTLC" -O"$opt" -Icpp/include cpp/src/types.cpp cpp/src/runtime.cpp \
     "-DWEFTLARK_EXPECT_VERSION=\"$(head -1 protocol/VERSION)\"" \
-    tests/native/runtime.cpp -o build/iteration/check
+    cpp/tests/runtime.cpp -o build/iteration/check
   build/iteration/check
-  "$FTLC" -O"$opt" -Iinclude -I"$JSON_INCLUDE" src/types.cpp src/runtime.cpp \
-    tools/replay.cpp -o build/iteration/replay
+  "$FTLC" -O"$opt" -Icpp/include -I"$JSON_INCLUDE" cpp/src/types.cpp cpp/src/runtime.cpp \
+    cpp/tools/replay.cpp -o build/iteration/replay
   python3 -B protocol/conformance.py -- build/iteration/replay
   python3 -B protocol/conformance.py --scope -- build/iteration/replay --scope trial.1
   python3 -B -m tests.native.differential build/iteration/replay

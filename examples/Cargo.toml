@@ -45,17 +45,17 @@ required-features = ["component"]
 
 [[example]]
 name = "skills"
-path = "skills.rs"
+path = "rust/core/skills.rs"
 required-features = ["core"]
 
 [[example]]
 name = "benchmark"
-path = "benchmark.rs"
+path = "rust/core/benchmark.rs"
 required-features = ["core"]
 
 [[example]]
 name = "periodic"
-path = "periodic.rs"
+path = "rust/core/periodic.rs"
 required-features = ["core"]
 
 [[example]]

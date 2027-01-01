@@ -1,12 +1,12 @@
 # 在仿真进程内执行织翎
 
-[控制接口](framework.zh-CN.md) · [运行绑定](../protocol/LOCK.md) · [Rust 扩展](../bindings/python/src/lib.rs) · [步进入口](../weftlark/sim/native.py) · [Kit 扩展](../bindings/kit/weftlark.sim/weftlark_kit/__init__.py) · [原有推送试验](simulation.zh-CN.md)
+[控制接口](framework.zh-CN.md) · [运行绑定](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/lock-v1.md) · [Rust 扩展](../bindings/python/src/lib.rs) · [步进入口](../weftlark/sim/native.py) · [Kit 扩展](../bindings/kit/weftlark.sim/weftlark_kit/__init__.py) · [原有推送试验](simulation.zh-CN.md)
 
 [枝境](grove.zh-CN.md)比较策略方针。本文介绍由 MuJoCo 或 Omniverse Kit 中的 PhysX 推进物理过程的任务执行场景。物理引擎也能承担[内部推演](validation/rehearsal/README.md)，此时模型独立运行，使用自己的时间和状态。
 
 [接球案例](validation/catch/README.md)在两种引擎的原生步进中使用同一份局部记忆和验收器。练习与版本选择可以在 MuJoCo 上完成。
 
-**怎样选择推演细节。** 比较路线时，枝境可以只保留下一段能否接续。若跨栏后起步失稳，回到物理引擎核对落脚与支撑。若问题是新目标来不及到达，再考察采样、固件计算、总线排队和旧目标保持。[zLLM 步态案例与对照设计](../protocol/CO-SIMULATION.md)给出这几种判断的依据。文中的 QEMU 与电气联合仿真来自外部项目，当前织翎适配器没有接入该链路。
+**怎样选择推演细节。** 比较路线时，枝境可以只保留下一段能否接续。若跨栏后起步失稳，回到物理引擎核对落脚与支撑。若问题是新目标来不及到达，再考察采样、固件计算、总线排队和旧目标保持。[zLLM 步态案例与对照设计](https://github.com/genglyu/weftlark-protocol/blob/main/research/co-simulation.md)给出这几种判断的依据。文中的 QEMU 与电气联合仿真来自外部项目，当前织翎适配器没有接入该链路。
 
 ## 运行方式
 

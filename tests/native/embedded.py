@@ -134,7 +134,7 @@ class Simulation(unittest.TestCase):
 
     def test_predicting_a_different_action_stops_before_the_setter(self):
         watch = Monitor(self.a, self.log.append)
-        example = parse(Path("protocol/residual-cases.json").read_bytes())["sample"][
+        example = parse(Path("protocol/profiles/execution/residual-v1-cases.json").read_bytes())["sample"][
             "prediction"
         ]
 

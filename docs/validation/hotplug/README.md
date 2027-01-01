@@ -1,6 +1,6 @@
 # 加入、换代与联合工位的首次写入
 
-[第三方扩展教程](../../../examples/hotplug/README.md) · [信息流](../../../protocol/FLOW.md) · [成员与占用](../../../protocol/MEMBERSHIP.md) · [使用时刻](../../../protocol/USE.md) · [联合触发](../../../protocol/JOINT.md)
+[第三方扩展教程](../../../examples/hotplug/README.md) · [信息流](https://github.com/genglyu/weftlark-protocol/blob/main/guides/flow.md) · [成员与占用](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/membership-v1.md) · [使用时刻](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v1.md) · [联合触发](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/joint.md)
 
 **2026-12-30　协议 0.2，子模块 `f58bbd0`。** 本次只用合成事件、进程间通信、模拟整数电机和已有的离线记录。先检查接入是否改变应用，再查在途回复是否仍有权写入，最后逐项查明能否退出。不同检查的分母、输入与证据来源分别列出。
 
@@ -55,7 +55,7 @@ Rust 和[独立 Python 实现](../../../examples/lifecycle_peer.py)各通过 Mem
 
 ## 5　接入方怎样验证新设计
 
-[工位示例](../../../examples/station.py)单独构造 30 次跨协议检查。它使用[两种端口](../../../protocol/joint-ports.json)，故意让只支持分发的实现匹配要求共同边沿的请求。随后用完整许可、组合摘要、映射代次及监视连续性核对旧票、换代、撤销后恢复和未知。完整条件下仍可能缺少写入记录，此时实际使用未知。
+[工位示例](../../../examples/station.py)单独构造 30 次跨协议检查。它使用[两种端口](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/joint-ports.json)，故意让只支持分发的实现匹配要求共同边沿的请求。随后用完整许可、组合摘要、映射代次及监视连续性核对旧票、换代、撤销后恢复和未知。完整条件下仍可能缺少写入记录，此时实际使用未知。
 
 退出时分别查 A、B 的端点退出、工位写入端排空、时钟输入停用、两条通道排空、触发器空闲和现场清场。逐一删除证明，再更改用途、对象、出证方、选择、退出屏障、时间和结论。只有全部核实的一条释放占用。受信的示例宿主核对证明原件，两套协议实现核对宿主提交的记录。模拟证明没有现场效力。
 

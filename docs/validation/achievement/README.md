@@ -2,7 +2,7 @@
 
 **本次没有验证“按进步选帮手最好”。** 相同求助预算下，按自己的进步选帮手，比按当单交付选人更有利于日后独做。在两批试验里，优先找愿意提供测量的帮手都更好。把进步用作记录和反馈有用，直接拿累计得分给同伴排名还缺依据。
 
-[试前方案](DESIGN.md) · [独立复核预案](REVIEW-PLAN.md) · [首批结果](primary.json) · [复测结果](replication.json) · [早期经历的影响](history.json) · [协议算例](../../../protocol/ACHIEVEMENT.md)
+[试前方案](DESIGN.md) · [独立复核预案](REVIEW-PLAN.md) · [首批结果](primary.json) · [复测结果](replication.json) · [早期经历的影响](history.json) · [协议算例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/achievement.md)
 
 ## 三个工位，六种选法
 

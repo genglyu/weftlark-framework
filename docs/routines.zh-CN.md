@@ -1,6 +1,6 @@
 # 用简单规则组合基本动作
 
-[协议与样例](../protocol/ROUTINES.md) · [核心](../src/routine.rs) · [装载器](../crates/wire/src/routine/table.rs) · [运行示例](../examples/rust/wire/routine_pick.rs) · [复核记录](validation/routines/README.md)
+[协议与样例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/routine.md) · [核心](../src/routine.rs) · [装载器](../crates/wire/src/routine/table.rs) · [运行示例](../examples/rust/wire/routine_pick.rs) · [复核记录](validation/routines/README.md)
 
 局部动作可以自己处理已获准的短时纠偏。若物体已经滑落、要改从落点拾取，交由[任务层重新选择方案](task-recovery.zh-CN.md)。它可以再次调用本页的夹持程序。原动作的失败、在途责任和已花时间继续保留。
 
@@ -29,9 +29,9 @@ cargo run --manifest-path examples/Cargo.toml --locked --release --features wire
 
 ## 让智能体从一条失败记录改程序
 
-翁家翌在 [Heuristic Learning](https://trinkle23897.github.io/beating-neural-nets/) 中提出以反馈迭代策略代码。对织翎有用的分工是把分析、搜索和重写放在练习阶段，让接收者决定哪一份程序值得保留。[转笔附录](https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-unitree)中的小程序只在起手观察笔，评分器能看见后续轨迹。织翎另给运行端一条独立监督路径，异常时能中断。两者的任务与观测条件见[资料对照](../protocol/PROGRAM_SOURCES.md)。
+翁家翌在 [Heuristic Learning](https://trinkle23897.github.io/beating-neural-nets/) 中提出以反馈迭代策略代码。对织翎有用的分工是把分析、搜索和重写放在练习阶段，让接收者决定哪一份程序值得保留。[转笔附录](https://trinkle23897.github.io/beating-neural-nets/#zh-appendix-unitree)中的小程序只在起手观察笔，评分器能看见后续轨迹。织翎另给运行端一条独立监督路径，异常时能中断。两者的任务与观测条件见[资料对照](https://github.com/genglyu/weftlark-protocol/blob/main/research/program-sources.md)。
 
-本轮给编码智能体一条合成反例。第一次闭合后间距只缩短 100 µm，力读数因单帧干扰到达 45 mN。[原规则](../protocol/routine-example.json)看到力达到 40 mN 就抬升，执行器动了，物体却留在原处。事先冻结的留出条件没有交给作者调参。
+本轮给编码智能体一条合成反例。第一次闭合后间距只缩短 100 µm，力读数因单帧干扰到达 45 mN。[原规则](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/routine-example.json)看到力达到 40 mN 就抬升，执行器动了，物体却留在原处。事先冻结的留出条件没有交给作者调参。
 
 [修订程序](../examples/routines/confirmed.json)把相机给出的累计间距变化 `gap_um` 加到决策输入。保留原有在场、对准和过力否决，随后执行下列判断。
 
@@ -48,7 +48,7 @@ cargo run --manifest-path examples/Cargo.toml --locked --release --features wire
 
 ## 两种接入方式
 
-**直接用规则表。** `weftlark_wire::routine::Library::load` 在控制周期外解析一个纯 `program` 对象，核对由受信安装提供的规范化摘要。`table()` 建立借用视图。`Table::start` 核对输入表、轴表、名称顺序、单位、节拍、时钟、上下文、代次下界和指令初值范围，再检查所有引用与传感器要求。长名称要与设备和证据适配器共用同一个 `Names`。原始文件的制品摘要与规范化程序摘要用途不同。宿主仍须按 [Lock 1](../protocol/LOCK.md) 确认实现、标定、技能身份和委托。
+**直接用规则表。** `weftlark_wire::routine::Library::load` 在控制周期外解析一个纯 `program` 对象，核对由受信安装提供的规范化摘要。`table()` 建立借用视图。`Table::start` 核对输入表、轴表、名称顺序、单位、节拍、时钟、上下文、代次下界和指令初值范围，再检查所有引用与传感器要求。长名称要与设备和证据适配器共用同一个 `Names`。原始文件的制品摘要与规范化程序摘要用途不同。宿主仍须按 [Lock 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/lock-v1.md) 确认实现、标定、技能身份和委托。
 
 **提供自己的基本动作。** 使用 `weftlark::routine::Primitive<S>`，只实现参数校验和基于已观测输入、前次指令生成本次候选。将本地实现与内置的 `Approach` 放进应用自有的枚举，建立 `Action`、`Node` 和 `Program` 表，交给 `Machine::start`。动作表固定各自的执行、结果传感条件，规则表按索引调用。自定义动作须单独绑定实现及参数，需另约跨语言等价口径。不能把任意程序当作上述数据表互读，也不要让未经审核的生成代码直接访问设备。
 

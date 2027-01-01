@@ -2,7 +2,7 @@
 
 **这次程序能很快适应新夹爪。两批试验都没有证明持续共享能稳定缩短练习。** 在较难的四指垫补测中，换装后只练一帧，全程交流比各自练习多答对 34 帧。练两帧后，两组都接近 99%，独立组多答对 3 帧。关掉本机几何模型则分别少答对 361 和 401 帧。对这套程序，能在本机重建观测模型比继续交换判别系数更重要。
 
-[比较计划](PLAN.md) · [对照与诊断](CONTROL.md) · [逐代计数](results.csv) · [重放和核对](REPLAY.md) · [练习交换例](../../../protocol/EXCHANGE.md)
+[比较计划](PLAN.md) · [对照与诊断](CONTROL.md) · [逐代计数](results.csv) · [重放和核对](REPLAY.md) · [练习交换例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/exchange.md)
 
 ## 谁设计了什么
 

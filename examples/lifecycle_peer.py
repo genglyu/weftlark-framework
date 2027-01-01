@@ -8,7 +8,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "protocol"
 USE, USE2, MEMBERS = (
-    json.loads((ROOT / (k + ".json")).read_text()) for k in ("use", "use2", "membership")
+    json.loads((ROOT / path).read_text())
+    for path in (
+        "profiles/execution/use-v1.json",
+        "profiles/execution/use-v2.json",
+        "profiles/runtime/membership-v1.json",
+    )
 )
 
 

@@ -181,7 +181,7 @@ def feedback(archive):
 
 def time_case(shot, delay, response):
     """One synthetic opportunity, with explicitly assumed availability and quality."""
-    data = parse((ROOT / "protocol/sampling-cases.json").read_bytes())["sample"]
+    data = parse((ROOT / "protocol/profiles/execution/sampling-v1-cases.json").read_bytes())["sample"]
     i, f = data["intent"], data["frame"]
     # Keep the assumptions independent of future changes to the fixture.
     data["now_ns"] = str(370 * MS)

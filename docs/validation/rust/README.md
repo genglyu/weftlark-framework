@@ -2,7 +2,7 @@
 
 **历史基线。** 本页的命令和计数对应迁移时期的 0.1 工作树。现行验证用[分组入口](../../validation.zh-CN.md)，不能把当时的时延与测量范围直接沿用到现在。
 
-2026-12-29 · [接入指南](../../framework.zh-CN.md) · [C++ 对照](../../cpp.zh-CN.md) · [独立协议](../../../protocol/SPEC.md) · [总记录](../../validation.zh-CN.md)
+2026-12-29 · [接入指南](../../framework.zh-CN.md) · [C++ 对照](../../cpp.zh-CN.md) · [独立协议](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [总记录](../../validation.zh-CN.md)
 
 本次将 [Rust 核心](../../../src/lib.rs)和 [Rust 回放程序](../../../crates/replay/src/main.rs)设为官方框架。协议仍为 0.1 和可选 Scope 1，子模块固定在 [7938efe](https://github.com/genglyu/weftlark-protocol/tree/7938efe357ac33b02d4d4cd5c306b0e215548f0d)。支持自定义实现，不要求第三方使用 Rust。C++ 的库、头文件、CMake 包、回放程序及交互工具保持独立。
 
@@ -22,7 +22,7 @@ WEFTLARK_SIM_PYTHON="$(command -v python3)" tools/check.sh
 | 三个独立实现 | Rust、C++、Python 各通过基础 67/67 共 560 个事件，来源 12/12 共 168 个事件 |
 | [扰动对照](../../../tests/native/differential.py) | 种子 20261229–20261252。Rust 与 Python、C++ 与 Python 分别对照 21,514 个事件，含 11,789 次拒绝和 632 次模拟写入，未发现差异 |
 | [直接接口](../../../tests/execution.rs) | 异构驱动和审计、等待期限、新观测复核、代次切换、最大时间、全宽整数步长、来源隔离、同期限仲裁和过期拒绝。未发现失败 |
-| [双资源技能](../../../examples/skills.rs) | 同时求助，手先得到建议。各自三次模拟写入。底盘成功，手部未知，两者均已交还 |
+| [双资源技能](../../../examples/rust/core/skills.rs) | 同时求助，手先得到建议。各自三次模拟写入。底盘成功，手部未知，两者均已交还 |
 | 既有工具 | 协议检查器 10 项、Python 原型 19 项、仿真集成 14 项通过。C++ 启用回放、MuJoCo、clang-repl 和 FTLC 时 CTest 14/14 通过 |
 
 在 [e346278](https://github.com/genglyu/weftlark-framework/tree/e346278) 的 C++ 选择器复现同期限反例。依次注册机械臂、底盘、手，请求到期刻度为 40、40、30。只有两个名额时，手插到首位，旧实现将机械臂挤到底盘之后。[efe538c](https://github.com/genglyu/weftlark-framework/commit/efe538cf4d3eb4a3c6980ff4d33c0c9f2c254045) 改为顺移已排好的候选。两种框架均测试了手和机械臂入选。属于框架的同优先级排序约定，基础协议没有增加新要求。
@@ -83,7 +83,7 @@ tools/check_freestanding.sh
 
 ### 控制计算
 
-[benchmark](../../../examples/benchmark.rs)用合成时间驱动观测、局部决策和最终模拟写入。Linux 7.0.0-48-generic、Intel Core Ultra 9 285K、Rust 1.101.0 release，开启溢出检查。绑定 CPU 2，未隔离系统任务。每种轴数每轮预热 10,000 拍，测量 100,000 拍。[五轮数据](benchmark.csv)中，22 轴全循环 P50 逐轮中位数为 85 ns，P99 为 95 ns。最大观测为 17,756 ns。这里不包括唤醒、JSON、设备或总线延迟。
+[benchmark](../../../examples/rust/core/benchmark.rs)用合成时间驱动观测、局部决策和最终模拟写入。Linux 7.0.0-48-generic、Intel Core Ultra 9 285K、Rust 1.101.0 release，开启溢出检查。绑定 CPU 2，未隔离系统任务。每种轴数每轮预热 10,000 拍，测量 100,000 拍。[五轮数据](benchmark.csv)中，22 轴全循环 P50 逐轮中位数为 85 ns，P99 为 95 ns。最大观测为 17,756 ns。这里不包括唤醒、JSON、设备或总线延迟。
 
 ```sh
 cargo build --locked --release --examples
@@ -92,7 +92,7 @@ taskset -c 2 target/release/examples/benchmark
 
 ### 实时内核中的周期任务
 
-运行 [QEMU/KVM 检查](../../../tools/check_rt_guest.py)，宿主为上述普通内核。每次新建 2 vCPU、512 MiB、无磁盘和网络的 x86-64 客体。使用 QEMU 10.2.1 和 Ubuntu `7.0.0-44-realtime`，每次读取 `/sys/kernel/realtime` 得到 1，双资源示例及 79 个基础与来源案例均通过。客体通过 `chrt` 给[周期示例](../../../examples/periodic.rs)设置 `SCHED_FIFO` 优先级 10。此设置只用于客体实验。无硬件 I/O、无专门施加的系统负载、未锁页，未隔离宿主调度。
+运行 [QEMU/KVM 检查](../../../tools/check_rt_guest.py)，宿主为上述普通内核。每次新建 2 vCPU、512 MiB、无磁盘和网络的 x86-64 客体。使用 QEMU 10.2.1 和 Ubuntu `7.0.0-44-realtime`，每次读取 `/sys/kernel/realtime` 得到 1，双资源示例及 79 个基础与来源案例均通过。客体通过 `chrt` 给[周期示例](../../../examples/rust/core/periodic.rs)设置 `SCHED_FIFO` 优先级 10。此设置只用于客体实验。无硬件 I/O、无专门施加的系统负载、未锁页，未隔离宿主调度。
 
 每轮发布 5,000 拍，22 轴、周期 1 ms，使用单调时钟与固定的计划起点，延误不改变后续计划。模拟写入需保留完整 250 µs 动作窗口，窗口末端必须严格早于下一计划时刻。醒来时已过期的拍只推进时钟。其余拍在最终提交前重新读钟。错过的拍计入分母，不追补。统计和打印均在循环后进行。
 

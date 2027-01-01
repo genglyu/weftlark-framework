@@ -1,6 +1,6 @@
 # 让编程智能体制作工具，让局部技能保留解法
 
-2026-12-29 · [体系设计](../../harness.zh-CN.md) · [Authoring 1](../../../protocol/AUTHORING.md) · [首轮结果](results.json) · [复现脚本](../../../tools/check_authoring.sh) · [离线复核](../../../examples/authoring/audit.py)
+2026-12-29 · [体系设计](../../harness.zh-CN.md) · [Authoring 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/authoring-v1.md) · [首轮结果](results.json) · [复现脚本](../../../tools/check_authoring.sh) · [离线复核](../../../examples/authoring/audit.py)
 
 **最值得迁移的是发现解法的工具。** 同一工具对两台惯量不同的合成滑台分别拟合，所选动作表在 36 个正常条件中全部通过。直接互换两张表只通过 3 个。另做负载变化试验，每组用 3 次本地标定再选表，通过 60/64。三张候选中固定使用成绩最好的一张，通过 37/64。
 

@@ -1,6 +1,6 @@
 # 组件热插拔与清理对照
 
-[运行中更换组件](../../components.zh-CN.md) · [Component 1](../../../protocol/COMPONENT.md) · [Rutis 探针](rutis/README.md) · [Cordis Verus 探针](cordis-verus/README.md)
+[运行中更换组件](../../components.zh-CN.md) · [Component 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/component-v1.md) · [Rutis 探针](rutis/README.md) · [Cordis Verus 探针](cordis-verus/README.md)
 
 2027-01-01，在 Linux x86-64、Rust 1.101.0 下对照两个 Rust 原生宿主和织翎实现。第三方探针分别使用独立 Cargo 工作区、各自的锁文件和单线程 Tokio 1.55.1，未加入框架依赖。输入为固定顺序的内存操作，无随机种子。调试版与发行版复跑不叠加分母。
 
@@ -17,14 +17,14 @@
 
 ## 织翎如何复核
 
-1. [语言无关轨迹](../../../protocol/component-cases.json)覆盖 4 案 137 步，包括撤销中的在途工作、迟到启动、共享依赖、跨类回报和名称复用。[Python](../../../protocol/test_component.py) 从绑定关系作拓扑遍历，[Rust](../../../crates/component/tests/traces.rs) 驱动实际宿主。两边逐步比对同一份预期。
+1. [语言无关轨迹](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/component-v1-cases.json)覆盖 4 案 137 步，包括撤销中的在途工作、迟到启动、共享依赖、跨类回报和名称复用。[Python](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_component.py) 从绑定关系作拓扑遍历，[Rust](../../../crates/component/tests/traces.rs) 驱动实际宿主。两边逐步比对同一份预期。
 2. [Rust 生命周期测试](../../../crates/component/tests/lifecycle.rs)串行替换同名相机 1,000 轮，保留独立服务。每轮均核对旧访问、旧开启、旧撤销、重复结束和迟到清理结果。另验外域回报、未知结果、清理重试、未结启动及丢票。
 3. [成员与组件联合测试](../../../examples/tests/component_membership.rs)分别核对软件可见性、成员目录的通知延迟和资源占用。相机重新就绪不能消去旧任务的双手占用。
 
 从框架根目录运行，需要已检出的协议子模块。两个第三方探针按各自目录的说明单独运行。
 
 ```sh
-python3 -B protocol/test_component.py
+python3 -B protocol/checks/test_component.py
 cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-component
 cargo test --manifest-path examples/Cargo.toml --locked --release --features component,wire --test component_membership
 cargo run --manifest-path examples/Cargo.toml --locked --features component --example wrist_components

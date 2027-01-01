@@ -4,10 +4,14 @@ use serde_json::{Value, json};
 use weftlark_wire::membership;
 
 fn case() -> Value {
-    let batch: Value =
-        serde_json::from_str(include_str!("../../../../protocol/inquiry-example.json")).unwrap();
-    let history: Value =
-        serde_json::from_str(include_str!("../../../../protocol/inquiry-station.json")).unwrap();
+    let batch: Value = serde_json::from_str(include_str!(
+        "../../../../protocol/examples/cooperation/inquiry-example.json"
+    ))
+    .unwrap();
+    let history: Value = serde_json::from_str(include_str!(
+        "../../../../protocol/examples/cooperation/inquiry-station.json"
+    ))
+    .unwrap();
     json!({"inquiry":batch, "history":history, "question":"Q2"})
 }
 

@@ -14,12 +14,18 @@ use weftlark_wire::lock::{hex, manifest_id};
 #[test]
 fn the_observers_view_and_the_requesters_recovery_are_different_decisions() {
     use weftlark_wire::{usage, visibility};
-    let request: Value =
-        serde_json::from_str(include_str!("../../../protocol/visibility-example.json")).unwrap();
-    let view: Value =
-        serde_json::from_str(include_str!("../../../protocol/visibility-view.json")).unwrap();
-    let starts: Value =
-        serde_json::from_str(include_str!("../../../protocol/visibility-starts.json")).unwrap();
+    let request: Value = serde_json::from_str(include_str!(
+        "../../../protocol/examples/cooperation/visibility-example.json"
+    ))
+    .unwrap();
+    let view: Value = serde_json::from_str(include_str!(
+        "../../../protocol/examples/cooperation/visibility-view.json"
+    ))
+    .unwrap();
+    let starts: Value = serde_json::from_str(include_str!(
+        "../../../protocol/examples/cooperation/visibility-starts.json"
+    ))
+    .unwrap();
     let result = visibility::review(&request).unwrap();
     let helper = result["holder"].as_str().unwrap();
     assert_eq!(view["source"]["pin"], request["request"]["helpers"][helper]);

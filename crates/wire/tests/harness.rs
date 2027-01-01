@@ -335,8 +335,10 @@ fn malformed_proposals_and_changed_artifacts_are_rejected() {
 
 #[test]
 fn protocol_adaptation_cases_match() {
-    let cases: Value =
-        serde_json::from_str(include_str!("../../../protocol/adaptation-cases.json")).unwrap();
+    let cases: Value = serde_json::from_str(include_str!(
+        "../../../protocol/examples/learning/adaptation-cases.json"
+    ))
+    .unwrap();
     let base = &cases["snapshot"];
     let origin_hex = base["origin"].as_str().unwrap();
     let mut origin = [0u8; 32];

@@ -1,6 +1,6 @@
 # 织翎、机器人工作区和外部策略
 
-[体系设计](architecture.zh-CN.md) · [通信边界](../protocol/TRANSPORT.md) · [学习记录](../protocol/LEARNING.md)
+[体系设计](architecture.zh-CN.md) · [通信边界](https://github.com/genglyu/weftlark-protocol/blob/main/guides/transport.md) · [学习记录](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md)
 
 接入路线见[织翎怎样接入编码智能体](robo-harness.zh-CN.md)。其中比较 Pi RPC 与 dsh ACP，说明何时使用 Cordis、怎样隔离作者和执行端，以及[握手、模拟控制与模型调参](validation/harness/README.md)分别验证了什么。
 
@@ -8,7 +8,7 @@
 
 ## 模型怎样进入反馈回路
 
-[用代码演进技能](../protocol/PROGRAMS.md)把智能体的发现成本与局部运行成本分开。模型可以写观测器、状态机、求助规则、仿真工具和参数搜索器。接收端分别核对哪些内容会进入控制周期、哪些只用于练习、哪些能独立反驳成功主张。见[程序搜索与学习型策略的研究资料](../protocol/PROGRAM_SOURCES.md)和[转笔表格改版反例](validation/programs/README.md)。
+[用代码演进技能](https://github.com/genglyu/weftlark-protocol/blob/main/guides/programs.md)把智能体的发现成本与局部运行成本分开。模型可以写观测器、状态机、求助规则、仿真工具和参数搜索器。接收端分别核对哪些内容会进入控制周期、哪些只用于练习、哪些能独立反驳成功主张。见[程序搜索与学习型策略的研究资料](https://github.com/genglyu/weftlark-protocol/blob/main/research/program-sources.md)和[转笔表格改版反例](validation/programs/README.md)。
 
 **语言模型可以直接给数值、编写生成数值的程序，也可以决定下一次最值得观察什么。** 这三种工作可以由同一个模型在一次任务中轮流完成。任务板给目标，织翎内的规划与注意力仲裁决定投入多少算力、现在向谁求助。模型的身份不决定它拥有哪个执行资源。
 
@@ -46,7 +46,7 @@
 
 ### 由任务的时限决定能不能让模型逐步控制
 
-从当前时刻算起，可用时间取观测剩余有效期、委托剩余时间和最晚可干预时间中的最小值。采集、传输、排队、推理、生成程序、最终检查和动作生效里尚未完成的部分都要计入。没有可靠上界时不能承诺按时完成。固定技能可以在原委托内继续工作，或者按平台定义退出。迟到的答案可以供复盘和重规划，不能补发给过去的状态。具体交接见 [Transition 1](../protocol/TRANSITION.md)。
+从当前时刻算起，可用时间取观测剩余有效期、委托剩余时间和最晚可干预时间中的最小值。采集、传输、排队、推理、生成程序、最终检查和动作生效里尚未完成的部分都要计入。没有可靠上界时不能承诺按时完成。固定技能可以在原委托内继续工作，或者按平台定义退出。迟到的答案可以供复盘和重规划，不能补发给过去的状态。具体交接见 [Transition 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/transition-v1.md)。
 
 [双关节臂的逐帧记录](validation/visual/README.md)有两种实际交互。一场由本次 Codex 会话逐步给数值，另一场从一步数值开始，在运行中写出视觉反馈程序，再由程序提出数值。仿真允许停表。在线写程序和持续满足设备时限是两项独立能力。程序的输出即使能在当前任务里使用，程序也尚未获得以后自动装载的资格。
 
@@ -72,7 +72,7 @@
 
 **下层拥有形成和维持局部能力的责任。** 作者可以写出完整的程序，也可以只给出线索。原样采纳前者叫复用。接收者从练习中选出触发条件、时序或反馈参数，才有相应的本地学习证据。已经形成的局部技能应能在声明的适用范围内关掉外部工作区后独立执行。监测、求助和独立验收仍然保留。若每次还要向模型询问关键参数，就要把这个依赖写进技能条件。
 
-任务进行中也可以另开工作区复盘失败。原控制器按已有委托和最迟处置时间继续、交接或退出。等待编译、生成工具、排队推演和写新版本都不延长这个期限。异步产生的新技能走[交付检查](../protocol/AUTHORING.md)和[学习记录](../protocol/LEARNING.md)。一次及时的建议走[控制切换](../protocol/TRANSITION.md)。两者可以引用相同的问题记录。
+任务进行中也可以另开工作区复盘失败。原控制器按已有委托和最迟处置时间继续、交接或退出。等待编译、生成工具、排队推演和写新版本都不延长这个期限。异步产生的新技能走[交付检查](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/authoring-v1.md)和[学习记录](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md)。一次及时的建议走[控制切换](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/transition-v1.md)。两者可以引用相同的问题记录。
 
 [Agensh](https://github.com/microsoft/Agensh) 把单个 coding harness 与多人共享进度、认领工作和合并成果分开。织翎可采用同样的分工。单个工作区就能开始，多个工作区可从同一选择并行提出相互矛盾的解法，保留各自的工具与证据。某个分支获选后，其余分支要与新基线重新比较。进度消息、合并代码和多个模型一致赞成均不能证明机器人已完成任务。
 
@@ -91,7 +91,7 @@
 | `skills/candidate` | 接收者能够解释的候选字节。示例用动作表集合。其他实现可约定源码、权重或组合索引 |
 | `deliver.py`、`proposal.json` | 可选打包器和单次交付包。包里只有清单与明确点名的字节，没有接收端脚本路径 |
 
-`export` 创建独立的任务快照。`reference` 可以从旧交付中挑选材料。`receive` 对实际字节重算摘要，分别由 Python 和 Rust 核对原委托和当前选择，保存不可变来源。这个离线检查不解释程序。局部提供者另按约定解析作品、检查预算和限制。识别不了的作品可以留待另一项设计或构建审查。默认版本仍由 [Learning 1](../protocol/LEARNING.md) 管理。
+`export` 创建独立的任务快照。`reference` 可以从旧交付中挑选材料。`receive` 对实际字节重算摘要，分别由 Python 和 Rust 核对原委托和当前选择，保存不可变来源。这个离线检查不解释程序。局部提供者另按约定解析作品、检查预算和限制。识别不了的作品可以留待另一项设计或构建审查。默认版本仍由 [Learning 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md) 管理。
 
 工作区约定、提示词和目录位置不能保证隔离。运行编程智能体的宿主负责限制可见文件、进程、网络、资源和可用凭据。独立验收、保留集、选择历史和设备写入端留在接收侧。正式评测还要单独验证作者确实无权读取保留资料或改写验收器。参见[交互使用与无模型复现](validation/authoring/README.md)。
 

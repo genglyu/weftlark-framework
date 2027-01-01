@@ -30,12 +30,12 @@
 
 | 时刻 | 谁检查什么 | 织翎已有入口 |
 | --- | --- | --- |
-| 提交前 | 任务所有者固定允许效果、禁止状态、对象、必要来源、预算和退出条件。现场规则与作者工具分权，任务本身含糊时先澄清或再观察 | [Authoring](../protocol/AUTHORING.md)、[工业应用约束](../protocol/INDUSTRIAL.md) |
-| 收到作品 | 接收者限定可解释的格式、坐标与单位、技能版本、每条分支、等待上限和副作用。能识别的名字也要核对是否绑定了预期实现。任意代码留在独立构建和试验环境 | [程序化技能](../protocol/PROGRAMS.md)、[Routine](../protocol/ROUTINES.md)、[学习](../protocol/LEARNING.md)、[Lock](../protocol/LOCK.md) |
-| 形成候选 | 领域检查器根据实际工具、载物、全身、当前状态集合和误差，核对全段、交接状态及失败分支。必要时求解、推演、换视角、缩小动作或重规划 | [适用性](../protocol/ADAPTATION.md)、[推演](../protocol/FORECAST.md)、[交接](../protocol/TRANSITION.md) |
-| 最后可阻止写入时 | 宿主重查原件、已选成员、时钟代次、撤销、当前事实和检查到生效的覆盖。只允许唯一写入者消费本次候选。重规划、改速、换机或旧证据失效都要复核 | [能力](../protocol/CAPABILITY.md)、[成员](../protocol/MEMBERSHIP.md)、[Use 2](../protocol/USE2.md) |
-| 动作期间 | 本地维持闭环并独立监视。如果等待下次复核就来不及恢复，现在就转入该相位核准的保护方案。夹着负载、支撑身体和空载滑行需要不同处置 | [采样](../protocol/SAMPLING.md)、[在途效果](../protocol/RESIDUAL.md)、[Rust 宿主](use2.zh-CN.md) |
-| 结束后 | 独立核实是否写入、机构是否响应、对象和过程是否合格、资源能否释放。持续受力或通道仍有在途动作时保留责任 | [信息流](../protocol/FLOW.md)、[执行与效果](routines.zh-CN.md)、[联合工位](../protocol/JOINT.md) |
+| 提交前 | 任务所有者固定允许效果、禁止状态、对象、必要来源、预算和退出条件。现场规则与作者工具分权，任务本身含糊时先澄清或再观察 | [Authoring](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/authoring-v1.md)、[工业应用约束](https://github.com/genglyu/weftlark-protocol/blob/main/guides/industrial.md) |
+| 收到作品 | 接收者限定可解释的格式、坐标与单位、技能版本、每条分支、等待上限和副作用。能识别的名字也要核对是否绑定了预期实现。任意代码留在独立构建和试验环境 | [程序化技能](https://github.com/genglyu/weftlark-protocol/blob/main/guides/programs.md)、[Routine](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/routine.md)、[学习](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md)、[Lock](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/lock-v1.md) |
+| 形成候选 | 领域检查器根据实际工具、载物、全身、当前状态集合和误差，核对全段、交接状态及失败分支。必要时求解、推演、换视角、缩小动作或重规划 | [适用性](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/adaptation.md)、[推演](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md)、[交接](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/transition-v1.md) |
+| 最后可阻止写入时 | 宿主重查原件、已选成员、时钟代次、撤销、当前事实和检查到生效的覆盖。只允许唯一写入者消费本次候选。重规划、改速、换机或旧证据失效都要复核 | [能力](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/capability-v1.md)、[成员](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/membership-v1.md)、[Use 2](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.md) |
+| 动作期间 | 本地维持闭环并独立监视。如果等待下次复核就来不及恢复，现在就转入该相位核准的保护方案。夹着负载、支撑身体和空载滑行需要不同处置 | [采样](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/sampling-v1.md)、[在途效果](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/residual-v1.md)、[Rust 宿主](use2.zh-CN.md) |
+| 结束后 | 独立核实是否写入、机构是否响应、对象和过程是否合格、资源能否释放。持续受力或通道仍有在途动作时保留责任 | [信息流](https://github.com/genglyu/weftlark-protocol/blob/main/guides/flow.md)、[执行与效果](routines.zh-CN.md)、[联合工位](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/joint.md) |
 
 **允许探索的范围可以很宽，在线核验的对象必须具体。** 模型可以在工作区任意设计求解器。若它输出已知动作原语的组合，受信端解析参数、分支和最长持续时间。若它输出一份全新的控制器或感知模型，先作为待验版本交付，在隔离环境验证依赖和可用工况。无法解析的动态调用、未声明副作用、证据不足或求解超时均不能推进普通动作。仿真可以提供反例，有限次成功不能覆盖全部扰动。工作区、检查器、执行器共用一个错误模型时，分成三个进程也不能获得三份独立证据。
 

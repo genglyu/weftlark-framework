@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare COVERAGE.md with paired nominal decisions in trial.py's raw archive."""
+"""Compare protocol/examples/learning/coverage.md with paired nominal decisions in trial.py's raw archive."""
 import argparse
 import csv
 import json

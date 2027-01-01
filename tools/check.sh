@@ -36,13 +36,16 @@ check_core() {
 check_docs() {
     echo '== Protocol and read-only reference =='
     "$PYTHON" -B tools/export_reference.py --check
-    "$PYTHON" -B -m unittest tests.native.reference_export
+    "$PYTHON" -B -m unittest tests.native.reference_export tests.native.layout.RepositoryTests
+}
+check_workspaces() {
+    "$PYTHON" -B -m unittest tests.native.layout.WorkspaceTests
 }
 
 case ${1-default} in
     core) check_core; exit ;;
     proofs) exec "$PYTHON" -B tools/verification/check.py ;;
-    components) exec "$PYTHON" -B -m tests.native.components ;;
+    components) check_workspaces; exec "$PYTHON" -B -m tests.native.components ;;
 esac
 
 # These integration checks feed the outputs of several workspaces to one another.
@@ -56,6 +59,7 @@ fi
 check_current() {
     check_core
     check_docs
+    check_workspaces
     echo '== Current framework and protocol =='
     cargo build --manifest-path crates/Cargo.toml --locked --workspace --release
     cargo test --manifest-path crates/Cargo.toml --locked --workspace --release
@@ -81,18 +85,18 @@ check_current() {
     "$PYTHON" -B -m tests.native.differential "$bin/weftlark-replay"
     "$PYTHON" -B -m examples.bridge "$bin/weftlark-replay"
     "$PYTHON" -B -m unittest discover -s protocol
-    "$PYTHON" -B protocol/test_identification.py -- "$bin/weftlark-identify"
-    "$PYTHON" -B protocol/test_recovery.py -- "$bin/weftlark-recovery"
-    "$PYTHON" -B protocol/test_discrimination.py -- "$bin/examples/discriminate"
-    "$PYTHON" -B protocol/test_self_model.py -- "$bin/examples/self_model"
-    "$PYTHON" -B protocol/test_branches.py -- "$bin/examples/branch_selection"
-    "$PYTHON" -B protocol/test_coverage.py -- "$bin/examples/branch_selection" --coverage
-    "$PYTHON" -B protocol/test_achievement.py -- "$bin/examples/branch_selection" --achievement
-    "$PYTHON" -B protocol/test_abstraction.py -- "$bin/examples/abstraction"
+    "$PYTHON" -B protocol/checks/test_identification.py -- "$bin/weftlark-identify"
+    "$PYTHON" -B protocol/checks/test_recovery.py -- "$bin/weftlark-recovery"
+    "$PYTHON" -B protocol/checks/test_discrimination.py -- "$bin/examples/discriminate"
+    "$PYTHON" -B protocol/checks/test_self_model.py -- "$bin/examples/self_model"
+    "$PYTHON" -B protocol/checks/test_branches.py -- "$bin/examples/branch_selection"
+    "$PYTHON" -B protocol/checks/test_coverage.py -- "$bin/examples/branch_selection" --coverage
+    "$PYTHON" -B protocol/checks/test_achievement.py -- "$bin/examples/branch_selection" --achievement
+    "$PYTHON" -B protocol/checks/test_abstraction.py -- "$bin/examples/abstraction"
     "$PYTHON" -B -m tests.native.grove "$bin/examples/roost"
     "$PYTHON" -B -m tests.native.inspect_view "$bin/examples/inspect"
     "$PYTHON" -B -m tests.native.crossing "$bin/grove-crossing" "$view_target/release/grove-crossing"
-    "$PYTHON" -B protocol/test_exchange.py -- "$bin/examples/branch_selection"
+    "$PYTHON" -B protocol/checks/test_exchange.py -- "$bin/examples/branch_selection"
     "$PYTHON" -B -m unittest discover -s tests
     "$PYTHON" -B protocol/conformance.py -- "$PYTHON" -B examples/python_peer.py
     "$PYTHON" -B protocol/conformance.py --scope -- "$PYTHON" -B examples/python_peer.py --scope trial.1
@@ -100,7 +104,7 @@ check_current() {
     "$PYTHON" -B protocol/conformance.py --lock -- "$PYTHON" -B -m weftlark.lock
     "$PYTHON" -B protocol/conformance.py --capability -- "$bin/weftlark-capability"
     "$PYTHON" -B protocol/conformance.py --capability -- "$PYTHON" -B -m weftlark.capability
-    "$PYTHON" -B protocol/test_capability_set.py -- "$bin/weftlark-capability"
+    "$PYTHON" -B protocol/checks/test_capability_set.py -- "$bin/weftlark-capability"
     for extension in membership use; do
         "$PYTHON" -B protocol/conformance.py "--$extension" -- "$bin/weftlark-$extension"
         "$PYTHON" -B protocol/conformance.py "--$extension" -- "$PYTHON" -B examples/lifecycle_peer.py "$extension"
@@ -108,7 +112,7 @@ check_current() {
     "$PYTHON" -B protocol/conformance.py --use2 -- "$bin/weftlark-use" --use2
     "$PYTHON" -B protocol/conformance.py --use2 -- "$PYTHON" -B examples/lifecycle_peer.py use2
     "$PYTHON" -B protocol/conformance.py --learning -- "$bin/weftlark-learn"
-    "$PYTHON" -B protocol/test_comparison.py -- "$bin/weftlark-learn"
+    "$PYTHON" -B protocol/checks/test_comparison.py -- "$bin/weftlark-learn"
     "$PYTHON" -B protocol/conformance.py --authoring -- "$bin/weftlark-author"
     "$PYTHON" -B protocol/conformance.py --authoring -- "$PYTHON" -B -m weftlark.authoring
     "$PYTHON" -B protocol/conformance.py --collective -- "$bin/weftlark-collective"

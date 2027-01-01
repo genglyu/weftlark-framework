@@ -1,6 +1,6 @@
 # 换一套传感器，接球应用能否照常运行
 
-2026-12-30　[预先固定的判据](plan.zh-CN.md) · [原应用](../../../examples/catch/bench.py) · [能力协议](../../../protocol/CAPABILITY.md) · [端口文件](../../../protocol/optical-ports.json) · [接入代码](../../../examples/peripherals/) · [结果摘要](summary.json)
+2026-12-30　[预先固定的判据](plan.zh-CN.md) · [原应用](../../../examples/catch/bench.py) · [能力协议](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/capability-v1.md) · [端口文件](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/capability-v1-optical-ports.json) · [接入代码](../../../examples/peripherals/) · [结果摘要](summary.json)
 
 **在这台 MuJoCo 工作台的已知接口和工况内可以。** 接球程序、练习参数、监测器和验收器都没改。平台一次性接入了外设驱动、两个转换器和应用所需的端口。之后外设型号、地址、出现顺序和可用性发生变化时，由 Rust 根据实际目录决定采用哪条路径，或说明无法接入的原因。更换设备不改变已选行为，仍需新的安装检查与运行许可。
 

@@ -1,4 +1,4 @@
-//! Offline examples in BRANCHES.md, ACHIEVEMENT.md, COVERAGE.md and EXCHANGE.md.
+//! Offline examples in protocol/examples/learning/branches.md, protocol/examples/learning/achievement.md, protocol/examples/learning/coverage.md and protocol/examples/learning/exchange.md.
 #![forbid(unsafe_code)]
 
 use std::io::{self, BufRead, Write};

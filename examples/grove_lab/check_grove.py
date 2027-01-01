@@ -68,7 +68,7 @@ def main():
                for group in GROUPS for projection in ("full", "old", "v1", "v2")
                for goal in ("first", "tie", "by.8", "by.18")]
     official = stream([args.examples / "abstraction"], packets)
-    independent = stream([sys.executable, "-B", ROOT / "protocol/test_abstraction.py", "--stdin"], packets)
+    independent = stream([sys.executable, "-B", ROOT / "protocol/checks/test_abstraction.py", "--stdin"], packets)
     counts = {}
     for packet, rust, py in zip(packets, official, independent, strict=True):
         b = packet["basis"]

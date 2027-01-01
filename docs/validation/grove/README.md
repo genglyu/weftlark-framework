@@ -2,7 +2,7 @@
 
 另见[雾谷接力与人工介入](interaction.md)和[物理仿真为策略模型提供参数](rail.md)。两例均独立于本次盲测。
 
-[推演器与交互回放](../../grove.zh-CN.md) · [协议](../../../protocol/ABSTRACTION.md) · [题面](../../../examples/grove_lab/TASK.md) · [封存设计](../../../examples/grove_lab/PLAN.md) · [留出汇总](summary.json) · [原始表征与仿真成本](truth.json) · [多目标复核](grove.json) · [事后诊断](drift.json)
+[推演器与交互回放](../../grove.zh-CN.md) · [协议](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md) · [题面](../../../examples/grove_lab/TASK.md) · [封存设计](../../../examples/grove_lab/PLAN.md) · [留出汇总](summary.json) · [原始表征与仿真成本](truth.json) · [多目标复核](grove.json) · [事后诊断](drift.json)
 
 2027-01-01，框架从 `0cf4fd5` 开发，协议锁定 [`f17a21a`](https://github.com/genglyu/weftlark-protocol/commit/f17a21a274d42746cd873c4c0edb1153766f4085)。Linux x86-64，CPython 3.14.4、Rust 1.101.0。全为合成离线记录。一次独立建模会话提交两版程序。能复现这两份冻结程序的结果，不能保证下次请智能体写程序时还会产生同样的办法。
 
@@ -53,7 +53,7 @@
 
 ## 换个问题，原模型还够用吗
 
-[独立导入](../../../examples/grove_lab/check_grove.py)把 1,344 场的 4,032 个分支交给[枝境仓库世界](../../../examples/rust/grove/depot.rs)复算，交付拍和四种目标的等级分别核对。6 组 × 4 种表征 × 4 种目标，共 96 张 [Abstraction 1](../../../protocol/ABSTRACTION.md) 表，Rust 与 Python 输出一致。每张表是有版本的追溯问题。`scope=pass` 的对象是整份离线审查材料，包括程序拒答时保留的状态。它不表示程序可以接管该场。
+[独立导入](../../../examples/grove_lab/check_grove.py)把 1,344 场的 4,032 个分支交给[枝境仓库世界](../../../examples/rust/grove/depot.rs)复算，交付拍和四种目标的等级分别核对。6 组 × 4 种表征 × 4 种目标，共 96 张 [Abstraction 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md) 表，Rust 与 Python 输出一致。每张表是有版本的追溯问题。`scope=pass` 的对象是整份离线审查材料，包括程序拒答时保留的状态。它不表示程序可以接管该场。
 
 | 同一批起点与同一摘要 | 严格最快 | 允许并列最快 | 8 拍内 | 18 拍内 |
 | --- | --- | --- | --- | --- |

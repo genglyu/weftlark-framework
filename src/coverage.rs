@@ -1,5 +1,5 @@
 //! Choose from a frozen menu using only evidence available before the decision.
-//! Later paired outcomes belong to the offline review in protocol/COVERAGE.md.
+//! Later paired outcomes belong to the offline review in protocol/examples/learning/coverage.md.
 //! A choice is a proposal. It cannot resolve a device binding or grant authority.
 
 use crate::Grade;

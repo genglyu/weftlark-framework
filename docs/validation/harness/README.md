@@ -1,6 +1,6 @@
 # 共享条件、模型调参与隔离控制的三项检查
 
-**2027-01-01 · 本机离线**　[选型和隔离设计](../../robo-harness.zh-CN.md) · [接收方协议](../../../protocol/ADAPTATION.md) · [四车回落复核](../team-braking/README.md)
+**2027-01-01 · 本机离线**　[选型和隔离设计](../../robo-harness.zh-CN.md) · [接收方协议](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/adaptation.md) · [四车回落复核](../team-braking/README.md)
 
 三项试验分别评估后端启动、隔离进程影响仿真、模型提出参数后能否换版。未将三者连成真机控制链路。另有[同名 RoboHarness 客户端对照](../roboharness/README.md)。
 
@@ -55,4 +55,4 @@ cargo test --manifest-path crates/Cargo.toml --locked -p weftlark-wire --test ha
 cargo run --manifest-path examples/Cargo.toml --locked --release --features wire --example robo_harness
 ```
 
-[独立 Python 判读](../../../protocol/test_adaptation.py)与 [Rust 测试](../../../crates/wire/tests/harness.rs)复核同一份 18 案表。Rust 还检查了畸形、补测和否决次序、来源、重新签发、过期、撤销、实际交付物与环境变化。需要宿主另行保证一次性编号跨重启不重用，保留受信的来源、选择历史和任务撤销记录。
+[独立 Python 判读](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_adaptation.py)与 [Rust 测试](../../../crates/wire/tests/harness.rs)复核同一份 18 案表。Rust 还检查了畸形、补测和否决次序、来源、重新签发、过期、撤销、实际交付物与环境变化。需要宿主另行保证一次性编号跨重启不重用，保留受信的来源、选择历史和任务撤销记录。

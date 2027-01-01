@@ -1,4 +1,4 @@
-//! Offline comparison of synchronous practice histories (EXCHANGE.md).
+//! Offline comparison of synchronous practice histories (protocol/examples/learning/exchange.md).
 //! A report describes the inputs delivered to each learner, not whether they
 //! were useful. The caller verifies the underlying records and pins the plan.
 use super::{digest, fields, id, refs};

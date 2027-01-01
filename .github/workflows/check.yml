@@ -33,6 +33,20 @@ jobs:
           persist-credentials: false
       - name: Minimal library with no submodule or registry
         run: tools/check.sh core
+      - name: Check package names, boundaries and example features offline
+        run: python3 -B -m unittest tests.native.layout.WorkspaceTests
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the independent C++20 comparison and its opt-in example
+        run: |
+          cmake -S . -B "$RUNNER_TEMP/cpp" -DCMAKE_CXX_STANDARD=20 -DWEFTLARK_BUILD_EXAMPLES=ON
+          cmake --build "$RUNNER_TEMP/cpp" --target weftlark-demo
+          "$RUNNER_TEMP/cpp/weftlark-demo"
   reference:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -50,5 +64,6 @@ jobs:
       - name: Replay the pinned base and Scope traces
         run: |
           cargo test --manifest-path crates/Cargo.toml --locked -p weftlark-replay --test conformance
+          cargo test --manifest-path crates/Cargo.toml --locked -p weftlark-wire --lib names::tests
           python3 -B protocol/conformance.py -- python3 -B examples/python_peer.py
           python3 -B protocol/conformance.py --scope -- python3 -B examples/python_peer.py --scope trial.1

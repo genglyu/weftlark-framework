@@ -492,7 +492,10 @@ mod receiver {
     use weftlark_wire::peer::ObservationSet;
 
     fn manifest() -> Value {
-        serde_json::from_str(include_str!("../../../../protocol/peer-dependencies.json")).unwrap()
+        serde_json::from_str(include_str!(
+            "../../../../protocol/examples/cooperation/peer-dependencies.json"
+        ))
+        .unwrap()
     }
 
     fn scene(m: &Value) -> (Host<()>, Read, Value, Value) {

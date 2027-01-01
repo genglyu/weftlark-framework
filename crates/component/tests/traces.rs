@@ -95,8 +95,10 @@ impl<'a> Trace<'a> {
 
 #[test]
 fn component_traces() {
-    let data: Value =
-        serde_json::from_str(include_str!("../../../protocol/component-cases.json")).unwrap();
+    let data: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/runtime/component-v1-cases.json"
+    ))
+    .unwrap();
     assert_eq!(data["component"], "1");
     let cases = data["cases"].as_array().unwrap();
     assert!(!cases.is_empty());

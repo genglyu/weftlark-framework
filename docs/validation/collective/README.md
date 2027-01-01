@@ -1,6 +1,6 @@
 # 独立学习、技能迁移与群体审核
 
-**2026-12-29 · 合成试验**　[逐对结果](pairs.csv) · [试验编排](../../../examples/collective.py) · [台架与判据](../../../examples/collective_bench.py) · [集合学习](../../../protocol/COLLECTIVE.md) · [工业 AGV 规则](../../../protocol/INDUSTRIAL.md)
+**2026-12-29 · 合成试验**　[逐对结果](pairs.csv) · [试验编排](../../../examples/collective.py) · [台架与判据](../../../examples/collective_bench.py) · [集合学习](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/collective-v1.md) · [工业 AGV 规则](https://github.com/genglyu/weftlark-protocol/blob/main/guides/industrial.md)
 
 一号车学会的工位相对偏移可以给二号车使用。两辆车的零点不同，直接复用一号车的执行参数会留下固定误差。两只手还需要交换轴序和改变方向。车队能否安全错开交接时刻又取决于成员的组合。这里用可手算的合成条件区分这三件事。
 

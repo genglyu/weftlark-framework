@@ -1,10 +1,10 @@
 # 织翎·枝境　Weftlark Grove
 
-[体系设计](architecture.zh-CN.md) · [表征复核](../protocol/ABSTRACTION.md) · [内部推演](../protocol/FORECAST.md) · [Rust 接口](../crates/grove/src/lib.rs) · [分道盲测与复现](validation/grove/README.md)
+[体系设计](architecture.zh-CN.md) · [表征复核](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md) · [内部推演](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) · [Rust 接口](../crates/grove/src/lib.rs) · [分道盲测与复现](validation/grove/README.md)
 
 **枝境是织翎的策略推演器。** 它研究在什么条件下采用哪种方针。例如，信息不全时先观察还是先行动，运力紧张时怎样分工，局部失败后何时重试、改道或求助。用离散事件表达可见信息、可选行动、资源占用、代价和结果，就可以从同一起点比较多种方针，并找出让原有选择失效的条件。
 
-名字取自群鸟衔枝筑巢。我们把“同一情境，换一条决策分支试试”做成可以复演的短场景。首篇《衔枝归巢》的规则、织鸟、巢和交互图形由本项目设计。[教学模拟的启发与相关研究](../protocol/REFERENCES.md#abstraction)单独列出。名称为项目工作名。
+名字取自群鸟衔枝筑巢。我们把“同一情境，换一条决策分支试试”做成可以复演的短场景。首篇《衔枝归巢》的规则、织鸟、巢和交互图形由本项目设计。[教学模拟的启发与相关研究](https://github.com/genglyu/weftlark-protocol/blob/main/research/references.md#abstraction)单独列出。名称为项目工作名。
 
 ## 哪些问题交给物理仿真
 
@@ -31,7 +31,7 @@
 1. 用 `Model::fit` 提供适用条件、预期起点和逐次结果。作用相同的转发要追溯到同一根。重复、缺行、额外起点、混用不同条件都会被拒绝。无结论的既定试验显式提供 `Unknown`。
 2. `Completed { ticks, value }` 保持耗时与领域结果的对应。`value` 可以是求助次数、余量或多个相关量。`Failed` 和 `Unknown` 保留各自计数，不产生成功交付事件。这个实现不能直接计算失败后占用了多久。需要此类问题时从原始记录另建模型。
 3. `estimate` 对每个不同的联合结果调用一次纯评分函数，按原频数加权。输入的条件版本必须仍然吻合。例如 `model.estimate(&scope, |ticks, requests| …)`。模型按样本计数，无法保留每个起点与另一程序的配对差值。需要配对分析时保留原行。
-4. 同范围复核可用 `check_holdout` 拒绝起点复用。它只检查标识，不能证明独立。换引擎要单列对照。若必须保证每次都能满足某个上界，还需[单独的覆盖依据](../protocol/METHODS.md)。离线模型没有写入权限。
+4. 同范围复核可用 `check_holdout` 拒绝起点复用。它只检查标识，不能证明独立。换引擎要单列对照。若必须保证每次都能满足某个上界，还需[单独的覆盖依据](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/methods.md)。离线模型没有写入权限。
 
 [双引擎存档复核](validation/grove/rail.md)中，平均耗时和平均求助数都达标，逐场同时达标却只有 3/8。这个差异直接影响应该保留哪些参数。
 
@@ -61,7 +61,7 @@ python3 -B -m tests.native.grove "$bin/roost"
 
 - 每只鸟只带一根。第一拍抵达第一批，批间隔等于批大小，同拍按鸟号依次决定。每个编巢位一拍处理一根，挡风，抵达拍也计入期限。超时的占位持续到实际处理结束。自行编织当拍完成，四个固定风向各吹落每四只里的不同一只。
 - 鸟决定是否排队时只能读到一个布尔量，下一空位是否来得及。三种规则分别是始终自行编织、始终排队、仅在来得及时排队。策略看不到风向、其他鸟的未来结果或评分。确定的预约次序与准确信号是本例假设。换成同时申报、过期目录或不同步到达时，需要另建模型。
-- 2 种编巢位容量、4 种批大小、8 种期限，合计 64 种安排。每种安排独立运行 3 个策略 × 4 个风向。各档目标共享同一批已归档的 12 条轨迹，单独生成 6、7、8 根三个 [Forecast 1](../protocol/FORECAST.md) 问题。按顺序选择首个在四种风向下都通过的策略，允许空选。浏览器只回放 Rust 给出的轨迹和决定。
+- 2 种编巢位容量、4 种批大小、8 种期限，合计 64 种安排。每种安排独立运行 3 个策略 × 4 个风向。各档目标共享同一批已归档的 12 条轨迹，单独生成 6、7、8 根三个 [Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) 问题。按顺序选择首个在四种风向下都通过的策略，允许空选。浏览器只回放 Rust 给出的轨迹和决定。
 - [独立复核](../tests/native/grove.py)用批内序号和容量直接计算每只鸟的完成拍，再核对全部事件、结果、轨迹摘要和 Python 读端。`--records` 中的 `twigs` 依次记录抵达、截止、完成、使用编巢台、实际织入。`stamps` 依次为逻辑拍、阶段、调度序号。图中进度按整拍结束显示。
 
 ## 加一个世界
@@ -129,13 +129,13 @@ fn main() {
 
 评测方在 `pending()` 处记录决定前的可见视图、逻辑时刻和历史，再复制可独立分支的 `Branch`。一边由程序继续，另一边由人改选。两边都继承事件队列、当前等待的事件和预算，不能再调用 `start` 补回时间。若策略只允许看 `View`，不要额外向它暴露调度戳。对没有复制需求的世界和视图，单步和批次都不要求 `Clone`。
 
-`Clone` 无法保证共享引用背后的可变状态彼此独立。带策略记忆、随机数、外部进程或物理引擎的世界需要宿主对这些状态另行处理。做不到时，先从可重放的起点复核前缀，或把比较留作未知。复制私有仿真状态只供离线评测，运行中的推演从当时可见快照和假设出发。见[分支测试](../crates/grove/tests/branch.rs)和[交互约定](../protocol/INTERACTION.md)。
+`Clone` 无法保证共享引用背后的可变状态彼此独立。带策略记忆、随机数、外部进程或物理引擎的世界需要宿主对这些状态另行处理。做不到时，先从可重放的起点复核前缀，或把比较留作未知。复制私有仿真状态只供离线评测，运行中的推演从当时可见快照和假设出发。见[分支测试](../crates/grove/tests/branch.rs)和[交互约定](https://github.com/genglyu/weftlark-protocol/blob/main/guides/interaction.md)。
 
 ## 检验模型保留了哪些决定
 
 ```sh
-python3 -B protocol/test_abstraction.py --emit | "$bin/abstraction"
-python3 -B protocol/test_abstraction.py -- "$bin/abstraction"
+python3 -B protocol/checks/test_abstraction.py --emit | "$bin/abstraction"
+python3 -B protocol/checks/test_abstraction.py -- "$bin/abstraction"
 ```
 
 1. 冻结模型和选法，决定前的原始历史记作 `seen`，只交给选法的摘要记作 `key`。保留它们对应的实际内容和版本。同一原件衍生的多份转发不能算多次采集。

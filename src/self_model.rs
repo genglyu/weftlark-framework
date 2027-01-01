@@ -3,7 +3,7 @@
 //! A column is one *same* plan, including its available feedback. A row is
 //! one still possible situation, not a vote. Nothing here establishes model
 //! coverage, the provenance of a reading, or authority to observe or act.
-//! See protocol/SELF-MODEL.md for the host's obligations.
+//! See protocol/examples/decisions/self-model.md for the host's obligations.
 use crate::Grade;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

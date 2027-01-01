@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "protocol"))
 import conformance as c
-import test_routine as corpus
+from checks import test_routine as corpus
 
 sys.path.pop(0)
 

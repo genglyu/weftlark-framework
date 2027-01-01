@@ -33,10 +33,14 @@ fn unit(ctx: &Value, portable: Value) -> Value {
 // Use the complete Lock 1 release and Learning 1 selection from the protocol.
 // Only one behavior artifact names the Collective 1 unit.
 fn source(ctx: &Value, part: &str, portable: Value) -> Value {
-    let mut lock: Value =
-        serde_json::from_str(include_str!("../../../protocol/lock-cases.json")).unwrap();
-    let mut learning: Value =
-        serde_json::from_str(include_str!("../../../protocol/learning-cases.json")).unwrap();
+    let mut lock: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/runtime/lock-v1-cases.json"
+    ))
+    .unwrap();
+    let mut learning: Value = serde_json::from_str(include_str!(
+        "../../../protocol/profiles/learning/learning-v1-cases.json"
+    ))
+    .unwrap();
     let mut release = lock["sample"]["release"].take();
     let mut selection = learning["sample"]["seed"].take();
     let unit = unit(ctx, portable);

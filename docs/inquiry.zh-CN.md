@@ -1,6 +1,6 @@
 # 两辆观察车各看见一半，怎样一起回答
 
-[协议案例](../protocol/INQUIRY.md) · [三组两时隙](../protocol/inquiry-example.json) · [Rust 分配函数](../src/inquiry.rs) · [档案复核](../crates/wire/src/inquiry.rs) · [SLAM 归档对照](validation/inquiry/README.md)
+[协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/inquiry.md) · [三组两时隙](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/inquiry-example.json) · [Rust 分配函数](../src/inquiry.rs) · [档案复核](../crates/wire/src/inquiry.rs) · [SLAM 归档对照](validation/inquiry/README.md)
 
 有一张换料工单需要核实车身和料盒。D 只能看车身，E 只能看料盒。此时要解决三个问题。谁能在同一时隙取得两端的发送名额？两份观测合起来能说明什么？交回发送名额之后，工位还由谁负责？
 
@@ -12,7 +12,7 @@
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}" --locked --release -p weftlark-wire --bin weftlark-inquiry
-python3 -B -m json.tool --compact protocol/inquiry-example.json |
+python3 -B -m json.tool --compact protocol/examples/cooperation/inquiry-example.json |
   "${CARGO_TARGET_DIR:-target}/release/weftlark-inquiry"
 ```
 
@@ -31,7 +31,7 @@ python3 -B - <<'PY' | "${CARGO_TARGET_DIR:-target}/release/weftlark-inquiry" --s
 import json
 from pathlib import Path
 
-batch = json.loads(Path("protocol/inquiry-example.json").read_bytes())
+batch = json.loads(Path("protocol/examples/cooperation/inquiry-example.json").read_bytes())
 print(json.dumps([batch]))
 PY
 ```
@@ -65,15 +65,15 @@ PY
 
 ### 另查下游工位
 
-将同一份 Q2 对照[工位占用历史](../protocol/inquiry-station.json)。先不给历史，再给到 `retire` 为止，最后给出完整的退出记录。
+将同一份 Q2 对照[工位占用历史](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/inquiry-station.json)。先不给历史，再给到 `retire` 为止，最后给出完整的退出记录。
 
 ```sh
 python3 -B - <<'PY' | "${CARGO_TARGET_DIR:-target}/release/weftlark-inquiry" --station
 import json
 from pathlib import Path
 
-batch = json.loads(Path("protocol/inquiry-example.json").read_bytes())
-history = json.loads(Path("protocol/inquiry-station.json").read_bytes())
+batch = json.loads(Path("protocol/examples/cooperation/inquiry-example.json").read_bytes())
+history = json.loads(Path("protocol/examples/cooperation/inquiry-station.json").read_bytes())
 pending = {**history, "events": history["events"][:-1]}
 for record in (None, pending, history):
     print(json.dumps(dict(inquiry=batch, question="Q2", history=record)))
@@ -123,4 +123,4 @@ cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire
 python3 -B -m tests.native.inquiry "${CARGO_TARGET_DIR:-target}/release/weftlark-inquiry"
 ```
 
-[专项测试](../crates/wire/tests/inquiry.rs)与[独立 Python 预期](../protocol/test_inquiry.py)检查投票、错批、来源重叠、时间边界、跨批占用与工位退出。上面的工位历史是单独构造的合成例。不能把它补入缺少下游记录的 [SLAM 归档](validation/inquiry/README.md)。
+[专项测试](../crates/wire/tests/inquiry.rs)与[独立 Python 预期](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_inquiry.py)检查投票、错批、来源重叠、时间边界、跨批占用与工位退出。上面的工位历史是单独构造的合成例。不能把它补入缺少下游记录的 [SLAM 归档](validation/inquiry/README.md)。

@@ -28,27 +28,27 @@ option(WEFTLARK_TEST_REPL "Run the optional clang-repl development probes" OFF)
 option(WEFTLARK_TEST_FTLC "Check the optional FTLC edit and diagnostic loop" OFF)
 set(WEFTLARK_SIM_PYTHON "" CACHE FILEPATH "Optional Python with MuJoCo for offline rail tests")
 
-add_library(weftlark src/runtime.cpp src/types.cpp)
+add_library(weftlark cpp/src/runtime.cpp cpp/src/types.cpp)
 add_library(weftlark::runtime ALIAS weftlark)
 set_target_properties(weftlark PROPERTIES EXPORT_NAME runtime)
 target_compile_features(weftlark PUBLIC cxx_std_20)
 target_include_directories(weftlark PUBLIC
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/cpp/include>
   $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 
 if(WEFTLARK_BUILD_EXAMPLES)
-  add_executable(weftlark-demo examples/skills.cpp)
+  add_executable(weftlark-demo examples/cpp/skills.cpp)
   target_link_libraries(weftlark-demo PRIVATE weftlark::runtime)
   install(TARGETS weftlark-demo RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
     COMPONENT examples EXCLUDE_FROM_ALL)
 endif()
 if(WEFTLARK_BUILD_BENCHMARK)
-  add_executable(weftlark-bench tools/benchmark.cpp)
+  add_executable(weftlark-bench cpp/tools/benchmark.cpp)
   target_link_libraries(weftlark-bench PRIVATE weftlark::runtime)
 endif()
 if(WEFTLARK_BUILD_REPLAY)
   find_package(nlohmann_json 3.11 CONFIG REQUIRED)
-  add_executable(weftlark-replay tools/replay.cpp)
+  add_executable(weftlark-replay cpp/tools/replay.cpp)
   target_link_libraries(weftlark-replay PRIVATE weftlark::runtime nlohmann_json::nlohmann_json)
 endif()
 
@@ -62,7 +62,7 @@ if(PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
   endif()
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${spec}/VERSION")
   file(STRINGS "${spec}/VERSION" protocol_version LIMIT_COUNT 1)
-  add_executable(weftlark-tests tests/native/runtime.cpp)
+  add_executable(weftlark-tests cpp/tests/runtime.cpp)
   target_link_libraries(weftlark-tests PRIVATE weftlark::runtime)
   target_compile_definitions(weftlark-tests PRIVATE WEFTLARK_EXPECT_VERSION="${protocol_version}")
   add_test(NAME native COMMAND weftlark-tests)
@@ -114,7 +114,7 @@ install(TARGETS weftlark EXPORT weftlarkTargets
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(DIRECTORY include/weftlark DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(DIRECTORY cpp/include/weftlark DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(FILES LICENSE DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/weftlark")
 install(EXPORT weftlarkTargets FILE weftlarkConfig.cmake
         NAMESPACE weftlark:: DESTINATION "${package_dir}")

@@ -1,6 +1,6 @@
 # 推演方法也可以演进
 
-[选择原则](../protocol/METHODS.md) · [Forecast 1](../protocol/FORECAST.md) · [Rust 选择器](../src/rehearsal.rs) · [滑台与队列](../examples/rust/wire/method_choice.rs) · [独立复核](validation/methods/README.md)
+[选择原则](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/methods.md) · [Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) · [Rust 选择器](../src/rehearsal.rs) · [滑台与队列](../examples/rust/wire/method_choice.rs) · [独立复核](validation/methods/README.md)
 
 **织翎可以把反复出现的推演问题交给一段更便宜的程序。** 例如，规划器多次询问同一滑台伸出后还剩多少间隙。智能体可以分析任务，提出直线运动的几何公式，给出适用条件和反例。接收者负责核实这些条件和误差界。预测一旦超出程序的能力，可以另选方法、补观测，或放弃本次建议。同一个选择器也可以判断计算作业能否如期完成。
 
@@ -48,4 +48,4 @@ cargo run --manifest-path examples/Cargo.toml --locked --release --features wire
 3. **由宿主推进一次会话。** `Review::new` 只借用固定表，核心不分配堆内存。首次调用 `advance(now, current, Event::Poll)`。只有 `Step::Try(ticket)` 可以启动一次隔离计算。`Waiting` 时继续计时并接收失效通知。`advance_with` 可将未证实、域不符和时间不足分别记账。每次发起计算前仍要重读时钟并检查许可和当前问题。
 4. **核实结果。** 保存计算的原始轨迹，让 `Event::Reply` 带回原票、预测区间和轨迹标识。方法明确没有结论时交回 `None`。并发撤销、换代和证据失效须在宿主串行处理，不能把旧答复换名送入新请求。`Review` 不重开轨迹原件，宿主核实内容和发布者。
 5. **把结论带回完整问题。** 只用单个方法有依据的误差范围判定，矛盾保留未知。将 `Step::Done` 的判定纳入原分支，整批仍由 [`forecast::check`](../crates/wire/src/forecast.rs) 或 `PendingReview` 复核。结束后再次提交只得到 `Closed`。计算结果无权充当传感器观测、控制指令、任务验收或退出见证。
-6. **留存修改依据。** 记录为何改、假设能否覆盖旧任务、每次调用成本、放弃与误判数。若控制程序也变了，做[交叉复测](../protocol/METHODS.md)。经实测发现误差超界，先撤销依赖这条界的判断，再把反例交给新的练习过程。学习可以改变方法和选择顺序，不能擅自降低验收要求。
+6. **留存修改依据。** 记录为何改、假设能否覆盖旧任务、每次调用成本、放弃与误判数。若控制程序也变了，做[交叉复测](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/methods.md)。经实测发现误差超界，先撤销依赖这条界的判断，再把反例交给新的练习过程。学习可以改变方法和选择顺序，不能擅自降低验收要求。

@@ -1,4 +1,4 @@
-//! Paired offline scoring for protocol/COVERAGE.md. The core selector
+//! Paired offline scoring for protocol/examples/learning/coverage.md. The core selector
 //! never sees a result row, even when replaying a complete batch.
 use crate::lock::fields;
 use crate::parse::{grade, grade_name};

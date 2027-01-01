@@ -1,6 +1,6 @@
 # 失手后，从现在的现场继续
 
-[Recovery 1](../protocol/RECOVERY.md) · [Rust 核心](../src/recovery.rs) · [跨实现回放](../protocol/test_recovery.py) · [搬运盲测](validation/task-recovery/README.md)
+[Recovery 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/recovery-v1.md) · [Rust 核心](../src/recovery.rs) · [跨实现回放](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_recovery.py) · [搬运盲测](validation/task-recovery/README.md)
 
 **一次动作失败后，先问原目标是否仍能实现。** 假设工单要求把指定零件完好交付。夹爪在途中失去接触，已经走过的路和物体的新位置都属于当前现场。原先“正在持有零件”的判断失效。此前已核实的工单身份仍可用来找目标，却不能证明地上的零件就是它。若工单还要求全程不落地，确认掉落时原工单已失败。之后捡回有价值，可以另立善后任务。
 
@@ -21,28 +21,28 @@
 2. **核对尝试。** `assess` 分别记录实际执行、局部效果、当前原目标、全程条件和退出。若只看到指令回执，实际执行未知。若看不到物体，也不能直接认定掉在某处。没有可复用资源的退出证据时保留占用，允许继续只读调查。
 3. **根据当前现场区分几种可能。** 未夹起时先核接触中心、有无受力。已抬起而后失持，检查力、载荷、相对运动和工件状态。单次掉落通常无法区分摩擦、接触刚度与运动负荷。可以要求换视角、补测或提出对多个解释都适用的方案。不能证明适用时交回上层，也可以结束本次任务。
 4. **选择一次新尝试。** `select` 绑定最新复核、补救方法版本、具体方案、可选的原因证据和新采样。接收端独立重查身份、入口、覆盖和审批。全程时限内须留够失败处置与退出时间。一次拒绝后要重新采样。只有 `prepare / selected` 消耗下一次尝试名额，不能跨任务沿用。
-5. **重新委托并验收。** 新尝试仍走 [能力匹配](../protocol/CAPABILITY.md)、[使用前检查和持续监督](../protocol/USE2.md)。逐项检查执行、夹持、抬起、搬运和释放。独立确认原对象已在目标位、状态合格，且全程约束未被破坏。末端已达标仍可有未退出占用。旧尝试迟到的全程违规可以推翻验收。
+5. **重新委托并验收。** 新尝试仍走 [能力匹配](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/capability-v1.md)、[使用前检查和持续监督](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.md)。逐项检查执行、夹持、抬起、搬运和释放。独立确认原对象已在目标位、状态合格，且全程约束未被破坏。末端已达标仍可有未退出占用。旧尝试迟到的全程违规可以推翻验收。
 
 这个分工也适用于其他任务。例如检验工位读取失败，可保留独立确认且未改变的批次绑定，重新选择观察角度。若工件已离开保管范围，必须重新核对身份。若错过了工单指定的唯一观察时段，事后补拍无法补回该项证据。
 
 ## 接入 Rust 框架
 
-`weftlark::recovery::Task` 在 `no_std` 下只保存当前绑定、最近复核和累计结论。每份任务原件只建一个串行仲裁点。按 [Lock 1](../protocol/LOCK.md) 生成契约摘要与整份提案摘要，`Selection::current` 来自接收端独立复核。作者给出的摘要不能代替复核。`Task::apply` 的第三个参数由宿主实现，原子登记本任务全部尝试使用过的证明和现场原件，重复、同源改包、容量不足均返回 `false`。数据结构和存储介质由宿主选择。
+`weftlark::recovery::Task` 在 `no_std` 下只保存当前绑定、最近复核和累计结论。每份任务原件只建一个串行仲裁点。按 [Lock 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/lock-v1.md) 生成契约摘要与整份提案摘要，`Selection::current` 来自接收端独立复核。作者给出的摘要不能代替复核。`Task::apply` 的第三个参数由宿主实现，原子登记本任务全部尝试使用过的证明和现场原件，重复、同源改包、容量不足均返回 `false`。数据结构和存储介质由宿主选择。
 
 - 将证据登记、状态推进、资源账本、撤销和唯一消费统一串行并持久化。`Invalid` 表示停止该历史的处理，隔离异常记录，保留既有责任。恢复时核对可信完整前缀，重放不重复派发。
 - 只有本次新事件返回的 `Decision::Selected` 可以请求新委托。`Task::status(now_ns)` 只复核状态，不重复发起。宿主以可信的单调时钟独立监督到期、失联和时钟换代。`Task` 不运行计时器，不保存外部原件，不接管执行器。
-- 改变目标、许可或资源后，原先选出的方案可能失效。执行端重新核对 [Transition](../protocol/TRANSITION.md) 和 [Use](../protocol/USE2.md) 条件。已有局部委托内的保护动作照原约定执行。任务层下一次选择不能撤销在途效果。
-- 更换补救流程的版本走[学习及采纳](../protocol/LEARNING.md)。分别复测旧场景、变化场景、应停止的场景，逐项比较挽回和退步。既往的成功不得冲销违规。工业场景仍需[独立审批](../protocol/INDUSTRIAL.md)。
+- 改变目标、许可或资源后，原先选出的方案可能失效。执行端重新核对 [Transition](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/transition-v1.md) 和 [Use](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.md) 条件。已有局部委托内的保护动作照原约定执行。任务层下一次选择不能撤销在途效果。
+- 更换补救流程的版本走[学习及采纳](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md)。分别复测旧场景、变化场景、应停止的场景，逐项比较挽回和退步。既往的成功不得冲销违规。工业场景仍需[独立审批](https://github.com/genglyu/weftlark-protocol/blob/main/guides/industrial.md)。
 
 从框架根目录读取共同案例。第一条命令编译离线 JSON Lines 读端，最后一条让 Rust 与独立 Python 实现对读全部样例。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --bin weftlark-recovery
 python3 -IB -c 'import json
-for c in json.load(open("protocol/recovery-cases.json"))["cases"]:
+for c in json.load(open("protocol/profiles/execution/recovery-v1-cases.json"))["cases"]:
     if c["name"] in ("selection_procedure_unknown_cause", "new_attempt_assessed", "old_violation_still_latches"):
         print(json.dumps(c["packet"]))' | target/release/weftlark-recovery
-python3 -B protocol/test_recovery.py -- target/release/weftlark-recovery
+python3 -B protocol/checks/test_recovery.py -- target/release/weftlark-recovery
 ```
 
 三个独立样例依次给出 `prepare / selected`、`done / verified`、`stop / violation`。第一个样例保留未知原因，同时给出对所有剩余解释均适用的接收端结论。第二个样例另有新尝试的独立验收。第三个样例收到旧尝试的违规证据。实际宿主须打开原件逐项核对，回放器只检验所交记录的结构和时序。
@@ -57,7 +57,7 @@ python3 -B protocol/test_recovery.py -- target/release/weftlark-recovery
 
 先问接收端，当前方案究竟缺哪一项事实。要定位地上的零件，补一张清晰的照片可能就够了。要判断运输中承载能力随行程怎样变化，留在同一位置反复读数很难补齐历史。可以在首次搬运前保留一份表面和位置记录。掉落后重新核实身份，再把两组读数与物件实际走过的路配对。换了表面、工具、物件或过程规律时先重审可比性。
 
-[证据选择示例](../protocol/RECOVERY-EVIDENCE.md)给出一个可替换的模型。某个量随累计行程按未知的恒定速率下降，直至到达下限。宿主负责证明这个模型可用。Rust [`recovery::evidence`](../src/recovery/evidence.rs) 只计算这个条件的范围，使用整数区间和向外舍入，无需分配内存。
+[证据选择示例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/recovery-evidence.md)给出一个可替换的模型。某个量随累计行程按未知的恒定速率下降，直至到达下限。宿主负责证明这个模型可用。Rust [`recovery::evidence`](../src/recovery/evidence.rs) 只计算这个条件的范围，使用整数区间和向外舍入，无需分配内存。
 
 | 要问的问题 | 接口与读法 |
 | --- | --- |
@@ -75,7 +75,7 @@ python3 -B protocol/test_recovery.py -- target/release/weftlark-recovery
 
 在[配对试验](validation/recovery-pairs/README.md)里，两个物件在搬运前给出了完全相同的公开记录。如果一个程序在两边都决定停止，它可以减少掉落，却仍不知道哪个物件可以交付。若程序得到了不同读数，在一边继续而在另一边停止，仍要看第二件物品停在哪里、谁继续承重，以及还有没有可用的交接方案。
 
-接收端可在[同一个问题](../protocol/DISCRIMINATION.md)下区分三个步骤。
+接收端可在[同一个问题](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/discrimination.md)下区分三个步骤。
 
 1. 在推演中，给每种尚有依据的情形列出预期测量范围和对同一项必要条件的判断。用 `sampling::discrimination::preview` 比较哪些观测可能区分相反判断。即使某一维不能区分，也可以提出更多通道或换问题。模型不完整时仅用于调查。
 2. 在真实取证之前，用 `Question::open` 固定问题。若没有到读数可用时的保护或失败处置，不能安排需要该动作的取证。可尝试改用较早的原件、独立支撑或他处的观察。审查本身没有签发动作。
@@ -105,6 +105,6 @@ python3 -B protocol/test_recovery.py -- target/release/weftlark-recovery
 
 ```sh
 cargo build --manifest-path examples/Cargo.toml --target-dir target --locked --release --features wire --example discriminate
-python3 -IB protocol/test_discrimination.py -- target/release/examples/discriminate
+python3 -IB protocol/checks/test_discrimination.py -- target/release/examples/discriminate
 cargo test --locked --release -p weftlark --test discrimination
 ```

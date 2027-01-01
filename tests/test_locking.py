@@ -16,7 +16,7 @@ from weftlark.lock import (
     preflight,
 )
 
-SAMPLE = parse((Path(__file__).parents[1] / "protocol/lock-cases.json").read_bytes())["sample"]
+SAMPLE = parse((Path(__file__).parents[1] / "protocol/profiles/runtime/lock-v1-cases.json").read_bytes())["sample"]
 
 
 class Versions(unittest.TestCase):

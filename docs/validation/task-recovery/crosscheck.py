@@ -17,7 +17,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("projection", type=Path)
     parser.add_argument("--rust", type=Path, default=ROOT / "target/release/weftlark-recovery")
-    parser.add_argument("--python", type=Path, default=ROOT / "protocol/test_recovery.py")
+    parser.add_argument("--python", type=Path, default=ROOT / "protocol/checks/test_recovery.py")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     manifest = json.loads((args.projection / "manifest.json").read_text())

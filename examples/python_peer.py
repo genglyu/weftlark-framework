@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-WIRE = json.loads((Path(__file__).resolve().parents[1] / "protocol/wire.json").read_text())
+WIRE = json.loads((Path(__file__).resolve().parents[1] / "protocol/base/wire.json").read_text())
 LIVE = {"running", "waiting", "review"}
 LIMITS = {
     "i32": (-(2**31), 2**31),
@@ -330,7 +330,7 @@ class ScopedPeer:
 
     def __init__(self, run):
         self.config = json.loads(
-            (Path(__file__).resolve().parents[1] / "protocol/scope.json").read_text()
+            (Path(__file__).resolve().parents[1] / "protocol/profiles/runtime/scope-v1.json").read_text()
         )
         self.address = dict(
             scope=self.config["scope"], world="simulation", run=decode("token", run)

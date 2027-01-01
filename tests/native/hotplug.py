@@ -219,7 +219,7 @@ def run(save):
         # No policy script was present in the new app at build time.
         for path in APP.glob("*.py"):
             shutil.copy(path, client)
-        shutil.copy(ROOT / "protocol/extension-ports.json", client)
+        ports = Path(shutil.copy(ROOT / "protocol/guides/extensions-ports.json", client))
         trace = client / "trace.jsonl"
         result = subprocess.run(
             [
@@ -227,7 +227,7 @@ def run(save):
                 "-ESB",
                 "run.py",
                 str(exe),
-                "extension-ports.json",
+                ports.name,
                 "--trace",
                 str(trace),
             ],

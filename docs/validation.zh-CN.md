@@ -21,10 +21,10 @@ tools/check.sh current
 
 | 入口 | 检查什么 | 需要什么 |
 | --- | --- | --- |
-| `tools/check.sh docs` | 协议派生文件、智能体入口、只读接口与导出结果。用[完整检查](reference.md#验证或更新资料)校验每份 HTTP 响应的结构 | Python 3.10+、锁定的协议。完整检查另装开发验证器，无需 Rust、网络服务或设备 |
+| `tools/check.sh docs` | 目录、文档路径、协议派生文件、智能体入口、只读接口与导出结果。用[完整检查](reference.md#验证或更新资料)校验每份 HTTP 响应的结构 | Python 3.10+、锁定的协议。完整检查另装开发验证器，无需 Rust、网络服务或设备 |
 | `tools/check.sh core` | 核心离线构建、默认存储与 `alloc` 两组测试 | 根清单、锁、源码和测试。无需协议、Python、组件及示例 |
 | [`tools/check.sh proofs`](verification.md) | 四组 Rust 有界验证与可达性检查，单独运行。协议证明另用 `python3 -B protocol/formal/mutations.py` | Rust 检查用 Python 和 Kani 0.69.0。协议检查用 Python 和 Lean 4.24.0。均不影响最小安装 |
-| [`tools/check.sh components`](../tests/native/components.py) | 裁剪后核心、下游应用、组件依赖和示例按需安装 | Rust、Python、组件与示例的本机 Cargo 缓存。全程离线 |
+| [`tools/check.sh components`](../tests/native/components.py) | 包与示例命名、工作区边界、裁剪后核心、下游应用、组件依赖和示例按需安装 | Rust、Python、组件与示例的本机 Cargo 缓存。全程离线 |
 | [`tools/check.sh current`](../tools/check.sh) | Rust 无默认特性、工作区、协议、独立 Python、原型及扩展示例 | 锁定源码和依赖，可创建本地套接字。无需 `docs/validation/`、模拟器或模型账号 |
 | `tools/check.sh records` | 用当前实现复核选定原件和预期输出，检查生成程序退出状态 | 索引中“记录复核”所列材料及枝境的[复核脚本](validation/grove/rail_review.py)和[推送归档](validation/rail/README.md)。不会重新练习或调用编码智能体 |
 | `WEFTLARK_SIM_PYTHON=/path/to/python tools/check.sh sim` | 原生绑定、监督、发现、外设接入、交接与推演 | 带 MuJoCo 的 Python、[绑定的独立构建依赖](engines.zh-CN.md)和示例输入 |

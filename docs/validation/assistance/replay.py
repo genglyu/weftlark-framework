@@ -17,7 +17,7 @@ from projection import project
 # Use only the pinned protocol's standalone predicates as an independent
 # comparison. The external SLAM archive is data, never a Python module.
 sys.path.insert(0, str(archive.BASE / "protocol"))
-from test_assistance import custody_ok, read_ok
+from checks.test_assistance import custody_ok, read_ok
 
 sys.path.pop(0)
 

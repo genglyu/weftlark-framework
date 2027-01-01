@@ -1,6 +1,6 @@
 # 两车异步互助的接入与复核
 
-[协议案例](../protocol/ASSISTANCE.md) · [完整样本](../protocol/assistance-example.json) · [Rust 入口](../crates/wire/src/assistance.rs) · [SLAM 离线复核](validation/assistance/README.md)
+[协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/assistance.md) · [完整样本](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/assistance-example.json) · [Rust 入口](../crates/wire/src/assistance.rs) · [SLAM 离线复核](validation/assistance/README.md)
 
 乙车 C 需要换料，先请甲车 D 看一眼料盒。读码的时间窗在 273 ms 关闭，换料动作到 300 ms 才受理。**可以保留“在 271 ms 采用了哪一条结论”，同时要求独立证据说明从那时起料盒一直受控。** 动作端使用自己的新观测，甲的路线单独清退。
 
@@ -16,7 +16,7 @@ python3 -B - <<'PY' | "${CARGO_TARGET_DIR:-target}/release/weftlark-assistance"
 import copy, json
 from pathlib import Path
 
-original = json.loads(Path("protocol/assistance-example.json").read_bytes())
+original = json.loads(Path("protocol/examples/cooperation/assistance-example.json").read_bytes())
 print(json.dumps(original))
 
 stale = copy.deepcopy(original)

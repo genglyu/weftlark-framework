@@ -77,7 +77,7 @@ class Review:
         self.pins, self.names, self.goals, self.requests = set(), set(), set(), set()
         self.release = self.obj(matrix.RELEASE)
         self.files = matrix.unchanged()
-        self.ports = parse((matrix.BASE / "protocol/optical-ports.json").read_bytes())["ports"]
+        self.ports = parse((matrix.BASE / "protocol/profiles/runtime/capability-v1-optical-ports.json").read_bytes())["ports"]
 
     def _read(self, key):
         require(DIGEST.fullmatch(key), "invalid_object_key")

@@ -1,6 +1,6 @@
 # 运行中更换组件
 
-[Component 1](../protocol/COMPONENT.md) · [Rust 宿主](../crates/component/src/lib.rs) · [可选安装](installation.zh-CN.md) · [腕部相机示例](../examples/rust/component/wrist.rs) · [运行时对照](validation/components/README.md)
+[Component 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/component-v1.md) · [Rust 宿主](../crates/component/src/lib.rs) · [可选安装](installation.zh-CN.md) · [腕部相机示例](../examples/rust/component/wrist.rs) · [运行时对照](validation/components/README.md)
 
 **应用按名称找服务，真正调用时认准那一次安装。** 相机 A 留下的预览请求不得落到后来接在同一接口的相机 B。预览还没退完时，能继续用另一条独立的定位链。
 
@@ -34,7 +34,7 @@ cargo run --manifest-path examples/Cargo.toml --locked --features component --ex
 
 ## 两个不同的退出条件
 
-假设一项抓取任务依赖腕部相机。硬件接入同时使用 [Membership](../protocol/MEMBERSHIP.md) 和组件宿主时，建议在 `Registration<Instance>` 中保留服务实例，随任务装配全部上游。不要在执行时重新按名称找相机。
+假设一项抓取任务依赖腕部相机。硬件接入同时使用 [Membership](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/membership-v1.md) 和组件宿主时，建议在 `Registration<Instance>` 中保留服务实例，随任务装配全部上游。不要在执行时重新按名称找相机。
 
 [联合测试](../examples/tests/component_membership.rs)把一份光学接球组合放进两个宿主。使用合成的同一时钟。没有下发动作。
 
@@ -46,7 +46,7 @@ cargo run --manifest-path examples/Cargo.toml --locked --features component --ex
 | 101，收到成员离开，登记下一代 | B 需新的组合 | 原租约返回 `retiring` |
 | 102，缺少退出证据 | 无软件操作可补齐 | 释放返回 `incomplete`，两手仍被占用 |
 
-完整接入还须核实所选物理路径的连续性、授权、时限和撤销，见 [Use 2](../protocol/USE2.md)。一旦检测到失效就要在相关责任域传播，不能等清理完成才发撤销。反方向同样适用，成员失效时须封闭依赖它的普通调用。进程退出、引用释放、驱动确认和现场清场分别取证。
+完整接入还须核实所选物理路径的连续性、授权、时限和撤销，见 [Use 2](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.md)。一旦检测到失效就要在相关责任域传播，不能等清理完成才发撤销。反方向同样适用，成员失效时须封闭依赖它的普通调用。进程退出、引用释放、驱动确认和现场清场分别取证。
 
 ## 部署边界
 

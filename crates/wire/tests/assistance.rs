@@ -16,7 +16,8 @@ use weftlark_wire::{
     membership, usage,
 };
 
-const EXAMPLE: &str = include_str!("../../../protocol/assistance-example.json");
+const EXAMPLE: &str =
+    include_str!("../../../protocol/examples/cooperation/assistance-example.json");
 
 fn example() -> Value {
     serde_json::from_str(EXAMPLE).unwrap()

@@ -20,7 +20,7 @@ class Choices(unittest.TestCase):
         self.root = Path(temp.name)
         self.a = Archive(self.root / "objects")
         self.h = self.open_history()
-        config = parse((ROOT / "protocol/lock-cases.json").read_bytes())["sample"]["binding"][
+        config = parse((ROOT / "protocol/profiles/runtime/lock-v1-cases.json").read_bytes())["sample"]["binding"][
             "configure"
         ]
         behavior = {k: None if k in OPTIONAL else k.encode() for k in BEHAVIOR}
@@ -82,7 +82,7 @@ class Choices(unittest.TestCase):
                 "rollback", self.base, previous=second, actor="operator", reason=b"back"
             )
         )
-        expected = parse((ROOT / "protocol/learning-cases.json").read_bytes())["accepted"]
+        expected = parse((ROOT / "protocol/profiles/learning/learning-v1-cases.json").read_bytes())["accepted"]
         self.assertEqual(expected, dict(seed=self.first, promote=second, rollback=third))
         self.assertEqual(
             [s["release_id"] for s in self.open_history().history()],

@@ -138,7 +138,7 @@ fn invalid(v: &Value) {
 
 #[test]
 fn protocol_example_does_not_depend_on_the_order_of_incoming_object_keys() {
-    let raw = include_bytes!("../../../protocol/inquiry-example.json");
+    let raw = include_bytes!("../../../protocol/examples/cooperation/inquiry-example.json");
     let example: Value = serde_json::from_slice(raw).unwrap();
     let r = review(&example);
     assert_eq!(r, inquiry::reply(&mut raw.to_vec()));

@@ -1,6 +1,6 @@
 # 可选的界面和人工介入
 
-[协议中的职责](../protocol/INTERACTION.md) · [Rust 接口](../crates/view/src/lib.rs) · [通用取景例](../examples/rust/view/inspect.rs) · [雾谷接力](../examples/crossing/README.md) · [复核记录](validation/grove/interaction.md)
+[协议中的职责](https://github.com/genglyu/weftlark-protocol/blob/main/guides/interaction.md) · [Rust 接口](../crates/view/src/lib.rs) · [通用取景例](../examples/rust/view/inspect.rs) · [雾谷接力](../examples/crossing/README.md) · [复核记录](validation/grove/interaction.md)
 
 织翎应用可以完全没有显示器。需要人参与时，先确定人正在看**哪一次决定**，当时看得到什么，允许改变什么。应用把这一刻的可见事实交给插件，把收到的提议送回原来的仲裁处。显示一条建议、受理一次点击、真的采取行动及观测到后果，各有自己的记录。
 
@@ -32,7 +32,7 @@ cargo run --manifest-path examples/Cargo.toml --locked --release --features view
 4. **接收请求。** 在可信入口获取操作者和当前时间，重新从所属任务计算 `current`。用 `submit(raw, actor, now, current.as_ref())` 核对当前选项、来源组件、会话、分支和决定。首个通过者消费这块面板上**所有**并列选择。记录返回的 `Intent` 和领域处理结果。多客户端和自主策略竞争时，宿主需在同一处串行处理撤销、消费和新决定，不能给每个入口一份独立有效的任务票。
 5. **撤下或断开。** `unmount(id)` 撤下所有间接依赖者，按挂载逆序释放后再释放提供者。用 `Drop` 归还插件自己的资源，另发新页或 `close()` 的删除消息。断开时直接废止旧操作，不能等浏览器确认。平台保护、仍在途的动作和退出义务继续有效。
 
-插件是**进程内可信代码**。Rust 类型有助于限制正常的数据流，不能隔离任意代码。交互、渲染、日志和网络应在实时环外，实际接入需控制队列、回压和保留量。示例没有实现分布式仲裁、用户认证或现场授权。若需要局部技能切换或接管，走[原有控制权流程](../protocol/INTERACTION.md)。
+插件是**进程内可信代码**。Rust 类型有助于限制正常的数据流，不能隔离任意代码。交互、渲染、日志和网络应在实时环外，实际接入需控制队列、回压和保留量。示例没有实现分布式仲裁、用户认证或现场授权。若需要局部技能切换或接管，走[原有控制权流程](https://github.com/genglyu/weftlark-protocol/blob/main/guides/interaction.md)。
 
 ## 与承影和 A2UI 对接到哪一步
 

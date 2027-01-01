@@ -1,12 +1,12 @@
 # Use 2 · 写入前后的连续条件复核
 
-[协议](../../../protocol/USE2.md) · [字段表](../../../protocol/use2.json) · [Rust 核心](../../../src/usage/guard.rs) · [Rust 回放](../../../crates/wire/src/usage.rs) · [Python 回放](../../../examples/lifecycle_peer.py) · [目录通知晚到的反例](../hotplug/write-gap.md)
+[协议](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.md) · [字段表](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2.json) · [Rust 核心](../../../src/usage/guard.rs) · [Rust 回放](../../../crates/wire/src/usage.rs) · [Python 回放](../../../examples/lifecycle_peer.py) · [目录通知晚到的反例](../hotplug/write-gap.md)
 
 **2026-12-30　织翎 0.2，协议 `8044411`，离线合成。** 如果 50 ns 时条件成立，最迟到 60 ns 才会写入，执行端如何判断缺了哪段证据？以下检查把历史观测、未来保护、写入事实和后续监督分开核对。所有时刻和回执由案例构造，没有设备写入。协议从 `55ec57a` 到本版补充了 C3 派发和 C4 退出的核查要求，Use 2 的字段表和手工标注未变。
 
 ## 1　两种实现读取同一份手工标注
 
-[协议案例](../../../protocol/use2-cases.json)预先给出每份输入的期望决定及写入报告。[检查器](../../../protocol/conformance.py)展开字段改动和摘要引用，不调用任一框架实现来生成答案。Rust 和独立 Python 各符合 **116/116** 项预期。37 份必须拒绝为 `invalid_use`，另外 79 份的首次检查为 26 通过、20 失败、33 未知。[协议自检](../../../protocol/test_use2.py)另核对理由覆盖和标识归属。
+[协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v2-cases.json)预先给出每份输入的期望决定及写入报告。[检查器](https://github.com/genglyu/weftlark-protocol/blob/main/conformance.py)展开字段改动和摘要引用，不调用任一框架实现来生成答案。Rust 和独立 Python 各符合 **116/116** 项预期。37 份必须拒绝为 `invalid_use`，另外 79 份的首次检查为 26 通过、20 失败、33 未知。[协议自检](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_use2.py)另核对理由覆盖和标识归属。
 
 | 案例 | 改变的条件 | 两种实现的结果 |
 | --- | --- | --- |
@@ -19,7 +19,7 @@
 
 ## 2　生成记录与故障组合
 
-[交叉复核程序](../../../tests/native/use2.py)保留 [Use 1 案例 USE-01](../../../protocol/use-cases.json) 的事实、首用与三次监督，重新生成 Use 2 意图、守卫和证据。每项都比较两种实现返回的完整记录，拒绝重复键，区分布尔值与整数。生成过程枚举固定取值，没有随机抽样。
+[交叉复核程序](../../../tests/native/use2.py)保留 [Use 1 案例 USE-01](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/use-v1-cases.json) 的事实、首用与三次监督，重新生成 Use 2 意图、守卫和证据。每项都比较两种实现返回的完整记录，拒绝重复键，区分布尔值与整数。生成过程枚举固定取值，没有随机抽样。
 
 | 分组 | 输入数 | 核对方式 |
 | --- | ---: | --- |
@@ -40,7 +40,7 @@
 
 ## 3　宿主如何核对已选依赖
 
-[宿主接入测试](../../../crates/wire/tests/guarded_host.rs)的 8 项基础测试均通过。[安装入口](../../../crates/wire/src/membership/host/guarded.rs)沿[合成接球方案](../../../protocol/capability-cases.json)逐一核对五个步骤。`catch` 和 `memory` 使用快照，`jaw`、`bridge` 和上游相机的只读 `beam` 需要持续证据。将直接声明写入资源 `hand.left` 的 `jaw` 误分为快照，安装即被拒绝。
+[宿主接入测试](../../../crates/wire/tests/guarded_host.rs)的 8 项基础测试均通过。[安装入口](../../../crates/wire/src/membership/host/guarded.rs)沿[合成接球方案](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/capability-v1-cases.json)逐一核对五个步骤。`catch` 和 `memory` 使用快照，`jaw`、`bridge` 和上游相机的只读 `beam` 需要持续证据。将直接声明写入资源 `hand.left` 的 `jaw` 误分为快照，安装即被拒绝。
 
 目录可访问时，仅有相机目录读数仍会被拒绝，执行端回调不会运行。即使回调成功，缺少写入回执时结果仍为 `unknown / unobserved`，不能开始监督。已确认写入后，上游在 130 ns 缺证，监督报告 `guard_missing` 并返回完整的上游长名。131 ns 恢复仍为 `inactive`。
 

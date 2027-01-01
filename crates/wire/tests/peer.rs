@@ -8,8 +8,8 @@ use weftlark_wire::{
     peer,
 };
 
-const EXAMPLE: &str = include_str!("../../../protocol/peer-example.json");
-const PORTS: &str = include_str!("../../../protocol/peer-ports.json");
+const EXAMPLE: &str = include_str!("../../../protocol/examples/cooperation/peer-example.json");
+const PORTS: &str = include_str!("../../../protocol/examples/cooperation/peer-ports.json");
 
 fn example() -> Value {
     serde_json::from_str(EXAMPLE).unwrap()

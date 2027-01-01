@@ -16,8 +16,10 @@ fn ready(components: &mut Components<()>, name: &str) -> Instance {
 
 #[test]
 fn replacement_cannot_inherit_the_lease_or_release_its_claims() {
-    let vectors: Value =
-        serde_json::from_str(include_str!("../../protocol/capability-cases.json")).unwrap();
+    let vectors: Value = serde_json::from_str(include_str!(
+        "../../protocol/profiles/runtime/capability-v1-cases.json"
+    ))
+    .unwrap();
     let d = &vectors["sample"];
     let request = || Request {
         scope: d["scope"].clone(),

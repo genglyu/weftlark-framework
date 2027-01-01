@@ -493,7 +493,7 @@ def main():
     sys.path.insert(0, str(ROOT / "docs/validation/task-recovery"))
     sys.path.insert(0, str(ROOT / "protocol"))
     import physics
-    from test_recovery import review
+    from checks.test_recovery import review
 
     picker = a.picker.resolve()
     replay = a.replay.resolve()

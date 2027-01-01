@@ -227,7 +227,7 @@ def main():
     sys.path.insert(0,str(HERE))
     import project
     sys.path.insert(0,str(ROOT/'protocol'))
-    from test_recovery import review
+    from checks.test_recovery import review
     cases=[json.loads(s) for s in (a.source/'cases.jsonl').read_text().splitlines()]
     groups={'position','offset','friction','compliance','combined','landing','novel'}
     cases=[c for c in cases if c['group'] in groups]

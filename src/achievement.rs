@@ -1,5 +1,5 @@
 //! Optional practice feedback for a fixed set of comparable milestones.
-//! See protocol/ACHIEVEMENT.md. The host owns the checkpoint order, evidence,
+//! See protocol/examples/learning/achievement.md. The host owns the checkpoint order, evidence,
 //! retention decisions and durable history. No deployment decision is made.
 
 use crate::Grade;

@@ -65,7 +65,7 @@ def check(root, binary):
             assert (24 * elapsed < 10**9) == (row["reassessment"] == "OK")
             rejected += row["reassessment"] != "OK"
             for cost in COSTS:
-                packet = read("use-cases.json")["sample"]
+                packet = read("profiles/execution/use-v1-cases.json")["sample"]
                 packet.update(actual=None, watch=[])
                 # Isolate the entry predicate. Keep C3 coverage but make the
                 # synthetic continuous channel long enough not to limit entry.

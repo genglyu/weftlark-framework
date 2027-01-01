@@ -1,6 +1,6 @@
 # 给正在运行的应用增加能力
 
-[接入口约定](../../protocol/EXTENSIONS.md) · [端口文件](../../protocol/extension-ports.json) · [Rust 宿主](../../crates/wire/src/membership/host.rs) · [运行记录与限制](../../docs/validation/hotplug/README.md)
+[接入口约定](https://github.com/genglyu/weftlark-protocol/blob/main/guides/extensions.md) · [端口文件](https://github.com/genglyu/weftlark-protocol/blob/main/guides/extensions-ports.json) · [Rust 宿主](../../crates/wire/src/membership/host.rs) · [运行记录与限制](../../docs/validation/hotplug/README.md)
 
 这里有一个独立的 Cargo 应用和两个由用户编写的 Python 控制程序。应用需要把滑块移到 6 mm。它只指定端口、工位和时限。运行期间可以加入另一种控制程序、撤下原来的成员，再以同名新代次接入。应用进程保持运行。模拟电机的每次写入都经过 Rust 执行端。
 
@@ -10,7 +10,7 @@
 
 ```sh
 cargo build --locked --release --manifest-path examples/hotplug/Cargo.toml --target-dir target
-python3 -B examples/hotplug/run.py target/release/example-cell protocol/extension-ports.json
+python3 -B examples/hotplug/run.py target/release/example-cell protocol/guides/extensions-ports.json
 ```
 
 在输出中找 `partial`。组合中 A 已写一次，B 退出前没有写入。旧组合要保留这段历史。等退出证据收齐，`rebound_pair` 显示备用成员和新一代 B 接手后的读数。只有 C 的占用仍在 `held` 里。C 的进程已经结束，现场退出证据依然缺失。
@@ -84,7 +84,7 @@ from contextlib import ExitStack
 from run import Bench
 
 with ExitStack() as stack:
-    bench = Bench(stack, "target/release/example-cell", "protocol/extension-ports.json", None)
+    bench = Bench(stack, "target/release/example-cell", "protocol/guides/extensions-ports.json", None)
     bench.join("D", 1, station=1, script="two.py")
     bench.bind("demo", ["D"], station=1)
     for ms in (1, 2, 3):
@@ -110,4 +110,4 @@ PY
 
 `Host<H>` 可携带用户自己的驱动、进程或消息通道句柄。外部提供者不用链接框架。更换通信层时沿用同一语义，自己处理身份、时钟、延迟及故障。新端口需要双方理解其语义，已有接口无法自动解释未知设备。控制程序的摘要用于核对内容，不能代替安装授权。
 
-这里采用单一可信宿主、同步调用、预装的本地程序和离散整数电机。进程退出在下一次调用前轮询，阻塞读取本身没有实时保证。真实接入需要独立处理失联、阻塞、监视中断和在途动作。`axis.pair` 允许部分写入。需要单一共同触发的应用见[联合工位接入](../../protocol/JOINT.md)。
+这里采用单一可信宿主、同步调用、预装的本地程序和离散整数电机。进程退出在下一次调用前轮询，阻塞读取本身没有实时保证。真实接入需要独立处理失联、阻塞、监视中断和在途动作。`axis.pair` 允许部分写入。需要单一共同触发的应用见[联合工位接入](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/joint.md)。

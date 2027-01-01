@@ -9,8 +9,10 @@ fn candidate(intent: &Value) -> Value {
 }
 
 fn case() -> Value {
-    let mut corpus: Value =
-        serde_json::from_str(include_str!("../../../../protocol/use2-cases.json")).unwrap();
+    let mut corpus: Value = serde_json::from_str(include_str!(
+        "../../../../protocol/profiles/execution/use-v2-cases.json"
+    ))
+    .unwrap();
     let mut packet = corpus["sample"].take();
     rebind(&mut packet);
     // The task needs the writer at acceptance and the upstream clock at 14 ns.

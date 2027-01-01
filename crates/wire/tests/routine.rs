@@ -10,7 +10,10 @@ use weftlark_wire::{
 };
 
 fn sample() -> Value {
-    serde_json::from_str(include_str!("../../../protocol/routine-example.json")).unwrap()
+    serde_json::from_str(include_str!(
+        "../../../protocol/examples/decisions/routine-example.json"
+    ))
+    .unwrap()
 }
 
 fn hardware() -> Value {

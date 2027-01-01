@@ -13,6 +13,6 @@ fi
 out=$(mktemp -d "${TMPDIR:-/tmp}/weftlark-ftlc.XXXXXXXX")
 trap 'rm -f -- "$out/demo"; rmdir -- "$out"' EXIT
 trap 'exit 1' HUP INT TERM
-"$compiler" -O0 --diagnostics-format=json "-I$root/include" \
-    "$root/src/types.cpp" "$root/src/runtime.cpp" "$root/examples/skills.cpp" -o "$out/demo"
+"$compiler" -O0 --diagnostics-format=json "-I$root/cpp/include" \
+    "$root/cpp/src/types.cpp" "$root/cpp/src/runtime.cpp" "$root/examples/cpp/skills.cpp" -o "$out/demo"
 "$out/demo"

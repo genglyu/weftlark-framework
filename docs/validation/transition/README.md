@@ -1,6 +1,6 @@
 # 等待建议时谁来维持运动
 
-2026-12-29 · [协议 Transition 1](../../../protocol/TRANSITION.md) · [接入](../../framework.zh-CN.md#在等待期间维持局部闭环) · [逐组结果](summary.csv) · [引擎比较](comparison.json) · [模型超界](model-misses.csv) · [项目证据](projects.json)
+2026-12-29 · [协议 Transition 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/transition-v1.md) · [接入](../../framework.zh-CN.md#在等待期间维持局部闭环) · [逐组结果](summary.csv) · [引擎比较](comparison.json) · [模型超界](model-misses.csv) · [项目证据](projects.json)
 
 **本组试验中，保持反馈的两条路径得到了相同的轨迹。** 等待 400 毫秒后，A 继续调节与平台在等待期代为调节，每个引擎都分别完成 16/16 场。若等待期保持初始的零驱动力，同样的 16 场都错过接手范围，4 场还越过了全程边界。普通 `ask` 完全可以配合合适的保持控制器。选择咨询的理由是局部闭环有能力继续维持动作。
 

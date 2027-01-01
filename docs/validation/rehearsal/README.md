@@ -1,6 +1,6 @@
 # 用成品引擎做脑内推演
 
-2026-12-29 · [Forecast 1](../../../protocol/FORECAST.md) · [控制与验收](../../simulation.zh-CN.md) · [推演器](../../../weftlark/sim/rehearsal.py) · [逐场](runs.csv) · [逐批](predictions.csv) · [学习试验](learning.csv) · [版本记录](history.json)
+2026-12-29 · [Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) · [控制与验收](../../simulation.zh-CN.md) · [推演器](../../../weftlark/sim/rehearsal.py) · [逐场](runs.csv) · [逐批](predictions.csv) · [学习试验](learning.csv) · [版本记录](history.json)
 
 **任务前可以先试几种解法。执行途中可以因误差过大再想一次。熟练后允许直接执行。** 织翎负责限制谁能发问、可见哪些输入、谁能恢复动作、如何保留经验。物理推进使用现有的 MuJoCo 或 Omniverse Kit 中的 PhysX。接入其他引擎只需实现相应任务的初始化、推进、读数和版本描述，保持可观测量与单位的对应关系。该导轨例子使用 `reset(fixture)`、`advance(target_um)` 和可选的 `advance_many(targets_um)`，其他任务可以有自己的接口。
 
