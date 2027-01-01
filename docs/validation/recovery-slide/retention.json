@@ -1,0 +1,96 @@
+{
+  "summary": {
+    "original.clean": {
+      "v3_probe_reads": 717,
+      "v3_witness_reads": 70,
+      "targets": 432,
+      "v3_success": 420,
+      "v3_unissued": 12,
+      "v3_issued_failure": 0,
+      "v2_success_retained": 420,
+      "v2_success_lost": 12,
+      "v1_recovered": 0,
+      "v1_regressed": 12,
+      "v2_recovered": 0,
+      "v2_regressed": 12,
+      "machines": 36,
+      "machines_with_v2_loss": 1,
+      "v3_unknown": 12
+    },
+    "original.changed": {
+      "v3_probe_reads": 720,
+      "v3_witness_reads": 72,
+      "targets": 432,
+      "v3_success": 397,
+      "v3_unissued": 35,
+      "v3_issued_failure": 0,
+      "v2_success_retained": 397,
+      "v2_success_lost": 32,
+      "v1_recovered": 4,
+      "v1_regressed": 17,
+      "v2_recovered": 0,
+      "v2_regressed": 32,
+      "machines": 36,
+      "machines_with_v2_loss": 22,
+      "v3_unknown": 35,
+      "original22_success": 4,
+      "original22_unknown": 18
+    },
+    "fresh.changed": {
+      "v3_probe_reads": 720,
+      "v3_witness_reads": 72,
+      "targets": 1152,
+      "v3_success": 1058,
+      "v3_unissued": 94,
+      "v3_issued_failure": 0,
+      "v2_success_retained": 1058,
+      "v2_success_lost": 92,
+      "v1_recovered": 27,
+      "v1_regressed": 43,
+      "v2_recovered": 0,
+      "v2_regressed": 92,
+      "v3_unknown": 94,
+      "machines": 36,
+      "machines_with_v2_loss": 34
+    },
+    "fresh.negative": {
+      "v3_probe_reads": 720,
+      "v3_witness_reads": 72,
+      "targets": 1152,
+      "v3_success": 1058,
+      "v3_unissued": 94,
+      "v3_issued_failure": 0,
+      "v2_success_retained": 1058,
+      "v2_success_lost": 91,
+      "v1_recovered": 41,
+      "v1_regressed": 57,
+      "v2_recovered": 0,
+      "v2_regressed": 91,
+      "v3_unknown": 94,
+      "machines": 36,
+      "machines_with_v2_loss": 31
+    }
+  },
+  "losses": {
+    "original.clean": {
+      "v2_retained": 420,
+      "v2_lost_unknown": 12
+    },
+    "original.changed": {
+      "v2_retained": 397,
+      "other410_success": 393,
+      "v2_lost_unknown": 32,
+      "other410_unknown": 17,
+      "original22_success": 4,
+      "original22_unknown": 18
+    },
+    "fresh.changed": {
+      "v2_retained": 1058,
+      "v2_lost_unknown": 92
+    },
+    "fresh.negative": {
+      "v2_retained": 1058,
+      "v2_lost_unknown": 91
+    }
+  }
+}

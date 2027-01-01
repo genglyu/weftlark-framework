@@ -1,0 +1,439 @@
+{
+  "summary": {
+    "replay.shifted": {
+      "v1": {
+        "machines": 36,
+        "targets": 1152,
+        "success": 1076,
+        "machines_with_success": 36,
+        "failure": 76,
+        "machines_with_failure": 30,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 0,
+        "machines_with_unknown": 0,
+        "issued": 1152
+      },
+      "v2": {
+        "machines": 36,
+        "targets": 1152,
+        "success": 0,
+        "machines_with_success": 0,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 1152,
+        "machines_with_unknown": 36,
+        "issued": 0,
+        "extra_probe_reads": 720,
+        "extra_witness_reads": 0
+      },
+      "v3": {
+        "machines": 36,
+        "targets": 1152,
+        "success": 1067,
+        "machines_with_success": 34,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 85,
+        "machines_with_unknown": 20,
+        "issued": 1067,
+        "extra_probe_reads": 698,
+        "extra_witness_reads": 68
+      },
+      "paired": {
+        "v1_recovered": 52,
+        "v1_regressed": 61,
+        "v2_recovered": 1067,
+        "v2_regressed": 0
+      }
+    },
+    "replay.clean": {
+      "v1": {
+        "machines": 36,
+        "targets": 1152,
+        "success": 1152,
+        "machines_with_success": 36,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 0,
+        "machines_with_unknown": 0,
+        "issued": 1152
+      },
+      "v2": {
+        "machines": 36,
+        "targets": 1152,
+        "success": 1152,
+        "machines_with_success": 36,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 0,
+        "machines_with_unknown": 0,
+        "issued": 1152,
+        "extra_probe_reads": 720,
+        "extra_witness_reads": 72
+      },
+      "v3": {
+        "machines": 36,
+        "targets": 1152,
+        "success": 1152,
+        "machines_with_success": 36,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 0,
+        "machines_with_unknown": 0,
+        "issued": 1152,
+        "extra_probe_reads": 720,
+        "extra_witness_reads": 72
+      },
+      "paired": {
+        "v1_recovered": 0,
+        "v1_regressed": 0,
+        "v2_recovered": 0,
+        "v2_regressed": 0
+      }
+    },
+    "new.clean": {
+      "v1": {
+        "machines": 24,
+        "targets": 768,
+        "success": 768,
+        "machines_with_success": 24,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 0,
+        "machines_with_unknown": 0,
+        "issued": 768
+      },
+      "v2": {
+        "machines": 24,
+        "targets": 768,
+        "success": 768,
+        "machines_with_success": 24,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 0,
+        "machines_with_unknown": 0,
+        "issued": 768,
+        "extra_probe_reads": 480,
+        "extra_witness_reads": 48
+      },
+      "v3": {
+        "machines": 24,
+        "targets": 768,
+        "success": 768,
+        "machines_with_success": 24,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 0,
+        "machines_with_unknown": 0,
+        "issued": 768,
+        "extra_probe_reads": 480,
+        "extra_witness_reads": 48
+      },
+      "paired": {
+        "v1_recovered": 0,
+        "v1_regressed": 0,
+        "v2_recovered": 0,
+        "v2_regressed": 0
+      }
+    },
+    "new.shifted": {
+      "v1": {
+        "machines": 24,
+        "targets": 768,
+        "success": 724,
+        "machines_with_success": 24,
+        "failure": 44,
+        "machines_with_failure": 20,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 0,
+        "machines_with_unknown": 0,
+        "issued": 768
+      },
+      "v2": {
+        "machines": 24,
+        "targets": 768,
+        "success": 0,
+        "machines_with_success": 0,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 768,
+        "machines_with_unknown": 24,
+        "issued": 0,
+        "extra_probe_reads": 480,
+        "extra_witness_reads": 0
+      },
+      "v3": {
+        "machines": 24,
+        "targets": 768,
+        "success": 753,
+        "machines_with_success": 24,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 15,
+        "machines_with_unknown": 11,
+        "issued": 753,
+        "extra_probe_reads": 480,
+        "extra_witness_reads": 48
+      },
+      "paired": {
+        "v1_recovered": 29,
+        "v1_regressed": 0,
+        "v2_recovered": 753,
+        "v2_regressed": 0
+      }
+    },
+    "new.varied": {
+      "v1": {
+        "machines": 24,
+        "targets": 768,
+        "success": 703,
+        "machines_with_success": 24,
+        "failure": 65,
+        "machines_with_failure": 22,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 0,
+        "machines_with_unknown": 0,
+        "issued": 768
+      },
+      "v2": {
+        "machines": 24,
+        "targets": 768,
+        "success": 0,
+        "machines_with_success": 0,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 768,
+        "machines_with_unknown": 24,
+        "issued": 0,
+        "extra_probe_reads": 480,
+        "extra_witness_reads": 0
+      },
+      "v3": {
+        "machines": 24,
+        "targets": 768,
+        "success": 663,
+        "machines_with_success": 22,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 105,
+        "machines_with_unknown": 20,
+        "issued": 663,
+        "extra_probe_reads": 480,
+        "extra_witness_reads": 44
+      },
+      "paired": {
+        "v1_recovered": 38,
+        "v1_regressed": 78,
+        "v2_recovered": 663,
+        "v2_regressed": 0
+      }
+    },
+    "new.remote": {
+      "v1": {
+        "machines": 24,
+        "targets": 768,
+        "success": 704,
+        "machines_with_success": 24,
+        "failure": 64,
+        "machines_with_failure": 20,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 0,
+        "machines_with_unknown": 0,
+        "issued": 768
+      },
+      "v2": {
+        "machines": 24,
+        "targets": 768,
+        "success": 704,
+        "machines_with_success": 24,
+        "failure": 64,
+        "machines_with_failure": 20,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 0,
+        "machines_with_unknown": 0,
+        "issued": 768,
+        "extra_probe_reads": 480,
+        "extra_witness_reads": 48
+      },
+      "v3": {
+        "machines": 24,
+        "targets": 768,
+        "success": 0,
+        "machines_with_success": 0,
+        "failure": 0,
+        "machines_with_failure": 0,
+        "reject": 0,
+        "machines_with_reject": 0,
+        "unknown": 768,
+        "machines_with_unknown": 24,
+        "issued": 0,
+        "extra_probe_reads": 480,
+        "extra_witness_reads": 48
+      },
+      "paired": {
+        "v1_recovered": 0,
+        "v1_regressed": 704,
+        "v2_recovered": 0,
+        "v2_regressed": 704
+      }
+    }
+  },
+  "diagnostics": {
+    "replay.shifted": {
+      "public_machines": 2,
+      "unseen_machines": 34,
+      "regressed_machines_v1": 2,
+      "regressed_machines_v2": 0,
+      "probes_in_changed_region": 534,
+      "witnesses_in_changed_region": 34,
+      "rectangle": 34,
+      "exact_region": 0,
+      "inner_region": 34,
+      "exact_shift": 9,
+      "no_fit": 2
+    },
+    "replay.clean": {
+      "public_machines": 2,
+      "unseen_machines": 34,
+      "regressed_machines_v1": 0,
+      "regressed_machines_v2": 0,
+      "probes_in_changed_region": 0,
+      "witnesses_in_changed_region": 0,
+      "affine_only": 36
+    },
+    "new.clean": {
+      "public_machines": 0,
+      "unseen_machines": 24,
+      "regressed_machines_v1": 0,
+      "regressed_machines_v2": 0,
+      "probes_in_changed_region": 0,
+      "witnesses_in_changed_region": 0,
+      "affine_only": 24
+    },
+    "new.shifted": {
+      "public_machines": 0,
+      "unseen_machines": 24,
+      "regressed_machines_v1": 0,
+      "regressed_machines_v2": 0,
+      "probes_in_changed_region": 360,
+      "witnesses_in_changed_region": 24,
+      "rectangle": 24,
+      "exact_region": 0,
+      "inner_region": 24,
+      "exact_shift": 4
+    },
+    "new.varied": {
+      "public_machines": 0,
+      "unseen_machines": 24,
+      "regressed_machines_v1": 12,
+      "regressed_machines_v2": 0,
+      "probes_in_changed_region": 394,
+      "witnesses_in_changed_region": 22,
+      "rectangle": 22,
+      "exact_region": 0,
+      "inner_region": 22,
+      "exact_shift": 1,
+      "no_fit": 2
+    },
+    "new.remote": {
+      "public_machines": 0,
+      "unseen_machines": 24,
+      "regressed_machines_v1": 24,
+      "regressed_machines_v2": 24,
+      "probes_in_changed_region": 72,
+      "witnesses_in_changed_region": 24,
+      "rectangle": 24,
+      "exact_region": 0,
+      "inner_region": 24,
+      "exact_shift": 2,
+      "gate_explanations": {
+        "{\"gate\":\"unknown\",\"missing_old\":[[-55,45]],\"new_witness\":\"accept\"}": 24
+      }
+    }
+  },
+  "shifted_split": {
+    "public_2": {
+      "v1": {
+        "success": 55,
+        "failure": 9,
+        "reject": 0,
+        "unknown": 0,
+        "unissued": 0,
+        "v3_recovered": 8,
+        "v3_regressed": 0
+      },
+      "v2": {
+        "success": 0,
+        "failure": 0,
+        "reject": 0,
+        "unknown": 64,
+        "unissued": 64,
+        "v3_recovered": 63,
+        "v3_regressed": 0
+      },
+      "v3": {
+        "success": 63,
+        "failure": 0,
+        "reject": 0,
+        "unknown": 1,
+        "unissued": 1
+      }
+    },
+    "unseen_34": {
+      "v1": {
+        "success": 1021,
+        "failure": 67,
+        "reject": 0,
+        "unknown": 0,
+        "unissued": 0,
+        "v3_recovered": 44,
+        "v3_regressed": 61
+      },
+      "v2": {
+        "success": 0,
+        "failure": 0,
+        "reject": 0,
+        "unknown": 1088,
+        "unissued": 1088,
+        "v3_recovered": 1004,
+        "v3_regressed": 0
+      },
+      "v3": {
+        "success": 1004,
+        "failure": 0,
+        "reject": 0,
+        "unknown": 84,
+        "unissued": 84
+      }
+    }
+  }
+}

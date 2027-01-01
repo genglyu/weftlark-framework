@@ -1,0 +1,21 @@
+{
+  "scope": "post-hoc diagnostic on frozen results",
+  "original_clean_whole_unissued": [
+    {
+      "robot": "new.23",
+      "gate": "unknown",
+      "fit_present": false,
+      "reasons": {
+        "unknown": 12
+      }
+    }
+  ],
+  "original_changed_v2_success_v3_unissued": {
+    "boundary_unknown": 32
+  },
+  "replay_shifted_boundaries": {
+    "narrowed_only": 34,
+    "exact_0": 34,
+    "no_region": 2
+  }
+}

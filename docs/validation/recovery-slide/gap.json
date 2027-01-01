@@ -1,0 +1,38 @@
+{
+  "scope": "supplementary counterfactual only",
+  "identical_machines": 24,
+  "methods": {
+    "v1": {
+      "regressed": 54,
+      "machines": 21
+    },
+    "v2": {
+      "regressed": 54,
+      "machines": 21
+    },
+    "v3": {
+      "regressed": 54,
+      "machines": 21
+    }
+  },
+  "example": {
+    "robot": "recovery.0",
+    "index": 10,
+    "target": [
+      -38,
+      -27
+    ],
+    "command": [
+      -45,
+      -8
+    ],
+    "original_position": [
+      -39,
+      -26
+    ],
+    "changed_position": [
+      -27,
+      -26
+    ]
+  }
+}
