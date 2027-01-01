@@ -30,6 +30,8 @@ The [language-independent protocol](https://github.com/genglyu/weftlark-protocol
 
 A [robot workspace](docs/harness.zh-CN.md) lets a coding harness such as Codex create new diagnostic tools and motion strategies. In a [two-slide simulation study](docs/validation/authoring/README.md), local providers practiced with the resulting motion tables, passed separate checks and ran after removal of the authoring workspace.
 
+The [Robo Harness survey](docs/harness-safety.zh-CN.md) maps independent checks to Weftlark. A [Rust example](crates/wire/examples/plan_review.rs) reports a collision along a proposed segment or insufficient time coverage. A [MuJoCo comparison](docs/validation/reaction/README.md) separates decision latency, action timing and independent acceptance.
+
 The optional [Codex CLI adapter](weftlark/codex.py) accepts a single scoped reply in a supervisory process. [Live calls and offline reproductions](docs/validation/codex/README.md) cover visual advice while physics advances and an offline tool generated from three step responses. [Follow-up simulations](docs/validation/codex/local.zh-CN.md) measure when local skills interrupt a task, practice again or switch between learned versions. The Rust core has no dependency on a model or network service. [Replay the records](tools/check_codex.sh) without a Codex account.
 
 [Codex-designed monitors](docs/validation/codex/guard/README.md) run locally against the same learned motions as the handwritten controls. The [offline comparison](tools/check_guard.sh) measures warning time, unnecessary interruptions, actual recoveries, later performance and practice cost separately.

@@ -4,6 +4,8 @@
 
 [协议接入例](../protocol/ADAPTATION.md) · [Rust 接收端](../crates/wire/src/harness.rs) · [合成调参](../crates/wire/examples/robo_harness.rs) · [本机握手与隔离实测](validation/harness/README.md)
 
+模型交付后，见[机器人工作区与安全围栏的设计对照](harness-safety.zh-CN.md)。其中的[离线检查器](../crates/wire/examples/plan_review.rs)给出路径冲突位置和缺少的证据。[接球试验](validation/reaction/README.md)将计算变快、改变动作时刻和减少观测分开复核。
+
 ## 一台车发现另一台车的停车方法
 
 1. 接收车从[共享目录](framework.zh-CN.md#机群怎样找到能复用的经验)取得可追溯的原件。来源负责声明练习过的条件、测量方法、已知失败、基线版本与可调边界。接收车另外检查自己的构型、标定、可用反馈、时限和当前环境。同一辆车换了轮胎也要重查。

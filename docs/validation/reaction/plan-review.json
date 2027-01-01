@@ -1,0 +1,109 @@
+[
+  {
+    "actual": null,
+    "checked_ms": 0,
+    "detail": {
+      "closest_fraction": [
+        5000,
+        10000
+      ],
+      "excluded_radius_mm": 15,
+      "from_mm": [
+        0,
+        0
+      ],
+      "segment": 0,
+      "to_mm": [
+        100,
+        0
+      ]
+    },
+    "permit": false,
+    "proposal": "f883e1b18cec90f36cf1760600a95ad098d388d2021fd77716cca326f1981d3a",
+    "reason": "exclusion",
+    "rule": "slide.xy.review.1",
+    "scene": {
+      "obstacle_mm": [
+        50,
+        0
+      ],
+      "tracking_bound_mm": 1,
+      "valid_until_ms": 400
+    },
+    "verdict": "fail"
+  },
+  {
+    "actual": null,
+    "checked_ms": 0,
+    "detail": {
+      "end_bound_ms": 302,
+      "excluded_radius_mm": 15
+    },
+    "permit": false,
+    "proposal": "d0c00ca4451533772aac1356ba7836f542948b71ddb2d67625db32661ca8fc06",
+    "reason": "geometry_and_time_only",
+    "rule": "slide.xy.review.1",
+    "scene": {
+      "obstacle_mm": [
+        50,
+        0
+      ],
+      "tracking_bound_mm": 1,
+      "valid_until_ms": 400
+    },
+    "verdict": "pass"
+  },
+  {
+    "actual": null,
+    "checked_ms": 0,
+    "detail": {
+      "closest_fraction": [
+        5000,
+        10000
+      ],
+      "excluded_radius_mm": 15,
+      "from_mm": [
+        0,
+        20
+      ],
+      "segment": 1,
+      "to_mm": [
+        100,
+        20
+      ]
+    },
+    "permit": false,
+    "proposal": "d0c00ca4451533772aac1356ba7836f542948b71ddb2d67625db32661ca8fc06",
+    "reason": "exclusion",
+    "rule": "slide.xy.review.1",
+    "scene": {
+      "obstacle_mm": [
+        50,
+        10
+      ],
+      "tracking_bound_mm": 1,
+      "valid_until_ms": 400
+    },
+    "verdict": "fail"
+  },
+  {
+    "actual": null,
+    "checked_ms": 98,
+    "detail": {
+      "end_bound_ms": 400
+    },
+    "permit": false,
+    "proposal": "d0c00ca4451533772aac1356ba7836f542948b71ddb2d67625db32661ca8fc06",
+    "reason": "coverage",
+    "rule": "slide.xy.review.1",
+    "scene": {
+      "obstacle_mm": [
+        50,
+        0
+      ],
+      "tracking_bound_mm": 1,
+      "valid_until_ms": 400
+    },
+    "verdict": "unknown"
+  }
+]

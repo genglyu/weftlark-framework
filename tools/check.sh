@@ -11,6 +11,7 @@ fi
 
 cargo build --locked --workspace --release
 cargo test --locked --workspace --release
+cargo test --locked --release -p weftlark-wire --example plan_review
 cargo run --locked --release --example skills
 cargo run --locked --release -p weftlark-wire --example routine_pick
 cargo run --locked --release -p weftlark-wire --example share_catalog

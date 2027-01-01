@@ -30,6 +30,8 @@
 
 [动作预测与注意力中断](docs/validation/attention/README.md)让物理仿真在求助时继续推进。反装关节与短时外力能产生完全相同的首步图像。局部技能从复核过的经验估计纠正办法的适用范围，并在获准时用小幅试动检验解释。
 
+[Robo Harness 的安全围栏](docs/harness-safety.zh-CN.md)对照公开项目与织翎的验证职责。[Rust 路径审查](crates/wire/examples/plan_review.rs)解释一条路径为何被否决。[接球试验](docs/validation/reaction/README.md)比较更快得到决策、提前出手与减少观测。
+
 [组件选择](docs/architecture.zh-CN.md#优先复用已有组件) · [ROS 2 通信替换验证](docs/validation/transport/README.md) · [RoboHarness 接入实测](docs/validation/roboharness/README.md)
 
 ## 两个仓库，各自发版
