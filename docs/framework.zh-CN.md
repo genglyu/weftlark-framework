@@ -307,6 +307,21 @@ python3 -B protocol/test_comparison.py -- target/release/weftlark-learn
 python3 -B -m tests.native.comparison target/release/weftlark-learn
 ```
 
+### 多个方案中，什么时候需要再看一眼
+
+[自我模型接入例](../protocol/SELF-MODEL.md)对应 [`weftlark::self_model::assess`](../src/self_model.rs)。宿主先固定本次问题及有序的情形、方案和视角，把每个方案按同一判据评为 `Grade`。按每种情形列出可能收到的报告编号，包括误差引起的重叠。接口接受数组、借用切片或向量，核心不分配内存。重复枚举报告和相容行的开销随表增长，应在规划阶段测量，不能假定适合每个伺服周期。
+
+1. 先用 `assess(complete, &rows, &views, None)`。检查 `decision`，只有 `Common(i)` 才指向一个共同方案。`Excluded` 只对当前完整清单成立。没算完的格填 `Unknown`，未列完方案则用 `complete = false`。
+2. 对 `Unknown`，先看 `unproved` 和 `unexplored`。前者统计没有已证方案、仍有格待核的情形，后者统计已列方案全被排除但清单未穷尽的情形。若两项之和等于 `remaining`，完美定位也不能单独给出答案。此时即使有缩小范围的 `suggestion`，也应考虑先补算或换方案。两个计数是便于分派求助的本地诊断，可从表和实收编号复算。
+3. 真实取证前，宿主按[取证流程](../protocol/DISCRIMINATION.md)检查受保护路径和退路，绑定这次选择、装配、依赖、原件和时钟代次。按 `sampling::Window` 检查读数是否赶得上。仅对仍有效的同一道题传入 `Some(Reading { view, report })` 复判。`Conflict` 时追查原件和模型。每次只能由宿主串行消费当前问题，缺测不得填入预测值。
+
+这个函数只比较表内条件。它无状态，不检查问题身份、认证、时间、权限、写入、执行或完成情况。宿主仍须保留所有未解释的异常和独立否决。可对照[五项核心测试](../tests/self_model.rs)和[同一画面切换任务精度](validation/self-model/REVIEW.md)。
+
+```sh
+cargo build --locked --release -p weftlark-wire --example self_model
+python3 -B protocol/test_self_model.py -- target/release/examples/self_model
+```
+
 ### 腕部相机如何切换夹爪参数
 
 按[构型与分支示例](../protocol/BRANCHES.md)，先在运行周期之外取得本机已核准的选择及其实际内容。相同程序可用于多套参数。选定后才关联本次安装与采集。以下两个阶段可以分别使用。

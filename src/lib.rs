@@ -40,6 +40,7 @@ pub mod residual;
 pub mod routine;
 pub mod sampling;
 mod scope;
+pub mod self_model;
 pub mod transition;
 pub mod usage;
 pub mod visibility;
