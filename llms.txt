@@ -1,6 +1,6 @@
 # Weftlark Rust
 
-> Optional Rust implementation of the Weftlark protocol. Paths are relative to this checkout. The protocol submodule supplies the matching specification and trace corpus.
+> Optional Rust implementation of the Weftlark protocol. For local use, read the pinned protocol files below under `protocol/`. Other relative paths start at the Rust checkout.
 
 ## Start
 
@@ -16,15 +16,15 @@
 
 ## Pinned interfaces
 
-- [Topic index](protocol/reference/topics.json): Read one topic with `python3 -B protocol/reference.py --topic use-v2`.
-- [Protocol naming rules](protocol/CONTRIBUTING.md): Behavior changes and versioning.
-- [Base specification](protocol/SPEC.md): Delegation, execution and evidence.
-- [Formal semantics](protocol/FORMAL.md): Mathematical statements, assumptions and Lean proofs.
-- [Operation table](protocol/reference/OPERATIONS.md): Required fields, roles and one-based example locations.
-- [Catalog](protocol/reference/catalog.json): Operation names and case IDs.
-- [Lookup tool](protocol/reference.py): Field types, original lines and independent replies.
-- [Event schema](protocol/reference/event.schema.json): Parsed input structure.
-- [Reply schema](protocol/reference/reply.schema.json): Parsed output structure.
+- [Topic index](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/reference/topics.json): Read one topic with `python3 -B protocol/reference.py --topic use-v2`.
+- [Protocol naming rules](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/CONTRIBUTING.md): Behavior changes and versioning.
+- [Base specification](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/SPEC.md): Delegation, execution and evidence.
+- [Formal semantics](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/FORMAL.md): Mathematical statements, assumptions and Lean proofs.
+- [Operation table](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/reference/OPERATIONS.md): Required fields, roles and one-based example locations.
+- [Catalog](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/reference/catalog.json): Operation names and case IDs.
+- [Lookup tool](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/reference.py): Field types, original lines and independent replies.
+- [Event schema](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/reference/event.schema.json): Parsed input structure.
+- [Reply schema](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/reference/reply.schema.json): Parsed output structure.
 
 ## Implementation
 

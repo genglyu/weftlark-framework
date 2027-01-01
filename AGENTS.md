@@ -7,13 +7,13 @@ Read [repository boundaries](CONTRIBUTING.md#文件结构与依赖方向) and [e
 ## Find the right boundary
 
 - Local skills propose. The [resource and platform](src/runtime.rs) serialize the final write. Acknowledgement, measured effect, task outcome and exit are independent facts. A missing reply cannot prove that an action never reached the platform.
-- [Components](crates/component/src/lib.rs) manage calls and cleanup. Device replacement also needs [membership](protocol/profiles/runtime/membership-v1.md) and [use checks](protocol/profiles/execution/use-v2.md). A new instance cannot inherit an earlier instance's authorization.
+- [Components](crates/component/src/lib.rs) manage calls and cleanup. Device replacement also needs [membership](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/profiles/runtime/membership-v1.md) and [use checks](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/profiles/execution/use-v2.md). A new instance cannot inherit an earlier instance's authorization.
 - Keep blocking I/O, allocating helpers and model calls outside control callbacks. The default crate stays dependency-free and `no_std`. Tools, simulations, examples and UI have separate manifests.
-- For interface questions, inspect [the pinned specification](protocol/SPEC.md) and [protocol instructions](protocol/AGENTS.md). Change shared semantics and independent fixtures there first. Check the exact submodule diff before committing a framework update.
+- For interface questions, inspect [the pinned specification](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/SPEC.md) and [protocol instructions](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/AGENTS.md). Change shared semantics and independent fixtures there first. Check the exact submodule diff before committing a framework update.
 
 ## Get just enough context
 
-Run `git submodule status -- protocol`. An uninitialized checkout needs `git submodule update --init --recursive`. Preserve intentional local submodule edits. Record both revisions when comparing implementations.
+Run `git submodule status -- protocol`. An uninitialized checkout needs `git submodule update --init --recursive`. Preserve intentional local submodule edits. Record both revisions when comparing implementations. For GitHub links into `protocol/` use the protocol repository and its pinned commit. Refresh those links along with the submodule.
 
 ```sh
 python3 -B protocol/reference.py --topic use-v2
@@ -29,7 +29,7 @@ Look at `steps[].line` and `steps[].expected`. T-09 shows a structurally valid m
 | Area | Run from the root |
 | --- | --- |
 | Core only | `tools/check.sh core` |
-| Control or evidence guarantees | Read [the model](protocol/FORMAL.md) and [verification bounds](docs/verification.md). With the optional tools installed, run `python3 -B protocol/formal/mutations.py` and `tools/check.sh proofs` |
+| Control or evidence guarantees | Read [the model](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/FORMAL.md) and [verification bounds](docs/verification.md). With the optional tools installed, run `python3 -B protocol/formal/mutations.py` and `tools/check.sh proofs` |
 | Reference and agent docs | `tools/check.sh docs`. For full validator checks see [the guide](docs/reference.md) |
 | File names, local links, package names and example features | `python3 -B -m unittest tools.checks.layout` with Cargo and the protocol checkout |
 | Package separation and optional installs | `tools/check.sh components` |

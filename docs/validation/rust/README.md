@@ -43,7 +43,7 @@ python3 -B -m examples.check_rail build/rail-verification/a683ce89a2584aac80a6 -
 python3 -B -m examples.check_rail build/rail-recovery/993c99a5a0f24170ae43 --native --native build/full/weftlark-replay
 ```
 
-命令假设已构建 [C++ 回放程序](../../../README.zh-CN.md#c-对照构建)，并保有原始压缩记录。单独的 `--native` 选取 Cargo 发布构建，带路径的 `--native` 增加指定的实现。新检出环境可以按[仿真复现](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/simulation.zh-CN.md#复现)生成新批次。首次用默认 Rust 入口运行 MuJoCo 冒烟组，种子 424242、物理步长 1 ms，4 场筛选和 21 场评估共 14,948 个事件，2,803 次模拟写入，2 次拒绝。独立轨迹评分未发现错误放行。
+命令假设已构建 [C++ 回放程序](https://github.com/genglyu/weftlark-cpp#验证)，并保有原始压缩记录。单独的 `--native` 选取 Cargo 发布构建，带路径的 `--native` 增加指定的实现。新检出环境可以按[仿真复现](https://github.com/genglyu/weftlark-rust/blob/6bbb2d82e223c7742966d1deb2807e26155b1de7/docs/simulation.zh-CN.md#复现)生成新批次。首次用默认 Rust 入口运行 MuJoCo 冒烟组，种子 424242、物理步长 1 ms，4 场筛选和 21 场评估共 14,948 个事件，2,803 次模拟写入，2 次拒绝。独立轨迹评分未发现错误放行。
 
 ### 迁移后重新运行 MuJoCo
 

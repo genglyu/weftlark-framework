@@ -21,6 +21,10 @@ ENTRIES = {
 PROTOCOL_LINK = re.compile(
     r"https://github\.com/genglyu/weftlark-protocol/blob/(?:main|[0-9a-f]{40})/(.+)"
 )
+STALE_LINK = re.compile(
+    r"https?://github\.com/genglyu/weftlark(?:-framework)?(?:[/.?#]|$)"
+    r"|https?://github\.com/genglyu/weftlark-rust/(?:tree|blob)/[^/]+/protocol(?:/|$)"
+)
 SNAKE = r"[a-z][a-z0-9]*(?:_[a-z0-9]+)*"
 KEBAB = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
 
@@ -37,15 +41,32 @@ def sources():
 
 def targets(page):
     for link in re.findall(r"\]\(([^#)\s]+)", page.read_text(encoding="utf-8")):
+        if STALE_LINK.match(link):
+            raise ValueError(f"{page}: use the canonical repository URL for {link}")
         cross_repo = PROTOCOL_LINK.fullmatch(link)
         if cross_repo:
             # General links should still resolve in the pinned checkout.
             yield (PROTOCOL / cross_repo[1]).resolve()
         elif "://" not in link and not link.startswith("mailto:"):
-            yield (page.parent / link).resolve()
+            path = (page.parent / link).resolve()
+            if path.is_relative_to(PROTOCOL):
+                raise ValueError(f"{page}: GitHub cannot follow {link} through a submodule")
+            yield path
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_protocol_permalinks(self):
+        # A source export may supply protocol files without either Git directory.
+        if not (PROTOCOL / ".git").exists():
+            self.skipTest("No protocol Git metadata in the source export")
+        revision = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=PROTOCOL, text=True
+        ).strip()
+        permanent = re.compile(r"github\.com/genglyu/weftlark-protocol/(?:blob|tree)/([0-9a-f]{40})\b")
+        for name in ("README.md", "README.zh-CN.md", "AGENTS.md", "llms.txt", "docs/verification.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertEqual(set(permanent.findall(text)), {revision}, name)
+
     def test_public_tree(self):
         for name in ENTRIES:
             self.assertTrue((ROOT / name).is_file(), name)
