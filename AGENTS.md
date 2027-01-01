@@ -1,0 +1,34 @@
+# Weftlark framework · coding agent entry
+
+This is the recommended Rust implementation. The language-independent protocol is a separate repository pinned under `protocol/`. Work from the framework root. [Short index](llms.txt) · [Human walkthrough](docs/quickstart.md) · [Contribution guide](CONTRIBUTING.md).
+
+## Find the right boundary
+
+- Local skills propose. The [resource and platform](src/runtime.rs) serialize the final write. Acknowledgement, measured effect, task outcome and exit are independent facts. A missing reply cannot prove that an action never reached the platform.
+- [Components](crates/component/src/lib.rs) manage calls and cleanup. Device replacement also needs [membership](protocol/MEMBERSHIP.md) and [use checks](protocol/USE2.md). A new instance cannot inherit an earlier instance's authorization.
+- Keep blocking I/O, allocating helpers and model calls outside control callbacks. The default crate stays dependency-free and `no_std`. Tools, simulations, examples and UI have separate manifests.
+- For interface questions, inspect [the pinned specification](protocol/SPEC.md) and [protocol instructions](protocol/AGENTS.md). Change shared semantics and independent fixtures there first. Check the exact submodule diff before committing a framework update.
+
+## Get just enough context
+
+Run `git submodule status -- protocol`. An uninitialized checkout needs `git submodule update --init --recursive`. Preserve intentional local submodule edits. Record both revisions when comparing implementations.
+
+```sh
+python3 -B protocol/reference.py --operation commit
+python3 -B protocol/reference.py --case T-09
+python3 -B protocol/reference.py --case C4-01
+```
+
+Look at `steps[].line` and `steps[].expected`. T-09 shows a structurally valid message refused for its role. C4-01 shows an acknowledgement without proof of effect. The [OpenAPI contract](docs/openapi.json) describes an optional static export. It exposes no controller, device or code execution. Prefer the local queries when a checkout is available.
+
+## Verify the change
+
+| Area | Run from the root |
+| --- | --- |
+| Core only | `tools/check.sh core` |
+| Reference and agent docs | `tools/check.sh docs`. For full validator checks see [the guide](docs/reference.md) |
+| Package separation and optional installs | `tools/check.sh components` |
+| Rust and protocol integration | `tools/check.sh current` after [dependency preparation](docs/validation.zh-CN.md) |
+| Exporter or a new protocol pin | `python3 -B tools/export_reference.py --write`, review `docs/openapi.json`, then run the docs and integration checks |
+
+Use [validation groups](docs/validation.zh-CN.md) for archived or simulation-dependent work. Keep synthetic traces separate from live measurements. Report what ran, what was skipped, first divergent case and remaining assumptions. Do not claim hardware authorization or timing guarantees from a passing example.

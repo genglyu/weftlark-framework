@@ -6,7 +6,13 @@
 
 **Weftlark is a language-independent protocol. This repository is the recommended Rust implementation.** A local skill proposes an action or asks for help. The resource checks the current authority, observation and limits again at commit. Dispatch, acknowledgement, physical effect and independent acceptance remain separate.
 
-Start with the [control and evidence flow](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md), [build instructions](#build-and-run) or the [independent extension example](examples/hotplug/README.md). Protocol 0.2 declares [inputs and outputs separately](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md). Each deployment checks its own capacity.
+| Goal | Start here |
+| --- | --- |
+| Follow one action | [Control and evidence flow](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md) · [Replay success and missing proof](docs/quickstart.md) |
+| Build an integration | [Minimal Rust build](#build-and-run) · [Replace a device](examples/hotplug/README.md) · [Inputs and outputs](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md) |
+| Query a case with an agent | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [Local lookup and HTTP export](docs/reference.md) · [OpenAPI](docs/openapi.json) |
+
+From a checkout with the protocol initialized, run `python3 -B protocol/reference.py --case C4-01`. The device acknowledged the command. Why is the outcome still unknown? Look at the last reply's `code`. This query reads fixtures only.
 
 For offline reading, links under `protocol/` refer to the [pinned submodule](protocol). Run `git submodule update --init --recursive` after cloning. The protocol's main branch may advance separately.
 
@@ -84,6 +90,9 @@ build/demo/bin/skills
 
 In the [two-resource example](examples/skills.rs) a hand and a mobile base request help at once. The hand has the earlier deadline. Each provider must check a fresh observation before resuming. The base succeeds while the grip remains unknown even after release.
 
+<details>
+<summary>Package and protocol feature index</summary>
+
 | Package | Use |
 | --- | --- |
 | [weftlark](src/lib.rs) | `no_std` library with no external dependencies. Choose allocation-free `Inline<OUTPUTS, INPUTS>` or opt in to `alloc` for dynamic buffers and resource tables. Implements delegation, local feedback, attention, commit, revocation, auditing, evidence checks and optional [Scope 1](src/scope.rs). |
@@ -103,6 +112,8 @@ In the [two-resource example](examples/skills.rs) a hand and a mobile base reque
 | [Nested missions](docs/mission.zh-CN.md) | [Local coordination trials](docs/validation/swarm/README.md) separate member outcomes, group assessment, shared resource release and neighborhood requests. |
 | [Industrial AGVs](protocol/INDUSTRIAL.md) | [Deterministic behavior tree and review gate](weftlark/industrial.py). Every change requires independent human approval before use. |
 | [weftlark-replay](crates/replay/src/main.rs) | JSON Lines process using `std`, serde and a simulated writer. The `--scope RUN` receiver binds to a single simulation run. |
+
+</details>
 
 To use the core library from a sibling Rust project, add this dependency.
 

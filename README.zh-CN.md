@@ -6,7 +6,13 @@
 
 **织翎首先是语言无关的协议。本仓提供官方推荐的 Rust 实现。** 机器人把有范围和期限的任务交给局部技能，遇到异常时请求帮助。只有最终写入方可以提交普通动作。设备回执、物理效果和独立验收分别记录。
 
-第一次接入可从[信息流与控制权](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md)、[官方框架](#运行推荐框架)和[不改框架的外部扩展](examples/hotplug/README.md)开始。0.2 分开声明[感知与执行维度](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md)，具体容量由运行环境决定。
+| 目的 | 推荐入口 |
+| --- | --- |
+| 理解一次动作 | [信息流与控制权](https://github.com/genglyu/weftlark-protocol/blob/main/FLOW.md) · [有回执为什么还不能验收](docs/reference.md) |
+| 开发自己的控制系统 | [最小构建](#运行推荐框架) · [运行中更换设备](examples/hotplug/README.md) · [输入与执行维度](https://github.com/genglyu/weftlark-protocol/blob/main/DIMENSIONS.md) |
+| 让智能体查协议 | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [离线查询和导出](docs/reference.md) · [只读 OpenAPI](docs/openapi.json) |
+
+取回协议后，试运行 `python3 -B protocol/reference.py --case C4-01`。最后一条答复的 `code` 指出了验收还缺哪份证据。查询只读案例，无需设备。
 
 网页可直接查阅协议主分支。下文 `protocol/` 下的相对路径指向[框架锁定的协议提交](protocol)，克隆后用 `git submodule update --init --recursive` 取回。复现实验请使用锁定版本。
 
@@ -59,6 +65,9 @@
 
 [协议仓](https://github.com/genglyu/weftlark-protocol)规定对外行为，提供案例和[检查器](protocol/conformance.py)。第三方可以独立实现。当前 0.2 是离线互操作草案，部署还需匹配技能、控制模式、轴序、单位、时钟和证据条件。[框架仓](https://github.com/genglyu/weftlark-framework)通过 `protocol/` 子模块锁定协议提交。通过 HTTPS 克隆后可匿名取得两个仓库。
 
+<details>
+<summary>按职责查找包、接口和案例</summary>
+
 | 入口 | 职责 |
 | --- | --- |
 | [Rust 控制核心](src/lib.rs) | `weftlark` 是 `no_std` 库，可按设备预分配或启用 `alloc` 动态装载，无第三方依赖，禁止不安全代码。包含授权、技能、注意力、最终写入、审计、证据和可选[来源检查](src/scope.rs) |
@@ -85,6 +94,8 @@
 | [工业 AGV](protocol/INDUSTRIAL.md) | [固定行为树与审批检查](weftlark/industrial.py)保留核准的执行顺序，任何迭代能力使用前需独立人工审核 |
 | [C++ 对照](docs/cpp.zh-CN.md) | 原有 CMake、头文件、示例、FTLC 和 clang-repl 接入保留 |
 | [独立 Python 实现](examples/python_peer.py) | 用协议字段和标准库复核结果。研究原型、推演和仿真编排仍可用 Python |
+
+</details>
 
 ## 运行推荐框架
 

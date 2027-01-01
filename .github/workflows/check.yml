@@ -1,0 +1,33 @@
+name: Framework checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Minimal library with no submodule or registry
+        run: tools/check.sh core
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Check the OpenAPI contract and every static response
+        run: |
+          python3 -m venv "$RUNNER_TEMP/docs"
+          "$RUNNER_TEMP/docs/bin/python" -m pip install -r tools/requirements-docs.txt
+          "$RUNNER_TEMP/docs/bin/python" -B -c 'from openapi_spec_validator import validate'
+          PYTHON="$RUNNER_TEMP/docs/bin/python" tools/check.sh docs
+      - name: Replay the pinned base and Scope traces
+        run: |
+          cargo test --manifest-path crates/Cargo.toml --locked -p weftlark-replay --test conformance
+          python3 -B protocol/conformance.py -- python3 -B examples/python_peer.py
+          python3 -B protocol/conformance.py --scope -- python3 -B examples/python_peer.py --scope trial.1

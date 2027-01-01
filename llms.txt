@@ -1,0 +1,36 @@
+# Weftlark Framework
+
+> Optional Rust implementation of the Weftlark protocol. Paths are relative to this checkout. The protocol submodule supplies the matching specification and trace corpus.
+
+## Start
+
+- [Agent instructions](AGENTS.md): Locate code, query one case and select checks.
+- [Human quickstart](docs/quickstart.md): Library, simulated writer and device replacement.
+- [Read-only reference](docs/reference.md): Offline queries, static export and interpretation.
+- [OpenAPI 3.1](docs/openapi.json): Four GET operations for an exported documentation directory.
+- [Protocol repository](https://github.com/genglyu/weftlark-protocol): Independent specification project. Use the pin for reproduction.
+
+## Pinned interfaces
+
+- [Base specification](protocol/SPEC.md): Delegation, execution and evidence.
+- [Operation table](protocol/reference/OPERATIONS.md): Required fields, roles and one-based example locations.
+- [Catalog](protocol/reference/catalog.json): Operation names and case IDs.
+- [Lookup tool](protocol/reference.py): Field types, original lines and independent replies.
+- [Event schema](protocol/reference/event.schema.json): Parsed input structure.
+- [Reply schema](protocol/reference/reply.schema.json): Parsed output structure.
+
+## Implementation
+
+- [Core library](src/lib.rs): Storage, resources and the public API.
+- [Control callbacks](src/runtime.rs): Platform, local decisions and audit.
+- [Component host](crates/component/src/lib.rs): Instance lifetime and cleanup.
+- [Replay adapter](crates/replay/src/main.rs): JSON Lines with simulated writes.
+- [Downstream example](examples/hotplug/README.md): Runtime replacement without modifying the core.
+- [Contributing](CONTRIBUTING.md): Review and verification requirements.
+
+## Optional
+
+- [Grove](docs/grove.zh-CN.md): Discrete-event strategy rehearsal.
+- [Simulation adapters](docs/engines.zh-CN.md): MuJoCo and Omniverse Kit.
+- [Validation index](docs/validation.zh-CN.md): Current checks and archived results.
+- [Roadmap](ROADMAP.md): Proposed work and acceptance criteria.

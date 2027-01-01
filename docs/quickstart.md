@@ -26,6 +26,8 @@ weftlark = { path = "../weftlark-framework" }
 
 ## 2. Trace a decision before writing an adapter
 
+For a read-only explanation first, see [local lookup and the optional OpenAPI export](reference.md). The commands below exercise the real Rust adapter against independently recorded answers.
+
 ```sh
 git submodule update --init --recursive
 git submodule status -- protocol
@@ -37,7 +39,7 @@ python3 -B protocol/conformance.py --case C4-01 -- target/release/weftlark-repla
 
 The first build of the optional tools may fetch crates. Keep the protocol at the parent commit's recorded revision. A leading `+` in the submodule status indicates a different checkout. The source archive from GitHub omits submodule contents. Use the Git clone above for conformance work.
 
-Both checks should pass. In `C1-01` the simulated device receives one write, independent evidence establishes success, and an exit record closes the resource. In `C4-01` the device acknowledges the command but the effect is missing. The correct answer to verification is `missing_proof` and the outcome stays `unknown`. To compare the complete replies, run the same case with `--expect` in place of `-- target/release/weftlark-replay`.
+Both checks should pass. In `C1-01` the simulated device receives one write, independent evidence establishes success, and an exit record closes the resource. In `C4-01` the device acknowledges the command but evidence of the effect is missing. The correct answer to verification is `missing_proof` and the outcome stays `unknown`. To compare the complete replies, run the same case with `--expect` in place of `-- target/release/weftlark-replay`.
 
 ## 3. Decide where the extension belongs
 

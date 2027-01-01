@@ -1,0 +1,517 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Weftlark offline reference",
+    "version": "1.0.0",
+    "description": "Read-only static documents for Weftlark 0.2 base traces. Examples contain no live state, authority or device operations."
+  },
+  "servers": [
+    {
+      "url": ".",
+      "description": "Directory containing the exported openapi.json"
+    }
+  ],
+  "paths": {
+    "/catalog.json": {
+      "get": {
+        "operationId": "getCatalog",
+        "summary": "List base operations and trace IDs",
+        "responses": {
+          "200": {
+            "description": "Static reference document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/operations/{name}.json": {
+      "get": {
+        "operationId": "getOperation",
+        "summary": "Look up role, fields and an example",
+        "responses": {
+          "200": {
+            "description": "Static reference document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such reference document"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "configure",
+                "tick",
+                "veto",
+                "reconnect",
+                "context",
+                "delegate",
+                "observe",
+                "ask",
+                "advise",
+                "resume",
+                "propose",
+                "commit",
+                "ack",
+                "finish",
+                "revoke",
+                "effect",
+                "violation",
+                "verify",
+                "exit"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/cases/{id}.json": {
+      "get": {
+        "operationId": "getCase",
+        "summary": "Read original lines and expected replies",
+        "responses": {
+          "200": {
+            "description": "Static reference document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Trace"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such reference document"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "not": {
+                "pattern": "[^A-Za-z0-9_-]"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/schemas/{kind}.json": {
+      "get": {
+        "operationId": "getSchema",
+        "summary": "Read a Draft 2020-12 structural schema",
+        "responses": {
+          "200": {
+            "description": "Static reference document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchemaDocument"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such reference document"
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "event",
+                "reply"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Catalog": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "format",
+          "base",
+          "operations",
+          "cases"
+        ],
+        "properties": {
+          "format": {
+            "type": "string",
+            "const": "1"
+          },
+          "base": {
+            "type": "string",
+            "const": "0.2"
+          },
+          "operations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": [
+                "configure",
+                "tick",
+                "veto",
+                "reconnect",
+                "context",
+                "delegate",
+                "observe",
+                "ask",
+                "advise",
+                "resume",
+                "propose",
+                "commit",
+                "ack",
+                "finish",
+                "revoke",
+                "effect",
+                "violation",
+                "verify",
+                "exit"
+              ]
+            }
+          },
+          "cases": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "description",
+                "events"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "not": {
+                    "pattern": "[^A-Za-z0-9_-]"
+                  }
+                },
+                "description": {
+                  "type": "string"
+                },
+                "events": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "Operation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "base",
+          "op",
+          "role",
+          "fields",
+          "example"
+        ],
+        "properties": {
+          "base": {
+            "type": "string",
+            "const": "0.2"
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              "configure",
+              "tick",
+              "veto",
+              "reconnect",
+              "context",
+              "delegate",
+              "observe",
+              "ask",
+              "advise",
+              "resume",
+              "propose",
+              "commit",
+              "ack",
+              "finish",
+              "revoke",
+              "effect",
+              "violation",
+              "verify",
+              "exit"
+            ]
+          },
+          "role": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "example": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "case",
+              "step"
+            ],
+            "properties": {
+              "case": {
+                "type": "string",
+                "minLength": 1,
+                "not": {
+                  "pattern": "[^A-Za-z0-9_-]"
+                }
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "One-based step number"
+              }
+            }
+          }
+        }
+      },
+      "Trace": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "base",
+          "id",
+          "description",
+          "steps"
+        ],
+        "properties": {
+          "base": {
+            "type": "string",
+            "const": "0.2"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "not": {
+              "pattern": "[^A-Za-z0-9_-]"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "line",
+                "expected"
+              ],
+              "properties": {
+                "line": {
+                  "type": "string",
+                  "description": "Original line without LF. May intentionally contain invalid JSON."
+                },
+                "expected": {
+                  "$ref": "#/components/schemas/Reply"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Reply": {
+        "title": "Weftlark 0.2 base reply",
+        "description": "Parsed JSON shape only. Check raw JSON Lines, role, state and timing separately.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok",
+          "code",
+          "generation",
+          "phase",
+          "cause",
+          "outcome",
+          "write"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "invalid_event",
+              "unsupported_version",
+              "unconfigured",
+              "already_configured",
+              "invalid_profile",
+              "wrong_resource",
+              "clock_regression",
+              "wrong_role",
+              "busy",
+              "vetoed",
+              "wrong_epoch",
+              "wrong_generation",
+              "wrong_task",
+              "unsupported",
+              "wrong_context",
+              "wrong_goal",
+              "invalid_window",
+              "axis_count",
+              "input_count",
+              "out_of_scope",
+              "step_limit",
+              "wrong_phase",
+              "wrong_request",
+              "request_order",
+              "untrusted_time",
+              "unavailable_sample",
+              "sample_order",
+              "missing_sample",
+              "stale_sample",
+              "blocked",
+              "reobserve",
+              "sequence_order",
+              "no_candidate",
+              "overlap",
+              "write_failed",
+              "no_dispatch",
+              "proof_order",
+              "missing_proof",
+              "stale_proof",
+              "early_proof",
+              "not_exited",
+              "already_verified"
+            ]
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "idle",
+              "running",
+              "waiting",
+              "review",
+              "retiring",
+              "closed"
+            ]
+          },
+          "cause": {
+            "type": "string",
+            "enum": [
+              "none",
+              "finished",
+              "revoked",
+              "vetoed",
+              "reconnected",
+              "context_changed",
+              "expired",
+              "help_expired",
+              "write_failed"
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "success",
+              "failure"
+            ]
+          },
+          "write": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "seq",
+                  "ends_ns",
+                  "values"
+                ],
+                "properties": {
+                  "seq": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "ends_ns": {
+                    "type": "string",
+                    "not": {
+                      "pattern": "[^0-9]"
+                    },
+                    "pattern": "^(?:0|[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6][0-9]{0}|9223372036854775807)$"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": -2147483648,
+                      "maximum": 2147483647
+                    },
+                    "minItems": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "SchemaDocument": {
+        "type": "object",
+        "required": [
+          "$schema",
+          "title"
+        ],
+        "properties": {
+          "$schema": {
+            "const": "https://json-schema.org/draft/2020-12/schema"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

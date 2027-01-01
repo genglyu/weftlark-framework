@@ -4,8 +4,9 @@ set -eu
 cd "$(dirname "$0")/.."
 
 usage() {
-    echo 'Usage: tools/check.sh [core|components|current|records|sim]'
+    echo 'Usage: tools/check.sh [core|docs|components|current|records|sim]'
     echo '  core       Only the offline Rust core, with and without alloc'
+    echo '  docs       Pinned reference, static OpenAPI export and agent guides'
     echo '  components Installation and example isolation checks'
     echo '  current    Rust, protocol, Python and downstream checks without research records'
     echo '  records    Replay selected examples and compare saved results'
@@ -17,7 +18,7 @@ if [ "$#" -gt 1 ]; then usage >&2; exit 2; fi
 if [ "$#" -eq 1 ]; then
     case $1 in
         -h|--help) usage; exit 0 ;;
-        core|components|current|records|sim) ;;
+        core|docs|components|current|records|sim) ;;
         *) usage >&2; exit 2 ;;
     esac
 fi
@@ -30,6 +31,11 @@ check_core() {
     cargo build --locked --offline --release
     cargo test --locked --offline --release --no-default-features
     cargo test --locked --offline --release --features alloc
+}
+check_docs() {
+    echo '== Protocol and read-only reference =='
+    "$PYTHON" -B tools/export_reference.py --check
+    "$PYTHON" -B -m unittest tests.native.reference_export
 }
 
 case ${1-default} in
@@ -47,6 +53,7 @@ fi
 
 check_current() {
     check_core
+    check_docs
     echo '== Current framework and protocol =='
     cargo build --manifest-path crates/Cargo.toml --locked --workspace --release
     cargo test --manifest-path crates/Cargo.toml --locked --workspace --release
@@ -186,6 +193,7 @@ check_sim() {
 }
 
 case ${1-default} in
+    docs) check_docs ;;
     current) check_current ;;
     records) check_records ;;
     sim) check_sim ;;

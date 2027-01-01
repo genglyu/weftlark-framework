@@ -11,6 +11,7 @@
 ```sh
 git submodule update --init --recursive
 git submodule status -- protocol
+tools/check.sh docs
 cargo fetch --manifest-path crates/Cargo.toml --locked
 cargo fetch --manifest-path examples/Cargo.toml --locked
 cargo fetch --manifest-path examples/hotplug/Cargo.toml --locked
@@ -20,6 +21,7 @@ tools/check.sh current
 
 | 入口 | 检查什么 | 需要什么 |
 | --- | --- | --- |
+| `tools/check.sh docs` | 协议派生文件、智能体入口、只读接口与导出结果。用[完整检查](reference.md#验证或更新资料)校验每份 HTTP 响应的结构 | Python 3.10+、锁定的协议。完整检查另装开发验证器，无需 Rust、网络服务或设备 |
 | `tools/check.sh core` | 核心离线构建、默认存储与 `alloc` 两组测试 | 根清单、锁、源码和测试。无需协议、Python、组件及示例 |
 | [`tools/check.sh components`](../tests/native/components.py) | 裁剪后核心、下游应用、组件依赖和示例按需安装 | Rust、Python、组件与示例的本机 Cargo 缓存。全程离线 |
 | [`tools/check.sh current`](../tools/check.sh) | Rust 无默认特性、工作区、协议、独立 Python、原型及扩展示例 | 锁定源码和依赖，可创建本地套接字。无需 `docs/validation/`、模拟器或模型账号 |

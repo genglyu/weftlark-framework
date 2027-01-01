@@ -22,6 +22,7 @@ cargo --version
 tools/check.sh core
 git submodule update --init --recursive
 git -C protocol rev-parse HEAD
+tools/check.sh docs
 cargo fetch --locked --manifest-path crates/Cargo.toml
 cargo fetch --locked --manifest-path examples/Cargo.toml
 cargo fetch --locked --manifest-path examples/hotplug/Cargo.toml
@@ -32,6 +33,7 @@ git diff --check
 
 | 修改内容 | 另外核对 |
 | --- | --- |
+| 查询工具、Agent 导航或 OpenAPI | [接口查询指南](docs/reference.md)说明如何启用完整的 JSON Schema 与 OpenAPI 校验。检查生成物与原始答复相同，保留格式错误的输入行 |
 | 核心、特性或依赖 | 在空缓存中构建默认核心，核对 `cargo package --locked --offline --list -p weftlark` 中的 `LICENSE` 和源码范围 |
 | 协议提交 | 先将协议变更发布到独立仓库。提交精确的子模块引用，再从另一份递归检出验证 |
 | 记录解释或示例输出 | 按[验证索引](docs/validation.zh-CN.md)选择 `tools/check.sh records` 和受影响的专项，保留首次分歧 |
