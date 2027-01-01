@@ -51,10 +51,11 @@ check_current() {
     cargo build --manifest-path crates/Cargo.toml --locked --workspace --release
     cargo test --manifest-path crates/Cargo.toml --locked --workspace --release
     # Compile each group alone so feature unification cannot hide a missing dependency.
-    for group in core view grove wire; do
+    for group in core component view grove wire; do
         cargo build --manifest-path examples/Cargo.toml --locked --release --features "$group" --examples
     done
     cargo test --manifest-path examples/Cargo.toml --locked --release --features core --test slide_probe
+    cargo test --manifest-path examples/Cargo.toml --locked --release --features component,wire --test component_membership
     cargo test --manifest-path examples/Cargo.toml --locked --release --features wire \
         --example plan_review --example slide_memory
     # Keep the first binary headless for comparison. No browser or Node required.
@@ -63,6 +64,7 @@ check_current() {
     cargo build --manifest-path examples/crossing/Cargo.toml --locked --release \
         --target-dir "$view_target" --features view
     "$bin/examples/skills"
+    "$bin/examples/wrist_components"
     "$bin/examples/routine_pick"
     "$bin/examples/share_catalog"
 

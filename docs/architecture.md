@@ -96,6 +96,8 @@ The [visual arm experiment](validation/visual/README.md) compares two mechanisms
 
 ## Reuse existing components
 
+The optional [Component 1 host](../crates/component/src/lib.rs) tracks the exact service instances used by each consumer. Withdrawal closes the affected paths before cleanup. Consumers release dependencies only after cleanup succeeds. The physical resource owner separately checks permission, effects and release.
+
 Prefer established tools for clearly defined roles. Examples include [MuJoCo or Omniverse Kit / PhysX](validation/rehearsal/README.md) for physics, [ROS 2](validation/transport/README.md) for delivery, [RoboHarness](validation/roboharness/README.md) for a development workspace and Git for small revision records. Choose each independently. The integration supplies explicit units, time bounds, sources, capability checks and failure behavior. Weftlark keeps authority, evidence and version selection consistent across those choices. A fixed local skill may require none of these external services.
 
 ## Optional internal simulation

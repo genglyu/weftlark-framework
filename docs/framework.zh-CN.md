@@ -123,6 +123,8 @@ fn request_review(frame: &Frame<'_>, reason: Id, until_ns: u64) -> Choice {
 
 ### 对接推演器
 
+**按需装配应用。** [组件宿主](components.zh-CN.md)管理运行中的服务、实例依赖、调用和清理。给组件传入受控接口，在 Membership 的注册项中保留原实例。先复核实际路径和当前许可再使用。示例见[更换腕部相机](../examples/rust/component/wrist.rs)和[成员联合复核](../examples/tests/component_membership.rs)。
+
 **比较策略方针**时，可选用[织翎·枝境](grove.zh-CN.md)。独立包 [`weftlark-grove`](../crates/grove/src/lib.rs) 提供逻辑时钟、事件队列、版本目录和 [Abstraction 1 复核](../crates/grove/src/abstraction.rs)。应用通过 `World` 描述可见信息和行动后果，策略根据 `View` 选择 `Action`。`roost` 生成离线互动回放和 Forecast 1，`depot` 负责独立核对发运时刻。控制核心不依赖这个包。
 
 **全量物理仿真**交给 [MuJoCo、Omniverse Kit 中的 PhysX 等现有引擎](engines.zh-CN.md)。两类推演可以独立运行。若要结合，由应用挑出会改变选择的物理条件，按同一任务判据核查，再把适用构型、载荷、模型版本、结果范围和不确定性作为新一轮策略比较的依据。显式约定秒与逻辑拍的换算，保留已耗预算。缺少换算或条件不符时保留未知。当前框架未提供枝境到物理引擎的自动转换，内部推演的结论只供建议。

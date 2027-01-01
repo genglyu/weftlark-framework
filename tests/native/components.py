@@ -73,29 +73,30 @@ def standalone(work, env):
     assert core["name"] == "weftlark" and not core["dependencies"]
     assert all({"bin", "example"}.isdisjoint(t["kind"]) for t in core["targets"])
 
-    # Grove inherits the shared package fields but needs no sibling source or registry.
-    copy_crate(tree, "crates/grove")
-    shutil.copyfile(ROOT / "crates/Cargo.toml", tree / "crates/Cargo.toml")
-    consumer(
-        work,
-        cold,
-        "weftlark-grove",
-        "framework/crates/grove",
-        "let _ = weftlark_grove::Limits { through: 1, events: 1, pending: 1 };",
-    )
+    # Each optional crate must work with only the core and shared package fields.
+    for name, probe in (
+        ("grove", "let _ = weftlark_grove::Limits { through: 1, events: 1, pending: 1 };"),
+        ("component", "let _ = weftlark_component::Host::<()>::new();"),
+    ):
+        isolated = work / f"only-{name}"
+        copy_crate(isolated, ".")
+        copy_crate(isolated, f"crates/{name}")
+        shutil.copyfile(ROOT / "crates/Cargo.toml", isolated / "crates/Cargo.toml")
+        consumer(work, cold, f"weftlark-{name}", f"{isolated.name}/crates/{name}", probe)
     assert not (home / "registry").exists()
-    print("Core built with and without alloc. Core and Grove path consumers used no registry.")
+    print("Core built with and without alloc. Core, Grove and Component used no registry.")
 
 
 def components(work, env):
     # Resolve the locked component workspace in a tree that never contained examples.
     tree = work / "framework"
     crates = tree / "crates"
-    shutil.copyfile(ROOT / "crates/Cargo.lock", crates / "Cargo.lock")
     for manifest in (ROOT / "crates").glob("*/Cargo.toml"):
-        if manifest.parent.name != "grove":
-            copy_crate(tree, manifest.parent.relative_to(ROOT))
+        copy_crate(tree, manifest.parent.relative_to(ROOT))
+    shutil.copyfile(ROOT / "crates/Cargo.toml", crates / "Cargo.toml")
+    shutil.copyfile(ROOT / "crates/Cargo.lock", crates / "Cargo.lock")
     data = json.loads(cargo(crates, env, "metadata", "--locked", "--format-version=1"))
+    cargo(crates, env, "check", "--locked", "--workspace")
     for package in data["packages"]:
         if package["source"] is None:
             assert Path(package["manifest_path"]).is_relative_to(tree)
@@ -113,7 +114,7 @@ def components(work, env):
     )
     names = {line.split()[0] for line in deps.splitlines()}
     assert "weftlark-view" in names and names.isdisjoint({"weftlark-wire", "sha2"}), names
-    print("Components resolved without examples. View used neither Wire nor sha2.")
+    print("Components type-checked without examples. View used neither Wire nor sha2.")
 
 
 def example(work, env):

@@ -22,6 +22,7 @@ autoexamples = false
 
 [dependencies]
 weftlark = { path = "..", optional = true }
+weftlark-component = { path = "../crates/component", optional = true }
 weftlark-grove = { path = "../crates/grove", optional = true }
 weftlark-view = { path = "../crates/view", optional = true }
 weftlark-wire = { path = "../crates/wire", optional = true }
@@ -30,9 +31,15 @@ serde_json = { version = "1", optional = true }
 [features]
 default = []
 core = ["dep:weftlark"]
+component = ["dep:weftlark-component"]
 view = ["dep:weftlark-view"]
 grove = ["dep:weftlark", "dep:weftlark-grove", "dep:weftlark-wire", "dep:serde_json"]
 wire = ["dep:weftlark", "dep:weftlark-wire", "dep:serde_json"]
+
+[[example]]
+name = "wrist_components"
+path = "rust/component/wrist.rs"
+required-features = ["component"]
 
 [[example]]
 name = "skills"
@@ -143,3 +150,8 @@ required-features = ["wire"]
 name = "slide_probe"
 path = "codex_lab/probe.rs"
 required-features = ["core"]
+
+[[test]]
+name = "component_membership"
+path = "tests/component_membership.rs"
+required-features = ["component", "wire"]

@@ -8,6 +8,8 @@ Start with the [control and evidence flow](protocol/FLOW.md), [build instruction
 
 Use `tools/check.sh current` for routine development. See the [maintenance decisions](docs/decisions.zh-CN.md) and [check groups and record index](docs/validation.zh-CN.md) in Chinese. [Past measurements](docs/validation-history.zh-CN.md) apply to the versions and conditions in each study.
 
+The optional [Rust component host](crates/component/src/lib.rs) implements [Component 1](protocol/COMPONENT.md). [Swap a wrist camera](examples/rust/component/wrist.rs) while a consumer has work in flight. See the [guide](docs/components.zh-CN.md) and [runtime comparison](docs/validation/components/README.md) in Chinese.
+
 [Weftlark Grove](docs/grove.zh-CN.md) compares policies in discrete-event worlds. [MuJoCo and PhysX in Omniverse Kit](docs/engines.zh-CN.md) handle full physics simulations. Compare nesting strategies in an offline interactive replay, then inspect the [blinded routing study](docs/validation/grove/README.md) and [Abstraction 1](protocol/ABSTRACTION.md).
 
 Try [Grove Crossing](examples/crossing/README.md) as a headless batch or a standalone low-poly 3D scene. Choose when to scout, branch from the same decision and compare delivery times. The [optional view crate](crates/view/src/lib.rs) also serves ordinary applications through A2UI panels. The host reviews every intent.
