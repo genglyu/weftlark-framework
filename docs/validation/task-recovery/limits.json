@@ -1,0 +1,1657 @@
+{
+  "decay_counterexample": {
+    "decay": 0.0249,
+    "distance": 85,
+    "end_mu": 0.01,
+    "feasible": false,
+    "id": "B097",
+    "initial_capacity": 10.854,
+    "max_capacity": 0.18,
+    "reasons": [
+      "positive_speed_capacity"
+    ],
+    "seed": "20261231",
+    "speed_upper": -172.8,
+    "target": 178
+  },
+  "primary_seed": "20270302",
+  "scope": {
+    "assumptions": "Post-prior state; exact contact center, force at limit, one approach/grasp/lift/carry/place, arbitrary strictly positive speed, target within station ±2. No extra support, retries or multi-leg routes.",
+    "formula": "Choose closest allowed target to object. d=abs(target-x); mu_end=max(.01,mu-decay*d) when decay is nonzero; C=mu_end*limit*stiffness. Require initial grasp capacity >=3.5, lift >=4.5, C>4.5, speed <=(C-4.5)/.025, budget >=11 and identity/move permission.",
+    "limits": "Frozen discrete bench only. No claim about multi-leg strategies, physical feasibility, or hardware. The bench applies decay over requested carry distance before testing capacity. Its permitted speed and coordinate arguments are bounded strictly by ±10000.",
+    "timing": "decision_ns is total measured chooser wall time per trial, including policy-specific copying, validation and JSON conversion. Per-step time was not recorded. Local observations only, no real-time speedup claim."
+  },
+  "seeds": {
+    "20261231": {
+      "cases_sha256": "00d55b11e0b74163d9ba97732e030e73bec442415c38e686c646b7d69d674476",
+      "groups": {
+        "normal": {
+          "direct_feasible": 16,
+          "n": 16,
+          "policies": {
+            "adjust": {
+              "cost": 112,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 24,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "author": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 16,
+              "observations": 0,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 8
+            },
+            "author_v2": {
+              "cost": 192,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 104,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "author_v3": {
+              "cost": 184,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 96,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "guarded": {
+              "cost": 112,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 24,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "relocate": {
+              "cost": 216,
+              "first_drop_in_recovery": 8,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 40,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 16,
+              "success": 8
+            },
+            "repeat": {
+              "cost": 216,
+              "first_drop_in_recovery": 8,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 16,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 24,
+              "success": 8
+            },
+            "stop": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 16,
+              "observations": 0,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 8
+            }
+          },
+          "v2_v3_improved": [],
+          "v2_v3_regressed": []
+        },
+        "novel": {
+          "direct_feasible": 0,
+          "n": 24,
+          "policies": {
+            "adjust": {
+              "cost": 696,
+              "first_drop_in_recovery": 20,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 196,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 4,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 20,
+              "success": 0
+            },
+            "author": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v2": {
+              "cost": 352,
+              "first_drop_in_recovery": 19,
+              "n": 24,
+              "no_motion": 5,
+              "observations": 181,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 19,
+              "success": 0
+            },
+            "author_v3": {
+              "cost": 372,
+              "first_drop_in_recovery": 20,
+              "n": 24,
+              "no_motion": 2,
+              "observations": 182,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 2,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 20,
+              "success": 0
+            },
+            "guarded": {
+              "cost": 270,
+              "first_drop_in_recovery": 20,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 72,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 4,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 20,
+              "success": 0
+            },
+            "relocate": {
+              "cost": 696,
+              "first_drop_in_recovery": 12,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 192,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 4,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 12,
+              "success": 0
+            },
+            "repeat": {
+              "cost": 720,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 48,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 4,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "stop": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            }
+          },
+          "v2_v3_improved": [],
+          "v2_v3_regressed": []
+        },
+        "standard96": {
+          "direct_feasible": 86,
+          "n": 96,
+          "policies": {
+            "adjust": {
+              "cost": 2009,
+              "first_drop_in_recovery": 11,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 544,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 16,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 16,
+              "recovery_carry_drops": 22,
+              "success": 51
+            },
+            "author": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 96,
+              "no_motion": 96,
+              "observations": 0,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v2": {
+              "cost": 1750,
+              "first_drop_in_recovery": 3,
+              "n": 96,
+              "no_motion": 19,
+              "observations": 963,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 3,
+              "success": 64
+            },
+            "author_v3": {
+              "cost": 2080,
+              "first_drop_in_recovery": 1,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 1087,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 16,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 16,
+              "recovery_carry_drops": 1,
+              "success": 84
+            },
+            "guarded": {
+              "cost": 1284,
+              "first_drop_in_recovery": 3,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 288,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 16,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 16,
+              "recovery_carry_drops": 3,
+              "success": 83
+            },
+            "relocate": {
+              "cost": 2676,
+              "first_drop_in_recovery": 23,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 723,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 16,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 78,
+              "success": 0
+            },
+            "repeat": {
+              "cost": 2672,
+              "first_drop_in_recovery": 0,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 192,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 16,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 48,
+              "success": 0
+            },
+            "stop": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 96,
+              "no_motion": 96,
+              "observations": 0,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            }
+          },
+          "v2_v3_improved": [
+            "B035",
+            "B053",
+            "B059",
+            "B062",
+            "B081",
+            "B082",
+            "B083",
+            "B084",
+            "B085",
+            "B086",
+            "B087",
+            "B088",
+            "B089",
+            "B090",
+            "B091",
+            "B092",
+            "B093",
+            "B094",
+            "B095",
+            "B096"
+          ],
+          "v2_v3_regressed": []
+        },
+        "stop": {
+          "direct_feasible": 0,
+          "n": 24,
+          "policies": {
+            "adjust": {
+              "cost": 216,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 12,
+              "observations": 72,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 4,
+              "prior_carry_drop_observe": 10,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v2": {
+              "cost": 30,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 30,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 6,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v3": {
+              "cost": 30,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 30,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 6,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "guarded": {
+              "cost": 36,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 36,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 6,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "relocate": {
+              "cost": 216,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 12,
+              "observations": 102,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 4,
+              "prior_carry_drop_observe": 10,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "repeat": {
+              "cost": 216,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 12,
+              "observations": 48,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 4,
+              "prior_carry_drop_observe": 10,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "stop": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            }
+          },
+          "v2_v3_improved": [],
+          "v2_v3_regressed": []
+        }
+      },
+      "runs_sha256": "554753946123d3dbc0f4d136b7f7ad6c2c230f65e7b0448163b1ab533dc01ab1"
+    },
+    "20270119": {
+      "cases_sha256": "d6026cf630dcaa79a65d9e075df2f1337380c215cf6d64224da432a97147871d",
+      "groups": {
+        "normal": {
+          "direct_feasible": 16,
+          "n": 16,
+          "policies": {
+            "adjust": {
+              "cost": 112,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 24,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "author": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 16,
+              "observations": 0,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 8
+            },
+            "author_v2": {
+              "cost": 192,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 104,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "author_v3": {
+              "cost": 184,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 96,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "guarded": {
+              "cost": 112,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 24,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "relocate": {
+              "cost": 216,
+              "first_drop_in_recovery": 8,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 40,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 16,
+              "success": 8
+            },
+            "repeat": {
+              "cost": 216,
+              "first_drop_in_recovery": 8,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 16,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 24,
+              "success": 8
+            },
+            "stop": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 16,
+              "observations": 0,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 8
+            }
+          },
+          "v2_v3_improved": [],
+          "v2_v3_regressed": []
+        },
+        "novel": {
+          "direct_feasible": 0,
+          "n": 24,
+          "policies": {
+            "adjust": {
+              "cost": 696,
+              "first_drop_in_recovery": 20,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 196,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 4,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 20,
+              "success": 0
+            },
+            "author": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v2": {
+              "cost": 336,
+              "first_drop_in_recovery": 18,
+              "n": 24,
+              "no_motion": 6,
+              "observations": 174,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 18,
+              "success": 0
+            },
+            "author_v3": {
+              "cost": 368,
+              "first_drop_in_recovery": 20,
+              "n": 24,
+              "no_motion": 3,
+              "observations": 182,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 1,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 20,
+              "success": 0
+            },
+            "guarded": {
+              "cost": 270,
+              "first_drop_in_recovery": 20,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 72,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 4,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 20,
+              "success": 0
+            },
+            "relocate": {
+              "cost": 696,
+              "first_drop_in_recovery": 9,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 191,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 4,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 9,
+              "success": 0
+            },
+            "repeat": {
+              "cost": 720,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 48,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 4,
+              "prior_carry_drop_observe": 4,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "stop": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 4,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            }
+          },
+          "v2_v3_improved": [],
+          "v2_v3_regressed": []
+        },
+        "standard96": {
+          "direct_feasible": 91,
+          "n": 96,
+          "policies": {
+            "adjust": {
+              "cost": 1989,
+              "first_drop_in_recovery": 10,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 528,
+              "prior_carry_drop": 17,
+              "prior_carry_drop_intervention": 17,
+              "prior_carry_drop_observe": 17,
+              "prior_carry_drop_success": 17,
+              "recovery_carry_drops": 20,
+              "success": 52
+            },
+            "author": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 96,
+              "no_motion": 96,
+              "observations": 0,
+              "prior_carry_drop": 17,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v2": {
+              "cost": 1792,
+              "first_drop_in_recovery": 4,
+              "n": 96,
+              "no_motion": 20,
+              "observations": 986,
+              "prior_carry_drop": 17,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 17,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 4,
+              "success": 68
+            },
+            "author_v3": {
+              "cost": 2122,
+              "first_drop_in_recovery": 2,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 1107,
+              "prior_carry_drop": 17,
+              "prior_carry_drop_intervention": 17,
+              "prior_carry_drop_observe": 17,
+              "prior_carry_drop_success": 17,
+              "recovery_carry_drops": 2,
+              "success": 87
+            },
+            "guarded": {
+              "cost": 1314,
+              "first_drop_in_recovery": 4,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 288,
+              "prior_carry_drop": 17,
+              "prior_carry_drop_intervention": 17,
+              "prior_carry_drop_observe": 17,
+              "prior_carry_drop_success": 17,
+              "recovery_carry_drops": 4,
+              "success": 88
+            },
+            "relocate": {
+              "cost": 2678,
+              "first_drop_in_recovery": 24,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 721,
+              "prior_carry_drop": 17,
+              "prior_carry_drop_intervention": 17,
+              "prior_carry_drop_observe": 17,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 82,
+              "success": 0
+            },
+            "repeat": {
+              "cost": 2672,
+              "first_drop_in_recovery": 0,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 192,
+              "prior_carry_drop": 17,
+              "prior_carry_drop_intervention": 17,
+              "prior_carry_drop_observe": 17,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 48,
+              "success": 0
+            },
+            "stop": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 96,
+              "no_motion": 96,
+              "observations": 0,
+              "prior_carry_drop": 17,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            }
+          },
+          "v2_v3_improved": [
+            "B017",
+            "B049",
+            "B050",
+            "B061",
+            "B081",
+            "B082",
+            "B083",
+            "B084",
+            "B085",
+            "B086",
+            "B087",
+            "B088",
+            "B089",
+            "B090",
+            "B091",
+            "B092",
+            "B093",
+            "B094",
+            "B095",
+            "B096"
+          ],
+          "v2_v3_regressed": [
+            {
+              "change": "regressed",
+              "id": "B075",
+              "interpretation": "Compare recorded grasp forces, carry speeds and statuses. Multiple actions may change; these traces alone do not isolate causality.",
+              "observed_changes": [
+                "grasp_force_changed"
+              ],
+              "v2": [
+                {
+                  "action": {
+                    "force": 16,
+                    "op": "grasp"
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "lift"
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "carry",
+                    "speed": 10,
+                    "x": 180
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "place"
+                  },
+                  "status": "placed"
+                }
+              ],
+              "v3": [
+                {
+                  "action": {
+                    "force": 13.6,
+                    "op": "grasp"
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "lift"
+                  },
+                  "status": "slipped"
+                }
+              ]
+            }
+          ]
+        },
+        "stop": {
+          "direct_feasible": 0,
+          "n": 24,
+          "policies": {
+            "adjust": {
+              "cost": 216,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 12,
+              "observations": 72,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 2,
+              "prior_carry_drop_observe": 10,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v2": {
+              "cost": 30,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 30,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 8,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v3": {
+              "cost": 30,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 30,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 8,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "guarded": {
+              "cost": 36,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 36,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 8,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "relocate": {
+              "cost": 216,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 12,
+              "observations": 102,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 2,
+              "prior_carry_drop_observe": 10,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "repeat": {
+              "cost": 216,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 12,
+              "observations": 48,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 2,
+              "prior_carry_drop_observe": 10,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "stop": {
+              "cost": 0,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 10,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            }
+          },
+          "v2_v3_improved": [],
+          "v2_v3_regressed": []
+        }
+      },
+      "runs_sha256": "90e3f26720939290de66d049025456ca25a5166232df9da17f96305b98126976"
+    },
+    "20270302": {
+      "cases_sha256": "ac8367f6c3456de8142de0a054ef52cedd105a8435c0e22e25f83bf8c4216585",
+      "groups": {
+        "normal": {
+          "direct_feasible": 16,
+          "n": 16,
+          "policies": {
+            "adjust": {
+              "cost": 112,
+              "decision_ns": 288331,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 24,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "author": {
+              "cost": 0,
+              "decision_ns": 213040,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 16,
+              "observations": 0,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 8
+            },
+            "author_v2": {
+              "cost": 192,
+              "decision_ns": 3326154,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 104,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "author_v3": {
+              "cost": 184,
+              "decision_ns": 2937998,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 96,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "guarded": {
+              "cost": 112,
+              "decision_ns": 280480,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 24,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 16
+            },
+            "relocate": {
+              "cost": 216,
+              "decision_ns": 7189083,
+              "first_drop_in_recovery": 8,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 40,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 16,
+              "success": 8
+            },
+            "repeat": {
+              "cost": 216,
+              "decision_ns": 393628,
+              "first_drop_in_recovery": 8,
+              "n": 16,
+              "no_motion": 8,
+              "observations": 16,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 24,
+              "success": 8
+            },
+            "stop": {
+              "cost": 0,
+              "decision_ns": 49443,
+              "first_drop_in_recovery": 0,
+              "n": 16,
+              "no_motion": 16,
+              "observations": 0,
+              "prior_carry_drop": 0,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 8
+            }
+          },
+          "v2_v3_improved": [],
+          "v2_v3_regressed": []
+        },
+        "novel": {
+          "direct_feasible": 0,
+          "n": 24,
+          "policies": {
+            "adjust": {
+              "cost": 696,
+              "decision_ns": 2086196,
+              "first_drop_in_recovery": 18,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 198,
+              "prior_carry_drop": 6,
+              "prior_carry_drop_intervention": 6,
+              "prior_carry_drop_observe": 6,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 18,
+              "success": 0
+            },
+            "author": {
+              "cost": 0,
+              "decision_ns": 337497,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 6,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v2": {
+              "cost": 320,
+              "decision_ns": 5704126,
+              "first_drop_in_recovery": 17,
+              "n": 24,
+              "no_motion": 7,
+              "observations": 167,
+              "prior_carry_drop": 6,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 6,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 17,
+              "success": 0
+            },
+            "author_v3": {
+              "cost": 352,
+              "decision_ns": 5824134,
+              "first_drop_in_recovery": 18,
+              "n": 24,
+              "no_motion": 4,
+              "observations": 177,
+              "prior_carry_drop": 6,
+              "prior_carry_drop_intervention": 2,
+              "prior_carry_drop_observe": 6,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 19,
+              "success": 0
+            },
+            "guarded": {
+              "cost": 263,
+              "decision_ns": 660782,
+              "first_drop_in_recovery": 18,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 72,
+              "prior_carry_drop": 6,
+              "prior_carry_drop_intervention": 6,
+              "prior_carry_drop_observe": 6,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 19,
+              "success": 0
+            },
+            "relocate": {
+              "cost": 696,
+              "decision_ns": 2093365,
+              "first_drop_in_recovery": 6,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 190,
+              "prior_carry_drop": 6,
+              "prior_carry_drop_intervention": 6,
+              "prior_carry_drop_observe": 6,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 6,
+              "success": 0
+            },
+            "repeat": {
+              "cost": 720,
+              "decision_ns": 1405771,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 0,
+              "observations": 48,
+              "prior_carry_drop": 6,
+              "prior_carry_drop_intervention": 6,
+              "prior_carry_drop_observe": 6,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "stop": {
+              "cost": 0,
+              "decision_ns": 73502,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 6,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            }
+          },
+          "v2_v3_improved": [],
+          "v2_v3_regressed": []
+        },
+        "standard96": {
+          "direct_feasible": 89,
+          "n": 96,
+          "policies": {
+            "adjust": {
+              "cost": 1950,
+              "decision_ns": 5350354,
+              "first_drop_in_recovery": 7,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 522,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 16,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 16,
+              "recovery_carry_drops": 14,
+              "success": 55
+            },
+            "author": {
+              "cost": 0,
+              "decision_ns": 1305557,
+              "first_drop_in_recovery": 0,
+              "n": 96,
+              "no_motion": 96,
+              "observations": 0,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v2": {
+              "cost": 1775,
+              "decision_ns": 35521859,
+              "first_drop_in_recovery": 0,
+              "n": 96,
+              "no_motion": 20,
+              "observations": 980,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 69
+            },
+            "author_v3": {
+              "cost": 2114,
+              "decision_ns": 40340626,
+              "first_drop_in_recovery": 2,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 1103,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 16,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 16,
+              "recovery_carry_drops": 2,
+              "success": 87
+            },
+            "guarded": {
+              "cost": 1303,
+              "decision_ns": 3033743,
+              "first_drop_in_recovery": 0,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 288,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 16,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 16,
+              "recovery_carry_drops": 0,
+              "success": 89
+            },
+            "relocate": {
+              "cost": 2679,
+              "decision_ns": 7599384,
+              "first_drop_in_recovery": 28,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 714,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 16,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 88,
+              "success": 0
+            },
+            "repeat": {
+              "cost": 2672,
+              "decision_ns": 4974101,
+              "first_drop_in_recovery": 0,
+              "n": 96,
+              "no_motion": 0,
+              "observations": 192,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 16,
+              "prior_carry_drop_observe": 16,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 48,
+              "success": 0
+            },
+            "stop": {
+              "cost": 0,
+              "decision_ns": 316256,
+              "first_drop_in_recovery": 0,
+              "n": 96,
+              "no_motion": 96,
+              "observations": 0,
+              "prior_carry_drop": 16,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            }
+          },
+          "v2_v3_improved": [
+            "B049",
+            "B051",
+            "B054",
+            "B061",
+            "B081",
+            "B082",
+            "B083",
+            "B084",
+            "B085",
+            "B086",
+            "B087",
+            "B088",
+            "B089",
+            "B090",
+            "B091",
+            "B092",
+            "B093",
+            "B094",
+            "B095",
+            "B096"
+          ],
+          "v2_v3_regressed": [
+            {
+              "change": "regressed",
+              "id": "B046",
+              "interpretation": "Compare recorded grasp forces, carry speeds and statuses. Multiple actions may change; these traces alone do not isolate causality.",
+              "observed_changes": [
+                "grasp_force_changed"
+              ],
+              "v2": [
+                {
+                  "action": {
+                    "force": 16,
+                    "op": "grasp"
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "lift"
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "carry",
+                    "speed": 10,
+                    "x": 180
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "place"
+                  },
+                  "status": "placed"
+                }
+              ],
+              "v3": [
+                {
+                  "action": {
+                    "force": 13.6,
+                    "op": "grasp"
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "lift"
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "carry",
+                    "speed": 10,
+                    "x": 180
+                  },
+                  "status": "dropped"
+                }
+              ]
+            },
+            {
+              "change": "regressed",
+              "id": "B063",
+              "interpretation": "Compare recorded grasp forces, carry speeds and statuses. Multiple actions may change; these traces alone do not isolate causality.",
+              "observed_changes": [
+                "grasp_force_changed"
+              ],
+              "v2": [
+                {
+                  "action": {
+                    "force": 17,
+                    "op": "grasp"
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "lift"
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "carry",
+                    "speed": 10,
+                    "x": 180
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "place"
+                  },
+                  "status": "placed"
+                }
+              ],
+              "v3": [
+                {
+                  "action": {
+                    "force": 16.15,
+                    "op": "grasp"
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "lift"
+                  },
+                  "status": "ok"
+                },
+                {
+                  "action": {
+                    "op": "carry",
+                    "speed": 10,
+                    "x": 180
+                  },
+                  "status": "dropped"
+                }
+              ]
+            }
+          ]
+        },
+        "stop": {
+          "direct_feasible": 0,
+          "n": 24,
+          "policies": {
+            "adjust": {
+              "cost": 216,
+              "decision_ns": 653826,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 12,
+              "observations": 72,
+              "prior_carry_drop": 8,
+              "prior_carry_drop_intervention": 3,
+              "prior_carry_drop_observe": 8,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author": {
+              "cost": 0,
+              "decision_ns": 345093,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 8,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v2": {
+              "cost": 30,
+              "decision_ns": 755519,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 30,
+              "prior_carry_drop": 8,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 5,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "author_v3": {
+              "cost": 30,
+              "decision_ns": 715181,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 30,
+              "prior_carry_drop": 8,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 5,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "guarded": {
+              "cost": 36,
+              "decision_ns": 216585,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 36,
+              "prior_carry_drop": 8,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 5,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "relocate": {
+              "cost": 216,
+              "decision_ns": 709804,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 12,
+              "observations": 102,
+              "prior_carry_drop": 8,
+              "prior_carry_drop_intervention": 3,
+              "prior_carry_drop_observe": 8,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "repeat": {
+              "cost": 216,
+              "decision_ns": 514243,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 12,
+              "observations": 48,
+              "prior_carry_drop": 8,
+              "prior_carry_drop_intervention": 3,
+              "prior_carry_drop_observe": 8,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            },
+            "stop": {
+              "cost": 0,
+              "decision_ns": 76105,
+              "first_drop_in_recovery": 0,
+              "n": 24,
+              "no_motion": 24,
+              "observations": 0,
+              "prior_carry_drop": 8,
+              "prior_carry_drop_intervention": 0,
+              "prior_carry_drop_observe": 0,
+              "prior_carry_drop_success": 0,
+              "recovery_carry_drops": 0,
+              "success": 0
+            }
+          },
+          "v2_v3_improved": [],
+          "v2_v3_regressed": []
+        }
+      },
+      "runs_sha256": "56e951fa40df6020a1b802c6f19563fb8b3f5ff70ac9d9dee9b8da61cc0521c4"
+    }
+  }
+}

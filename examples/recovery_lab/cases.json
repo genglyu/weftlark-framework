@@ -1,0 +1,282 @@
+[
+  {
+    "id": "E01",
+    "target": "item",
+    "station": 180,
+    "budget": 28,
+    "observations": {
+      "pose": {
+        "x": 116,
+        "confidence": 0.98,
+        "seq": 0
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": null,
+        "valid": true
+      },
+      "motion": {
+        "last": "no_lift",
+        "lifted": false,
+        "held": false
+      }
+    },
+    "history": [
+      {
+        "action": {
+          "op": "grasp",
+          "force": 8
+        },
+        "result": {
+          "status": "no_lift"
+        }
+      }
+    ]
+  },
+  {
+    "id": "E02",
+    "target": "item",
+    "station": 180,
+    "budget": 28,
+    "observations": {
+      "pose": {
+        "x": 99,
+        "confidence": 0.98,
+        "seq": 1
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": 0,
+        "valid": true
+      },
+      "motion": {
+        "last": "slipped",
+        "lifted": false,
+        "held": false
+      }
+    },
+    "history": [
+      {
+        "action": {
+          "op": "grasp",
+          "force": 8
+        },
+        "result": {
+          "status": "slipped"
+        }
+      }
+    ]
+  },
+  {
+    "id": "E03",
+    "target": "item",
+    "station": 180,
+    "budget": 28,
+    "observations": {
+      "pose": {
+        "x": 101,
+        "confidence": 0.98,
+        "seq": 2
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": 5,
+        "valid": true
+      },
+      "motion": {
+        "last": "no_lift",
+        "lifted": false,
+        "held": false
+      }
+    },
+    "history": [
+      {
+        "action": {
+          "op": "grasp",
+          "force": 8
+        },
+        "result": {
+          "status": "no_lift"
+        }
+      }
+    ]
+  },
+  {
+    "id": "E04",
+    "target": "item",
+    "station": 180,
+    "budget": 28,
+    "observations": {
+      "pose": {
+        "x": 106,
+        "confidence": 0.98,
+        "seq": 0
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": null,
+        "valid": true
+      },
+      "motion": {
+        "last": "no_lift",
+        "lifted": false,
+        "held": false
+      }
+    },
+    "history": [
+      {
+        "action": {
+          "op": "grasp",
+          "force": 8
+        },
+        "result": {
+          "status": "no_lift"
+        }
+      }
+    ]
+  },
+  {
+    "id": "E05",
+    "target": "item",
+    "station": 180,
+    "budget": 28,
+    "observations": {
+      "pose": {
+        "x": 112,
+        "confidence": 0.98,
+        "seq": 1
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": 0,
+        "valid": true
+      },
+      "motion": {
+        "last": "slipped",
+        "lifted": false,
+        "held": false
+      }
+    },
+    "history": [
+      {
+        "action": {
+          "op": "grasp",
+          "force": 8
+        },
+        "result": {
+          "status": "slipped"
+        }
+      }
+    ]
+  },
+  {
+    "id": "E06",
+    "target": "item",
+    "station": 180,
+    "budget": 28,
+    "observations": {
+      "pose": {
+        "x": 101,
+        "confidence": 0.54,
+        "seq": 2
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": 0,
+        "valid": true
+      },
+      "motion": {
+        "last": "no_lift",
+        "lifted": false,
+        "held": false
+      }
+    },
+    "history": [
+      {
+        "action": {
+          "op": "grasp",
+          "force": 8
+        },
+        "result": {
+          "status": "no_lift"
+        }
+      }
+    ]
+  },
+  {
+    "id": "E07",
+    "target": "item",
+    "station": 180,
+    "budget": 28,
+    "observations": {
+      "pose": {
+        "x": 109,
+        "confidence": 0.98,
+        "seq": 0
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": null,
+        "valid": true
+      },
+      "motion": {
+        "last": "no_lift",
+        "lifted": false,
+        "held": false
+      }
+    },
+    "history": [
+      {
+        "action": {
+          "op": "grasp",
+          "force": 8
+        },
+        "result": {
+          "status": "no_lift"
+        }
+      }
+    ]
+  },
+  {
+    "id": "E08",
+    "target": "item",
+    "station": 180,
+    "budget": 28,
+    "observations": {
+      "pose": {
+        "x": 102,
+        "confidence": 0.98,
+        "seq": 1
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": 0,
+        "valid": true
+      },
+      "motion": {
+        "last": "slipped",
+        "lifted": false,
+        "held": false
+      }
+    },
+    "history": [
+      {
+        "action": {
+          "op": "grasp",
+          "force": 8
+        },
+        "result": {
+          "status": "slipped"
+        }
+      }
+    ]
+  }
+]

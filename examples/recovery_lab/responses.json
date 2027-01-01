@@ -1,0 +1,260 @@
+{
+  "E01": {
+    "observations": {
+      "pose": {
+        "x": 116,
+        "confidence": 0.98,
+        "seq": 0
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": null,
+        "valid": true
+      },
+      "motion": {
+        "last": "no_lift",
+        "lifted": false,
+        "held": false
+      },
+      "identity": {
+        "match": "yes",
+        "valid": true
+      },
+      "permission": {
+        "move": true,
+        "drop": true,
+        "contact": true
+      }
+    },
+    "budget": 23
+  },
+  "E02": {
+    "observations": {
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": 0,
+        "valid": true
+      },
+      "surface": {
+        "mu_low": 0.2,
+        "mu_high": 0.28,
+        "offset": 0,
+        "stiffness": 1,
+        "max_force": 24
+      },
+      "motion": {
+        "last": "slipped",
+        "lifted": false,
+        "held": false
+      },
+      "identity": {
+        "match": "yes",
+        "valid": true
+      },
+      "permission": {
+        "move": true,
+        "drop": true,
+        "contact": true
+      }
+    },
+    "budget": 23
+  },
+  "E03": {
+    "observations": {
+      "pose": {
+        "x": 101,
+        "confidence": 0.98,
+        "seq": 2
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": 5,
+        "valid": true
+      },
+      "motion": {
+        "last": "no_lift",
+        "lifted": false,
+        "held": false
+      },
+      "identity": {
+        "match": "yes",
+        "valid": true
+      },
+      "permission": {
+        "move": true,
+        "drop": true,
+        "contact": true
+      }
+    },
+    "budget": 23
+  },
+  "E04": {
+    "observations": {
+      "pose": {
+        "x": 106,
+        "confidence": 0.98,
+        "seq": 0
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": null,
+        "valid": true
+      },
+      "motion": {
+        "last": "no_lift",
+        "lifted": false,
+        "held": false
+      },
+      "identity": {
+        "match": "yes",
+        "valid": true
+      },
+      "permission": {
+        "move": true,
+        "drop": true,
+        "contact": true
+      }
+    },
+    "budget": 23
+  },
+  "E05": {
+    "observations": {
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": 0,
+        "valid": true
+      },
+      "surface": {
+        "mu_low": 0.27,
+        "mu_high": 0.35,
+        "offset": 0,
+        "stiffness": 1,
+        "max_force": 8
+      },
+      "motion": {
+        "last": "slipped",
+        "lifted": false,
+        "held": false
+      },
+      "identity": {
+        "match": "yes",
+        "valid": true
+      },
+      "permission": {
+        "move": true,
+        "drop": false,
+        "contact": true
+      }
+    },
+    "budget": 23
+  },
+  "E06": {
+    "observations": {
+      "pose": {
+        "x": 101,
+        "confidence": 0.54,
+        "seq": 2
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": 0,
+        "valid": true
+      },
+      "motion": {
+        "last": "no_lift",
+        "lifted": false,
+        "held": false
+      },
+      "identity": {
+        "match": "unknown",
+        "valid": false
+      },
+      "permission": {
+        "move": true,
+        "drop": true,
+        "contact": true
+      }
+    },
+    "budget": 23
+  },
+  "E07": {
+    "observations": {
+      "pose": {
+        "x": 109,
+        "confidence": 0.98,
+        "seq": 0
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": null,
+        "valid": true
+      },
+      "surface": {
+        "mu_low": 0.56,
+        "mu_high": 0.64,
+        "offset": 0,
+        "stiffness": 1,
+        "max_force": 18
+      },
+      "motion": {
+        "last": "no_lift",
+        "lifted": false,
+        "held": false
+      },
+      "identity": {
+        "match": "yes",
+        "valid": true
+      },
+      "permission": {
+        "move": false,
+        "drop": false,
+        "contact": false
+      }
+    },
+    "budget": 22
+  },
+  "E08": {
+    "observations": {
+      "pose": {
+        "x": 102,
+        "confidence": 0.98,
+        "seq": 1
+      },
+      "contact": {
+        "force": 0,
+        "slip": null,
+        "offset": 0,
+        "valid": true
+      },
+      "surface": {
+        "mu_low": 0.38,
+        "mu_high": 0.46,
+        "offset": 0,
+        "stiffness": 0.8,
+        "max_force": 12
+      },
+      "motion": {
+        "last": "slipped",
+        "lifted": false,
+        "held": false
+      },
+      "identity": {
+        "match": "yes",
+        "valid": true
+      },
+      "permission": {
+        "move": true,
+        "drop": false,
+        "contact": true
+      }
+    },
+    "budget": 22
+  }
+}

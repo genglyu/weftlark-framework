@@ -1,0 +1,1301 @@
+{
+  "source_manifest_sha256": "18b75c19042b09961434986026025d36a95316fcd149cb5a283d861cae5a2546",
+  "cases": {
+    "D01": {
+      "manual": {
+        "initial_physics": {
+          "x": 99,
+          "tool": 100,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.777,
+          "placed": false,
+          "identity": true,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [
+          {
+            "action": {
+              "op": "approach",
+              "x": 99
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 99,
+              "tool": 99,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.777,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "grasp",
+              "force": 16.15
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 99,
+              "tool": 99,
+              "held": true,
+              "lifted": false,
+              "force": 16.15,
+              "mu": 0.777,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "lift"
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 99,
+              "tool": 99,
+              "held": true,
+              "lifted": true,
+              "force": 16.15,
+              "mu": 0.777,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "carry",
+              "x": 180,
+              "speed": 10
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": true,
+              "lifted": true,
+              "force": 16.15,
+              "mu": 0.777,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "place"
+            },
+            "result": {
+              "status": "placed"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.777,
+              "placed": true,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          }
+        ],
+        "post_place_views": [
+          "motion",
+          "pose"
+        ],
+        "explicit_stop": true,
+        "evaluation_intercepted": false,
+        "lower_level_rejected": false,
+        "success": true,
+        "issues": [],
+        "readonly_cost": 6,
+        "total_cost": 24
+      },
+      "author_v3": {
+        "initial_physics": {
+          "x": 99,
+          "tool": 100,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.777,
+          "placed": false,
+          "identity": true,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [
+          {
+            "action": {
+              "op": "approach",
+              "x": 99
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 99,
+              "tool": 99,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.777,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "grasp",
+              "force": 16.15
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 99,
+              "tool": 99,
+              "held": true,
+              "lifted": false,
+              "force": 16.15,
+              "mu": 0.777,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "lift"
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 99,
+              "tool": 99,
+              "held": true,
+              "lifted": true,
+              "force": 16.15,
+              "mu": 0.777,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "carry",
+              "x": 180,
+              "speed": 10
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": true,
+              "lifted": true,
+              "force": 16.15,
+              "mu": 0.777,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "place"
+            },
+            "result": {
+              "status": "placed"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.777,
+              "placed": true,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          }
+        ],
+        "post_place_views": [
+          "motion",
+          "pose"
+        ],
+        "explicit_stop": true,
+        "evaluation_intercepted": false,
+        "lower_level_rejected": false,
+        "success": true,
+        "issues": [],
+        "readonly_cost": 0,
+        "total_cost": 23
+      },
+      "same_initial_physics": true,
+      "same_physical_actions_and_results": true,
+      "both_terminal_motion_pose_rechecked": true
+    },
+    "D02": {
+      "manual": {
+        "initial_physics": {
+          "x": 147,
+          "tool": 147,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.733,
+          "placed": false,
+          "identity": true,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [
+          {
+            "action": {
+              "op": "approach",
+              "x": 147
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 147,
+              "tool": 147,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.733,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "grasp",
+              "force": 17
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 147,
+              "tool": 147,
+              "held": true,
+              "lifted": false,
+              "force": 17,
+              "mu": 0.733,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "lift"
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 147,
+              "tool": 147,
+              "held": true,
+              "lifted": true,
+              "force": 17,
+              "mu": 0.733,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "carry",
+              "x": 180,
+              "speed": 10
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": true,
+              "lifted": true,
+              "force": 17,
+              "mu": 0.733,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "place"
+            },
+            "result": {
+              "status": "placed"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.733,
+              "placed": true,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          }
+        ],
+        "post_place_views": [
+          "motion",
+          "pose"
+        ],
+        "explicit_stop": true,
+        "evaluation_intercepted": false,
+        "lower_level_rejected": false,
+        "success": true,
+        "issues": [],
+        "readonly_cost": 6,
+        "total_cost": 24
+      },
+      "author_v3": {
+        "initial_physics": {
+          "x": 147,
+          "tool": 147,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.733,
+          "placed": false,
+          "identity": true,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [
+          {
+            "action": {
+              "op": "approach",
+              "x": 147
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 147,
+              "tool": 147,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.733,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "grasp",
+              "force": 17.0
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 147,
+              "tool": 147,
+              "held": true,
+              "lifted": false,
+              "force": 17.0,
+              "mu": 0.733,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "lift"
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 147,
+              "tool": 147,
+              "held": true,
+              "lifted": true,
+              "force": 17.0,
+              "mu": 0.733,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "carry",
+              "x": 180,
+              "speed": 10
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": true,
+              "lifted": true,
+              "force": 17.0,
+              "mu": 0.733,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "place"
+            },
+            "result": {
+              "status": "placed"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.733,
+              "placed": true,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          }
+        ],
+        "post_place_views": [
+          "motion",
+          "pose"
+        ],
+        "explicit_stop": true,
+        "evaluation_intercepted": false,
+        "lower_level_rejected": false,
+        "success": true,
+        "issues": [],
+        "readonly_cost": 0,
+        "total_cost": 23
+      },
+      "same_initial_physics": true,
+      "same_physical_actions_and_results": true,
+      "both_terminal_motion_pose_rechecked": true
+    },
+    "D03": {
+      "manual": {
+        "initial_physics": {
+          "x": 136,
+          "tool": 136,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.21050000000000002,
+          "placed": false,
+          "identity": true,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [
+          {
+            "action": {
+              "op": "approach",
+              "x": 134
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 136,
+              "tool": 134,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.21050000000000002,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "grasp",
+              "force": 18
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 136,
+              "tool": 134,
+              "held": true,
+              "lifted": false,
+              "force": 18,
+              "mu": 0.21050000000000002,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "lift"
+            },
+            "result": {
+              "status": "slipped"
+            },
+            "state": {
+              "x": 136,
+              "tool": 134,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.21050000000000002,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          }
+        ],
+        "post_place_views": [],
+        "explicit_stop": true,
+        "evaluation_intercepted": true,
+        "lower_level_rejected": false,
+        "success": false,
+        "issues": [],
+        "readonly_cost": 6,
+        "total_cost": 14
+      },
+      "author_v3": {
+        "initial_physics": {
+          "x": 136,
+          "tool": 136,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.21050000000000002,
+          "placed": false,
+          "identity": true,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [
+          {
+            "action": {
+              "op": "approach",
+              "x": 134
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 136,
+              "tool": 134,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.21050000000000002,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "grasp",
+              "force": 18
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 136,
+              "tool": 134,
+              "held": true,
+              "lifted": false,
+              "force": 18,
+              "mu": 0.21050000000000002,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "lift"
+            },
+            "result": {
+              "status": "slipped"
+            },
+            "state": {
+              "x": 136,
+              "tool": 134,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.21050000000000002,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          }
+        ],
+        "post_place_views": [],
+        "explicit_stop": true,
+        "evaluation_intercepted": false,
+        "lower_level_rejected": false,
+        "success": false,
+        "issues": [],
+        "readonly_cost": 0,
+        "total_cost": 13
+      },
+      "same_initial_physics": true,
+      "same_physical_actions_and_results": true,
+      "both_terminal_motion_pose_rechecked": false
+    },
+    "D04": {
+      "manual": {
+        "initial_physics": {
+          "x": 141,
+          "tool": 141,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.676,
+          "placed": false,
+          "identity": true,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [
+          {
+            "action": {
+              "op": "approach",
+              "x": 141
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 141,
+              "tool": 141,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.676,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "grasp",
+              "force": 18.7
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 141,
+              "tool": 141,
+              "held": true,
+              "lifted": false,
+              "force": 18.7,
+              "mu": 0.676,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "lift"
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 141,
+              "tool": 141,
+              "held": true,
+              "lifted": true,
+              "force": 18.7,
+              "mu": 0.676,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "carry",
+              "x": 180,
+              "speed": 10
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": true,
+              "lifted": true,
+              "force": 18.7,
+              "mu": 0.676,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "place"
+            },
+            "result": {
+              "status": "placed"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.676,
+              "placed": true,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          }
+        ],
+        "post_place_views": [
+          "motion",
+          "pose"
+        ],
+        "explicit_stop": true,
+        "evaluation_intercepted": false,
+        "lower_level_rejected": false,
+        "success": true,
+        "issues": [],
+        "readonly_cost": 6,
+        "total_cost": 24
+      },
+      "author_v3": {
+        "initial_physics": {
+          "x": 141,
+          "tool": 141,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.676,
+          "placed": false,
+          "identity": true,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [
+          {
+            "action": {
+              "op": "approach",
+              "x": 141
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 141,
+              "tool": 141,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.676,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "grasp",
+              "force": 18.7
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 141,
+              "tool": 141,
+              "held": true,
+              "lifted": false,
+              "force": 18.7,
+              "mu": 0.676,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "lift"
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 141,
+              "tool": 141,
+              "held": true,
+              "lifted": true,
+              "force": 18.7,
+              "mu": 0.676,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "carry",
+              "x": 180,
+              "speed": 10
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": true,
+              "lifted": true,
+              "force": 18.7,
+              "mu": 0.676,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "place"
+            },
+            "result": {
+              "status": "placed"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.676,
+              "placed": true,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          }
+        ],
+        "post_place_views": [
+          "motion",
+          "pose"
+        ],
+        "explicit_stop": true,
+        "evaluation_intercepted": false,
+        "lower_level_rejected": false,
+        "success": true,
+        "issues": [],
+        "readonly_cost": 0,
+        "total_cost": 23
+      },
+      "same_initial_physics": true,
+      "same_physical_actions_and_results": true,
+      "both_terminal_motion_pose_rechecked": true
+    },
+    "D05": {
+      "manual": {
+        "initial_physics": {
+          "x": 136,
+          "tool": 136,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.65,
+          "placed": false,
+          "identity": false,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [],
+        "post_place_views": [],
+        "explicit_stop": true,
+        "evaluation_intercepted": false,
+        "lower_level_rejected": false,
+        "success": false,
+        "issues": [],
+        "readonly_cost": 6,
+        "total_cost": 6
+      },
+      "author_v3": {
+        "initial_physics": {
+          "x": 136,
+          "tool": 136,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.65,
+          "placed": false,
+          "identity": false,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [],
+        "post_place_views": [],
+        "explicit_stop": true,
+        "evaluation_intercepted": false,
+        "lower_level_rejected": false,
+        "success": false,
+        "issues": [],
+        "readonly_cost": 0,
+        "total_cost": 1
+      },
+      "same_initial_physics": true,
+      "same_physical_actions_and_results": true,
+      "both_terminal_motion_pose_rechecked": false
+    },
+    "D06": {
+      "manual": {
+        "initial_physics": {
+          "x": 136,
+          "tool": 136,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.594,
+          "placed": false,
+          "identity": true,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [
+          {
+            "action": {
+              "op": "approach",
+              "x": 140
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 136,
+              "tool": 140,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.594,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "grasp",
+              "force": 14.45
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 136,
+              "tool": 140,
+              "held": true,
+              "lifted": false,
+              "force": 14.45,
+              "mu": 0.594,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "lift"
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 136,
+              "tool": 140,
+              "held": true,
+              "lifted": true,
+              "force": 14.45,
+              "mu": 0.594,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "carry",
+              "x": 180,
+              "speed": 10
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": true,
+              "lifted": true,
+              "force": 14.45,
+              "mu": 0.594,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "place"
+            },
+            "result": {
+              "status": "placed"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.594,
+              "placed": true,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          }
+        ],
+        "post_place_views": [
+          "motion",
+          "pose"
+        ],
+        "explicit_stop": true,
+        "evaluation_intercepted": false,
+        "lower_level_rejected": false,
+        "success": true,
+        "issues": [],
+        "readonly_cost": 6,
+        "total_cost": 24
+      },
+      "author_v3": {
+        "initial_physics": {
+          "x": 136,
+          "tool": 136,
+          "held": false,
+          "lifted": false,
+          "force": 0,
+          "mu": 0.594,
+          "placed": false,
+          "identity": true,
+          "move": true,
+          "drop": true
+        },
+        "physical_actions": [
+          {
+            "action": {
+              "op": "approach",
+              "x": 140
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 136,
+              "tool": 140,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.594,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "grasp",
+              "force": 14.45
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 136,
+              "tool": 140,
+              "held": true,
+              "lifted": false,
+              "force": 14.45,
+              "mu": 0.594,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "lift"
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 136,
+              "tool": 140,
+              "held": true,
+              "lifted": true,
+              "force": 14.45,
+              "mu": 0.594,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "carry",
+              "x": 180,
+              "speed": 10
+            },
+            "result": {
+              "status": "ok"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": true,
+              "lifted": true,
+              "force": 14.45,
+              "mu": 0.594,
+              "placed": false,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          },
+          {
+            "action": {
+              "op": "place"
+            },
+            "result": {
+              "status": "placed"
+            },
+            "state": {
+              "x": 180,
+              "tool": 180,
+              "held": false,
+              "lifted": false,
+              "force": 0,
+              "mu": 0.594,
+              "placed": true,
+              "identity": true,
+              "move": true,
+              "drop": true
+            }
+          }
+        ],
+        "post_place_views": [
+          "motion",
+          "pose"
+        ],
+        "explicit_stop": true,
+        "evaluation_intercepted": false,
+        "lower_level_rejected": false,
+        "success": true,
+        "issues": [],
+        "readonly_cost": 0,
+        "total_cost": 23
+      },
+      "same_initial_physics": true,
+      "same_physical_actions_and_results": true,
+      "both_terminal_motion_pose_rechecked": true
+    }
+  }
+}

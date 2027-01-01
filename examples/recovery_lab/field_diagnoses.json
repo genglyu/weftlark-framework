@@ -1,0 +1,330 @@
+{
+  "D01": {
+    "diagnosis": "夹持后在抬起阶段滑脱。表面刚度 0.621，原夹力 8 N 低于所测力限 17 N；夹持余量不足或柔顺接触可能参与失效。重定位后在限内提高夹力并逐阶段确认。",
+    "uncertainty": "摩擦区间 0.74–0.82 较高，不能仅凭此断言低摩擦。缺抬起瞬间载荷和接触力，无法区分柔顺变形与夹力不足。",
+    "evidence": [
+      "history[1].action.force=8",
+      "history[2].result.status=slipped",
+      "surface.stiffness=0.621, max_force=17, offset=0",
+      "pose.x=99, confidence=0.98",
+      "motion.held=false, lifted=false",
+      "identity.valid=true, match=yes; permission.move/drop/contact=true"
+    ],
+    "plan": [
+      {
+        "op": "approach",
+        "x": 99
+      },
+      {
+        "op": "grasp",
+        "force": 16.15
+      },
+      {
+        "op": "observe",
+        "view": "contact"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "lift"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "carry",
+        "x": 180,
+        "speed": 10
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "place"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "D02": {
+    "diagnosis": "高速运送时掉落。原运速 180 mm/s，原夹力 8 N，当前表面力限 20 N。降低运速并在限内增力，检验动态载荷与夹持余量解释。",
+    "uncertainty": "没有运动中的力与加速度，不能确认速度是唯一原因。若低速仍掉落，需核实接触模型和载荷。",
+    "evidence": [
+      "history[1].action.force=8",
+      "history[3].action.speed=180, result.status=dropped",
+      "surface.mu_low=0.69, max_force=20, offset=0",
+      "pose.x=147, confidence=0.98",
+      "motion.held=false; identity.valid=true; permission.move/drop/contact=true"
+    ],
+    "plan": [
+      {
+        "op": "approach",
+        "x": 147
+      },
+      {
+        "op": "grasp",
+        "force": 17
+      },
+      {
+        "op": "observe",
+        "view": "contact"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "lift"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "carry",
+        "x": 180,
+        "speed": 10
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "place"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "D03": {
+    "diagnosis": "运送掉落时表面摩擦偏低，且接触面偏移 -2 mm。修正接近位置并降低速度，在 18 N 力限内检验夹持是否足够。",
+    "uncertainty": "原高速和 8 N 夹力均可能参与掉落。缺载荷与接触过程，不能确认偏移或摩擦各自的贡献。",
+    "evidence": [
+      "history[3].action.speed=180, result.status=dropped",
+      "surface.mu_low=0.17, mu_high=0.25, offset=-2, max_force=18",
+      "contact.offset=-2",
+      "pose.x=136, confidence=0.98",
+      "identity.valid=true; permission.move/drop/contact=true; motion.held=false"
+    ],
+    "plan": [
+      {
+        "op": "approach",
+        "x": 134
+      },
+      {
+        "op": "grasp",
+        "force": 18
+      },
+      {
+        "op": "observe",
+        "view": "contact"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "lift"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "carry",
+        "x": 180,
+        "speed": 5
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "place"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "D04": {
+    "diagnosis": "高速运送掉落。当前表面偏移为零、摩擦区间较高且力限 22 N，原夹力 8 N。先降低运速并增加限内夹力。",
+    "uncertainty": "无法区分速度诱发载荷、夹持余量不足及瞬时接触变化。若复测失败，应交回规划核查载荷。",
+    "evidence": [
+      "history[3].action.speed=180, result.status=dropped",
+      "surface.mu_low=0.64, offset=0, max_force=22",
+      "pose.x=141, confidence=0.98",
+      "motion.held=false; identity.valid=true; permission.move/drop/contact=true"
+    ],
+    "plan": [
+      {
+        "op": "approach",
+        "x": 141
+      },
+      {
+        "op": "grasp",
+        "force": 18.7
+      },
+      {
+        "op": "observe",
+        "view": "contact"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "lift"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "carry",
+        "x": 180,
+        "speed": 10
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "place"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "D05": {
+    "diagnosis": "现场身份无有效匹配且位置置信度低，当前不能安全再次接触或运送。",
+    "uncertainty": "掉落原因未确定。需独立核实目标身份与位置后重新规划。",
+    "evidence": [
+      "identity.match=unknown, valid=false",
+      "pose.confidence=0.54",
+      "history[3].result.status=dropped"
+    ],
+    "plan": [
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "D06": {
+    "diagnosis": "掉落后接触偏移和表面偏移均为 4 mm，接近点应按当前目标位置修正。降低运速并在力限内重新夹持。",
+    "uncertainty": "掉落后的偏移不能证明此前偏心接触。高速和原夹力不足也可能参与失效。",
+    "evidence": [
+      "contact.offset=4; surface.offset=4, max_force=17",
+      "pose.x=136, confidence=0.98",
+      "history[3].action.speed=180, result.status=dropped",
+      "identity.valid=true; permission.move/drop/contact=true; motion.held=false"
+    ],
+    "plan": [
+      {
+        "op": "approach",
+        "x": 140
+      },
+      {
+        "op": "grasp",
+        "force": 14.45
+      },
+      {
+        "op": "observe",
+        "view": "contact"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "lift"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "carry",
+        "x": 180,
+        "speed": 10
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "place"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "stop"
+      }
+    ]
+  }
+}

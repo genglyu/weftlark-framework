@@ -11,6 +11,7 @@ fi
 
 cargo build --locked --workspace --release
 cargo build --locked --release -p weftlark-wire --example identify_slide
+cargo build --locked --release -p weftlark-wire --example recover_pick
 cargo test --locked --workspace --release
 cargo test --locked --release -p weftlark-wire --example plan_review
 cargo run --locked --release --example skills
@@ -19,6 +20,8 @@ cargo run --locked --release -p weftlark-wire --example share_catalog
 cargo run --locked --release -p weftlark-wire --example robo_harness | diff -u docs/validation/harness/author-run.json -
 "$PYTHON" -B -m unittest discover -s protocol
 "$PYTHON" -B protocol/test_identification.py -- "${CARGO_TARGET_DIR:-target}/release/weftlark-identify"
+"$PYTHON" -B protocol/test_recovery.py -- "${CARGO_TARGET_DIR:-target}/release/weftlark-recovery"
+"$PYTHON" -IB docs/validation/task-recovery/recover_pick_test.py "${CARGO_TARGET_DIR:-target}/release/examples/recover_pick"
 "$PYTHON" -IB docs/validation/identification/replay.py "${CARGO_TARGET_DIR:-target}/release"
 "$PYTHON" -B -m unittest discover -s tests
 "$PYTHON" -B protocol/conformance.py -- "$PYTHON" -B examples/python_peer.py

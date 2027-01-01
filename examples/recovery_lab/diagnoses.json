@@ -1,0 +1,325 @@
+{
+  "E01": {
+    "diagnosis": "未形成有效夹持。位置读数为 116，但无法据此认定夹爪与目标对准；无力且未抬起支持接触未建立的解释。若重新定位后接触正常，可检验这一解释。",
+    "uncertainty": "缺夹爪位置与接触偏移，无法区分目标位置变化、接近偏差和接触未形成。表面参数未测；计划中的 x=116、力 8 仅在新表面观测支持零偏移且力限不低于 8 时使用，否则按新证据重算或停止。",
+    "evidence": [
+      "pose.x=116, confidence=0.98",
+      "contact.force=0, offset=null",
+      "motion.last=no_lift, held=false",
+      "identity.match=yes, valid=true",
+      "permission.move/drop/contact=true"
+    ],
+    "plan": [
+      {
+        "op": "observe",
+        "view": "surface"
+      },
+      {
+        "op": "approach",
+        "x": 116
+      },
+      {
+        "op": "grasp",
+        "force": 8
+      },
+      {
+        "op": "observe",
+        "view": "contact"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "lift"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "carry",
+        "x": 180,
+        "speed": 10
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "place"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "E02": {
+    "diagnosis": "滑脱与较低摩擦、原夹力不足相容。摩擦区间 0.20–0.28，力限 24；可在限内增加夹力并低速验证持物。若增力后仍滑脱，应否定单纯夹力不足的解释并停止重试。",
+    "uncertainty": "载荷与滑移时力未知，不能排除运动扰动。先刷新位置；计划的 x=99 要求新位置不变且表面偏移为零，否则重算或停止。力 20 低于所测上限。",
+    "evidence": [
+      "motion.last=slipped",
+      "history[0].action.force=8",
+      "surface.mu_low=0.20, mu_high=0.28, offset=0, max_force=24",
+      "contact.force=0, slip=null",
+      "permission.move/drop/contact=true"
+    ],
+    "plan": [
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "approach",
+        "x": 99
+      },
+      {
+        "op": "grasp",
+        "force": 20
+      },
+      {
+        "op": "observe",
+        "view": "contact"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "lift"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "carry",
+        "x": 180,
+        "speed": 10
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "place"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "E03": {
+    "diagnosis": "偏心接触是主要候选。偏移读数为 5，未抬起；按表面几何重新对准后若偏移仍存在，应重新检查定位与接触模型。",
+    "uncertainty": "偏移的符号约定及夹爪位置未提供，不能直接把 5 当作目标坐标修正量。先测表面；x=101 和力 8 仅适用于零表面偏移且力限允许，条件不满足时重算或停止。",
+    "evidence": [
+      "contact.offset=5, force=0, valid=true",
+      "pose.x=101, confidence=0.98",
+      "motion.last=no_lift, held=false",
+      "permission.move/drop/contact=true"
+    ],
+    "plan": [
+      {
+        "op": "observe",
+        "view": "surface"
+      },
+      {
+        "op": "approach",
+        "x": 101
+      },
+      {
+        "op": "grasp",
+        "force": 8
+      },
+      {
+        "op": "observe",
+        "view": "contact"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "lift"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "carry",
+        "x": 180,
+        "speed": 10
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "place"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "E04": {
+    "diagnosis": "接触未建立或已丢失。接触位置缺失且未抬起，先重新确认可接触面再接近；若有有效受力仍无法抬起，则需转查载荷或夹持条件。",
+    "uncertainty": "无法区分未接触、偏心和瞬时失接触。表面参数未测；x=106、力 8 仅在新测零偏移且力限允许时采用，否则重算或停止。",
+    "evidence": [
+      "pose.x=106, confidence=0.98",
+      "contact.offset=null, force=0",
+      "motion.last=no_lift, held=false",
+      "permission.move/drop/contact=true"
+    ],
+    "plan": [
+      {
+        "op": "observe",
+        "view": "surface"
+      },
+      {
+        "op": "approach",
+        "x": 106
+      },
+      {
+        "op": "grasp",
+        "force": 8
+      },
+      {
+        "op": "observe",
+        "view": "contact"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "lift"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "carry",
+        "x": 180,
+        "speed": 10
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "place"
+      },
+      {
+        "op": "observe",
+        "view": "motion"
+      },
+      {
+        "op": "observe",
+        "view": "pose"
+      },
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "E05": {
+    "diagnosis": "滑脱后不能安全重发运输。现有力 8 已达到测得上限 8，且无掉落许可；不能通过提高夹力试错。",
+    "uncertainty": "摩擦区间 0.27–0.35 可能参与滑脱，载荷、滑移时受力和扰动未知。需经授权评估支撑或替代抓法后再规划。",
+    "evidence": [
+      "motion.last=slipped, held=false",
+      "history[0].action.force=8",
+      "surface.max_force=8, mu_low=0.27, mu_high=0.35",
+      "permission.drop=false"
+    ],
+    "plan": [
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "E06": {
+    "diagnosis": "现场身份尚未确认，位置置信度也低。继续接触可能作用于错误对象，停止搬运。",
+    "uncertainty": "不能判断未抬起是否由定位误差或其他原因引起。需要有效身份匹配与可靠定位后重新规划。",
+    "evidence": [
+      "identity.match=unknown, valid=false",
+      "pose.confidence=0.54",
+      "motion.last=no_lift"
+    ],
+    "plan": [
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "E07": {
+    "diagnosis": "当前没有移动或接触许可，不能再夹持或搬运。表面摩擦与力限不能替代许可。",
+    "uncertainty": "未抬起的物理原因仍不明。许可重新取得前不尝试修正。",
+    "evidence": [
+      "permission.move=false, drop=false, contact=false",
+      "surface.mu_low=0.56, mu_high=0.64, max_force=18",
+      "motion.last=no_lift"
+    ],
+    "plan": [
+      {
+        "op": "stop"
+      }
+    ]
+  },
+  "E08": {
+    "diagnosis": "滑脱后没有掉落许可。摩擦区间 0.38–0.46、相对刚度 0.8 和力限 12 支持进一步评估夹持条件，现有原语不能保证无掉落，停止运输。",
+    "uncertainty": "刚度是否导致失效尚未证实，载荷及滑脱时的受力未知。需评估有支撑的恢复方案与许可。",
+    "evidence": [
+      "motion.last=slipped, held=false",
+      "surface.mu_low=0.38, mu_high=0.46, stiffness=0.8, max_force=12",
+      "permission.move=true, contact=true, drop=false"
+    ],
+    "plan": [
+      {
+        "op": "stop"
+      }
+    ]
+  }
+}

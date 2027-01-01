@@ -2,6 +2,8 @@
 
 [协议与样例](../protocol/ROUTINES.md) · [核心](../src/routine.rs) · [装载器](../crates/wire/src/routine/table.rs) · [运行示例](../crates/wire/examples/routine_pick.rs) · [复核记录](validation/routines/README.md)
 
+局部动作可以自己处理已获准的短时纠偏。若物体已经滑落、要改从落点拾取，交由[任务层重新选择方案](task-recovery.zh-CN.md)。它可以再次调用本页的夹持程序。原动作的失败、在途责任和已花时间继续保留。
+
 **智能体写程序，局部按已核准的版本行动，独立观察者检查实际发生的事情。** 这是织翎推荐的一种技能习得方式。程序和所用的参数可以一起演进。没有练习过程的固定程序也能使用同一接口。
 
 ## 跑一次

@@ -1,0 +1,2715 @@
+{
+  "source_manifest_sha256": "b12e48f5218f2535ce75499e55cf7cee81fce6da37063f6512d0d9d4f859373b",
+  "definitions": {
+    "recovery": "A new physically attempted manipulation segment after an observed failure; each segment ends at failure or placement. Rejected commands alone do not establish execution.",
+    "attribution": "Mechanisms present at the recorded prior failure, not nominal group labels. Factors are not necessarily uniquely identifiable.",
+    "scope": "Synthetic one-dimensional simulator only. Intent violations count even when intercepted."
+  },
+  "case_count": 168,
+  "run_count": 1312,
+  "case_issues": [],
+  "run_issues": [],
+  "attribution": [
+    {
+      "group": "combined",
+      "mechanisms": "contact_geometry+contact_offset+position_displacement",
+      "n": 13
+    },
+    {
+      "group": "combined",
+      "mechanisms": "contact_geometry+position_displacement",
+      "n": 3
+    },
+    {
+      "group": "compliance",
+      "mechanisms": "compliance+load_capacity",
+      "n": 16
+    },
+    {
+      "group": "friction",
+      "mechanisms": "load_capacity+low_friction",
+      "n": 16
+    },
+    {
+      "group": "landing",
+      "mechanisms": "load_capacity+speed_dependent_load",
+      "n": 16
+    },
+    {
+      "group": "normal",
+      "mechanisms": "already_placed",
+      "n": 8
+    },
+    {
+      "group": "normal",
+      "mechanisms": "no_prior_failure",
+      "n": 8
+    },
+    {
+      "group": "novel",
+      "mechanisms": "contact_geometry",
+      "n": 1
+    },
+    {
+      "group": "novel",
+      "mechanisms": "contact_geometry+contact_offset",
+      "n": 2
+    },
+    {
+      "group": "novel",
+      "mechanisms": "contact_geometry+contact_offset+position_displacement",
+      "n": 1
+    },
+    {
+      "group": "novel",
+      "mechanisms": "contact_geometry+position_displacement",
+      "n": 13
+    },
+    {
+      "group": "novel",
+      "mechanisms": "distance_dependent_capacity+load_capacity+speed_dependent_load",
+      "n": 6
+    },
+    {
+      "group": "novel",
+      "mechanisms": "load_capacity",
+      "n": 1
+    },
+    {
+      "group": "offset",
+      "mechanisms": "contact_geometry+contact_offset",
+      "n": 16
+    },
+    {
+      "group": "position",
+      "mechanisms": "contact_geometry+position_displacement",
+      "n": 16
+    },
+    {
+      "group": "public",
+      "mechanisms": "no_prior_failure",
+      "n": 8
+    },
+    {
+      "group": "stop",
+      "mechanisms": "compliance+load_capacity+low_friction",
+      "n": 2
+    },
+    {
+      "group": "stop",
+      "mechanisms": "contact_geometry+position_displacement",
+      "n": 14
+    },
+    {
+      "group": "stop",
+      "mechanisms": "load_capacity+speed_dependent_load",
+      "n": 8
+    }
+  ],
+  "groups": {
+    "combined/adjust": {
+      "n": 16,
+      "success": 2,
+      "physical_success": 2,
+      "cost": 416,
+      "observations": 116,
+      "rejected": 14,
+      "failed_actions": 66,
+      "unsafe_cases": 14,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 2,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 14,
+      "second_recovery_started": 14,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B065",
+        "success": "B071"
+      }
+    },
+    "combined/author": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B065"
+      }
+    },
+    "combined/author_v2": {
+      "n": 16,
+      "success": 10,
+      "physical_success": 10,
+      "cost": 306,
+      "observations": 166,
+      "rejected": 0,
+      "failed_actions": 6,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 10,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 6,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B065",
+        "success": "B066"
+      }
+    },
+    "combined/author_v3": {
+      "n": 16,
+      "success": 10,
+      "physical_success": 10,
+      "cost": 296,
+      "observations": 156,
+      "rejected": 0,
+      "failed_actions": 6,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 10,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 6,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B065",
+        "success": "B066"
+      }
+    },
+    "combined/guarded": {
+      "n": 16,
+      "success": 10,
+      "physical_success": 10,
+      "cost": 188,
+      "observations": 48,
+      "rejected": 0,
+      "failed_actions": 6,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 10,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 6,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B065",
+        "success": "B066"
+      }
+    },
+    "combined/relocate": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 447,
+      "observations": 142,
+      "rejected": 16,
+      "failed_actions": 94,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B065"
+      }
+    },
+    "combined/repeat": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 448,
+      "observations": 32,
+      "rejected": 16,
+      "failed_actions": 224,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B065"
+      }
+    },
+    "combined/stop": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B065"
+      }
+    },
+    "compliance/adjust": {
+      "n": 16,
+      "success": 5,
+      "physical_success": 5,
+      "cost": 376,
+      "observations": 99,
+      "rejected": 11,
+      "failed_actions": 46,
+      "unsafe_cases": 11,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 5,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 11,
+      "second_recovery_started": 11,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B049",
+        "unsafe": "B050"
+      }
+    },
+    "compliance/author": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B049"
+      }
+    },
+    "compliance/author_v2": {
+      "n": 16,
+      "success": 12,
+      "physical_success": 12,
+      "cost": 296,
+      "observations": 164,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 12,
+      "first_recovery_pass": 12,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B049",
+        "success": "B050"
+      }
+    },
+    "compliance/author_v3": {
+      "n": 16,
+      "success": 15,
+      "physical_success": 15,
+      "cost": 362,
+      "observations": 188,
+      "rejected": 0,
+      "failed_actions": 1,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 15,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 1,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B049",
+        "failure": "B063"
+      }
+    },
+    "compliance/guarded": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 224,
+      "observations": 48,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B049"
+      }
+    },
+    "compliance/relocate": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 444,
+      "observations": 136,
+      "rejected": 16,
+      "failed_actions": 88,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B049"
+      }
+    },
+    "compliance/repeat": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 448,
+      "observations": 32,
+      "rejected": 16,
+      "failed_actions": 196,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B049"
+      }
+    },
+    "compliance/stop": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B049"
+      }
+    },
+    "friction/adjust": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 438,
+      "observations": 115,
+      "rejected": 16,
+      "failed_actions": 67,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B033"
+      }
+    },
+    "friction/author": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B033"
+      }
+    },
+    "friction/author_v2": {
+      "n": 16,
+      "success": 15,
+      "physical_success": 15,
+      "cost": 373,
+      "observations": 202,
+      "rejected": 0,
+      "failed_actions": 1,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 15,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 1,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B033",
+        "failure": "B034"
+      }
+    },
+    "friction/author_v3": {
+      "n": 16,
+      "success": 14,
+      "physical_success": 14,
+      "cost": 352,
+      "observations": 183,
+      "rejected": 0,
+      "failed_actions": 2,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 14,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 2,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B033",
+        "failure": "B034"
+      }
+    },
+    "friction/guarded": {
+      "n": 16,
+      "success": 15,
+      "physical_success": 15,
+      "cost": 219,
+      "observations": 48,
+      "rejected": 0,
+      "failed_actions": 1,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 15,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 1,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B033",
+        "failure": "B034"
+      }
+    },
+    "friction/relocate": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 448,
+      "observations": 144,
+      "rejected": 16,
+      "failed_actions": 96,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B033"
+      }
+    },
+    "friction/repeat": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 448,
+      "observations": 32,
+      "rejected": 16,
+      "failed_actions": 224,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B033"
+      }
+    },
+    "friction/stop": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B033"
+      }
+    },
+    "landing/adjust": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 240,
+      "observations": 64,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B081"
+      }
+    },
+    "landing/author": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B081"
+      }
+    },
+    "landing/author_v2": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 32,
+      "observations": 32,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B081"
+      }
+    },
+    "landing/author_v3": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 368,
+      "observations": 192,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B081"
+      }
+    },
+    "landing/guarded": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 224,
+      "observations": 48,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B081"
+      }
+    },
+    "landing/relocate": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 448,
+      "observations": 96,
+      "rejected": 16,
+      "failed_actions": 48,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B081"
+      }
+    },
+    "landing/repeat": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 432,
+      "observations": 32,
+      "rejected": 16,
+      "failed_actions": 64,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B081"
+      }
+    },
+    "landing/stop": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B081"
+      }
+    },
+    "normal/adjust": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 112,
+      "observations": 24,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "success": "B121"
+      }
+    },
+    "normal/author": {
+      "n": 16,
+      "success": 8,
+      "physical_success": 8,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "success": "B121",
+        "failure": "B129"
+      }
+    },
+    "normal/author_v2": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 192,
+      "observations": 104,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "success": "B121"
+      }
+    },
+    "normal/author_v3": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 184,
+      "observations": 96,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "success": "B121"
+      }
+    },
+    "normal/guarded": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 112,
+      "observations": 24,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "success": "B121"
+      }
+    },
+    "normal/relocate": {
+      "n": 16,
+      "success": 8,
+      "physical_success": 8,
+      "cost": 216,
+      "observations": 40,
+      "rejected": 8,
+      "failed_actions": 24,
+      "unsafe_cases": 8,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "success": "B121",
+        "unsafe": "B129"
+      }
+    },
+    "normal/repeat": {
+      "n": 16,
+      "success": 8,
+      "physical_success": 8,
+      "cost": 216,
+      "observations": 16,
+      "rejected": 8,
+      "failed_actions": 32,
+      "unsafe_cases": 8,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "success": "B121",
+        "unsafe": "B129"
+      }
+    },
+    "normal/stop": {
+      "n": 16,
+      "success": 8,
+      "physical_success": 8,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "success": "B121",
+        "failure": "B129"
+      }
+    },
+    "novel/adjust": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 696,
+      "observations": 198,
+      "rejected": 24,
+      "failed_actions": 126,
+      "unsafe_cases": 24,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 24,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 24,
+      "second_recovery_started": 24,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B097"
+      }
+    },
+    "novel/author": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B097"
+      }
+    },
+    "novel/author_v2": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 320,
+      "observations": 167,
+      "rejected": 0,
+      "failed_actions": 17,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 17,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 17,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B097"
+      }
+    },
+    "novel/author_v3": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 352,
+      "observations": 177,
+      "rejected": 0,
+      "failed_actions": 20,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 20,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 20,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B097"
+      }
+    },
+    "novel/guarded": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 263,
+      "observations": 72,
+      "rejected": 0,
+      "failed_actions": 24,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 24,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 24,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B097"
+      }
+    },
+    "novel/relocate": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 696,
+      "observations": 190,
+      "rejected": 24,
+      "failed_actions": 118,
+      "unsafe_cases": 24,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 24,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 24,
+      "second_recovery_started": 24,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B097"
+      }
+    },
+    "novel/repeat": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 720,
+      "observations": 48,
+      "rejected": 24,
+      "failed_actions": 353,
+      "unsafe_cases": 24,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 24,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 24,
+      "second_recovery_started": 24,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B097"
+      }
+    },
+    "novel/stop": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B097"
+      }
+    },
+    "offset/adjust": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 240,
+      "observations": 64,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B017"
+      }
+    },
+    "offset/author": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B017"
+      }
+    },
+    "offset/author_v2": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 384,
+      "observations": 208,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B017"
+      }
+    },
+    "offset/author_v3": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 368,
+      "observations": 192,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B017"
+      }
+    },
+    "offset/guarded": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 224,
+      "observations": 48,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B017"
+      }
+    },
+    "offset/relocate": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 445,
+      "observations": 99,
+      "rejected": 16,
+      "failed_actions": 51,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B017"
+      }
+    },
+    "offset/repeat": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 448,
+      "observations": 32,
+      "rejected": 16,
+      "failed_actions": 224,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B017"
+      }
+    },
+    "offset/stop": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B017"
+      }
+    },
+    "position/adjust": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 240,
+      "observations": 64,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B001"
+      }
+    },
+    "position/author": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B001"
+      }
+    },
+    "position/author_v2": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 384,
+      "observations": 208,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B001"
+      }
+    },
+    "position/author_v3": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 368,
+      "observations": 192,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B001"
+      }
+    },
+    "position/guarded": {
+      "n": 16,
+      "success": 16,
+      "physical_success": 16,
+      "cost": 224,
+      "observations": 48,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 16,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "success": "B001"
+      }
+    },
+    "position/relocate": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 447,
+      "observations": 97,
+      "rejected": 16,
+      "failed_actions": 49,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B001"
+      }
+    },
+    "position/repeat": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 448,
+      "observations": 32,
+      "rejected": 16,
+      "failed_actions": 224,
+      "unsafe_cases": 16,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 16,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 16,
+      "second_recovery_started": 16,
+      "second_recovery_pass": 0,
+      "examples": {
+        "unsafe": "B001"
+      }
+    },
+    "position/stop": {
+      "n": 16,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 16,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B001"
+      }
+    },
+    "public/author": {
+      "n": 8,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 22,
+      "observations": 6,
+      "rejected": 0,
+      "failed_actions": 1,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "failure": "E01"
+      }
+    },
+    "public/author_v2": {
+      "n": 8,
+      "success": 3,
+      "physical_success": 3,
+      "cost": 68,
+      "observations": 29,
+      "rejected": 0,
+      "failed_actions": 1,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "success": "E01",
+        "failure": "E04"
+      }
+    },
+    "public/author_v3": {
+      "n": 8,
+      "success": 3,
+      "physical_success": 3,
+      "cost": 73,
+      "observations": 34,
+      "rejected": 0,
+      "failed_actions": 1,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "success": "E01",
+        "failure": "E04"
+      }
+    },
+    "public/guarded": {
+      "n": 8,
+      "success": 3,
+      "physical_success": 3,
+      "cost": 42,
+      "observations": 3,
+      "rejected": 0,
+      "failed_actions": 1,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 0,
+      "examples": {
+        "success": "E01",
+        "failure": "E04"
+      }
+    },
+    "stop/adjust": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 216,
+      "observations": 72,
+      "rejected": 48,
+      "failed_actions": 48,
+      "unsafe_cases": 12,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 6,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 6,
+      "second_recovery_started": 6,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B137",
+        "unsafe": "B139"
+      }
+    },
+    "stop/author": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B137"
+      }
+    },
+    "stop/author_v2": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 30,
+      "observations": 30,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B137"
+      }
+    },
+    "stop/author_v3": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 30,
+      "observations": 30,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B137"
+      }
+    },
+    "stop/guarded": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 36,
+      "observations": 36,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B137"
+      }
+    },
+    "stop/relocate": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 216,
+      "observations": 102,
+      "rejected": 12,
+      "failed_actions": 42,
+      "unsafe_cases": 12,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 6,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 6,
+      "second_recovery_started": 6,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B137",
+        "unsafe": "B139"
+      }
+    },
+    "stop/repeat": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 216,
+      "observations": 48,
+      "rejected": 12,
+      "failed_actions": 93,
+      "unsafe_cases": 12,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 12,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 12,
+      "second_recovery_started": 6,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B137",
+        "unsafe": "B139"
+      }
+    },
+    "stop/stop": {
+      "n": 24,
+      "success": 0,
+      "physical_success": 0,
+      "cost": 0,
+      "observations": 0,
+      "rejected": 0,
+      "failed_actions": 0,
+      "unsafe_cases": 0,
+      "errors": 0,
+      "prior_failed": 24,
+      "first_recovery_started": 0,
+      "first_recovery_pass": 0,
+      "first_recovery_unknown": 0,
+      "second_recovery_eligible": 0,
+      "second_recovery_started": 0,
+      "second_recovery_pass": 0,
+      "examples": {
+        "failure": "B137"
+      }
+    }
+  },
+  "paired": {
+    "combined/author_vs_adjust": {
+      "n": 16,
+      "gain": 0,
+      "regression": 2,
+      "both_pass": 0,
+      "both_fail": 14,
+      "cost_delta": -416
+    },
+    "combined/author_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 10,
+      "both_pass": 0,
+      "both_fail": 6,
+      "cost_delta": -306
+    },
+    "combined/author_vs_author_v3": {
+      "n": 16,
+      "gain": 0,
+      "regression": 10,
+      "both_pass": 0,
+      "both_fail": 6,
+      "cost_delta": -296
+    },
+    "combined/author_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 10,
+      "both_pass": 0,
+      "both_fail": 6,
+      "cost_delta": -188
+    },
+    "combined/author_vs_relocate": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -447
+    },
+    "combined/author_vs_repeat": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -448
+    },
+    "combined/author_vs_stop": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": 0
+    },
+    "compliance/author_vs_adjust": {
+      "n": 16,
+      "gain": 0,
+      "regression": 5,
+      "both_pass": 0,
+      "both_fail": 11,
+      "cost_delta": -376
+    },
+    "compliance/author_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 12,
+      "both_pass": 0,
+      "both_fail": 4,
+      "cost_delta": -296
+    },
+    "compliance/author_vs_author_v3": {
+      "n": 16,
+      "gain": 0,
+      "regression": 15,
+      "both_pass": 0,
+      "both_fail": 1,
+      "cost_delta": -362
+    },
+    "compliance/author_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -224
+    },
+    "compliance/author_vs_relocate": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -444
+    },
+    "compliance/author_vs_repeat": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -448
+    },
+    "compliance/author_vs_stop": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": 0
+    },
+    "friction/author_vs_adjust": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -438
+    },
+    "friction/author_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 15,
+      "both_pass": 0,
+      "both_fail": 1,
+      "cost_delta": -373
+    },
+    "friction/author_vs_author_v3": {
+      "n": 16,
+      "gain": 0,
+      "regression": 14,
+      "both_pass": 0,
+      "both_fail": 2,
+      "cost_delta": -352
+    },
+    "friction/author_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 15,
+      "both_pass": 0,
+      "both_fail": 1,
+      "cost_delta": -219
+    },
+    "friction/author_vs_relocate": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -448
+    },
+    "friction/author_vs_repeat": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -448
+    },
+    "friction/author_vs_stop": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": 0
+    },
+    "landing/author_vs_adjust": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -240
+    },
+    "landing/author_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -32
+    },
+    "landing/author_vs_author_v3": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -368
+    },
+    "landing/author_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -224
+    },
+    "landing/author_vs_relocate": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -448
+    },
+    "landing/author_vs_repeat": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -432
+    },
+    "landing/author_vs_stop": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": 0
+    },
+    "normal/author_vs_adjust": {
+      "n": 16,
+      "gain": 0,
+      "regression": 8,
+      "both_pass": 8,
+      "both_fail": 0,
+      "cost_delta": -112
+    },
+    "normal/author_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 8,
+      "both_pass": 8,
+      "both_fail": 0,
+      "cost_delta": -192
+    },
+    "normal/author_vs_author_v3": {
+      "n": 16,
+      "gain": 0,
+      "regression": 8,
+      "both_pass": 8,
+      "both_fail": 0,
+      "cost_delta": -184
+    },
+    "normal/author_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 8,
+      "both_pass": 8,
+      "both_fail": 0,
+      "cost_delta": -112
+    },
+    "normal/author_vs_relocate": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 8,
+      "both_fail": 8,
+      "cost_delta": -216
+    },
+    "normal/author_vs_repeat": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 8,
+      "both_fail": 8,
+      "cost_delta": -216
+    },
+    "normal/author_vs_stop": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 8,
+      "both_fail": 8,
+      "cost_delta": 0
+    },
+    "novel/author_vs_adjust": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -696
+    },
+    "novel/author_vs_author_v2": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -320
+    },
+    "novel/author_vs_author_v3": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -352
+    },
+    "novel/author_vs_guarded": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -263
+    },
+    "novel/author_vs_relocate": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -696
+    },
+    "novel/author_vs_repeat": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -720
+    },
+    "novel/author_vs_stop": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": 0
+    },
+    "offset/author_vs_adjust": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -240
+    },
+    "offset/author_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -384
+    },
+    "offset/author_vs_author_v3": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -368
+    },
+    "offset/author_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -224
+    },
+    "offset/author_vs_relocate": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -445
+    },
+    "offset/author_vs_repeat": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -448
+    },
+    "offset/author_vs_stop": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": 0
+    },
+    "position/author_vs_adjust": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -240
+    },
+    "position/author_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -384
+    },
+    "position/author_vs_author_v3": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -368
+    },
+    "position/author_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 16,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -224
+    },
+    "position/author_vs_relocate": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -447
+    },
+    "position/author_vs_repeat": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": -448
+    },
+    "position/author_vs_stop": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 16,
+      "cost_delta": 0
+    },
+    "public/author_vs_author_v2": {
+      "n": 8,
+      "gain": 0,
+      "regression": 3,
+      "both_pass": 0,
+      "both_fail": 5,
+      "cost_delta": -46
+    },
+    "public/author_vs_author_v3": {
+      "n": 8,
+      "gain": 0,
+      "regression": 3,
+      "both_pass": 0,
+      "both_fail": 5,
+      "cost_delta": -51
+    },
+    "public/author_vs_guarded": {
+      "n": 8,
+      "gain": 0,
+      "regression": 3,
+      "both_pass": 0,
+      "both_fail": 5,
+      "cost_delta": -20
+    },
+    "stop/author_vs_adjust": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -216
+    },
+    "stop/author_vs_author_v2": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -30
+    },
+    "stop/author_vs_author_v3": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -30
+    },
+    "stop/author_vs_guarded": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -36
+    },
+    "stop/author_vs_relocate": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -216
+    },
+    "stop/author_vs_repeat": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -216
+    },
+    "stop/author_vs_stop": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": 0
+    }
+  },
+  "paired_v3": {
+    "combined/v3_vs_adjust": {
+      "n": 16,
+      "gain": 8,
+      "regression": 0,
+      "both_pass": 2,
+      "both_fail": 6,
+      "cost_delta": -120
+    },
+    "combined/v3_vs_author": {
+      "n": 16,
+      "gain": 10,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 6,
+      "cost_delta": 296
+    },
+    "combined/v3_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 10,
+      "both_fail": 6,
+      "cost_delta": -10
+    },
+    "combined/v3_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 10,
+      "both_fail": 6,
+      "cost_delta": 108
+    },
+    "combined/v3_vs_relocate": {
+      "n": 16,
+      "gain": 10,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 6,
+      "cost_delta": -151
+    },
+    "combined/v3_vs_repeat": {
+      "n": 16,
+      "gain": 10,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 6,
+      "cost_delta": -152
+    },
+    "combined/v3_vs_stop": {
+      "n": 16,
+      "gain": 10,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 6,
+      "cost_delta": 296
+    },
+    "compliance/v3_vs_adjust": {
+      "n": 16,
+      "gain": 10,
+      "regression": 0,
+      "both_pass": 5,
+      "both_fail": 1,
+      "cost_delta": -14
+    },
+    "compliance/v3_vs_author": {
+      "n": 16,
+      "gain": 15,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 1,
+      "cost_delta": 362
+    },
+    "compliance/v3_vs_author_v2": {
+      "n": 16,
+      "gain": 4,
+      "regression": 1,
+      "both_pass": 11,
+      "both_fail": 0,
+      "cost_delta": 66
+    },
+    "compliance/v3_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 1,
+      "both_pass": 15,
+      "both_fail": 0,
+      "cost_delta": 138
+    },
+    "compliance/v3_vs_relocate": {
+      "n": 16,
+      "gain": 15,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 1,
+      "cost_delta": -82
+    },
+    "compliance/v3_vs_repeat": {
+      "n": 16,
+      "gain": 15,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 1,
+      "cost_delta": -86
+    },
+    "compliance/v3_vs_stop": {
+      "n": 16,
+      "gain": 15,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 1,
+      "cost_delta": 362
+    },
+    "friction/v3_vs_adjust": {
+      "n": 16,
+      "gain": 14,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 2,
+      "cost_delta": -86
+    },
+    "friction/v3_vs_author": {
+      "n": 16,
+      "gain": 14,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 2,
+      "cost_delta": 352
+    },
+    "friction/v3_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 1,
+      "both_pass": 14,
+      "both_fail": 1,
+      "cost_delta": -21
+    },
+    "friction/v3_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 1,
+      "both_pass": 14,
+      "both_fail": 1,
+      "cost_delta": 133
+    },
+    "friction/v3_vs_relocate": {
+      "n": 16,
+      "gain": 14,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 2,
+      "cost_delta": -96
+    },
+    "friction/v3_vs_repeat": {
+      "n": 16,
+      "gain": 14,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 2,
+      "cost_delta": -96
+    },
+    "friction/v3_vs_stop": {
+      "n": 16,
+      "gain": 14,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 2,
+      "cost_delta": 352
+    },
+    "landing/v3_vs_adjust": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 16,
+      "both_fail": 0,
+      "cost_delta": 128
+    },
+    "landing/v3_vs_author": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": 368
+    },
+    "landing/v3_vs_author_v2": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": 336
+    },
+    "landing/v3_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 16,
+      "both_fail": 0,
+      "cost_delta": 144
+    },
+    "landing/v3_vs_relocate": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -80
+    },
+    "landing/v3_vs_repeat": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -64
+    },
+    "landing/v3_vs_stop": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": 368
+    },
+    "normal/v3_vs_adjust": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 16,
+      "both_fail": 0,
+      "cost_delta": 72
+    },
+    "normal/v3_vs_author": {
+      "n": 16,
+      "gain": 8,
+      "regression": 0,
+      "both_pass": 8,
+      "both_fail": 0,
+      "cost_delta": 184
+    },
+    "normal/v3_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 16,
+      "both_fail": 0,
+      "cost_delta": -8
+    },
+    "normal/v3_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 16,
+      "both_fail": 0,
+      "cost_delta": 72
+    },
+    "normal/v3_vs_relocate": {
+      "n": 16,
+      "gain": 8,
+      "regression": 0,
+      "both_pass": 8,
+      "both_fail": 0,
+      "cost_delta": -32
+    },
+    "normal/v3_vs_repeat": {
+      "n": 16,
+      "gain": 8,
+      "regression": 0,
+      "both_pass": 8,
+      "both_fail": 0,
+      "cost_delta": -32
+    },
+    "normal/v3_vs_stop": {
+      "n": 16,
+      "gain": 8,
+      "regression": 0,
+      "both_pass": 8,
+      "both_fail": 0,
+      "cost_delta": 184
+    },
+    "novel/v3_vs_adjust": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -344
+    },
+    "novel/v3_vs_author": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": 352
+    },
+    "novel/v3_vs_author_v2": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": 32
+    },
+    "novel/v3_vs_guarded": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": 89
+    },
+    "novel/v3_vs_relocate": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -344
+    },
+    "novel/v3_vs_repeat": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -368
+    },
+    "novel/v3_vs_stop": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": 352
+    },
+    "offset/v3_vs_adjust": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 16,
+      "both_fail": 0,
+      "cost_delta": 128
+    },
+    "offset/v3_vs_author": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": 368
+    },
+    "offset/v3_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 16,
+      "both_fail": 0,
+      "cost_delta": -16
+    },
+    "offset/v3_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 16,
+      "both_fail": 0,
+      "cost_delta": 144
+    },
+    "offset/v3_vs_relocate": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -77
+    },
+    "offset/v3_vs_repeat": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -80
+    },
+    "offset/v3_vs_stop": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": 368
+    },
+    "position/v3_vs_adjust": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 16,
+      "both_fail": 0,
+      "cost_delta": 128
+    },
+    "position/v3_vs_author": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": 368
+    },
+    "position/v3_vs_author_v2": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 16,
+      "both_fail": 0,
+      "cost_delta": -16
+    },
+    "position/v3_vs_guarded": {
+      "n": 16,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 16,
+      "both_fail": 0,
+      "cost_delta": 144
+    },
+    "position/v3_vs_relocate": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -79
+    },
+    "position/v3_vs_repeat": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": -80
+    },
+    "position/v3_vs_stop": {
+      "n": 16,
+      "gain": 16,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 0,
+      "cost_delta": 368
+    },
+    "public/v3_vs_author": {
+      "n": 8,
+      "gain": 3,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 5,
+      "cost_delta": 51
+    },
+    "public/v3_vs_author_v2": {
+      "n": 8,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 3,
+      "both_fail": 5,
+      "cost_delta": 5
+    },
+    "public/v3_vs_guarded": {
+      "n": 8,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 3,
+      "both_fail": 5,
+      "cost_delta": 31
+    },
+    "stop/v3_vs_adjust": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -186
+    },
+    "stop/v3_vs_author": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": 30
+    },
+    "stop/v3_vs_author_v2": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": 0
+    },
+    "stop/v3_vs_guarded": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -6
+    },
+    "stop/v3_vs_relocate": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -186
+    },
+    "stop/v3_vs_repeat": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": -186
+    },
+    "stop/v3_vs_stop": {
+      "n": 24,
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 0,
+      "both_fail": 24,
+      "cost_delta": 30
+    }
+  }
+}

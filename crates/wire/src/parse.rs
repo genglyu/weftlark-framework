@@ -8,7 +8,8 @@ use weftlark::{Grade, Id, MAX_TIME};
 pub(crate) fn token(v: &Value) -> bool {
     v.as_str().is_some_and(Id::is_token)
 }
-pub(crate) fn time(v: &Value) -> Option<u64> {
+/// Read a canonical nanosecond string in the protocol time range.
+pub fn time(v: &Value) -> Option<u64> {
     let s = v.as_str()?;
     if (s.len() > 1 && s.starts_with('0')) || !s.bytes().all(|c| c.is_ascii_digit()) {
         return None;

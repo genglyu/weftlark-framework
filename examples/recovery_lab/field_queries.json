@@ -1,0 +1,8 @@
+{
+  "D01": ["identity", "permission", "surface", "pose", "contact", "motion"],
+  "D02": ["identity", "permission", "surface", "pose", "contact", "motion"],
+  "D03": ["identity", "permission", "surface", "pose", "contact", "motion"],
+  "D04": ["identity", "permission", "surface", "pose", "contact", "motion"],
+  "D05": ["identity", "permission", "surface", "pose", "contact", "motion"],
+  "D06": ["identity", "permission", "surface", "pose", "contact", "motion"]
+}

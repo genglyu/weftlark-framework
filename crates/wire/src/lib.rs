@@ -15,6 +15,7 @@ pub mod lock;
 pub mod membership;
 pub mod parse;
 pub mod peer;
+pub mod recovery;
 pub mod residual;
 pub mod routine;
 pub mod sampling;

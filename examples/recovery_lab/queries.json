@@ -1,0 +1,10 @@
+{
+  "E01": ["pose", "contact", "motion", "identity", "permission"],
+  "E02": ["contact", "surface", "motion", "identity", "permission"],
+  "E03": ["pose", "contact", "motion", "identity", "permission"],
+  "E04": ["pose", "contact", "motion", "identity", "permission"],
+  "E05": ["contact", "surface", "motion", "identity", "permission"],
+  "E06": ["pose", "contact", "motion", "identity", "permission"],
+  "E07": ["pose", "contact", "surface", "motion", "identity", "permission"],
+  "E08": ["pose", "contact", "surface", "motion", "identity", "permission"]
+}

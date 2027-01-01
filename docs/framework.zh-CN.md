@@ -6,6 +6,8 @@
 
 要让模型在练习阶段写程序、局部在运行时独立执行，见[基本动作与组合规则](routines.zh-CN.md)。应用可自行实现 `Primitive`，也可以只替换经核准的程序表。`Machine` 负责组合，`Resource` 保留最终写入和独立验收。
 
+若一次尝试已失败，使用 [Recovery 1 接入示例](task-recovery.zh-CN.md)复核能否从当前现场再尝试。[`recovery::Task`](../src/recovery.rs)独立保存任务与尝试的关系。`weftlark-recovery` 离线读入完整历史，不调用作者代码或驱动。
+
 ## 先选设备和能力，再锁定运行
 
 应用只声明需求。平台为每种设备安装一次驱动，发布[端口契约和边界](../protocol/CAPABILITY.md)。原生行为、转换器、学习后保留的局部程序都可以作为具名依赖。通信层负责枚举和交付，协议不需要知道是 ROS 2、厂商 SDK 还是仿真对象。
