@@ -1,6 +1,6 @@
 # 织翎官方框架开发路线图
 
-[快速接入](docs/quickstart.md) · [安装与裁剪](docs/installation.zh-CN.md) · [协议路线图](https://github.com/genglyu/weftlark-protocol/blob/main/ROADMAP.md) · [验证入口](docs/validation.zh-CN.md) · [参与开发](CONTRIBUTING.md)
+[总体路线](https://github.com/genglyu/weftlark/blob/main/ROADMAP.md) · [快速接入](docs/quickstart.md) · [安装与裁剪](docs/installation.zh-CN.md) · [协议路线图](https://github.com/genglyu/weftlark-protocol/blob/main/ROADMAP.md) · [验证入口](docs/validation.zh-CN.md) · [参与开发](CONTRIBUTING.md)
 
 The framework implements the language-independent protocol. The priorities below are a development plan. Each milestone has an observable acceptance test. An application can adopt the core without installing a simulator, presentation layer or coding agent.
 
@@ -10,7 +10,7 @@ The framework implements the language-independent protocol. The priorities below
 - **扩展**　[组件宿主](docs/components.zh-CN.md)管理服务调用和退场。[外部应用](examples/hotplug/README.md)展示同名成员换代。软件清理与设备退出分别记录。
 - **研究工具**　[枝境](docs/grove.zh-CN.md)比较策略，[物理引擎](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md)检验物理过程。[交互界面](docs/interaction.zh-CN.md)可选。当前结果按对应实验的初态、证据与时限解释。
 - **互操作**　[协议](https://github.com/genglyu/weftlark-protocol/blob/main/README.md)独立维护，框架固定其提交。Rust 与独立 Python 实现可对读基础轨迹，保留的 C++ 实现供对照。
-- **形式化验证**　[数学语义](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/FORMAL.md)覆盖单资源控制权与验收的部分性质。[Rust 有界验证](docs/verification.md)直接检查公开 API，保留实现与模型之间尚未证明的假设。
+- **形式化验证**　[数学语义](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/FORMAL.md)覆盖单资源控制权与验收的部分性质。[Rust 有界验证](docs/verification.md)直接检查公开 API，保留实现与模型之间尚未证明的假设。
 
 ## 语言支持路线
 

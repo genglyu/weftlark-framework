@@ -1,6 +1,6 @@
 # 织翎 · 具身智能体系设计
 
-[返回项目](../README.zh-CN.md) · [English](architecture.md) · [设计与维护方针](decisions.zh-CN.md) · [协议](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [推荐框架](framework.zh-CN.md) · [Python 控制模块](https://github.com/genglyu/weftlark-python/blob/main/docs/control.md)
+[织翎理论](https://github.com/genglyu/weftlark/blob/main/THEORY.md) · [返回项目](../README.zh-CN.md) · [English](architecture.md) · [设计与维护方针](decisions.zh-CN.md) · [协议](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [推荐框架](framework.zh-CN.md) · [Python 控制模块](https://github.com/genglyu/weftlark-python/blob/main/docs/control.md)
 
 一台机器人看过一次织毛衣的示范，怎样才能学会织出不同尺寸的同款花纹？它需要知道哪些线圈必须相连、怎样判断一针已经完成、偏离预期后怎样继续。手指轨迹只描述了这一次示范用到的针、线和握姿。
 

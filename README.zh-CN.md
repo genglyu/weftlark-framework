@@ -1,6 +1,6 @@
 # 织翎 · Weftlark Rust
 
-[分仓与迁移说明](docs/repositories.md) · [C++ 对照库](https://github.com/genglyu/weftlark-cpp) · [Python 研究包与仿真](https://github.com/genglyu/weftlark-python)
+[织翎总入口](https://github.com/genglyu/weftlark) · [分仓与迁移说明](docs/repositories.md) · [C++ 对照库](https://github.com/genglyu/weftlark-cpp) · [Python 研究包与仿真](https://github.com/genglyu/weftlark-python)
 
 [快速接入](docs/framework.zh-CN.md) · [命令行演练](docs/quickstart.md) · [开发路线图](ROADMAP.md) · [参与开发](CONTRIBUTING.md) · [MIT 许可](LICENSE) · [第三方材料](THIRD_PARTY.md)
 
@@ -13,11 +13,11 @@
 | 理解一次动作 | [信息流与控制权](https://github.com/genglyu/weftlark-protocol/blob/main/guides/flow.md) · [有回执为什么还不能验收](docs/reference.md) |
 | 开发自己的控制系统 | [最小构建](#运行推荐框架) · [运行中更换设备](examples/hotplug/README.md) · [输入与执行维度](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md) |
 | 让智能体查协议 | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [离线查询和导出](docs/reference.md) · [只读 OpenAPI](docs/openapi.json) |
-| 核对具体保证 | [协议数学表达与证明](https://github.com/genglyu/weftlark-protocol/blob/bf5f125d24f6d833c6e68c18ce8d5409862f3192/FORMAL.md) · [Rust 验证与适用范围](docs/verification.md#怎样复核一次控制权交接) |
+| 核对具体保证 | [协议数学表达与证明](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/FORMAL.md) · [Rust 验证与适用范围](docs/verification.md#怎样复核一次控制权交接) |
 
 取回协议后，试运行 `python3 -B protocol/reference.py --case C4-01`。最后一条答复的 `code` 指出了验收还缺哪份证据。查询只读案例，无需设备。
 
-复现时请使用[框架锁定的协议提交](https://github.com/genglyu/weftlark-protocol/tree/bf5f125d24f6d833c6e68c18ce8d5409862f3192)。克隆后用 `git submodule update --init --recursive` 取回，在 `protocol/` 中查阅对应文件。网页中指向协议主分支的通用链接可能展示更新版本。
+复现时请使用[框架锁定的协议提交](https://github.com/genglyu/weftlark-protocol/tree/355dd81dc7b7f007090b29dfea4184999d649262)。克隆后用 `git submodule update --init --recursive` 取回，在 `protocol/` 中查阅对应文件。网页中指向协议主分支的通用链接可能展示更新版本。
 
 维护时先看[现行方针与待验设想](docs/decisions.zh-CN.md)。日常回归用 `tools/check.sh current`，见[验证分组与记录索引](docs/validation.zh-CN.md)。[历次实验](docs/validation-history.zh-CN.md)按各自版本和条件解释。
 

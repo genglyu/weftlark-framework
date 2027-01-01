@@ -22,7 +22,8 @@ PROTOCOL_LINK = re.compile(
     r"https://github\.com/genglyu/weftlark-protocol/blob/(?:main|[0-9a-f]{40})/(.+)"
 )
 STALE_LINK = re.compile(
-    r"https?://github\.com/genglyu/weftlark(?:-framework)?(?:[/.?#]|$)"
+    r"https?://github\.com/genglyu/weftlark-framework(?:[/.?#]|$)"
+    r"|https?://github\.com/genglyu/weftlark/(?:tree|blob)/[^/]+/(?:src|crates|protocol|examples)(?:/|$)"
     r"|https?://github\.com/genglyu/weftlark-rust/(?:tree|blob)/[^/]+/protocol(?:/|$)"
 )
 SNAKE = r"[a-z][a-z0-9]*(?:_[a-z0-9]+)*"
@@ -55,6 +56,13 @@ def targets(page):
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_project_and_implementation_urls(self):
+        project = "https://github.com/genglyu/weftlark"
+        for suffix in ("", "/blob/main/THEORY.md", "-rust/blob/main/src/lib.rs"):
+            self.assertIsNone(STALE_LINK.match(project + suffix))
+        for suffix in ("-framework", "/tree/main/src", "-rust/tree/main/protocol"):
+            self.assertIsNotNone(STALE_LINK.match(project + suffix))
+
     def test_protocol_permalinks(self):
         # A source export may supply protocol files without either Git directory.
         if not (PROTOCOL / ".git").exists():

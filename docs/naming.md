@@ -1,6 +1,6 @@
 # 织翎框架命名指南 · Naming extensions
 
-[文档索引](README.md) · [开发流程](../CONTRIBUTING.md) · [协议命名规则](https://github.com/genglyu/weftlark-protocol/blob/main/CONTRIBUTING.md) · [组件宿主](components.zh-CN.md) · [语言路线](../ROADMAP.md#语言支持路线)
+[仓库命名](https://github.com/genglyu/weftlark/blob/main/ECOSYSTEM.md) · [文档索引](README.md) · [开发流程](../CONTRIBUTING.md) · [协议命名规则](https://github.com/genglyu/weftlark-protocol/blob/main/CONTRIBUTING.md) · [组件宿主](components.zh-CN.md) · [语言路线](../ROADMAP.md#语言支持路线)
 
 **应用先给需要的能力取名，再选择由谁提供。** 左腕相机从 A 换成 B 时，“我需要左腕视角”没有变。设备、标定、待完成的读取和当前授权都要分开处理。这样，上层工作流可以继续引用同一逻辑位置，执行端仍能拒绝发给旧实例的请求。
 

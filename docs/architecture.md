@@ -1,6 +1,6 @@
 # Weftlark · Embodied intelligence system design
 
-[Overview](../README.md) · [简体中文](architecture.zh-CN.md) · [Protocol](https://github.com/genglyu/weftlark-protocol/blob/main/README.md) · [Rust runtime](../src/runtime.rs) · [Python local feedback](https://github.com/genglyu/weftlark-python/blob/main/docs/control.md)
+[Theory](https://github.com/genglyu/weftlark/blob/main/THEORY.md) · [Overview](../README.md) · [简体中文](architecture.zh-CN.md) · [Protocol](https://github.com/genglyu/weftlark-protocol/blob/main/README.md) · [Rust runtime](../src/runtime.rs) · [Python local feedback](https://github.com/genglyu/weftlark-python/blob/main/docs/control.md)
 
 Suppose a robot watches someone knit a sweater. To make the same pattern in a different size it needs to infer which loops connect, check each new stitch and recover a dropped loop. The observed finger trajectories describe a particular pair of needles, yarn and grip.
 
