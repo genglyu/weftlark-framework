@@ -4,6 +4,7 @@
 #![forbid(unsafe_code)]
 
 mod completion;
+pub mod cross_review;
 mod evidence;
 mod progress;
 

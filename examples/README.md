@@ -8,6 +8,8 @@ Rust 核心示例放在 [rust/core](rust/core)，对照的 [C++ 示例](https://
 
 ## 选一个例子
 
+只想看动作程序与验收程序如何分开比较，可从[运料车的两条同观测轨迹](feedback/README.md#cross-review)开始。这个例子也有独立的构建入口。
+
 临时运行用 `cargo run`。保留可执行程序用 [`cargo install`](https://doc.rust-lang.org/cargo/commands/cargo-install.html) 选定名称和安装前缀。
 
 ```sh

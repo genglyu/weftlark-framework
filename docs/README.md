@@ -1,5 +1,7 @@
 # 织翎框架文档 · Framework guides
 
+[动作与验收的交叉复核](../examples/feedback/README.md#cross-review) · [两轮对抗与旧任务退步](validation/docking/README.md) · [离线复核 API](../crates/supervision/src/cross_review.rs)
+
 [从空目录搭建首个闭环](../examples/feedback/README.md) · [观察进展](../crates/supervision/src/progress.rs) · [验收来源](../crates/supervision/src/evidence.rs) · [逐件目标验收](../crates/supervision/src/completion.rs) · [可选审计导出](../crates/wire/src/audit.rs)
 
 [织翎总入口](https://github.com/genglyu/weftlark) · [项目首页](../README.zh-CN.md) · [Quickstart](quickstart.md) · [Agent entry](../AGENTS.md) · [目录与贡献规则](../CONTRIBUTING.md) · [开发路线图](../ROADMAP.md)

@@ -19,7 +19,7 @@
 工位测量 ──► Effect ──► 独立验收人提交 Verify       平台另查退出依据 ──► Exit
 ```
 
-图中为同一个 `Resource`。下面是可放进 `fn main()` 的配置。输入是绝对位置，输出是一个周期内的位移增量，都用 mm。两个向量分别按声明顺序编码。平台必须能按约定一起接收两轴指令。若只能分端下发，需要分别保存实际写入和未退出状态。参见[协议维度](https://github.com/genglyu/weftlark-protocol/blob/a64449d7b2de9f3d27c04774be70c8477f3d6622/base/dimensions.md)。
+图中为同一个 `Resource`。下面是可放进 `fn main()` 的配置。输入是绝对位置，输出是一个周期内的位移增量，都用 mm。两个向量分别按声明顺序编码。平台必须能按约定一起接收两轴指令。若只能分端下发，需要分别保存实际写入和未退出状态。参见[协议维度](https://github.com/genglyu/weftlark-protocol/blob/00c4234fd308546a75f2f915bfcd0d851eae0649/base/dimensions.md)。
 
 <!-- two-axis-profile -->
 ```rust
@@ -69,6 +69,10 @@ assert!(profile.valid());
 ### 没有候选时怎样核对多件目标
 
 任务要求三支试管全部入架，抓取程序可能已经过滤掉多次失败的第三支。独立验收方仍从三件开始复核。可选 [Completion 1 接入例](../examples/feedback/README.md#没有下一件可抓是否可以验收)比较已入架、遮挡、跳过、滑出与读数过期。对未点名的范围任务，还需要证明已找到全部应验对象。调度失败、验收未知和资源仍占用分别记录。
+
+### 怎样区分动作改进和验收变化
+
+同时修改动作与验收时，可在运行结束后用 [Cross Review 1](../crates/supervision/src/cross_review.rs) 将每次动作的原始观测交给两版只读验收程序，另取独立真值。参见[停靠示例和接入步骤](../examples/feedback/README.md#cross-review)。验收如果会影响下一拍，还须另测两个完整闭环。
 
 ## 按需选择扩展
 
