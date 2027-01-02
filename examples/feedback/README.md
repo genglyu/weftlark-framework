@@ -1,6 +1,6 @@
 # 第一台织翎滑台 · First feedback loop
 
-**只要 Rust 和 Cargo，支持 2024 edition 即可。** 这是一个独立应用。它依赖本仓的核心库和可选监督库。默认命令不访问软件包注册表，不读取协议子模块，不需要 Python、ROS、物理引擎、模型或真实设备。
+**准备支持 2024 edition 和 let 链的稳定版 Rust、Cargo。** 已用 1.101.0 离线复核，未测最低版本。这是一个独立应用。它依赖本仓的核心库和可选监督库。默认命令不访问软件包注册表，不读取协议子模块，不需要 Python、ROS、物理引擎、模型或真实设备。
 
 ```sh
 git clone https://github.com/genglyu/weftlark-rust.git

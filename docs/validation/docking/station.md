@@ -62,7 +62,7 @@
 
 ## 复现
 
-在 Rust 仓根使用 2024 edition 工具链。示例无需外部包。以下完整审计另需 Python 3.10+ 标准库，协议投影需要固定的协议子模块。
+在 Rust 仓根使用支持 2024 edition 和 let 链的工具链。本次复核使用 rustc 和 Cargo 1.101.0，未测最低版本。示例无需外部包。以下完整审计另需 Python 3.10+ 标准库，协议投影需要固定的协议子模块。
 
 ```sh
 cargo build --locked --release --offline --manifest-path examples/feedback/Cargo.toml --example docking --target-dir target
