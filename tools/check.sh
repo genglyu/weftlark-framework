@@ -117,6 +117,7 @@ check_current() {
     "$PYTHON" -B protocol/checks/test_comparison.py -- "$bin/weftlark-learn"
     "$PYTHON" -B protocol/conformance.py --authoring -- "$bin/weftlark-author"
     "$PYTHON" -B protocol/conformance.py --collective -- "$bin/weftlark-collective"
+    "$PYTHON" -B protocol/checks/test_sensor_view.py -- "$bin/weftlark-sensor-view"
     "$PYTHON" -B protocol/conformance.py --forecast -- "$bin/weftlark-forecast"
     "$PYTHON" -B protocol/conformance.py --residual -- "$bin/weftlark-residual"
     "$PYTHON" -B protocol/conformance.py --sampling -- "$bin/weftlark-sampling"

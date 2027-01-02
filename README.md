@@ -18,13 +18,13 @@
 | Follow one action | [Control and evidence flow](https://github.com/genglyu/weftlark-protocol/blob/main/guides/flow.md) · [Replay success and missing proof](docs/quickstart.md) |
 | Build an integration | [Minimal Rust build](#build-and-run) · [Replace a device](examples/hotplug/README.md) · [Inputs and outputs](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md) |
 | Query a case with an agent | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [Local lookup and HTTP export](docs/reference.md) · [OpenAPI](docs/openapi.json) |
-| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/a4d4c7020d699a03e3ca6c9b59f43796c9d7efd1/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
+| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/33888c47537c5714ccc84435bb06d267668deba9/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
 
 [Guide index](docs/README.md) · [Repository layout](CONTRIBUTING.md#文件结构与依赖方向) · [Naming extensions](docs/naming.md) · [Language roadmap](ROADMAP.md#语言支持路线)
 
 From a checkout with the protocol initialized, run `python3 -B protocol/reference.py --case C4-01`. The device acknowledged the command. Why is the outcome still unknown? Look at the last reply's `code`. This query reads fixtures only.
 
-Use the [pinned submodule](https://github.com/genglyu/weftlark-protocol/tree/a4d4c7020d699a03e3ca6c9b59f43796c9d7efd1) for reproduction. Run `git submodule update --init --recursive` after cloning and read the matching files under `protocol/`. General links to the protocol’s main branch may lead to a newer version.
+Use the [pinned submodule](https://github.com/genglyu/weftlark-protocol/tree/33888c47537c5714ccc84435bb06d267668deba9) for reproduction. Run `git submodule update --init --recursive` after cloning and read the matching files under `protocol/`. General links to the protocol’s main branch may lead to a newer version.
 
 Use `tools/check.sh current` for routine development. See the [maintenance decisions](docs/decisions.zh-CN.md) and [check groups and record index](docs/validation.zh-CN.md) in Chinese. [Past measurements](docs/validation-history.zh-CN.md) apply to the versions and conditions in each study.
 
@@ -58,6 +58,8 @@ The optional [Use 2 profile](https://github.com/genglyu/weftlark-protocol/blob/m
 The [language-independent protocol](https://github.com/genglyu/weftlark-protocol) has its own repository and release cycle. This checkout pins it under `protocol/`. Third parties can use the [conformance runner](https://github.com/genglyu/weftlark-protocol/blob/main/conformance.py) without Cargo. The [C++ runtime](https://github.com/genglyu/weftlark-cpp/blob/main/include/weftlark/runtime.hpp) stays available for comparison. The [independent Python peer](https://github.com/genglyu/weftlark-python/blob/main/examples/python_peer.py) and Python research package remain usable.
 
 **Protocol 0.2** derives the size and order of observations and actions from independent [input and output tables](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md). A single signal can drive a whole hand. Multiple sensors can guide one joint. Drivers must admit the complete resource before execution. Old 0.1 traces require the corresponding historical checkout.
+
+[Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/33888c47537c5714ccc84435bb06d267668deba9/profiles/planning/sensor-view-v1.md) limits synchronous simulation inputs. [Seven rail trials](docs/validation/rehearsal/sensor-view.md) put the physical world in Omniverse Kit and a separate prediction model in MuJoCo. Removing a position reading left motion unchanged and the target unconfirmed.
 
 [Internal simulation](docs/validation/rehearsal/README.md) uses existing MuJoCo and Omniverse Kit / PhysX environments in separate execution and prediction roles. The same example covers a wrong prior, repeated assistance, abstention and local memory with a reviewable rollback.
 

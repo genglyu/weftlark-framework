@@ -19,7 +19,7 @@
 工位测量 ──► Effect ──► 独立验收人提交 Verify       平台另查退出依据 ──► Exit
 ```
 
-图中为同一个 `Resource`。下面是可放进 `fn main()` 的配置。输入是绝对位置，输出是一个周期内的位移增量，都用 mm。两个向量分别按声明顺序编码。平台必须能按约定一起接收两轴指令。若只能分端下发，需要分别保存实际写入和未退出状态。参见[协议维度](https://github.com/genglyu/weftlark-protocol/blob/a4d4c7020d699a03e3ca6c9b59f43796c9d7efd1/base/dimensions.md)。
+图中为同一个 `Resource`。下面是可放进 `fn main()` 的配置。输入是绝对位置，输出是一个周期内的位移增量，都用 mm。两个向量分别按声明顺序编码。平台必须能按约定一起接收两轴指令。若只能分端下发，需要分别保存实际写入和未退出状态。参见[协议维度](https://github.com/genglyu/weftlark-protocol/blob/33888c47537c5714ccc84435bb06d267668deba9/base/dimensions.md)。
 
 <!-- two-axis-profile -->
 ```rust
@@ -203,6 +203,21 @@ fn request_review(frame: &Frame<'_>, reason: Id, until_ns: u64) -> Choice {
 ## 用仿真验证控制权
 
 [推送实验](https://github.com/genglyu/weftlark-python/blob/main/docs/simulation.zh-CN.md)让一个模型推演候选程序，局部技能持有减速规则，独立仪表检查工件。接线时可对照[通道与角色映射](https://github.com/genglyu/weftlark-python/blob/main/weftlark/sim/gate.py)和[平台推进顺序](https://github.com/genglyu/weftlark-python/blob/main/weftlark/sim/episode.py)。实验每拍只对 Rust 放行的设定值推进一次动力学，等待时由本实验平台保持上一设定值。任何一次仿真结束都不解除物理资源的交还义务。
+
+### 向控制端提供仿真读数
+
+按 [Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/33888c47537c5714ccc84435bb06d267668deba9/profiles/planning/sensor-view-v1.md) 冻结接收端角色、单位与仪器。外部世界的驱动器持有场景和隐藏参数，只能经仪器适配器向受信宿主提供测量。上层无需依赖 USD、引擎对象或物理状态接口。
+
+1. 用 [`sensor_view::View::open`](../src/sensor_view.rs) 绑定 `Plan`。宿主在同一张名称表内解析标识，保证通道切片在整个连接期间有效。安装时成对检查重名，每帧按序扫描一次。核心不分配堆内存。
+2. 从本地时钟读取 `now_ns`，将经来源核验的 `Frame` 交给 `accept`。仅转送 `Sample` 的 `seq`、`sampled_ns` 和 `values()`。错误会封闭该流，不能用同一帧中已通过的部分拼接输出。传输、解码或身份核验失败时也应关闭并走监督路径。
+3. 需要 JSON Lines 时在控制回调之外运行 [`weftlark-sensor-view`](../crates/wire/src/bin/weftlark-sensor-view.rs)。每个连接一个进程，第一行安装合同，之后一帧一行。切勿从设备来报直接安装允许列表。仿真侧产生错误读数仍可能通过字段检查。
+
+```sh
+cargo build --manifest-path crates/Cargo.toml --locked --release --target-dir target --bin weftlark-sensor-view
+python3 -B protocol/checks/test_sensor_view.py -- target/release/weftlark-sensor-view
+```
+
+[双引擎实验](validation/rehearsal/sensor-view.md)给出了受信宿主向局部控制、独立验收和内部推演分别分发读数的例子。接收成功本身没有写入或验收效力。
 
 ### 对接推演器
 

@@ -43,6 +43,7 @@ pub mod routine;
 pub mod sampling;
 mod scope;
 pub mod self_model;
+pub mod sensor_view;
 pub mod transition;
 pub mod usage;
 pub mod visibility;
