@@ -20,6 +20,8 @@ build/demo/bin/skills
 
 [双资源例](rust/core/skills.rs)里手部和底盘争用一个注意力名额。两者都交还了资源，只有底盘有足够的成功证据。
 
+[共享实验的 Rust 参试程序](rust/grove/shared/README.md)从标准输入接收公开观测。环境与判据来自[总入口](https://github.com/genglyu/weftlark/blob/main/benchmarks/README.md)，默认构建无需下载实验数据。
+
 [清单](Cargo.toml)用 [`required-features`](https://doc.rust-lang.org/cargo/reference/cargo-targets.html#the-required-features-field) 声明每个目标所需的特性。没有默认开启的组。按组编译可用 `cargo build --manifest-path examples/Cargo.toml --locked --features grove --examples`。
 
 | 特性 | 示例名 | 用途 |
@@ -27,7 +29,7 @@ build/demo/bin/skills
 | `core` | `skills`、`benchmark`、`periodic` | 双资源调度、内存循环、周期探针 |
 | `component` | [`wrist_components`](rust/component/wrist.rs) | 换相机时封闭旧预览、保留失败清理并重新绑定 |
 | `view` | [`inspect`](rust/view/inspect.rs) | 取景面板与一次性请求，不用枝境 |
-| `grove` | `roost`、`abstraction`、`depot`、[`rail_budget`](../docs/validation/grove/rail.md) | [枝境](../docs/grove.zh-CN.md)的策略比较、世界模型和物理仿真参数复用。演示程序另外用到 JSON 与 Wire |
+| `grove` | [`shared`](rust/grove/shared/README.md)、`roost`、`abstraction`、`depot`、[`rail_budget`](../docs/validation/grove/rail.md) | [枝境](../docs/grove.zh-CN.md)的策略比较、世界模型和物理仿真参数复用。演示程序另外用到 JSON 与 Wire |
 | `wire` | `branch_selection`、`discriminate`、`identify_slide`、`method_choice`、`plan_review`、`recover_evidence`、`recover_pick`、`robo_harness`、`routine_pick`、`self_model`、`share_catalog`、`slide_memory`、`transition_lab` | [协议与应用对照](rust/wire)。全组编译前初始化协议子模块，`share_catalog` 会读取协议夹具 |
 
 ## 选独立应用

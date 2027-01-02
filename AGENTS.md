@@ -8,6 +8,8 @@ Read [repository boundaries](CONTRIBUTING.md#文件结构与依赖方向) and [e
 
 ## Find the right boundary
 
+Rust is the active implementation. Keep C++ and Python frozen, including their submodule pins. For experiments read the [hub suite](https://github.com/genglyu/weftlark/blob/main/benchmarks/README.md) and [Rust participant](examples/rust/grove/shared/README.md). Add shared tasks, conditions, graders and reference recordings to the hub. Keep implementation-specific policies and unit tests here. Protocol conformance stays in the protocol repository.
+
 For thinking time and task progress, query `python3 -B protocol/reference.py --topic deliberation-v1`. Read [bounded search](crates/supervision/src/deliberation.rs) and the [rail study](docs/validation/rehearsal/deliberation.md). Test both good tracking with an ineffective task and a long method that fits. Use `tools/check.sh current`. Keep mandatory responses and independent handback active.
 
 For competing explanations, query `python3 -B protocol/reference.py --topic hypothesis-v1`. Start with [the same program across plausible cases](crates/supervision/src/hypothesis.rs) and [399 simulation results](docs/validation/rehearsal/hypothesis.md). Keep per-case support, opposition, uncomputed methods and separate forecast checks. Run `tools/check.sh current` for the projections and version comparisons.

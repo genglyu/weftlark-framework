@@ -14,14 +14,14 @@ The framework implements the language-independent protocol. The priorities below
 
 ## 语言支持路线
 
-**Rust 是当前主实现。** [C++ 与 Python 已独立分仓](docs/repositories.md)。后续分别评估扩展支持和 Lisp 接入。每条路线独立声明覆盖的协议、工具链、平台与限制。各语言可以独立推进，共用协议轨迹和验收口径，尚无排期。新语言不增加 Rust 最小安装的依赖。
+**Rust 是当前唯一开发中的官方实现。** 以[总入口的共享任务与环境](https://github.com/genglyu/weftlark/blob/main/benchmarks/README.md)检验策略。对同一协议版本和同一确定性程序，目标是可观测行为等效。对不同策略核对各自独立验收结果。跨语言名称相同不代表功能齐全。
 
-| 语言 | 当前状态 | 下一步与验收 |
+| 语言 | 当前状态 | 后续边界 |
 | --- | --- | --- |
-| Rust | `no_std` 核心、可选组件和回放工具 | 持续验证空缓存构建、无分配器和 `alloc` 两条路径。以独立下游工程复核公开 API、设备换代、撤销和退出 |
-| C++ | [保留的对照实现](https://github.com/genglyu/weftlark-cpp/blob/main/docs/cpp.zh-CN.md)，支持离线基础版与 Scope 对读 | 已支持安装后由外部 CMake 工程链接。后续验证跨编译、异常边界、对象寿命和厂商驱动集成 |
-| Python | [Python 原型](https://github.com/genglyu/weftlark-python/blob/main/docs/control.md)和[仿真绑定](bindings/python/Cargo.toml)各自构建。[独立对读示例](https://github.com/genglyu/weftlark-python/blob/main/examples/python_peer.py)随源码提供，读取子模块中的 `base/wire.json`，不在 Python 安装包内 | 基础包可独立安装。继续明确纯 Python 与可选原生加速的覆盖范围。在空环境导入、检查类型和错误、比较回放，验证取消与资源释放。保持独立读端用于对照 |
-| Lisp | 研究选项，尚无官方实现，方言未定 | 先比较目标运行时的包管理、数值、字符串和外部调用。首个原型从离线 JSON Lines 读取器和规则组合开始，核对大小写、时间精度、缺证和撤销，再决定是否需要原生绑定 |
+| Rust | 主实现及[可选参试程序](examples/rust/grove/shared/README.md) | 继续验证核心、可选组件及共同测试。保留默认最小安装 |
+| C++ | [冻结的 C++20 对照](https://github.com/genglyu/weftlark-cpp) | 保留已有基础版与 Scope 测试。暂停新特性、接口和依赖升级 |
+| Python | [冻结的独立读端和仿真编排](https://github.com/genglyu/weftlark-python) | 保留历史回放和子模块锁。总入口的测试工具独立维护 |
+| Lisp | 尚无实现 | 暂不启动 |
 
 ### 何时标记为支持
 

@@ -10,6 +10,12 @@
 | [weftlark-cpp](https://github.com/genglyu/weftlark-cpp) | C++20 对照库、CMake 安装与可选回放 | `cmake -S . -B build/core && cmake --build build/core` |
 | [weftlark-python](https://github.com/genglyu/weftlark-python) | Python 研究包、独立读端、联合回放和仿真编排 | `python3 -B -m weftlark both --summary` |
 
+## 当前开发范围
+
+Rust 是当前主实现。C++ 和 Python 的实现、接口和依赖锁保持冻结。可运行历史版本做对照。总入口[锁定的提交](https://github.com/genglyu/weftlark/blob/main/COMPATIBILITY.md)分别记录各仓实际依赖。Rust 继续前进时，不顺带升级 Python 引用的 Rust 子模块。比较前核实实际版本。
+
+跨语言共用的任务、实验环境配置和判分入口在[总入口](https://github.com/genglyu/weftlark/blob/main/benchmarks/README.md)。本仓保留 Rust 代码、单元测试、历史归档及[参试程序](../examples/rust/grove/shared/README.md)。独立实现可以使用其他策略。按同一程序复刻时要比较逐拍决定。对不同策略分开比较任务效果、确认、资源占用和耗时。符合所选协议是另一项检查。
+
 ## 命名和依赖方向
 
 协议仓使用 `weftlark-protocol`，独立实现使用 `weftlark-<language>`，语言后缀采用约定的小写名。[`weftlark`](https://github.com/genglyu/weftlark) 汇集理论、总体路线和跨仓版本说明。每个实现各自维护清单、示例、自动检查和支持范围。协议标识、Cargo 包名 `weftlark`、Python 导入名 `weftlark` 和 CMake 目标 `weftlark::runtime` 保持原样。[扩展命名规则](naming.md)另行约定。

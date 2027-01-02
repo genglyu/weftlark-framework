@@ -8,6 +8,8 @@
 
 **Weftlark is a language-independent protocol. This repository is the recommended Rust implementation.** A local skill proposes an action or asks for help. The resource checks the current authority, observation and limits again at commit. Dispatch, acknowledgement, physical effect and independent acceptance remain separate.
 
+**Rust is under active development.** C++ and Python remain frozen comparison implementations. The [shared benchmarks](https://github.com/genglyu/weftlark/blob/main/benchmarks/README.md) own the tasks, worlds and independent scores. Run this repository's [optional participant](examples/rust/grove/shared/README.md) against them.
+
 | Goal | Start here |
 | --- | --- |
 | Verify a batch when the action queue is empty | [Completion 1](examples/feedback/README.md#没有下一件可抓是否可以验收) · [Five offline cases](examples/feedback/examples/completion.rs) |

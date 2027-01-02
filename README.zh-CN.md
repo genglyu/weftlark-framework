@@ -6,6 +6,8 @@
 
 [文档索引](docs/README.md) · [扩展命名](docs/naming.md) · [目录与开发规范](CONTRIBUTING.md#文件结构与依赖方向) · [语言路线](ROADMAP.md#语言支持路线) · [English](README.md) · [织翎协议](https://github.com/genglyu/weftlark-protocol) · [参考文献](https://github.com/genglyu/weftlark-protocol/blob/main/research/references.md) · [体系设计](docs/architecture.zh-CN.md) · [验证记录](docs/validation.zh-CN.md)
 
+**当前开发 Rust，冻结 C++ 和 Python 实现。** 跨语言等效按共同支持的协议与同条件回放核对。任务、环境与验收由[共享实验](https://github.com/genglyu/weftlark/blob/main/benchmarks/README.md)统一维护，本仓提供[可选参试程序](examples/rust/grove/shared/README.md)。
+
 **织翎首先是语言无关的协议。本仓提供官方推荐的 Rust 实现。** 机器人把有范围和期限的任务交给局部技能，遇到异常时请求帮助。只有最终写入方可以提交普通动作。设备回执、物理效果和独立验收分别记录。
 
 | 目的 | 推荐入口 |

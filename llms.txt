@@ -6,6 +6,7 @@
 
 ## Start
 
+- [Shared suite](https://github.com/genglyu/weftlark/blob/main/benchmarks/README.md) owns tasks, environments, graders and recordings. Build the [Rust participant](examples/rust/grove/shared/README.md) with the optional Grove feature. Keep the frozen Python and C++ repositories unchanged.
 - [Deliberation 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/planning/deliberation-v1.md) protects the time needed after thinking. [Host API](crates/supervision/src/deliberation.rs), [examples](examples/feedback/README.md#思考时间与任务进展) and [matched runs](docs/validation/rehearsal/deliberation.md) separate progress, optional help and confirmed outcomes.
 - [Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/planning/hypothesis-v1.md) checks the same action across possible cases. [Rust API](crates/supervision/src/hypothesis.rs) and [three versions](docs/validation/rehearsal/hypothesis.md) distinguish conditional support from measured success and retention.
 - [Model Revision 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/learning/model-revision-v1.md) limits adaptive queries to a frozen measurement prefix. [Rust supervisor](crates/supervision/src/model_revision.rs) and [paired trials](docs/validation/rehearsal/model-revision.md) separate advice, independent outcomes and lost confirmations.

@@ -93,6 +93,7 @@ check_current() {
     for group in core component view grove wire; do
         cargo build --manifest-path examples/Cargo.toml --locked --release --features "$group" --examples
     done
+    cargo test --manifest-path examples/Cargo.toml --locked --release --features grove --example shared
     cargo test --manifest-path examples/Cargo.toml --locked --release --features core --test slide_probe
     cargo test --manifest-path examples/Cargo.toml --locked --release --features component,wire --test component_membership
     cargo test --manifest-path examples/Cargo.toml --locked --release --features wire \
