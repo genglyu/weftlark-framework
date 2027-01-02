@@ -234,3 +234,111 @@ fn the_measurement_must_answer_this_question() {
         );
     }
 }
+
+fn item(subject: Id, grade: Grade) -> Reading<'static, Finding> {
+    Reading {
+        claim: claim(),
+        capture: id("station.frame"),
+        sources: source("scale", "bench"),
+        value: Finding {
+            subject,
+            grade,
+            until_ns: 200,
+        },
+    }
+}
+
+#[test]
+fn neither_duplication_nor_filtering_can_complete_a_named_roster() {
+    let (a, b) = (id("a"), id("b"));
+    for invalid in [&[][..], &[a, a], &[b, a], &[Id::default()]] {
+        assert_eq!(
+            Completion::new(claim(), TargetScope::Named, invalid, 30).unwrap_err(),
+            CompletionError::InvalidRoster
+        );
+    }
+    let roster = [a, b];
+    let order = Completion::new(claim(), TargetScope::Named, &roster, 30).unwrap();
+    let check = |records: &[Reading<'_, Finding>]| {
+        order.review(121, source("encoder", "zero"), records, None)
+    };
+    for subjects in [[a, a], [b, a], [a, id("c")]] {
+        assert_eq!(
+            check(&subjects.map(|s| item(s, Grade::Pass))),
+            Err(CompletionError::InvalidFindings)
+        );
+    }
+    assert_eq!(
+        check(&[item(b, Grade::Pass)]).unwrap().target,
+        Grade::Unknown
+    );
+    assert_eq!(check(&[item(b, Grade::Fail)]).unwrap().target, Grade::Fail);
+}
+
+#[test]
+fn roster_proof_and_rows_must_belong_to_one_live_snapshot() {
+    let roster = [id("a"), id("b")];
+    let mut c = claim();
+    c.stamp.error_ns = 2;
+    let order =
+        Completion::new(c, TargetScope::Survey { allow_empty: false }, &roster, 30).unwrap();
+    let rows = roster.map(|s| Reading {
+        claim: c,
+        ..item(s, Grade::Pass)
+    });
+    let mut survey = Reading {
+        claim: c,
+        capture: id("survey"),
+        sources: source("scanner", "bench"),
+        value: Inventory {
+            subjects: &roster,
+            until_ns: 150,
+        },
+    };
+    let control = source("encoder", "zero");
+    // 120 ± 2, so the first possible review is 122 and expiry is 148.
+    for (t, grade) in [
+        (121, Grade::Unknown),
+        (122, Grade::Pass),
+        (147, Grade::Pass),
+        (148, Grade::Unknown),
+    ] {
+        assert_eq!(
+            order
+                .review(t, control, &rows, Some(&survey))
+                .unwrap()
+                .target,
+            grade
+        );
+    }
+    survey.claim.proof += 1;
+    let gap = order.review(122, control, &rows, Some(&survey)).unwrap();
+    assert_eq!(
+        (gap.target, gap.basis, gap.passed),
+        (Grade::Unknown, Basis::Unproved, 2)
+    );
+    survey.claim = c;
+    survey.value.subjects = &roster[..1];
+    assert_eq!(
+        order
+            .review(122, control, &rows, Some(&survey))
+            .unwrap()
+            .basis,
+        Basis::Unproved
+    );
+    assert_eq!(
+        order
+            .review(
+                122,
+                control,
+                &[Reading {
+                    claim: c,
+                    ..item(roster[0], Grade::Fail)
+                }],
+                None
+            )
+            .unwrap()
+            .target,
+        Grade::Fail
+    );
+}

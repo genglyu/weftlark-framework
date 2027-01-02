@@ -95,6 +95,15 @@ def standalone(work, env):
     app = feedback / "examples/feedback"
     shutil.copyfile(ROOT / "examples/feedback/Cargo.lock", app / "Cargo.lock")
     cargo(app, cold, "run", "--locked")
+    shutil.copytree(ROOT / "examples/feedback/examples", app / "examples")
+    cases = cargo(app, cold, "run", "--locked", "--example", "completion")
+    assert cases.splitlines()[1:] == [
+        "in_rack\tpass\tnamed\t3\t0\t0",
+        "occluded\tunknown\tnamed\t2\t0\t1",
+        "skipped\tunknown\tnamed\t2\t0\t1",
+        "slipped\tfail\tnamed\t2\t1\t0",
+        "stale\tunknown\tnamed\t2\t0\t1",
+    ]
     assert not (home / "registry").exists()
     print("Core, Grove, Component, Supervision and the feedback app used no registry.")
 

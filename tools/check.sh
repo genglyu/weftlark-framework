@@ -63,6 +63,9 @@ check_current() {
     cargo test --manifest-path crates/Cargo.toml --locked --workspace --release
     cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release
     "$PYTHON" -B protocol/checks/test_feedback.py -- "$bin/example-feedback"
+    cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example completion
+    "$PYTHON" -B protocol/checks/test_completion.py -- "$bin/examples/completion" --check
+    cargo test --manifest-path examples/feedback/Cargo.toml --offline --locked --release --test completion
     cargo build --manifest-path examples/feedback/export/Cargo.toml --locked --release
     "$PYTHON" -B tools/checks/feedback.py "$bin/export-feedback" "$bin/weftlark-replay"
     # Compile each group alone so feature unification cannot hide a missing dependency.

@@ -21,7 +21,7 @@ Expect a header and 14 tab-separated data rows on stdout. Each row describes a n
 | `bias` | 42 | 5 | closed / failure | 控制读到 47 mm，独立量尺发现偏差 |
 | `same` | 42 | 5 | closed / unknown | 验收重新读到 47 mm，仍来自同一只编码器。独立停稳与清场见证支持交还 |
 
-`mm` 是评测者看到的模拟真值。只有工位量尺能绕过控制编码器读取位置。`held` 的位置达标但还不能交还，`missing` 连效果证明也没有。对照[协议里的 14 个应用场景](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/examples/decisions/feedback.md)。这里每拍结束就停，不模拟惯性或消息队列。
+`mm` 是评测者看到的模拟真值。只有工位量尺能绕过控制编码器读取位置。`held` 的位置达标但还不能交还，`missing` 连效果证明也没有。对照[协议里的 14 个应用场景](https://github.com/genglyu/weftlark-protocol/blob/a64449d7b2de9f3d27c04774be70c8477f3d6622/examples/decisions/feedback.md)。这里每拍结束就停，不模拟惯性或消息队列。
 
 ## 自己改一个控制器
 
@@ -40,6 +40,40 @@ Expect a header and 14 tab-separated data rows on stdout. Each row describes a n
 - [Watch](../../crates/supervision/src/progress.rs) 只适用于一个写入对应一次拍后反馈的串行任务。先设剩余距离，再记成功提交的 `Write`。每次只用最新、清楚、未过期且采样下界不早于脉冲结束的观测结算。改善量相对上次达到门槛时的距离累计。三次没有改善或继续运动会超过应用预算时，本例撤销委托。等待不清零预算。最后一拍刚好到位时允许正常完工。阈值、保护与求助策略由应用决定。
 - [Claim](../../crates/supervision/src/evidence.rs) 绑定本次任务、效果证明、被测对象和测量目的。核实原始采集和标定的责任在宿主。`other_roots: None` 表示依赖不完整。`Some(&[])` 只用于传感器与标定已覆盖所有相关根的情形。`calibration` 用不同传感器，但共用错误零点，不能验收位置。无法核实的分项保持未知，已确认的其他违规仍有效。
 - 本例在内存里同步创建模拟证据，场景名只在这一次隔离运行中标识任务。实机宿主还要隔离不同运行、绑定可信来源、持久保存未退出责任、处理进程中断和在途动作。控制回调不能依赖文件写入或等待模型。屏障本身无法证明停稳。
+
+## 没有下一件可抓，是否可以验收
+
+这个[独立示例](examples/completion.rs)只演示验收方怎样检查三支试管的终点记录，不模拟抓取动力学。五个场景都已没有动作候选。使用和滑台相同的两个依赖，无需检出协议。命令从 Rust 仓根运行。
+
+```sh
+cargo run --locked --offline --manifest-path examples/feedback/Cargo.toml --example completion
+cargo test --locked --offline --manifest-path examples/feedback/Cargo.toml --test completion
+```
+
+| 场景 | 第三支试管的证据 | `target` |
+| --- | --- | --- |
+| `in_rack` | 三支各自确认已入架 | `pass` |
+| `occluded`、`skipped` | 被遮挡而缺测、被跳过且没有结论 | `unknown` |
+| `slipped` | 终点确认滑出 | `fail` |
+| `stale` | 先前合格，核实时恰好到期 | `unknown` |
+
+### 接入自己的验收方
+
+1. 从受信工单取得对象，按同一个本地符号表的 `Id` 严格递增排列。点名清单用 `TargetScope::Named`。对“开始时桌上所有试管”用 `Survey { allow_empty: false }` 要求至少一件，另交付独立核实全集的 `Inventory`。事前允许空集才改为 `true`。保持原始清单和当前可抓清单分离。
+2. 用 [Completion::new](../../crates/supervision/src/completion.rs) 冻结本次复核。这里 `Claim.subject` 标识不可变的范围与清单，`Finding.subject` 标识其中一件。验收方从原件取得对象身份、采集和派生链，核对全部依赖根，确定能共同成立的时段。按本地 ID 排序各件结论，可省略缺测项。重复、乱序或额外记录会被拒绝。未知计入原分母。
+3. `review` 可离线复算。真正提交时由有权验收的一方调用 [Completion::verify](tests/completion.rs)，传入受信时钟、本次原件及独立的约束和历史评分。它核对 `Resource::latest_effect()`、委托键与寿命，在同一个资源时刻重新计算目标并提交基础 `Verify`。返回值里的 `target` 只是一项，最终看 `resource.status()`。已核实违规仍优先，交还另查。
+
+**时间反例**　效果采样为 17 ± 2 ns，寿命 10 ns，基础证明到 25 ns 失效。逐件证据却只到 21 ns。20 ns 预览得到通过，21 ns 提交时必须重算为未知。更新证明后不能沿用上一份判定。以执行侧的受信时刻复核，计入处理、传递和等待时间。该同步例未验证硬件时延。
+
+保管清单、核实运行身份、识别虚假来源和处理失联仍由宿主负责。不要让生成动作的程序重建较短的同名工单、给旧图重贴时间或直接向基础接口提交缓存的评分。结构错误时保留原件、继续计时，未证实的退出仍须跟踪。
+
+### 与语言无关的预期对读
+
+有协议子模块和 Python 3.10+ 时可以运行下面的命令。第一组是 [Completion 1](https://github.com/genglyu/weftlark-protocol/blob/a64449d7b2de9f3d27c04774be70c8477f3d6622/profiles/execution/completion-v1.md) 的 17 个具名反例与对照，随后是 4,399 个零至三件的组合。两组有重合。输入不包含预期答案。
+
+```sh
+python3 -B protocol/checks/test_completion.py -- cargo run --quiet --locked --offline --manifest-path examples/feedback/Cargo.toml --example completion -- --check
+```
 
 ## 对照协议预期
 

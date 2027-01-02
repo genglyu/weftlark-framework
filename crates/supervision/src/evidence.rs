@@ -57,24 +57,11 @@ impl Sources<'_> {
 }
 
 impl Claim {
-    /// Run the domain grader only with an applicable measurement whose declared
-    /// dependencies are disjoint from the controller's. Map gaps to Unknown
-    /// for this item and preserve separately established failures and holds.
-    ///
-    /// This is a conservative filter. It cannot authenticate sources, discover
-    /// undisclosed dependencies, establish freshness or certify physical exit.
-    /// Compare large inventories outside the control loop.
-    pub fn grade<T>(
-        &self,
-        control: Sources<'_>,
-        reading: &Reading<'_, T>,
-        evaluate: impl FnOnce(&T) -> Grade,
-    ) -> Result<Grade, Gap> {
+    pub(crate) fn valid(&self) -> bool {
         let s = self.stamp;
-        if self != &reading.claim
-            || self.key.generation == 0
-            || self.proof == 0
-            || ![
+        self.key.generation > 0
+            && self.proof > 0
+            && [
                 self.run,
                 self.key.resource,
                 self.key.task,
@@ -88,11 +75,26 @@ impl Claim {
             ]
             .iter()
             .all(Id::valid)
-            || s.sampled_ns < s.error_ns
-            || s.sampled_ns
+            && s.sampled_ns >= s.error_ns
+            && s.sampled_ns
                 .checked_add(s.error_ns)
-                .is_none_or(|t| t > MAX_TIME)
-        {
+                .is_some_and(|t| t <= MAX_TIME)
+    }
+
+    /// Run the domain grader only with an applicable measurement whose declared
+    /// dependencies are disjoint from the controller's. Map gaps to Unknown
+    /// for this item and preserve separately established failures and holds.
+    ///
+    /// This is a conservative filter. It cannot authenticate sources, discover
+    /// undisclosed dependencies, establish freshness or certify physical exit.
+    /// Compare large inventories outside the control loop.
+    pub fn grade<T>(
+        &self,
+        control: Sources<'_>,
+        reading: &Reading<'_, T>,
+        evaluate: impl FnOnce(&T) -> Grade,
+    ) -> Result<Grade, Gap> {
+        if self != &reading.claim || !self.valid() {
             return Err(Gap::WrongClaim);
         }
         if !reading.capture.valid() {

@@ -206,6 +206,12 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
     pub fn status(&self) -> Status {
         self.s.status
     }
+    /// Latest accepted effect of this delegation, for binding an independent
+    /// inspection to the same proof and sampling interval. It may already be
+    /// stale or predate the last barrier. Verify and Exit retain their guards.
+    pub fn latest_effect(&self) -> Option<Effect> {
+        self.s.effect
+    }
     /// The unconsumed candidate, possibly stale. After a rejected commit
     /// inspect its cause. A new observation clears the candidate. A new
     /// proposal must advance the sequence even if its predecessor never ran.

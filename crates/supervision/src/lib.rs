@@ -3,8 +3,10 @@
 #![no_std]
 #![forbid(unsafe_code)]
 
+mod completion;
 mod evidence;
 mod progress;
 
+pub use completion::*;
 pub use evidence::*;
 pub use progress::*;
