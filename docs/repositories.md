@@ -14,7 +14,7 @@
 
 Rust 是当前主实现。C++ 和 Python 的实现、接口和依赖锁保持冻结。可运行历史版本做对照。总入口[锁定的提交](https://github.com/genglyu/weftlark/blob/main/COMPATIBILITY.md)分别记录各仓实际依赖。Rust 继续前进时，不顺带升级 Python 引用的 Rust 子模块。比较前核实实际版本。
 
-跨语言共用的任务、实验环境配置和判分入口在[总入口](https://github.com/genglyu/weftlark/blob/main/benchmarks/README.md)。本仓保留 Rust 代码、单元测试、历史归档及[参试程序](../examples/rust/grove/shared/README.md)。独立实现可以使用其他策略。按同一程序复刻时要比较逐拍决定。对不同策略分开比较任务效果、确认、资源占用和耗时。符合所选协议是另一项检查。
+跨语言共用的任务、环境、练习配置、参试程序、技能包和[实验记录](https://github.com/genglyu/weftlark/blob/main/reports/README.md)在[总入口](https://github.com/genglyu/weftlark/blob/main/benchmarks/README.md)。本仓只维护 Rust 框架、接口示例与实现测试。新策略在总入口练习和复测。独立实现按共同支持的协议对读，移植同一策略另比较逐拍决定。
 
 ## 命名和依赖方向
 

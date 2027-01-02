@@ -60,11 +60,11 @@
 
 ## 当前已实现的边界
 
-[Rust 扩展宿主](../crates/wire/src/membership/host.rs)处理当前有哪些成员、哪一代参与了哪个组合、离开后还有哪些占用。换一个可用成员不能替旧成员完成交还。若任务要求共同起动，须先匹配[相应的触发端口](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/joint.md)，再逐端查明写入与效果。[工位回放](validation/hotplug/README.md)中有 16 场信号已排空，仍缺少只读时钟与唯一写入端的退出证据。
+[Rust 扩展宿主](../crates/wire/src/membership/host.rs)处理当前有哪些成员、哪一代参与了哪个组合、离开后还有哪些占用。换一个可用成员不能替旧成员完成交还。若任务要求共同起动，须先匹配[相应的触发端口](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/joint.md)，再逐端查明写入与效果。[工位回放](https://github.com/genglyu/weftlark/blob/main/reports/validation/hotplug/README.md)中有 16 场信号已排空，仍缺少只读时钟与唯一写入端的退出证据。
 
 [离线任务组合](https://github.com/genglyu/weftlark-python/blob/main/weftlark/mission.py)给出一个单时钟、串行、内存中的参考账本。它用 `Part` 描述叶子与组，用 `Mission` 固定一次任务，用 `Finding` 验收结果，用 `Survey` 单独核实退出。可信适配器负责把数据绑定到真实来源。上层 `Book.current` 只能增加否决。每个可写资源继续走原有 [Rust 执行框架](framework.zh-CN.md)。任务树只描述同一承诺中的必要成员，先后复用同一底盘的多张工单由应用保留各自的委托和依赖。
 
-[嵌套任务与邻域试验](validation/swarm/README.md)分别检验六个原生量规、合成任务分配以及阻塞反馈。[Collective 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/collective-v1.md)仍负责学习和选择历史。本文没有改动基础协议、工业核准规则或默认行为。当前只声称覆盖了完整任务需要区分的职责与证据，端到端真机系统和普适群体自治仍待验证。
+[嵌套任务与邻域试验](https://github.com/genglyu/weftlark/blob/main/reports/validation/swarm/README.md)分别检验六个原生量规、合成任务分配以及阻塞反馈。[Collective 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/collective-v1.md)仍负责学习和选择历史。本文没有改动基础协议、工业核准规则或默认行为。当前只声称覆盖了完整任务需要区分的职责与证据，端到端真机系统和普适群体自治仍待验证。
 
 ### 研究背景
 

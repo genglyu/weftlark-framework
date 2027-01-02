@@ -1,12 +1,12 @@
 # 织翎框架文档 · Framework guides
 
-[何时重新尝试](../examples/feedback/README.md#reconsideration) · [共享经验的收益和漏做](validation/tray/README.md) · [接收端 API](../crates/supervision/src/reconsideration.rs)
+[何时重新尝试](../examples/feedback/README.md#reconsideration) · [共享经验的收益和漏做](https://github.com/genglyu/weftlark/blob/main/reports/validation/tray/README.md) · [接收端 API](../crates/supervision/src/reconsideration.rs)
 
-[主动观察与动作变化](../examples/feedback/README.md#active-observation) · [不增加硬件的停靠对照](validation/docking/probe.md) · [逐起点反例](validation/docking/probe-twins.csv)
+[主动观察与动作变化](../examples/feedback/README.md#active-observation) · [不增加硬件的停靠对照](https://github.com/genglyu/weftlark/blob/main/reports/validation/docking/probe.md) · [逐起点反例](https://github.com/genglyu/weftlark/blob/main/reports/validation/docking/probe-twins.csv)
 
-[组合多拍测量](../examples/feedback/README.md#evidence-window) · [自主设计取证方案](validation/docking/station.md) · [证据窗口 API](../crates/supervision/src/evidence_window.rs)
+[组合多拍测量](../examples/feedback/README.md#evidence-window) · [自主设计取证方案](https://github.com/genglyu/weftlark/blob/main/reports/validation/docking/station.md) · [证据窗口 API](../crates/supervision/src/evidence_window.rs)
 
-[动作与验收的交叉复核](../examples/feedback/README.md#cross-review) · [两轮对抗与旧任务退步](validation/docking/README.md) · [离线复核 API](../crates/supervision/src/cross_review.rs)
+[动作与验收的交叉复核](../examples/feedback/README.md#cross-review) · [两轮对抗与旧任务退步](https://github.com/genglyu/weftlark/blob/main/reports/validation/docking/README.md) · [离线复核 API](../crates/supervision/src/cross_review.rs)
 
 [从空目录搭建首个闭环](../examples/feedback/README.md) · [观察进展](../crates/supervision/src/progress.rs) · [验收来源](../crates/supervision/src/evidence.rs) · [逐件目标验收](../crates/supervision/src/completion.rs) · [可选审计导出](../crates/wire/src/audit.rs)
 
@@ -30,4 +30,4 @@
 
 ## 判断一份结果是否仍然适用
 
-先看[当前验证入口](validation.zh-CN.md)列出的命令和依赖。需要追溯当时的环境与局限时再用[历史摘录](validation-history.zh-CN.md)和 `validation/<专题>/` 中的原始说明。一次回放的成功只适用于被检查的版本、输入和判据。
+先看[当前验证入口](validation.zh-CN.md)列出的命令和依赖。需要追溯当时的环境与局限时再用[历史摘录](https://github.com/genglyu/weftlark/blob/main/reports/validation-history.zh-CN.md)和 `validation/<专题>/` 中的原始说明。一次回放的成功只适用于被检查的版本、输入和判据。

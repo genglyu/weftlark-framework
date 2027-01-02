@@ -92,10 +92,6 @@ class RepositoryTests(unittest.TestCase):
                 self.fail(f"C++ sources belong in weftlark-cpp: {source}")
             if source.suffix.lower() == ".py":
                 self.assertEqual(parts[0], "tools", source)
-            if parts[:2] == ("docs", "validation"):
-                if len(parts) > 3:
-                    self.assertRegex(parts[2], f"^{KEBAB}$", source)
-                continue  # Historical studies retain their original language probes.
             if parts[0] == "src":
                 self.assertEqual(source.suffix, ".rs", source)
             if source.suffix == ".rs" and parts[:-1] in {("examples",), ("examples", "rust")}:
@@ -107,6 +103,7 @@ class RepositoryTests(unittest.TestCase):
                 self.assertRegex(source.stem, f"^{style}$", source)
 
     def test_guides_and_protocol_paths(self):
+        self.assertFalse((ROOT / "docs/validation").exists(), "publish reports in the hub")
         index = ROOT / "docs/README.md"
         linked = set(targets(index))
         for guide in index.parent.glob("*.md"):
@@ -115,13 +112,8 @@ class RepositoryTests(unittest.TestCase):
                 self.assertIn(guide, linked, f"add {guide.name} to docs/README.md")
         pages = [ROOT / name for name in ENTRIES if name.endswith((".md", ".txt"))]
         pages.extend(p for p in sources() if p.suffix == ".md")
-        # The current group also supports a checkout without archived studies.
-        archive = ROOT / "docs/validation"
-        archived = archive.is_dir()
         for page in pages:
             for path in targets(page):
-                if not archived and path.is_relative_to(archive):
-                    continue
                 self.assertTrue(path.is_relative_to(ROOT) and path.exists(), (page, path))
 
 

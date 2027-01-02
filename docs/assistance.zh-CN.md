@@ -2,7 +2,7 @@
 
 > 下列命令在 Rust 仓运行。独立 Python 读端与跨语言对照分别在 [Python 仓](https://github.com/genglyu/weftlark-python)运行 `tools/check.sh current` 和 `tools/check.sh integration`，详见[版本选择](repositories.md)。
 
-[协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/assistance.md) · [完整样本](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/assistance-example.json) · [Rust 入口](../crates/wire/src/assistance.rs) · [SLAM 离线复核](validation/assistance/README.md)
+[协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/assistance.md) · [完整样本](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/assistance-example.json) · [Rust 入口](../crates/wire/src/assistance.rs) · [SLAM 离线复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/assistance/README.md)
 
 乙车 C 需要换料，先请甲车 D 看一眼料盒。读码的时间窗在 273 ms 关闭，换料动作到 300 ms 才受理。**可以保留“在 271 ms 采用了哪一条结论”，同时要求独立证据说明从那时起料盒一直受控。** 动作端使用自己的新观测，甲的路线单独清退。
 
@@ -82,4 +82,4 @@ fn inspect(
 cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --test assistance
 ```
 
-[专项测试](../crates/wire/tests/assistance.rs)覆盖改时间、换封装、共享来源、保管空档、撤销、实际写入与原组合退出。[跨语言对照](https://github.com/genglyu/weftlark-python/blob/main/tests/native/assistance.py)逐项比较协议仓的合成预期。另见[归档回放](validation/assistance/README.md)，分列主机计时、假定采用和车间仿真结果。两轮同为 113/128 次读端合格，实际命中的场景有 102 轮重合。工单完成数还取决于未整轮完成时另一单的进展。
+[专项测试](../crates/wire/tests/assistance.rs)覆盖改时间、换封装、共享来源、保管空档、撤销、实际写入与原组合退出。[跨语言对照](https://github.com/genglyu/weftlark-python/blob/main/tests/native/assistance.py)逐项比较协议仓的合成预期。另见[归档回放](https://github.com/genglyu/weftlark/blob/main/reports/validation/assistance/README.md)，分列主机计时、假定采用和车间仿真结果。两轮同为 113/128 次读端合格，实际命中的场景有 102 轮重合。工单完成数还取决于未整轮完成时另一单的进展。

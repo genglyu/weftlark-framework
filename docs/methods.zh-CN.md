@@ -1,10 +1,10 @@
 # 推演方法也可以演进
 
-[选择原则](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/methods.md) · [Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) · [Rust 选择器](../src/rehearsal.rs) · [滑台与队列](../examples/rust/wire/method_choice.rs) · [独立复核](validation/methods/README.md)
+[选择原则](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/methods.md) · [Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) · [Rust 选择器](../src/rehearsal.rs) · [滑台与队列](../examples/rust/wire/method_choice.rs) · [独立复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/methods/README.md)
 
 **织翎可以把反复出现的推演问题交给一段更便宜的程序。** 例如，规划器多次询问同一滑台伸出后还剩多少间隙。智能体可以分析任务，提出直线运动的几何公式，给出适用条件和反例。接收者负责核实这些条件和误差界。预测一旦超出程序的能力，可以另选方法、补观测，或放弃本次建议。同一个选择器也可以判断计算作业能否如期完成。
 
-现有的 [MuJoCo 与 PhysX 推演](validation/rehearsal/README.md)仍可用于动力学问题。这里不启动物理引擎。对照的是两种计算安排，也没有让智能体重新编写通用模拟器。
+现有的 [MuJoCo 与 PhysX 推演](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/README.md)仍可用于动力学问题。这里不启动物理引擎。对照的是两种计算安排，也没有让智能体重新编写通用模拟器。
 
 ## 从 Heuristic Learning 借鉴什么
 

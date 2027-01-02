@@ -1,6 +1,6 @@
 # 运行中更换组件
 
-[Component 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/component-v1.md) · [Rust 宿主](../crates/component/src/lib.rs) · [可选安装](installation.zh-CN.md) · [腕部相机示例](../examples/rust/component/wrist.rs) · [运行时对照](validation/components/README.md)
+[Component 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/component-v1.md) · [Rust 宿主](../crates/component/src/lib.rs) · [可选安装](installation.zh-CN.md) · [腕部相机示例](../examples/rust/component/wrist.rs) · [运行时对照](https://github.com/genglyu/weftlark/blob/main/reports/validation/components/README.md)
 
 **应用按名称找服务，真正调用时认准那一次安装。** 相机 A 留下的预览请求不得落到后来接在同一接口的相机 B。预览还没退完时，能继续用另一条独立的定位链。
 

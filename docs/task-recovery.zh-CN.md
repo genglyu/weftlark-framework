@@ -1,6 +1,6 @@
 # 失手后，从现在的现场继续
 
-[Recovery 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/recovery-v1.md) · [Rust 核心](../src/recovery.rs) · [跨实现回放](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_recovery.py) · [搬运盲测](validation/task-recovery/README.md)
+[Recovery 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/recovery-v1.md) · [Rust 核心](../src/recovery.rs) · [跨实现回放](https://github.com/genglyu/weftlark-protocol/blob/main/checks/test_recovery.py) · [搬运盲测](https://github.com/genglyu/weftlark/blob/main/reports/validation/task-recovery/README.md)
 
 **一次动作失败后，先问原目标是否仍能实现。** 假设工单要求把指定零件完好交付。夹爪在途中失去接触，已经走过的路和物体的新位置都属于当前现场。原先“正在持有零件”的判断失效。此前已核实的工单身份仍可用来找目标，却不能证明地上的零件就是它。若工单还要求全程不落地，确认掉落时原工单已失败。之后捡回有价值，可以另立善后任务。
 
@@ -49,7 +49,7 @@ python3 -B protocol/checks/test_recovery.py -- target/release/weftlark-recovery
 
 ## 接收端怎样检查作者的提案
 
-在[可运行的搬运示例](../examples/rust/wire/recover_pick.rs)中，[宿主](https://github.com/genglyu/weftlark-python/blob/main/docs/validation/task-recovery/gated.py)把五次新观察、原委托约束和本机模拟许可送给 Rust。Rust 端只接受核对过的流程版本，按观测独立算出应有的接触点、夹力与速度。模拟器在首次重新接近前询问接收端，此后每个动作仍要对照选定的参数。流程继续负责选择何时观察与停止。接收端另查覆盖范围和剩余预算，不能让流程自己填写许可。参见[复现方法](validation/task-recovery/reproduce.md)。
+在[可运行的搬运示例](../examples/rust/wire/recover_pick.rs)中，[宿主](https://github.com/genglyu/weftlark-python/blob/main/docs/validation/task-recovery/gated.py)把五次新观察、原委托约束和本机模拟许可送给 Rust。Rust 端只接受核对过的流程版本，按观测独立算出应有的接触点、夹力与速度。模拟器在首次重新接近前询问接收端，此后每个动作仍要对照选定的参数。流程继续负责选择何时观察与停止。接收端另查覆盖范围和剩余预算，不能让流程自己填写许可。参见[复现方法](https://github.com/genglyu/weftlark/blob/main/reports/validation/task-recovery/reproduce.md)。
 
 示例中的对象只有一个，接触和位置观测有事前约定的精度，移动前能逐步串行核实。仅这个台架使用固定的五项检查、计时和载荷公式。其他实现可用自己的领域验证器和成本上界。
 
@@ -67,13 +67,13 @@ python3 -B protocol/checks/test_recovery.py -- target/release/weftlark-recovery
 
 例如物件距目标还剩 44 mm。用百万分之一为单位，当前读数 `[580000,670000]`，承载门槛为 310523，衰减上限为每毫米 30000，下限为 10000。单看当前，这个条件只覆盖 8 mm。若在 36 mm 前也记录了相同区间，并且整段过程可比，最坏终点升至 470000，能覆盖 44 mm。8 mm 不能作为移动指令，470000 也不能证明物件已交付。
 
-[接收端程序](../examples/rust/wire/recover_evidence.rs)固定一版流程，从宿主提取的观测独立计算方案和要求。`model=false` 或证据冲突时返回未知，输入格式不合法时返回 `null`。模型及原件要由宿主核实，不能接受提案者自己声称的 `model=true`。[配对复测](validation/recovery-evidence/README.md)保留了未来突变、缺少历史和错失的旧成功。框架不自动采用这个模型。
+[接收端程序](../examples/rust/wire/recover_evidence.rs)固定一版流程，从宿主提取的观测独立计算方案和要求。`model=false` 或证据冲突时返回未知，输入格式不合法时返回 `null`。模型及原件要由宿主核实，不能接受提案者自己声称的 `model=true`。[配对复测](https://github.com/genglyu/weftlark/blob/main/reports/validation/recovery-evidence/README.md)保留了未来突变、缺少历史和错失的旧成功。框架不自动采用这个模型。
 
-在后续的[自主设计试验](validation/recovery-discovery/README.md)中，作者把部分未解决的问题编成上报分支。比较流程时要另问，报告是在失手前还是事后，报告时是否还持有物件，有没有得到可用答复。只给上报总数会把提前避免危险和已经掉落后的求助混在一起。
+在后续的[自主设计试验](https://github.com/genglyu/weftlark/blob/main/reports/validation/recovery-discovery/README.md)中，作者把部分未解决的问题编成上报分支。比较流程时要另问，报告是在失手前还是事后，报告时是否还持有物件，有没有得到可用答复。只给上报总数会把提前避免危险和已经掉落后的求助混在一起。
 
 ## 一次额外观察能解决什么
 
-在[配对试验](validation/recovery-pairs/README.md)里，两个物件在搬运前给出了完全相同的公开记录。如果一个程序在两边都决定停止，它可以减少掉落，却仍不知道哪个物件可以交付。若程序得到了不同读数，在一边继续而在另一边停止，仍要看第二件物品停在哪里、谁继续承重，以及还有没有可用的交接方案。
+在[配对试验](https://github.com/genglyu/weftlark/blob/main/reports/validation/recovery-pairs/README.md)里，两个物件在搬运前给出了完全相同的公开记录。如果一个程序在两边都决定停止，它可以减少掉落，却仍不知道哪个物件可以交付。若程序得到了不同读数，在一边继续而在另一边停止，仍要看第二件物品停在哪里、谁继续承重，以及还有没有可用的交接方案。
 
 接收端可在[同一个问题](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/discrimination.md)下区分三个步骤。
 
@@ -83,7 +83,7 @@ python3 -B protocol/checks/test_recovery.py -- target/release/weftlark-recovery
 
 例如程序移出 1 mm 后发现滑移，想退回原处松夹。`Checks::fallback` 需要原处仍能接住物件、允许松夹、退回路上也能持续承重的证据。来回各 1 mm 应按 2 mm 计算损耗。若读数没有变化，仍需检查会让余程失手的变化能否藏在仪器的舍入误差内。这两项都应在移出之前评估。实际松夹、独立接收与释放资源另行验收。
 
-在[重新设计试移的仿真](validation/recovery-revision/README.md)中，同一工单试移 2 mm 后仍有两种相容情形。新程序根据承载余量选择约 7.36 mm，读回位移，再读表面，才区分了续行和求助。这里有三件值得在流程换版时逐项复核的事。
+在[重新设计试移的仿真](https://github.com/genglyu/weftlark/blob/main/reports/validation/recovery-revision/README.md)中，同一工单试移 2 mm 后仍有两种相容情形。新程序根据承载余量选择约 7.36 mm，读回位移，再读表面，才区分了续行和求助。这里有三件值得在流程换版时逐项复核的事。
 
 1. **保存取证方法。** 记录选择距离的依据、允许的最大暴露、先后读取的通道和仍相容的解释。只共享一个“移 7.36 mm”的常数，会丢失它在这个工单上成立的条件。
 2. **保留旧分支的适用范围。** 允许作者参考旧程序。计划在接手时按可见历史选择版本，重新核对该版本依赖的原件与许可。把局部改动、旧成功的逐件退步、选择改变带来的收益分开报告。
@@ -93,7 +93,7 @@ python3 -B protocol/checks/test_recovery.py -- target/release/weftlark-recovery
 
 ## 怎样按现场选择补救分支
 
-[持物求助和终检的同预算复测](validation/recovery-exit/README.md)里，三个新流程都为最终验收留了两次读取的费用，旧成功却有退步。按前次失败发生在哪一步选择已复核的旧流程，能保留两批各 16 个旧成功。分流只看当时可得的历史，接收端仍要打开该次原件。以下做法可用于接入评审。
+[持物求助和终检的同预算复测](https://github.com/genglyu/weftlark/blob/main/reports/validation/recovery-exit/README.md)里，三个新流程都为最终验收留了两次读取的费用，旧成功却有退步。按前次失败发生在哪一步选择已复核的旧流程，能保留两批各 16 个旧成功。分流只看当时可得的历史，接收端仍要打开该次原件。以下做法可用于接入评审。
 
 | 当前现场 | 选择方案前需要的事实 | 仍需独立核实 |
 | --- | --- | --- |

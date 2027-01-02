@@ -1,6 +1,6 @@
 # 给正在运行的应用增加能力
 
-[接入口约定](https://github.com/genglyu/weftlark-protocol/blob/main/guides/extensions.md) · [端口文件](https://github.com/genglyu/weftlark-protocol/blob/main/guides/extensions-ports.json) · [Rust 宿主](../../crates/wire/src/membership/host.rs) · [运行记录与限制](../../docs/validation/hotplug/README.md)
+[接入口约定](https://github.com/genglyu/weftlark-protocol/blob/main/guides/extensions.md) · [端口文件](https://github.com/genglyu/weftlark-protocol/blob/main/guides/extensions-ports.json) · [Rust 宿主](../../crates/wire/src/membership/host.rs) · [运行记录与限制](https://github.com/genglyu/weftlark/blob/main/reports/validation/hotplug/README.md)
 
 本例组合本仓的 Cargo 应用和 [Python 仓的两个外部控制程序](https://github.com/genglyu/weftlark-python/tree/main/examples/hotplug)。应用需要把滑块移到 6 mm。它只指定端口、工位和时限。运行期间可以加入另一种控制程序、撤下原来的成员，再以同名新代次接入。应用进程保持运行。模拟电机的每次写入都经过 Rust 执行端。
 
@@ -48,7 +48,7 @@ printf '%s\n' "$out/flow.html"
 2. 每次到达还能阻止使用的时刻，先处理同拍的目录变动。进入 `access` 回调后，按已绑定的路径逐项索取连续证据。只遍历已收到的报告会漏掉沉默的端口。这里假设所有选中的端口都要持续有效，实际接入按端口和任务的约定区分持续依赖与历史输入。
 3. 分别保存 `access`、`health`、`veto` 和 `actual`。目录拒绝时 `health=null`，表示未检查。缺少连续证据时 `health=unknown`，原组合不得继续。换代或重新收到健康报告都不能补齐过去的空窗。
 
-这是[合成接入与归档复核](../../docs/validation/hotplug/dependencies.md)。本例的 `pass` 只通过了目录和独立监视两项检查。没有执行许可或设备写入。真实写入端仍须核实平台约束、委托、撤销、时限与检查到使用的间隔。
+这是[合成接入与归档复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/hotplug/dependencies.md)。本例的 `pass` 只通过了目录和独立监视两项检查。没有执行许可或设备写入。真实写入端仍须核实平台约束、委托、撤销、时限与检查到使用的间隔。
 
 ## 最后检查与不可撤回之间的空窗
 
@@ -61,7 +61,7 @@ python3 -B tools/write_gap_view.py "$out/five.jsonl" "$out/gap.html"
 printf '%s\n' "$out/gap.html"
 ```
 
-看工位 1 的默认情景。初查在 7 ms，假定 8 ms 写入，共用源恰在 8 ms 失效，通知晚 1 ns。此时重读目录仍能访问，即时互锁已经否决。选择故障提前或推迟 1 ns 的相邻情景，分别看同拍登记和写后失效。所有 `actual` 均为 `null`。详见[判断条件和机群对照](../../docs/validation/hotplug/write-gap.md)。
+看工位 1 的默认情景。初查在 7 ms，假定 8 ms 写入，共用源恰在 8 ms 失效，通知晚 1 ns。此时重读目录仍能访问，即时互锁已经否决。选择故障提前或推迟 1 ns 的相邻情景，分别看同拍登记和写后失效。所有 `actual` 均为 `null`。详见[判断条件和机群对照](https://github.com/genglyu/weftlark/blob/main/reports/validation/hotplug/write-gap.md)。
 
 五工位和机群对照仅在成员与当前连续性核对之外，调用 [`GuardMode::Atomic.covers`](../../src/usage/guard.rs) 判断读写间隔是否为零。回放里的“即时互锁”只能否决当拍，不承诺在后续时段持续保护。样例没有执行完整的 Use 2 `GuardedAttempt` 检查，没有发出许可或写入指令。
 

@@ -104,4 +104,4 @@ cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --rel
 python3 -B protocol/conformance.py --use2 -- target/release/weftlark-use --use2
 ```
 
-[一致性与宿主复核](validation/usage/README.md)检查字段、判定、成员换代及关闭行为。[共享时钟反例](validation/hotplug/write-gap.md)另行检验目录迟报的影响，全部保留 `actual=null`。
+[一致性与宿主复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/usage/README.md)检查字段、判定、成员换代及关闭行为。[共享时钟反例](https://github.com/genglyu/weftlark/blob/main/reports/validation/hotplug/write-gap.md)另行检验目录迟报的影响，全部保留 `actual=null`。

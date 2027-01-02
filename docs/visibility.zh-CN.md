@@ -2,7 +2,7 @@
 
 > 下列命令在 Rust 仓运行。独立 Python 读端与跨语言对照分别在 [Python 仓](https://github.com/genglyu/weftlark-python)运行 `tools/check.sh current` 和 `tools/check.sh integration`，详见[版本选择](repositories.md)。
 
-[协议与样本](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility.md) · [无分配核心](../src/visibility.rs) · [档案复核](../crates/wire/src/visibility.rs) · [Use 2 宿主](use2.zh-CN.md) · [SLAM 合成归档](validation/visibility/README.md)
+[协议与样本](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility.md) · [无分配核心](../src/visibility.rs) · [档案复核](../crates/wire/src/visibility.rs) · [Use 2 宿主](use2.zh-CN.md) · [SLAM 合成归档](https://github.com/genglyu/weftlark/blob/main/reports/validation/visibility/README.md)
 
 C 在门口失去定位。E 的位置估计可以帮助 E 判断自己有没有挡住视线。只有 C 在视线改变后重新取得的本机观测，才用于本例的复归判定。**让路任务由谁接下、谁还占用通道和 C 是否已经复归分别记录。** 每个接入方都要保留原来的运动控制、工位见证和本机验收。
 

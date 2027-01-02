@@ -2,13 +2,13 @@
 
 [体系设计](architecture.zh-CN.md) · [通信边界](https://github.com/genglyu/weftlark-protocol/blob/main/guides/transport.md) · [学习记录](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md)
 
-接入路线见[织翎怎样接入编码智能体](robo-harness.zh-CN.md)。其中比较 Pi RPC 与 dsh ACP，说明何时使用 Cordis、怎样隔离作者和执行端，以及[握手、模拟控制与模型调参](validation/harness/README.md)分别验证了什么。
+接入路线见[织翎怎样接入编码智能体](robo-harness.zh-CN.md)。其中比较 Pi RPC 与 dsh ACP，说明何时使用 Cordis、怎样隔离作者和执行端，以及[握手、模拟控制与模型调参](https://github.com/genglyu/weftlark/blob/main/reports/validation/harness/README.md)分别验证了什么。
 
 **织翎提供最小的运行与评估接口，也可以接入已有的机器人智能体工作区。** 使用者可以只用一组固定技能。也可以让智能体查看机器人的能力、读取当时可用的证据、编写替代方案、试跑和比较，再把通过复测的局部技能交给独立执行端。外部任务板、智能体开发环境和训练基础设施仍可各自选择。
 
 ## 模型怎样进入反馈回路
 
-[用代码演进技能](https://github.com/genglyu/weftlark-protocol/blob/main/guides/programs.md)把智能体的发现成本与局部运行成本分开。模型可以写观测器、状态机、求助规则、仿真工具和参数搜索器。接收端分别核对哪些内容会进入控制周期、哪些只用于练习、哪些能独立反驳成功主张。见[程序搜索与学习型策略的研究资料](https://github.com/genglyu/weftlark-protocol/blob/main/research/program-sources.md)和[转笔表格改版反例](validation/programs/README.md)。
+[用代码演进技能](https://github.com/genglyu/weftlark-protocol/blob/main/guides/programs.md)把智能体的发现成本与局部运行成本分开。模型可以写观测器、状态机、求助规则、仿真工具和参数搜索器。接收端分别核对哪些内容会进入控制周期、哪些只用于练习、哪些能独立反驳成功主张。见[程序搜索与学习型策略的研究资料](https://github.com/genglyu/weftlark-protocol/blob/main/research/program-sources.md)和[转笔表格改版反例](https://github.com/genglyu/weftlark/blob/main/reports/validation/programs/README.md)。
 
 **语言模型可以直接给数值、编写生成数值的程序，也可以决定下一次最值得观察什么。** 这三种工作可以由同一个模型在一次任务中轮流完成。任务板给目标，织翎内的规划与注意力仲裁决定投入多少算力、现在向谁求助。模型的身份不决定它拥有哪个执行资源。
 
@@ -26,7 +26,7 @@
 
 ### 让模型设计下一次试验
 
-在[关节方向试验](validation/attention/README.md)中，正常肩关节受到外力，第一步也能表现得像反装。两组起始图像、命令和第二帧完全一样。上层有三个不同的交付物。
+在[关节方向试验](https://github.com/genglyu/weftlark/blob/main/reports/validation/attention/README.md)中，正常肩关节受到外力，第一步也能表现得像反装。两组起始图像、命令和第二帧完全一样。上层有三个不同的交付物。
 
 1. 提出能解释记录的候选原因。单次动作预测被否定，只证明这次预期与实测不符。
 2. 写一个程序，比较多个获准动作在不同假设下可能看见的结果。只有预测差异超过误差范围，才把相应动作作为试验候选。执行端仍可拒绝。
@@ -36,19 +36,19 @@
 
 ### 实际调用 Codex 时谁负责什么
 
-[真实请求与重放](validation/codex/README.md)把模型放在两个位置。局部技能发现动作与预测矛盾，监督进程把当时两张图和具体问题交给 Codex。返回的方向假设要经过时限检查、重新取像和局部复核。高层看不到等待期间移动后的目标，恢复时由局部按当前目标重算。外部任务板不用运行模型，也不能借回复取得写入权。
+[真实请求与重放](https://github.com/genglyu/weftlark/blob/main/reports/validation/codex/README.md)把模型放在两个位置。局部技能发现动作与预测矛盾，监督进程把当时两张图和具体问题交给 Codex。返回的方向假设要经过时限检查、重新取像和局部复核。高层看不到等待期间移动后的目标，恢复时由局部按当前目标重算。外部任务板不用运行模型，也不能借回复取得写入权。
 
 另一条路径容许作者花更长时间读轨迹，写出能拟合新机体的程序。生成物先按数据保存。受信一侧核对经过审阅的代码，隔离试跑，交付有版本的候选。机体自己的提供方负责练习和选择。试练费用属于学习预算，运行时每一拍的费用另计。记录“没有合格候选”“执行后求助”“执行失败却未求助”三种结局，才能判断投入更多练习是否值得。
 
-当身体条件反复变化时，[局部技能可以留存多个版本](validation/codex/local.zh-CN.md#复练成功后也要保留旧版本)。工作区保留工具和交付历史，局部保留表与匹配条件。使用已授权动作的响应检查适用范围，比较各版本能否解释实际观测，必要时请求更多证据。一次诊断也会引起运动，必须单独验证其代价和结果。
+当身体条件反复变化时，[局部技能可以留存多个版本](https://github.com/genglyu/weftlark/blob/main/reports/validation/codex/local.zh-CN.md#复练成功后也要保留旧版本)。工作区保留工具和交付历史，局部保留表与匹配条件。使用已授权动作的响应检查适用范围，比较各版本能否解释实际观测，必要时请求更多证据。一次诊断也会引起运动，必须单独验证其代价和结果。
 
-作者还可以交付[判断旧技能是否仍然适用的程序](validation/codex/guard/README.md)。在滑台试验中，作者知道机构类型与验收要求，局部程序只收到目标、既定指令与截至当时的读数。每拍可提出中断和事后复练两个请求。中断由当次监督处理，复练只取退出时的判断。程序不能给自己授权、取消平台限制或给自己的动作打分。原始交付、接口失败、后续修正和采用的版本分别保存。
+作者还可以交付[判断旧技能是否仍然适用的程序](https://github.com/genglyu/weftlark/blob/main/reports/validation/codex/guard/README.md)。在滑台试验中，作者知道机构类型与验收要求，局部程序只收到目标、既定指令与截至当时的读数。每拍可提出中断和事后复练两个请求。中断由当次监督处理，复练只取退出时的判断。程序不能给自己授权、取消平台限制或给自己的动作打分。原始交付、接口失败、后续修正和采用的版本分别保存。
 
 ### 由任务的时限决定能不能让模型逐步控制
 
 从当前时刻算起，可用时间取观测剩余有效期、委托剩余时间和最晚可干预时间中的最小值。采集、传输、排队、推理、生成程序、最终检查和动作生效里尚未完成的部分都要计入。没有可靠上界时不能承诺按时完成。固定技能可以在原委托内继续工作，或者按平台定义退出。迟到的答案可以供复盘和重规划，不能补发给过去的状态。具体交接见 [Transition 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/transition-v1.md)。
 
-[双关节臂的逐帧记录](validation/visual/README.md)有两种实际交互。一场由本次 Codex 会话逐步给数值，另一场从一步数值开始，在运行中写出视觉反馈程序，再由程序提出数值。仿真允许停表。在线写程序和持续满足设备时限是两项独立能力。程序的输出即使能在当前任务里使用，程序也尚未获得以后自动装载的资格。
+[双关节臂的逐帧记录](https://github.com/genglyu/weftlark/blob/main/reports/validation/visual/README.md)有两种实际交互。一场由本次 Codex 会话逐步给数值，另一场从一步数值开始，在运行中写出视觉反馈程序，再由程序提出数值。仿真允许停表。在线写程序和持续满足设备时限是两项独立能力。程序的输出即使能在当前任务里使用，程序也尚未获得以后自动装载的资格。
 
 ### 公开演示与研究对照
 
@@ -76,7 +76,7 @@
 
 [Agensh](https://github.com/microsoft/Agensh) 把单个 coding harness 与多人共享进度、认领工作和合并成果分开。织翎可采用同样的分工。单个工作区就能开始，多个工作区可从同一选择并行提出相互矛盾的解法，保留各自的工具与证据。某个分支获选后，其余分支要与新基线重新比较。进度消息、合并代码和多个模型一致赞成均不能证明机器人已完成任务。
 
-**求助和技能改进有两个入口。** 局部程序发现异常时，可以在当前权限和时限内求助。独立验收后来发现异常时，可以另开一项分析任务。第二个入口很重要。若把“没有求助”当作熟练，学习器很容易奖励不敏感的监测器。[实测](validation/authoring/README.md)中，最重一组有四次新动作结束后位置不合格，三张表都无法解决，局部程序均没有报警。复测方据此重新提供轨迹，用旧工具做出新表。
+**求助和技能改进有两个入口。** 局部程序发现异常时，可以在当前权限和时限内求助。独立验收后来发现异常时，可以另开一项分析任务。第二个入口很重要。若把“没有求助”当作熟练，学习器很容易奖励不敏感的监测器。[实测](https://github.com/genglyu/weftlark/blob/main/reports/validation/authoring/README.md)中，最重一组有四次新动作结束后位置不合格，三张表都无法解决，局部程序均没有报警。复测方据此重新提供轨迹，用旧工具做出新表。
 
 ## 怎样接入一个 coding harness
 
@@ -93,7 +93,7 @@
 
 `export` 创建独立的任务快照。`reference` 可以从旧交付中挑选材料。`receive` 对实际字节重算摘要，分别由 Python 和 Rust 核对原委托和当前选择，保存不可变来源。这个离线检查不解释程序。局部提供者另按约定解析作品、检查预算和限制。识别不了的作品可以留待另一项设计或构建审查。默认版本仍由 [Learning 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md) 管理。
 
-工作区约定、提示词和目录位置不能保证隔离。运行编程智能体的宿主负责限制可见文件、进程、网络、资源和可用凭据。独立验收、保留集、选择历史和设备写入端留在接收侧。正式评测还要单独验证作者确实无权读取保留资料或改写验收器。参见[交互使用与无模型复现](validation/authoring/README.md)。
+工作区约定、提示词和目录位置不能保证隔离。运行编程智能体的宿主负责限制可见文件、进程、网络、资源和可用凭据。独立验收、保留集、选择历史和设备写入端留在接收侧。正式评测还要单独验证作者确实无权读取保留资料或改写验收器。参见[交互使用与无模型复现](https://github.com/genglyu/weftlark/blob/main/reports/validation/authoring/README.md)。
 
 ## 两项同名研究
 
@@ -103,7 +103,7 @@
 
 两个项目有各自的接口和证据。这里的对应关系分别说明可替换的职责。对具体软件声明兼容时须列出版本、能力范围和实测路径。
 
-[与公开客户端的接口验证](validation/roboharness/README.md)限定在第一项的 Dex v1 位置控制。两个原版 SDK、原版 MuJoCo 评估器和自建服务在合成 26、28、52 轴台架各完成四次提交。独立任务验收仍为未知。没有在正式基准任务中测量成功率。
+[与公开客户端的接口验证](https://github.com/genglyu/weftlark/blob/main/reports/validation/roboharness/README.md)限定在第一项的 Dex v1 位置控制。两个原版 SDK、原版 MuJoCo 评估器和自建服务在合成 26、28、52 轴台架各完成四次提交。独立任务验收仍为未知。没有在正式基准任务中测量成功率。
 
 ## 一套逻辑，三种独立的替换
 
@@ -132,6 +132,6 @@
 
 [OpenVLA](https://openvla.github.io/) 以视觉与语言为条件生成动作。[Hi Robot](https://www.pi.website/research/hirobot) 将高层语义推理和低层快速动作策略分开。织翎允许任一层使用这些模型，也允许模型或者搜索程序仅参与最初的策略发现。
 
-[接球试验与留出条件](validation/catch/README.md)验证了下面的接口。接球时可以从练习中选取少量感觉条件和预设抓握时序。触发后不必每拍重建球的三维轨迹。超出等待期限、信号不可信、动作时机已过或缺少接稳证据时重新请求注意力。低层仍须遵守有效期并接受平台否决。关掉高层后正常条件下能否独立完成、异常时是否仍能发现失败，分别检验两项能力。
+[接球试验与留出条件](https://github.com/genglyu/weftlark/blob/main/reports/validation/catch/README.md)验证了下面的接口。接球时可以从练习中选取少量感觉条件和预设抓握时序。触发后不必每拍重建球的三维轨迹。超出等待期限、信号不可信、动作时机已过或缺少接稳证据时重新请求注意力。低层仍须遵守有效期并接受平台否决。关掉高层后正常条件下能否独立完成、异常时是否仍能发现失败，分别检验两项能力。
 
 高层调用次数、低层传感器采集、传输量、解释输入的计算量和模拟物理成本要分别计量。只看全帧图像中的一个点不能证明相机功耗下降。使用仿真单点测量也不能替代带曝光、噪声和遮挡的真实相机测试。

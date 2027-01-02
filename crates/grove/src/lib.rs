@@ -11,6 +11,7 @@ use weftlark::Id;
 
 pub mod abstraction;
 pub mod empirical;
+pub mod practice;
 
 /// Inclusive final tick. Both processed events and simultaneous pending work
 /// have independent limits, including events scheduled at the current tick.

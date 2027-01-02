@@ -2,11 +2,19 @@
 
 > 下列命令在 Rust 仓运行。独立 Python 读端与跨语言对照分别在 [Python 仓](https://github.com/genglyu/weftlark-python)运行 `tools/check.sh current` 和 `tools/check.sh integration`，详见[版本选择](repositories.md)。
 
-[体系设计](architecture.zh-CN.md) · [表征复核](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md) · [内部推演](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) · [Rust 接口](../crates/grove/src/lib.rs) · [分道盲测与复现](validation/grove/README.md)
+[体系设计](architecture.zh-CN.md) · [表征复核](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/abstraction-v1.md) · [内部推演](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) · [Rust 接口](../crates/grove/src/lib.rs) · [分道盲测与复现](https://github.com/genglyu/weftlark/blob/main/reports/validation/grove/README.md)
 
 **枝境是织翎的策略推演器。** 它研究在什么条件下采用哪种方针。例如，信息不全时先观察还是先行动，运力紧张时怎样分工，局部失败后何时重试、改道或求助。用离散事件表达可见信息、可选行动、资源占用、代价和结果，就可以从同一起点比较多种方针，并找出让原有选择失效的条件。
 
 名字取自群鸟衔枝筑巢。我们把“同一情境，换一条决策分支试试”做成可以复演的短场景。首篇《衔枝归巢》的规则、织鸟、巢和交互图形由本项目设计。[教学模拟的启发与相关研究](https://github.com/genglyu/weftlark-protocol/blob/main/research/references.md#abstraction)单独列出。名称为项目工作名。
+
+## 让参与者通过尝试形成程序
+
+[`Practice<S>`](../crates/grove/src/practice.rs) 是可选的离线探索器。宿主给出一个可重置的离散世界、固定动作表、允许观测的状态键、练习预算和独立验收。观察者可以把相对时间纳入状态。实验条件和动作表改变时另建图。示例、配置、学习结果和反例由[项目总入口](https://github.com/genglyu/weftlark/blob/main/benchmarks/practice/README.md)维护。
+
+用 `record` 保存每次尝试后实见的后继、明确失败、未知或经外部核实的完成。若耗尽预算后没有再观察的机会，应保留截断记录，不能凭空补一个失败后继。同一键和动作出现互斥结果后，当前图不再用这条边。`suggest` 按广度优先找到下一处未尝试的动作或已观察到的完成路径，同长度按菜单顺序打破平局。没有路径只说明图内缺少依据。
+
+`candidate` 从指定起点提取局部规则，允许拼接不同次尝试。应用必须在独立重置的环境中复核整条路径，再另测未参与选择的条件。这种方法容易受状态混淆和组合规模影响。宿主负责限制内存、时长和练习次数。探索器不参与实时回调，也不分发写入权。
 
 ## 哪些问题交给物理仿真
 
@@ -35,13 +43,13 @@
 3. `estimate` 对每个不同的联合结果调用一次纯评分函数，按原频数加权。输入的条件版本必须仍然吻合。例如 `model.estimate(&scope, |ticks, requests| …)`。模型按样本计数，无法保留每个起点与另一程序的配对差值。需要配对分析时保留原行。
 4. 同范围复核可用 `check_holdout` 拒绝起点复用。它只检查标识，不能证明独立。换引擎要单列对照。若必须保证每次都能满足某个上界，还需[单独的覆盖依据](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/methods.md)。离线模型没有写入权限。
 
-[双引擎存档复核](validation/grove/rail.md)中，平均耗时和平均求助数都达标，逐场同时达标却只有 3/8。这个差异直接影响应该保留哪些参数。
+[双引擎存档复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/grove/rail.md)中，平均耗时和平均求助数都达标，逐场同时达标却只有 3/8。这个差异直接影响应该保留哪些参数。
 
 以[《雾谷接力》的规则](../examples/crossing/src/lib.rs)为例，逆风时携桥、到岸、交付各用一拍，断桥处展开不另计时，正好赶上三拍期限。**如果展开还要一拍**，遇断桥就要四拍，原先“两种桥况都能按期”的结论随即失效。这里能推出的是方针对展开耗时的要求。实际结构能否按时展开并承载，仍要另验。这个假设变化只用于说明边界。
 
 ## 亲自改一次决定
 
-第二个世界[《雾谷接力》](../examples/crossing/README.md)允许在途中介入。默认双岔雾，先用原策略直走，再从同一起点派侦察鸟。切到逆风口，看侦察的额外一拍怎样改变选择。只想比较结果，也可直接运行 `cargo run --manifest-path examples/crossing/Cargo.toml --locked --release -- --batch`。两条路径使用同一个 Rust 世界。三维渲染器可关闭，[面板插件](interaction.zh-CN.md)可单独使用。见[按期结果与跨端复核](validation/grove/interaction.md)。
+第二个世界[《雾谷接力》](../examples/crossing/README.md)允许在途中介入。默认双岔雾，先用原策略直走，再从同一起点派侦察鸟。切到逆风口，看侦察的额外一拍怎样改变选择。只想比较结果，也可直接运行 `cargo run --manifest-path examples/crossing/Cargo.toml --locked --release -- --batch`。两条路径使用同一个 Rust 世界。三维渲染器可关闭，[面板插件](interaction.zh-CN.md)可单独使用。见[按期结果与跨端复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/grove/interaction.md)。
 
 ## 回放《衔枝归巢》
 

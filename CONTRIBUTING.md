@@ -18,13 +18,13 @@
 | [bindings/](bindings) | Rust 编写的薄桥接，例如面向 CPython 的 [PyO3 模块](bindings/python/Cargo.toml)。外部宿主的运行时、所有权与错误传播在接入说明中列出 |
 | [examples/](examples/README.md) | Rust 示例按 `rust/<feature>/` 注册。独立应用保留自己的清单、资源和依赖。网页资源只属于可选界面 |
 | [tests/](tests)、[tools/](tools) | 前者是 Rust 集成测试。后者存放开发命令、检查器、生成器与验证工具。工具不回流成运行库依赖 |
-| [docs/](docs/README.md) | 按主题维护接入方法和设计决定。验证材料去 `docs/validation/<topic>/`。生成的 [OpenAPI](docs/openapi.json) 通过 [导出器](tools/export_reference.py) 更新 |
+| [docs/](docs/README.md) | 按主题维护接入方法和设计决定。实验材料统一保存在[总入口](https://github.com/genglyu/weftlark/blob/main/reports/README.md)。生成的 [OpenAPI](docs/openapi.json) 通过 [导出器](tools/export_reference.py) 更新 |
 
 首次应用参考[滑台](examples/feedback/README.md)。[监督库](crates/supervision/Cargo.toml)只依赖核心。可选的[审计导出](examples/feedback/export/Cargo.toml)另用一份清单，保留空缓存启动路径。
 
 **新增目录的判断。** 核心责任有现成模块时优先扩展该模块。可独立安装、可替换或引入额外运行依赖的功能单独建可选包。独立语言实现使用[各自的仓库](docs/repositories.md)，分别维护源码、清单、测试和支持声明。只做跨语言调用的代码进 `bindings/<target>/`。没有可运行内容时只记录路线图。根目录只保留构建入口、包目录、公共治理文件和导航。新增根职责要更新本表和[结构检查](tools/checks/layout.py)。
 
-**保持构建方向。** 下游应用选择组件，组件按需依赖核心。新特性声明谁启用、资源代价、关闭方式及缺失时的回答。可选依赖留在独立清单和相应锁文件。运行代码不从 `docs/validation` 导入实现。默认构建无需网络、仿真器、桌面或协议检出。
+**保持构建方向。** 下游应用选择组件，组件按需依赖核心。新特性声明谁启用、资源代价、关闭方式及缺失时的回答。可选依赖留在独立清单和相应锁文件。运行代码不从 总入口的实验目录 导入实现。默认构建无需网络、仿真器、桌面或协议检出。
 
 ## 选择变更流程
 

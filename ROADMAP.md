@@ -18,7 +18,7 @@ The framework implements the language-independent protocol. The priorities below
 
 | 语言 | 当前状态 | 后续边界 |
 | --- | --- | --- |
-| Rust | 主实现及[可选参试程序](examples/rust/grove/shared/README.md) | 继续验证核心、可选组件及共同测试。保留默认最小安装 |
+| Rust | 主实现、按需安装的组件与 API 示例 | 继续验证核心、扩展和通用练习接口。默认最小安装不含实验或策略 |
 | C++ | [冻结的 C++20 对照](https://github.com/genglyu/weftlark-cpp) | 保留已有基础版与 Scope 测试。暂停新特性、接口和依赖升级 |
 | Python | [冻结的独立读端和仿真编排](https://github.com/genglyu/weftlark-python) | 保留历史回放和子模块锁。总入口的测试工具独立维护 |
 | Lisp | 尚无实现 | 暂不启动 |

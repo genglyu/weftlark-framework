@@ -1,6 +1,6 @@
 # 用简单规则组合基本动作
 
-[协议与样例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/routine.md) · [核心](../src/routine.rs) · [装载器](../crates/wire/src/routine/table.rs) · [运行示例](../examples/rust/wire/routine_pick.rs) · [复核记录](validation/routines/README.md)
+[协议与样例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/routine.md) · [核心](../src/routine.rs) · [装载器](../crates/wire/src/routine/table.rs) · [运行示例](../examples/rust/wire/routine_pick.rs) · [复核记录](https://github.com/genglyu/weftlark/blob/main/reports/validation/routines/README.md)
 
 局部动作可以自己处理已获准的短时纠偏。若物体已经滑落、要改从落点拾取，交由[任务层重新选择方案](task-recovery.zh-CN.md)。它可以再次调用本页的夹持程序。原动作的失败、在途责任和已花时间继续保留。
 
@@ -44,7 +44,7 @@ cargo run --manifest-path examples/Cargo.toml --locked --release --features wire
 
 最后一条只在本合成夹具预先允许继续闭合时成立。这些值没有现场效力。两版共用同一对基本动作、相同验收项及效果阈值。新增信号意味着新的接线需求，只有三路输入的旧端口不能直接装载四路程序。不能用指令推算出的间距冒充相机。
 
-[56 组配对复核](validation/routines/feedback/README.md)中，修订版比原双确认版多挽回 3 组，未发现同一指标退步，多用 4 笔模拟写入。第三帧脉冲仍可能让它提前抬升。错误物件和末次观察后滑落需要不同的证据。此例保留这份候选供复核，不自动选为默认行为。
+[56 组配对复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/routines/feedback/README.md)中，修订版比原双确认版多挽回 3 组，未发现同一指标退步，多用 4 笔模拟写入。第三帧脉冲仍可能让它提前抬升。错误物件和末次观察后滑落需要不同的证据。此例保留这份候选供复核，不自动选为默认行为。
 
 ## 两种接入方式
 
@@ -64,4 +64,4 @@ cargo run --manifest-path examples/Cargo.toml --locked --release --features wire
 
 修订版每帧至多比较六次，调用一次基本动作，生成两轴指令。每个动作最多核查三个读数，五次调用最多保存十五个原件标识。`Inline` 可按部署容量使用无堆内存的核心。`Dynamic` 允许动态维数，构造新向量时可能分配内存。离线读取、JSON、摘要和日志开销要另外计算。核心在已用原件中线性查重，单次最坏扫描与当前历史长度成正比，长任务需单独核算。时限、保护响应和硬实时性仍要在目标平台验证。
 
-想复用旧结果时，先区分[保留判断、预测难度和择时收益](validation/routines/hand/README.md)。能把一项判断精确改写成整数程序，不足以证明可以少装一个传感器、减少监督或多给一项控制权。
+想复用旧结果时，先区分[保留判断、预测难度和择时收益](https://github.com/genglyu/weftlark/blob/main/reports/validation/routines/hand/README.md)。能把一项判断精确改写成整数程序，不足以证明可以少装一个传感器、减少监督或多给一项控制权。

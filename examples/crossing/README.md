@@ -1,6 +1,6 @@
 # 枝境 · 雾谷接力
 
-[推演器](../../docs/grove.zh-CN.md) · [界面接入](../../docs/interaction.zh-CN.md) · [验收与限制](../../docs/validation/grove/interaction.md)
+[推演器](../../docs/grove.zh-CN.md) · [界面接入](../../docs/interaction.zh-CN.md) · [验收与限制](https://github.com/genglyu/weftlark/blob/main/reports/validation/grove/interaction.md)
 
 织鸟要把包裹送到对岸的巢。北、南两路中只有一座原桥完好。**多看一眼值不值一拍？** 试试自己做决定，再从第一次改选前的状态跑一遍原策略。界面的鸟、桥和地形是可复用的低多边形三维模型。送达与否由 [Rust 世界](src/lib.rs)结算，镜头和帧率不影响答案。
 

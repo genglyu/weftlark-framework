@@ -96,4 +96,4 @@ cargo build --manifest-path examples/Cargo.toml --locked --release --target-dir 
 
 早期静态核对承影 `chengying-framework` 的 `d7de4ca6` 工作树。`packages/kernel-cordis-runtime/package.json` 固定 `@deepseek-ai/cordis` 4.1.0。`src/composition/atomic-switch.test.ts` 分别检查仅声明先后次序与显式注入服务，提供者移除后两种依赖方行为不同。`src/composition/lifecycle-graph.test.ts` 覆盖异步就绪与清理失败。另见 [DeepSeek 所用 Cordis 来源](https://github.com/deepseek-ai/deepseek-harness/blob/master/vendor/README.md)、[插件入口](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/index.md)与[服务注入示例](https://github.com/cordisplugins/dsh-cordis/blob/main/README.md)。
 
-若后续提供 Cordis 适配器，先在独立宿主复测服务迟到、同名换代、只撤一个可选功能、旧操作重放与清理超时。验收时分别检查其余功能能否继续、旧请求是否失效、旧实例责任是否保留。[两种 Rust 运行时的对照](validation/components/README.md)独立于组件工作区。未运行 TypeScript Cordis 或实测设备时限。
+若后续提供 Cordis 适配器，先在独立宿主复测服务迟到、同名换代、只撤一个可选功能、旧操作重放与清理超时。验收时分别检查其余功能能否继续、旧请求是否失效、旧实例责任是否保留。[两种 Rust 运行时的对照](https://github.com/genglyu/weftlark/blob/main/reports/validation/components/README.md)独立于组件工作区。未运行 TypeScript Cordis 或实测设备时限。

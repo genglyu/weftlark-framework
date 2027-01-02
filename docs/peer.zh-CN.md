@@ -4,7 +4,7 @@
 
 若收到答复之后还要等待其他工位，参见[异步互助的读取与交接](assistance.zh-CN.md)。在读取之后到动作之前，需要另证同一目标一直受控。
 
-[协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/peer.md) · [端口](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/peer-ports.json) · [依赖档案](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/peer-dependencies.json) · [两工位回放](validation/peer/README.md)
+[协议案例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/peer.md) · [端口](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/peer-ports.json) · [依赖档案](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/peer-dependencies.json) · [两工位回放](https://github.com/genglyu/weftlark/blob/main/reports/validation/peer/README.md)
 
 邻车看到固定码，只能约束它自己的站位。还要有目标车相对观测和独立工位见证，本例才会从目标车原有的多个位置解中选择一个。输出保留了原候选、视觉支持的候选和采用全部条件后保留的候选。上层可以据此决定下一次向谁补问。
 
@@ -69,4 +69,4 @@ fn on_delivery<H, T>(
 cargo test --manifest-path crates/Cargo.toml --locked --release -p weftlark-wire --test peer
 ```
 
-[接入测试](../crates/wire/tests/peer/host.rs)涵盖共享相机、成员换代、共用上游、依赖回路、缺失根和冲突重报。[跨语言检查](https://github.com/genglyu/weftlark-python/blob/main/tests/native/peer.py)包含 1,024 种集合组合、44 个变体和 2 个非法输入。它与[同构工位离线回放](validation/peer/README.md)分别检验逻辑和领域投影，不能相加估算真实成功率。
+[接入测试](../crates/wire/tests/peer/host.rs)涵盖共享相机、成员换代、共用上游、依赖回路、缺失根和冲突重报。[跨语言检查](https://github.com/genglyu/weftlark-python/blob/main/tests/native/peer.py)包含 1,024 种集合组合、44 个变体和 2 个非法输入。它与[同构工位离线回放](https://github.com/genglyu/weftlark/blob/main/reports/validation/peer/README.md)分别检验逻辑和领域投影，不能相加估算真实成功率。

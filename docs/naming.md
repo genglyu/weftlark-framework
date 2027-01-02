@@ -58,6 +58,6 @@ cargo run --manifest-path examples/Cargo.toml --locked --features component --ex
 | Rust 库和命令 | 根包 `weftlark`。可选库在 `crates/<name>/`，包名 `weftlark-<name>`，导入使用下划线。命令用 `weftlark-<action>` 或既有专题名 | [组件](../crates/component/Cargo.toml) · [回放](../crates/replay/Cargo.toml) |
 | 源文件和测试 | Rust 模块、C++ 文件、Python 模块和函数用 `snake_case`。类型和 Rust 的 trait、枚举变体用 `UpperCamelCase`。Rust 和 Python 常量用 `SCREAMING_SNAKE_CASE`。测试名描述条件和结果 | [长名称往返](../crates/wire/src/names.rs) |
 | Rust 示例 | `examples/rust/<feature>/<name>.rs` 或 `<name>/main.rs`。注册 `snake_case` 目标名并声明 `required-features`。独立应用自带清单 | [示例清单](../examples/Cargo.toml) · [独立应用](../examples/hotplug/README.md) |
-| 文档和验证 | 主题用小写英文与短横线。英文或双语页为 `<topic>.md`，中文专页为 `<topic>.zh-CN.md`。验证资料在 `docs/validation/<topic>/` 交代版本和复现入口 | [复核方法](validation.zh-CN.md) |
+| 文档和验证 | 主题用小写英文与短横线。英文或双语页为 `<topic>.md`，中文专页为 `<topic>.zh-CN.md`。验证资料在总入口的 `reports/<topic>/` 交代版本和复现入口 | [复核方法](validation.zh-CN.md) |
 
 应用自有的插件放在下游仓库，按其发行习惯命名。每个扩展交代提供的接口、直接依赖、允许操作、换代和清理行为。试运行时至少覆盖一次正常调用、一次同名替换后旧票被拒和一次缺失退出证据。[可选组件](components.zh-CN.md)和[独立热插拔应用](../examples/hotplug/README.md)给出可运行路径。

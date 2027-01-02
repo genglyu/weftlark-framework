@@ -1,6 +1,6 @@
 # 可选的界面和人工介入
 
-[协议中的职责](https://github.com/genglyu/weftlark-protocol/blob/main/guides/interaction.md) · [Rust 接口](../crates/view/src/lib.rs) · [通用取景例](../examples/rust/view/inspect.rs) · [雾谷接力](../examples/crossing/README.md) · [复核记录](validation/grove/interaction.md)
+[协议中的职责](https://github.com/genglyu/weftlark-protocol/blob/main/guides/interaction.md) · [Rust 接口](../crates/view/src/lib.rs) · [通用取景例](../examples/rust/view/inspect.rs) · [雾谷接力](../examples/crossing/README.md) · [复核记录](https://github.com/genglyu/weftlark/blob/main/reports/validation/grove/interaction.md)
 
 织翎应用可以完全没有显示器。需要人参与时，先确定人正在看**哪一次决定**，当时看得到什么，允许改变什么。应用把这一刻的可见事实交给插件，把收到的提议送回原来的仲裁处。显示一条建议、受理一次点击、真的采取行动及观测到后果，各有自己的记录。
 
@@ -41,7 +41,7 @@ cargo run --manifest-path examples/Cargo.toml --locked --release --features view
 - 为对齐本机承影所锁的[规格目录](https://github.com/a2ui-project/a2ui/tree/1c45c809b655878d06e3afc6dda22100afecc0a4/specification/v0_9_1)，这里选用 [A2UI v0.9.1](https://a2ui.org/specification/v0.9.1-a2ui/)，消息 `version` 为 `v0.9`。暂只生成 Basic Catalog 的 `Column`、`Text`、`Button`。`createSurface` 后给出根数据和完整组件列表，换页先发 `deleteSurface`。应用能检查消息批次是否完整，丢失时另开入口重新同步。
 - 输入只接受当前面板发出的 `action` 形状，带 `surfaceId`、`sourceComponentId`、`name`、`context` 和 UTC `timestamp`。时间戳接受整秒或三位毫秒加 `Z`，仅供记录。可见性和动作许可必须由宿主重新检查。客户端不能自报身份或授权。
 - [本地轻量客户端](../crates/view/web/basic.mjs)只处理该宿主交付的可信整批消息。专用场景数据与回执不混入 A2UI。使用其他客户端时，把 `messages` 逐条送到与此版本匹配的运行时，返回其产生的 `action`。通用客户端也能完成全部领域选择。
-- [互操作复核](validation/grove/interaction.md)使用承影已有校验器和官方组件产生点击。覆盖上述子集。生产平台装配、全目录、其他协议版本和跨机时限仍待分别验证。
+- [互操作复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/grove/interaction.md)使用承影已有校验器和官方组件产生点击。覆盖上述子集。生产平台装配、全目录、其他协议版本和跨机时限仍待分别验证。
 
 ## 哪些模拟思路能复用
 

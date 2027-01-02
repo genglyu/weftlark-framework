@@ -29,14 +29,13 @@ weftlark-grove = { path = "../crates/grove", optional = true }
 weftlark-view = { path = "../crates/view", optional = true }
 weftlark-wire = { path = "../crates/wire", optional = true }
 serde_json = { version = "1", optional = true }
-serde = { version = "1", features = ["derive"], optional = true }
 
 [features]
 default = []
 core = ["dep:weftlark"]
 component = ["dep:weftlark-component"]
 view = ["dep:weftlark-view"]
-grove = ["dep:serde", "dep:weftlark", "dep:weftlark-grove", "dep:weftlark-wire", "dep:serde_json"]
+grove = ["dep:weftlark", "dep:weftlark-grove", "dep:weftlark-wire", "dep:serde_json"]
 wire = ["dep:weftlark", "dep:weftlark-wire", "dep:serde_json"]
 
 [[example]]
@@ -77,11 +76,6 @@ required-features = ["grove"]
 [[example]]
 name = "depot"
 path = "rust/grove/depot.rs"
-required-features = ["grove"]
-
-[[example]]
-name = "shared"
-path = "rust/grove/shared/main.rs"
 required-features = ["grove"]
 
 [[example]]

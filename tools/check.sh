@@ -66,34 +66,18 @@ check_current() {
     cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example completion
     "$PYTHON" -B protocol/checks/test_completion.py -- "$bin/examples/completion" --check
     cargo test --manifest-path examples/feedback/Cargo.toml --offline --locked --release --test completion
-    cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example tray
     cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example deliberation
     "$PYTHON" -B protocol/checks/test_deliberation.py -- "$bin/examples/deliberation"
-    "$PYTHON" -B tools/checks/deliberation.py "$bin/examples/deliberation"
     cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example hypothesis
     "$PYTHON" -B protocol/checks/test_hypothesis.py -- "$bin/examples/hypothesis"
-    "$PYTHON" -B tools/checks/hypothesis.py "$bin/examples/hypothesis"
     cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example model_revision
     "$PYTHON" -B protocol/checks/test_model_revision.py -- "$bin/examples/model_revision"
-    "$PYTHON" -B tools/checks/model_revision.py "$bin/examples/model_revision"
-    "$PYTHON" -B protocol/checks/test_reconsideration.py -- "$bin/examples/tray" --check
-    cargo test --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example tray
-    "$PYTHON" -B tools/checks/tray.py "$bin/examples/tray"
-    cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example docking
-    "$PYTHON" -B protocol/checks/test_cross_review.py -- "$bin/examples/docking" --check
-    "$PYTHON" -B protocol/checks/test_active_observation.py -- "$bin/examples/docking" --check-observation
-    "$PYTHON" -B protocol/checks/test_evidence_window.py -- "$bin/examples/docking" --check-window
-    cargo test --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example docking
-    for batch in round1 round2; do
-        "$PYTHON" -B tools/checks/docking.py "$batch" > /dev/null
-    done
     cargo build --manifest-path examples/feedback/export/Cargo.toml --locked --release
     "$PYTHON" -B tools/checks/feedback.py "$bin/export-feedback" "$bin/weftlark-replay"
     # Compile each group alone so feature unification cannot hide a missing dependency.
     for group in core component view grove wire; do
         cargo build --manifest-path examples/Cargo.toml --locked --release --features "$group" --examples
     done
-    cargo test --manifest-path examples/Cargo.toml --locked --release --features grove --example shared
     cargo test --manifest-path examples/Cargo.toml --locked --release --features core --test slide_probe
     cargo test --manifest-path examples/Cargo.toml --locked --release --features component,wire --test component_membership
     cargo test --manifest-path examples/Cargo.toml --locked --release --features wire \

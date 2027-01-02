@@ -1,10 +1,10 @@
 # 织翎怎样接入编码智能体
 
-**建议先接 Pi RPC，保留 dsh ACP 入口，把 Cordis 用在工作区内部。** 织翎内置的是接收方的任务、证据和版本约束。Pi、dsh 和已有的 [Codex 对照](validation/codex/README.md)都能作为作者。固定技能不依赖其中任何一个进程在线。
+**建议先接 Pi RPC，保留 dsh ACP 入口，把 Cordis 用在工作区内部。** 织翎内置的是接收方的任务、证据和版本约束。Pi、dsh 和已有的 [Codex 对照](https://github.com/genglyu/weftlark/blob/main/reports/validation/codex/README.md)都能作为作者。固定技能不依赖其中任何一个进程在线。
 
-[协议接入例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/adaptation.md) · [Rust 接收端](../crates/wire/src/harness.rs) · [合成调参](../examples/rust/wire/robo_harness.rs) · [本机握手与隔离实测](validation/harness/README.md)
+[协议接入例](https://github.com/genglyu/weftlark-protocol/blob/main/examples/learning/adaptation.md) · [Rust 接收端](../crates/wire/src/harness.rs) · [合成调参](../examples/rust/wire/robo_harness.rs) · [本机握手与隔离实测](https://github.com/genglyu/weftlark/blob/main/reports/validation/harness/README.md)
 
-模型交付后，见[机器人工作区与安全围栏的设计对照](harness-safety.zh-CN.md)。其中的[离线检查器](../examples/rust/wire/plan_review.rs)给出路径冲突位置和缺少的证据。[接球试验](validation/reaction/README.md)将计算变快、改变动作时刻和减少观测分开复核。
+模型交付后，见[机器人工作区与安全围栏的设计对照](harness-safety.zh-CN.md)。其中的[离线检查器](../examples/rust/wire/plan_review.rs)给出路径冲突位置和缺少的证据。[接球试验](https://github.com/genglyu/weftlark/blob/main/reports/validation/reaction/README.md)将计算变快、改变动作时刻和减少观测分开复核。
 
 ## 一台车发现另一台车的停车方法
 
@@ -45,4 +45,4 @@
 - **控制宿主。** 保留驱动、时钟、唯一写入者、独立监督、手动干预和版本选择。只向工作区发经授权的只读快照，必要时提供带任务和代次的有限查询接口。收回结构化建议或作品字节，限制大小、数量、频率和期限。任何外来路径、脚本、插件或工具名都不能直接成为现场命令。
 - **作者和试验环境。** 对可自行写代码、构建或加载插件的任务，推荐每个工作项有独立可销毁环境。只挂获准输入及独立输出目录，禁用无关设备、宿主控制套接字和任意出网。模型访问经受控代理。独立验收保留自己的数据和评分器。未知来源的程序或强隔离需求优先分机或虚拟机。容器与本机共享内核，仍须审查挂载、网络和资源额度。见 [Pi 隔离方式](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/containerization.md)、[dsh 限制](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)和 [Docker 隔离说明](https://docs.docker.com/engine/security/)。
 - **实时内核。** 现场优先将作者、编译和仿真放在另一台机器。本机部署时让实时线程读取预验证的固定容量数据，通信线程异步收件，过时数据按任务规则丢弃。实时线程不等模型、IPC 回执、磁盘、动态分配或构建锁。按目标平台安排控制核、IRQ、内存、I/O 和 GPU 负载，实测抢占、缺页、带宽竞争、热降频和超期后的保护。ROS 2、套接字或共享内存只是可换的传输。
-- [PREEMPT_RT](https://docs.kernel.org/core-api/real-time/theory.html)改善可抢占性，[硬件和虚拟化](https://docs.kernel.org/core-api/real-time/hardware.html)仍会影响延迟。[容器默认资源配置](https://docs.docker.com/engine/containers/resource_constraints/)不会自动预留控制预算。[cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) 对实时调度的带宽限制还受内核配置影响。应分别压测无作者、空闲作者、满载编译、并行推演与断线重启，记录从采样到设备生效的最大观察值、分位数、超期次数和独立保护结果。已有[虚拟机测量](validation/rust/README.md)在 50,000 拍中跳过 9 拍，不能把这 9 拍归因于容器，也没有现场最坏时限保证。
+- [PREEMPT_RT](https://docs.kernel.org/core-api/real-time/theory.html)改善可抢占性，[硬件和虚拟化](https://docs.kernel.org/core-api/real-time/hardware.html)仍会影响延迟。[容器默认资源配置](https://docs.docker.com/engine/containers/resource_constraints/)不会自动预留控制预算。[cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) 对实时调度的带宽限制还受内核配置影响。应分别压测无作者、空闲作者、满载编译、并行推演与断线重启，记录从采样到设备生效的最大观察值、分位数、超期次数和独立保护结果。已有[虚拟机测量](https://github.com/genglyu/weftlark/blob/main/reports/validation/rust/README.md)在 50,000 拍中跳过 9 拍，不能把这 9 拍归因于容器，也没有现场最坏时限保证。

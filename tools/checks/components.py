@@ -104,10 +104,6 @@ def standalone(work, env):
         "slipped\tfail\tnamed\t2\t1\t0",
         "stale\tunknown\tnamed\t2\t0\t1",
     ]
-    twins = cargo(app, cold, "run", "--locked", "--example", "docking")
-    assert "twins  0->2  starts=2" in twins
-    assert "0 0 1 1 1 0 0 0 184" in twins.splitlines()
-    assert "2 2 1 0 0 0 1 1 184" in twins.splitlines()
     assert not (home / "registry").exists()
     print("Core, Grove, Component, Supervision and the feedback app used no registry.")
 

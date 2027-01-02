@@ -72,7 +72,7 @@ assert!(profile.valid());
 
 ### 怎样区分动作改进和验收变化
 
-接收“这个办法没用”的经验时，用 [Reconsideration 1](../crates/supervision/src/reconsideration.rs) 限制它能推迟下次检查多久。提议可以影响排序。宿主还要独立列出候选，保护强制项和剩余可行组合，核对本机尝试和已知变化。对静默变化，若程序从此不再提出某个候选，限次器也无法提醒。参见[接收端步骤](../examples/feedback/README.md#reconsideration)和[料盘定位对照](validation/tray/README.md)。
+接收“这个办法没用”的经验时，用 [Reconsideration 1](../crates/supervision/src/reconsideration.rs) 限制它能推迟下次检查多久。提议可以影响排序。宿主还要独立列出候选，保护强制项和剩余可行组合，核对本机尝试和已知变化。对静默变化，若程序从此不再提出某个候选，限次器也无法提醒。参见[接收端步骤](../examples/feedback/README.md#reconsideration)和[料盘定位对照](https://github.com/genglyu/weftlark/blob/main/reports/validation/tray/README.md)。
 
 同时修改动作与验收时，可在运行结束后用 [Cross Review 1](../crates/supervision/src/cross_review.rs) 将每次动作的原始观测交给两版只读验收程序，另取独立真值。参见[停靠示例和接入步骤](../examples/feedback/README.md#cross-review)。验收如果会影响下一拍，还须另测两个完整闭环。
 
@@ -109,7 +109,7 @@ assert!(profile.valid());
 
 原生 Rust 宿主可以使用 [Catalog::discover](../crates/wire/src/capability/catalog.rs)。用 `Registration<H>` 携带逻辑端口、能力声明和任意本地句柄。独立回调按当前句柄核实证据。首次 `resolve` 后保留方案 ID，激活时重新枚举并在新目录调用 `attach`。只有新方案完全相符才会把当前句柄传给构造函数。见[原生接线测试](../crates/wire/tests/capability.rs)。
 
-仿真接入见[接球外设对照](validation/peripherals/README.md)。平台在准备和激活时两次读取目录，`Run` 在更新本地时钟后、下发前和完结前调用 `BoundArchive.check_dependencies`。驱动在实际使用和写入时调用 `BoundArchive.use`，覆盖信箱下发与设备应用之间的失联窗口。不能缓存检查返回的端口绕开下一次核对。
+仿真接入见[接球外设对照](https://github.com/genglyu/weftlark/blob/main/reports/validation/peripherals/README.md)。平台在准备和激活时两次读取目录，`Run` 在更新本地时钟后、下发前和完结前调用 `BoundArchive.check_dependencies`。驱动在实际使用和写入时调用 `BoundArchive.use`，覆盖信箱下发与设备应用之间的失联窗口。不能缓存检查返回的端口绕开下一次核对。
 
 ```sh
 cargo build --manifest-path crates/Cargo.toml --target-dir target --locked --release --bin weftlark-capability
@@ -165,11 +165,11 @@ python3 -B protocol/checks/test_capability_set.py -- target/release/weftlark-cap
 
 持续依赖不能只比对两次 `Live`。可在绑定时创建 `Continuity`，让独立监视者提供截至当前的 `Coverage`。摘要覆盖完整许可、成员、时钟映射代次和监视失效计数。`check` 对中断、缺证、时间空窗和身份变化锁存失败或未知。恢复后要重新绑定。框架无法凭两端快照生成中间时段的事实。单一共同触发与先收齐再分别发送的区别见[联合工位接入](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/joint.md)。
 
-**端口选用 Use 2 时**，按[持续依赖接入指南](use2.zh-CN.md)调用 `Host::prepare_use`，把每个已选端口标为已读取资料或持续依赖。官方写入端用 [`GuardedWriter`](../crates/wire/src/membership/host/guarded/writer.rs) 绑定原 C3 候选和实际动作，按设备写入时刻核对下一次派发与 C4 证明。自有写入端可接 `BoundUse::first` 的同步回调。两条路径分别用 `record` 和 `watch` 处理真实写入和后续监督。独立控制器可直接用 [`GuardedAttempt`](../src/usage/guard.rs)。[目录重读反例](validation/hotplug/write-gap.md)解释了为什么更频繁地查看目录仍会漏过故障。
+**端口选用 Use 2 时**，按[持续依赖接入指南](use2.zh-CN.md)调用 `Host::prepare_use`，把每个已选端口标为已读取资料或持续依赖。官方写入端用 [`GuardedWriter`](../crates/wire/src/membership/host/guarded/writer.rs) 绑定原 C3 候选和实际动作，按设备写入时刻核对下一次派发与 C4 证明。自有写入端可接 `BoundUse::first` 的同步回调。两条路径分别用 `record` 和 `watch` 处理真实写入和后续监督。独立控制器可直接用 [`GuardedAttempt`](../src/usage/guard.rs)。[目录重读反例](https://github.com/genglyu/weftlark/blob/main/reports/validation/hotplug/write-gap.md)解释了为什么更频繁地查看目录仍会漏过故障。
 
-[共享时钟示例](../examples/hotplug/src/bin/shared-dependencies.rs)在 `bind` 回调中保存工位端口、读端和上游的实际依赖。`access` 成功只说明按已登记的事件仍可访问。故障可能早于检测，检测还可能早于登记。在最后能阻止写入的位置，逐项核实已选的持续依赖。缺少本地独立互锁或覆盖空窗的证明时保留未知，拒绝继续。不要用一项读端故障推断其他工位也失效。可用[五工位样例与机群回放](validation/hotplug/dependencies.md)检查接线和时序。
+[共享时钟示例](../examples/hotplug/src/bin/shared-dependencies.rs)在 `bind` 回调中保存工位端口、读端和上游的实际依赖。`access` 成功只说明按已登记的事件仍可访问。故障可能早于检测，检测还可能早于登记。在最后能阻止写入的位置，逐项核实已选的持续依赖。缺少本地独立互锁或覆盖空窗的证明时保留未知，拒绝继续。不要用一项读端故障推断其他工位也失效。可用[五工位样例与机群回放](https://github.com/genglyu/weftlark/blob/main/reports/validation/hotplug/dependencies.md)检查接线和时序。
 
-宿主是单个串行的内存账本。平台负责监视证据的可信性、独立故障处理、崩溃恢复和跨主机排他性。[热插拔与联合工位复核](validation/hotplug/README.md)列出了已验证的边界。
+宿主是单个串行的内存账本。平台负责监视证据的可信性、独立故障处理、崩溃恢复和跨主机排他性。[热插拔与联合工位复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/hotplug/README.md)列出了已验证的边界。
 
 ## 先看一次控制权切换
 
@@ -217,7 +217,7 @@ cargo build --manifest-path crates/Cargo.toml --locked --release --target-dir ta
 python3 -B protocol/checks/test_sensor_view.py -- target/release/weftlark-sensor-view
 ```
 
-[双引擎实验](validation/rehearsal/sensor-view.md)给出了受信宿主向局部控制、独立验收和内部推演分别分发读数的例子。接收成功本身没有写入或验收效力。
+[双引擎实验](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/sensor-view.md)给出了受信宿主向局部控制、独立验收和内部推演分别分发读数的例子。接收成功本身没有写入或验收效力。
 
 ### 给思考留多少时间
 
@@ -226,7 +226,7 @@ python3 -B protocol/checks/test_sensor_view.py -- target/release/weftlark-sensor
 1. 在可信接收端生成一次性 `Key`。冻结问题、观测前缀、委托、时钟连续性和方法名册。`Evidence` 同时检查执行器跟踪与任务对象进展，保留原件。`Candidate.feasible` 由接收端核完整约束。原方案还要两项都通过，替代方案要独立证明能应对偏离或缺证。
 2. 从同一交还点计算 `Window`。将产生作用、完成验收、失败保全三条路径各自的最坏剩余时长从对应截止扣除，与答复时限取最小值。不能证明时给 `None`。按偏好安排 `Method`，把排队、通信、计算和交还都计入可强制执行的时片。`Plan::open` 接收当前 `Check` 和可选的本地候选。
 3. `Offer` 只交付首个合格建议。`Ask` 只给本轮票据。宿主另行取得方法的使用许可，并用独立计时器守住 `Round::wait_before_ns()`。票面截止不随窗口收紧而改写。轮询和交还都用最新检查调用 `advance`。`Wait` 不重复派单。换代、撤销和失联仍要从宿主处置。`Required` 立即走原保护流程。`Stop` 不能解除在途占用。
-4. 复盘时按同一起点、首次分叉前缀和干预方式绑定一对记录，用 `Trial::compare` 分开计算物理、确认和退出差异。一次任务可能多次求助，只计一次结果。无对照保留未知。见[推送试验](validation/rehearsal/deliberation.md)。
+4. 复盘时按同一起点、首次分叉前缀和干预方式绑定一对记录，用 `Trial::compare` 分开计算物理、确认和退出差异。一次任务可能多次求助，只计一次结果。无对照保留未知。见[推送试验](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/deliberation.md)。
 
 ### 按用途选模型，按工况查同一动作
 
@@ -248,7 +248,7 @@ python3 -B protocol/checks/test_sensor_view.py -- target/release/weftlark-sensor
 3. 用 `common_prefix` 检查两份查询记录，在首次收到非空答复前连同当次请求逐项比较。把相同历史、问题次序、通道和采样点映射到同一个 `Exchange.request`。验证有序原件后再分配短标识。只按名称或摘要相同无法证明原件相同。
 4. 按计划中不重复、递增的本地起点编号，逐项交给 `Study::compare` 三个 `Trial`，依次为原版、屏蔽查询的新版、开放查询的新版。用 `None` 表示没有到达入口。复核完整轨迹与第一次进入前的可见历史，再赋予路径和前缀标识。读取 `overall.regressed`、`overall.lost_confirmation`、`not_called`、三组交集 `confirmations` 和逐组 `count`。独立验证、行为采纳和新委托仍各自进行。
 
-[逐案复核](validation/rehearsal/model-revision.md)给出调用与成本。[边界测试](../crates/supervision/tests/model_revision.rs)演示撤销、误用旧快照、未触发求助和没有获得新增信息。
+[逐案复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/model-revision.md)给出调用与成本。[边界测试](../crates/supervision/tests/model_revision.rs)演示撤销、误用旧快照、未触发求助和没有获得新增信息。
 
 ### 对接推演器
 
@@ -286,7 +286,7 @@ python3 -B protocol/conformance.py --residual -- target/release/weftlark-residua
 
 [监测器](https://github.com/genglyu/weftlark-python/blob/main/weftlark/sim/residual.py)作为 `Run` 的 `audit` 回调，每个实例只绑定一个运行。局部程序在返回 `Action` 前用 `register` 冻结预测。回调核对实际提案、写入和回执。收到下一帧后，`compare` 要使用当前摘要、实际测量及执行时刻。没有图像时传 `None`。求助、否决、截止或结束会作废未完成的比较。求助期间不能另登记预测。该适配器选择每次普通写入都作预测，协议允许应用自行确定监测范围。
 
-在[双关节臂示例](validation/attention/README.md)中，`offer` 先将建议排队。`step` 先检查时限，下一次有效观测由 `review` 判断。即使通过，仍要等后续运行回调重新观测才能写入。等待时保持上一个位置设定值只是这个模拟器的选择。平台需按任务决定如何维持状态，持续反馈场合参见下文。
+在[双关节臂示例](https://github.com/genglyu/weftlark/blob/main/reports/validation/attention/README.md)中，`offer` 先将建议排队。`step` 先检查时限，下一次有效观测由 `review` 判断。即使通过，仍要等后续运行回调重新观测才能写入。等待时保持上一个位置设定值只是这个模拟器的选择。平台需按任务决定如何维持状态，持续反馈场合参见下文。
 
 若 `step` 或 `complete` 在时钟检查时抛出 `DeadlineExpired`，原委托已退出执行态。仿真宿主先停止推进，确认无未决写入，再用 `exit_expired` 提交对应步号和同一边界的独立退出证据。只能得到 `unknown`。没有同期证据时保留未关闭状态。该方法不处理设备断线、写入结果不明或一般回调故障。
 
@@ -297,9 +297,9 @@ python3 -B protocol/conformance.py --residual -- target/release/weftlark-residua
 1. 由宿主为一次求助冻结上下文，至少写入运行标识、任务、代次、求助序号、当前写入序号及可见图像摘要。用单调时钟计算剩余期限。`Request(context_bytes, prompt, schema, images, budget_ns=remaining)` 把上下文摘要、问题、回复结构、有序图像和预算绑定到同一请求。要区分重复试验，宿主需提供不同的运行标识。
 2. 在工作线程调用 `job.invoke()`。它会访问本机已配置的 Codex 服务。进程最长等待时间和允许采纳的期限分别设置。控制回调只检查异步工作是否完成。暂停、保持还是继续反馈由当前平台决定。
 3. 回复就绪后，监督进程调用 `job.take(reply, current=read_context, validate=check_answer)`。`read_context` 重新读取上下文的规范字节，`check_answer` 只解析和核对领域输入。解析前后都检查上下文和期限。过期、换代、出错或已经消费的回复都不能再次使用。票据关联一次请求，身份认证和执行授权仍由宿主负责。
-4. 只有有效的单次建议可以交给 `Run.offer`。局部复核、下一拍的新观测和 Rust 端的提交检查仍须通过。工具源码另走 [Authoring 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/authoring-v1.md) 与 [Learning 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md)。[完整示例与离线复现](validation/codex/README.md)列出了出错、超期和拒绝的实测记录。
+4. 只有有效的单次建议可以交给 `Run.offer`。局部复核、下一拍的新观测和 Rust 端的提交检查仍须通过。工具源码另走 [Authoring 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/authoring-v1.md) 与 [Learning 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md)。[完整示例与离线复现](https://github.com/genglyu/weftlark/blob/main/reports/validation/codex/README.md)列出了出错、超期和拒绝的实测记录。
 
-在[滑台中断与复练示例](validation/codex/guard/README.md)中，离线交付的程序每拍返回 `(interrupt_now, practice_after)`。这是该实验的局部约定。宿主另行检查缺测、行程和停稳位置，将中断请求转为 `Attention`。退出时保存复练建议。每次复练、选表和恢复需要各自的授权与证据。参见[逐拍接入](https://github.com/genglyu/weftlark-python/blob/main/examples/codex_lab/guard/active.py)和[独立复核](validation/codex/guard/reproduce.zh-CN.md)。普通 Rust 核心无需加载这些程序。
+在[滑台中断与复练示例](https://github.com/genglyu/weftlark/blob/main/reports/validation/codex/guard/README.md)中，离线交付的程序每拍返回 `(interrupt_now, practice_after)`。这是该实验的局部约定。宿主另行检查缺测、行程和停稳位置，将中断请求转为 `Attention`。退出时保存复练建议。每次复练、选表和恢复需要各自的授权与证据。参见[逐拍接入](https://github.com/genglyu/weftlark-python/blob/main/examples/codex_lab/guard/active.py)和[独立复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/codex/guard/reproduce.zh-CN.md)。普通 Rust 核心无需加载这些程序。
 
 ### 接入可选的按需观测
 
@@ -381,7 +381,7 @@ JSON 回放中的角色和来源仅为合成声明。`--scope RUN` 只启用仿�
 
 ### 在执行前核对锁定的版本
 
-[Lock 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/lock-v1.md)把对决策产生影响的内容和本次运行的设备、模型、适配与通信区分开。[通信边界](https://github.com/genglyu/weftlark-protocol/blob/main/guides/transport.md)允许进程内调用和外部通信共用相同的技能及验收器。可参考 [ROS 2 双向回放](validation/transport/README.md)校验新通道。完整工作区的 [weftlark-wire](../crates/wire) 使用标准库、serde、serde_json 和 sha2。`weftlark` 控制核心仍无第三方依赖。
+[Lock 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/lock-v1.md)把对决策产生影响的内容和本次运行的设备、模型、适配与通信区分开。[通信边界](https://github.com/genglyu/weftlark-protocol/blob/main/guides/transport.md)允许进程内调用和外部通信共用相同的技能及验收器。可参考 [ROS 2 双向回放](https://github.com/genglyu/weftlark/blob/main/reports/validation/transport/README.md)校验新通道。完整工作区的 [weftlark-wire](../crates/wire) 使用标准库、serde、serde_json 和 sha2。`weftlark` 控制核心仍无第三方依赖。
 
 1. 用 [Archive](https://github.com/genglyu/weftlark-python/blob/main/weftlark/lock.py) 的 `publish` 保存行为，`prepare` 指定环境、资源配置和新运行号。应用在复核后单独保留批准的绑定摘要。对已装载字节计算实际清单，调用 `inspect` 复核。单机仿真可用 `claim_simulation` 在同一目录用硬链接登记一次性运行，崩溃后也不重新使用。这里没有实现跨机器互斥、持久化物理控制权或存储容灾。
 2. Rust 装载方用 `weftlark_wire::lock::verify` 核对行为清单、运行清单、受信批准值和实装摘要。返回的 `Installation` 固定初始配置。用 `open` 或 `open_with_audit` 创建 [Endpoint](../src/binding.rs)。嵌入式构建由受信启动代码提供安装结果。检查器不负责鉴权。
@@ -451,7 +451,7 @@ python3 -B protocol/checks/test_comparison.py -- target/release/weftlark-learn
 2. 对 `Unknown`，先看 `unproved` 和 `unexplored`。前者统计没有已证方案、仍有格待核的情形，后者统计已列方案全被排除但清单未穷尽的情形。若两项之和等于 `remaining`，完美定位也不能单独给出答案。此时即使有缩小范围的 `suggestion`，也应考虑先补算或换方案。两个计数是便于分派求助的本地诊断，可从表和实收编号复算。
 3. 真实取证前，宿主按[取证流程](https://github.com/genglyu/weftlark-protocol/blob/main/examples/decisions/discrimination.md)检查受保护路径和退路，绑定这次选择、装配、依赖、原件和时钟代次。按 `sampling::Window` 检查读数是否赶得上。仅对仍有效的同一道题传入 `Some(Reading { view, report })` 复判。`Conflict` 时追查原件和模型。每次只能由宿主串行消费当前问题，缺测不得填入预测值。
 
-这个函数只比较表内条件。它无状态，不检查问题身份、认证、时间、权限、写入、执行或完成情况。宿主仍须保留所有未解释的异常和独立否决。可对照[五项核心测试](../tests/self_model.rs)和[同一画面切换任务精度](validation/self-model/REVIEW.md)。
+这个函数只比较表内条件。它无状态，不检查问题身份、认证、时间、权限、写入、执行或完成情况。宿主仍须保留所有未解释的异常和独立否决。可对照[五项核心测试](../tests/self_model.rs)和[同一画面切换任务精度](https://github.com/genglyu/weftlark/blob/main/reports/validation/self-model/REVIEW.md)。
 
 ```sh
 cargo build --manifest-path examples/Cargo.toml --target-dir target --locked --release --features wire --example self_model
@@ -542,7 +542,7 @@ cargo build --manifest-path examples/Cargo.toml --target-dir target --locked --r
 python3 -B protocol/checks/test_exchange.py -- target/release/examples/branch_selection
 ```
 
-接入时先记录实际读取，再用计划核对。不能用计划生成一份假定已经交付的清单。宿主另验输入原件、计算隔离和候选的实际使用。[腕部相机实验](validation/wrist-branches/README.md)从各步原件投影出练习记录，另用候选来源和独立留出结果核对采用及收益。该检查不要求控制核心安装学习模块。
+接入时先记录实际读取，再用计划核对。不能用计划生成一份假定已经交付的清单。宿主另验输入原件、计算隔离和候选的实际使用。[腕部相机实验](https://github.com/genglyu/weftlark/blob/main/reports/validation/wrist-branches/README.md)从各步原件投影出练习记录，另用候选来源和独立留出结果核对采用及收益。该检查不要求控制核心安装学习模块。
 
 ### 机群怎样找到能复用的经验
 
@@ -581,7 +581,7 @@ cargo test --manifest-path crates/Cargo.toml --locked -p weftlark-wire --test sh
 2. **辨识。** 领域适配器按实际输入和观测评估可辨识性、精度、联合约束和残差，保留原始证据。`study.freeze(fit)` 消费本次尝试，成功时返回只读的 `Frozen`。按 `frozen.values()` 生成预测，先将预测与 `frozen.id()` 绑定归档，再开放新见证。`Observe` 要求补足证据，`Review` 要求复核模型。两者都不能部分交付已有参数。
 3. **交付。** 在接收端串行处理消费、撤销和最新证据。`frozen.finish(Some((&current_assessment, current_plan_id)), now, checks)` 消费冻结对象，再次核实快照和时刻。失去授权、时钟连续性或可靠状态时传 `None`。宿主另行处理重启、撤销后恢复和重复立项。`Decision::Compare(id)` 只给出可复测的候选索引。下一步对照旧技能和未练过的场景，持久改变另走选版。所有物理探测和正式执行沿用独立许可。
 
-[滑台适配器](../examples/rust/wire/identify_slide.rs)演示怎样用成对探测分别限制增益、耦合与偏置，在 Rust 端重算预测和见证。对已经产生的历史用 `weftlark-identify` 按行回读，标准输出每行一份 `{next,reason,candidate}`。回读器无法证明采集时序，`Study` 也无法判断两个文件是否引用同一次底层采集。宿主仍须查验原件和保管记录。见[五份最小样例与全批复核](validation/identification/README.md)。
+[滑台适配器](../examples/rust/wire/identify_slide.rs)演示怎样用成对探测分别限制增益、耦合与偏置，在 Rust 端重算预测和见证。对已经产生的历史用 `weftlark-identify` 按行回读，标准输出每行一份 `{next,reason,candidate}`。回读器无法证明采集时序，`Study` 也无法判断两个文件是否引用同一次底层采集。宿主仍须查验原件和保管记录。见[五份最小样例与全批复核](https://github.com/genglyu/weftlark/blob/main/reports/validation/identification/README.md)。
 
 ### 跨机体学习与工业审核
 
@@ -593,13 +593,13 @@ cargo test --manifest-path crates/Cargo.toml --locked -p weftlark-wire --test sh
 4. [IndustrialHistory](https://github.com/genglyu/weftlark-python/blob/main/weftlark/industrial.py) 固定 `skill` 的行为树和审核规则，只接受单一 `planner` 的候选。先用 `request(packet, **pins)` 归档拟议选择并取得请求摘要。独立审核方按[工业应用约束](https://github.com/genglyu/weftlark-protocol/blob/main/guides/industrial.md)留存报告、决定和当前有效状态。`lookup(request)` 从受信来源返回决定摘要，缺批或撤回返回 `None`。经批准才可 `append(packet, **pins)`。历史记录由 `audit(selection)` 查看，不能充当现行批准。
 5. 重新装载时先 `resolve` 再 `inspect(选择摘要, 绑定摘要, 实际构件)`。本实现要求 `configure.resource` 等于主体、`configure.context` 等于上下文摘要。新运行仍需新委托。选择、原始证据、参考实现的 `choices` 目录及独立审批账本均须妥善保存。单机硬链接用于有条件地追加，无法代替跨机一致性或人员身份核验。
 
-[可运行示例](validation/collective/README.md)使用模拟审批。多主体 `collective.export_git` 只在新目录生成本地裸库，`selected/<scope>` 保留各自主线，`reviews/<review>` 保留复测。该导出不参与执行。
+[可运行示例](https://github.com/genglyu/weftlark/blob/main/reports/validation/collective/README.md)使用模拟审批。多主体 `collective.export_git` 只在新目录生成本地裸库，`selected/<scope>` 保留各自主线，`reviews/<review>` 保留复测。该导出不参与执行。
 
 ### 多个技能同时求助
 
 `registry.select::<1>(now)` 推进资源时钟，返回至多一个待答复快照。`select::<2>` 可取两个，默认截止早的优先，同期限按注册顺序。可用 `DynamicRegistry` 在装载时增加任意数量的资源。两种注册表都支持 `select_into(now, &mut slots, earliest_deadline)`，每拍按提供的槽位数量进行仲裁。槽位数为零也会推进超时检查。`select_by` 支持基于风险或经验的有界严格排序。仲裁不占用执行权。异步求解器按 `(resource, task, generation, request)` 去重，自行限制在途请求。答复仍要经本地新观测和 `Resume` 复核。
 
-[实时验证](validation/rust/README.md)区分纯控制开销、操作系统唤醒、模拟写入和设备时限。不要让高耗时模型阻塞控制循环。
+[实时验证](https://github.com/genglyu/weftlark/blob/main/reports/validation/rust/README.md)区分纯控制开销、操作系统唤醒、模拟写入和设备时限。不要让高耗时模型阻塞控制循环。
 
 ## 用 clang-repl 试验
 

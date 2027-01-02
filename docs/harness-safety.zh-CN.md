@@ -1,6 +1,6 @@
 # Robo Harness 怎样验证模型提出的动作
 
-2027-01-01 · [作者与控制宿主](robo-harness.zh-CN.md) · [Rust 离线例子](../examples/rust/wire/plan_review.rs) · [接球对照](validation/reaction/README.md) · [最终写入端](use2.zh-CN.md)
+2027-01-01 · [作者与控制宿主](robo-harness.zh-CN.md) · [Rust 离线例子](../examples/rust/wire/plan_review.rs) · [接球对照](https://github.com/genglyu/weftlark/blob/main/reports/validation/reaction/README.md) · [最终写入端](use2.zh-CN.md)
 
 **建议把独立验证和持续否决放在织翎 Robo Harness 的核心。** 模型有权在隔离环境中写程序、找反例、提议改规则。现场由接收方决定用哪一版规则解释方案、允许哪一段动作、何时收回。已经内化的程序、神经策略、远程建议和人工下发的普通动作走相同的保护路径。独立保护始终可以介入。
 
@@ -69,6 +69,6 @@ cargo test --manifest-path examples/Cargo.toml --locked --release --features wir
 - [FASTER 第 5.2 节及附录](https://arxiv.org/html/2603.19199v1)同时考虑首个动作何时可用、上段还要执行多久。真机乒乓球对照中，提前反应给调整拍面和挥拍留下时间。每种设置的乒乓球试验规模小，比较的是任务得分。
 - [DexSkydive](https://gulucaptain.github.io/DexSkydive/)在 MuJoCo 转笔中报告，界面逐笔画曲线为 0/20，发送语义命令并由本地模型每 20 ms 更新曲线为 20/20。局部还有冻结的残差策略纠正接触。[论文](https://arxiv.org/abs/2612.30130)同时改变了控制表示和反馈方式，不能把差异全部归给频率。
 
-如果策略、观测和执行机会相同，更快得到结论的一方可以等到合适时刻执行。它也可以把余量用于补拍、复核或挽回。若慢版本本就赶得上，成功率可能不变。若以跳过必要取证换速度，或把物理动作整体提前，反而可能损失成功和过程余量。见[织翎 19 组对照](validation/reaction/README.md)。
+如果策略、观测和执行机会相同，更快得到结论的一方可以等到合适时刻执行。它也可以把余量用于补拍、复核或挽回。若慢版本本就赶得上，成功率可能不变。若以跳过必要取证换速度，或把物理动作整体提前，反而可能损失成功和过程余量。见[织翎 19 组对照](https://github.com/genglyu/weftlark/blob/main/reports/validation/reaction/README.md)。
 
 **优先把昂贵且稳定的工作移出控制周期。** 离线形成已核准的动作、适用域、失效守卫和可用退路。本机根据当前证据选择和否决。上层并行探索下一段，只在本地仍有时间复核、转入和恢复时接续。测量时同时报告全体任务中合规且验收完成的比例、超时、缺证、误放行、误拒、干预后恢复、采样至生效的尾时延及单位时间合规完成量。若未观测到实际生效，单列就绪和写入时延。测得的高分位不能代替最坏情况保证。
