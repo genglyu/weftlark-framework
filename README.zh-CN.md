@@ -12,6 +12,7 @@
 
 | 目的 | 推荐入口 |
 | --- | --- |
+| 机器人能否边行动边推演，整体接受上级调用 | [并行与嵌套调用](docs/parallel.zh-CN.md) · [工位例](examples/rust/component/parallel_cell.rs) · [搭档变化](examples/rust/grove/partner_scope.rs) |
 | 没有候选时，怎样验收整批对象 | [逐件复核与时效](examples/feedback/README.md#没有下一件可抓是否可以验收) · [五个离线场景](examples/feedback/examples/completion.rs) |
 | 同伴说这个办法没用，何时再试 | [接收端示例](examples/feedback/README.md#reconsideration) · [换设备与工装的配对复测](https://github.com/genglyu/weftlark/blob/main/reports/validation/tray/README.md) |
 | 结果未知，补哪几拍有用 | [多拍补证](examples/feedback/README.md#evidence-window) · [取证成本和剩余反例](https://github.com/genglyu/weftlark/blob/main/reports/validation/docking/station.md) |
@@ -20,11 +21,11 @@
 | 理解一次动作 | [信息流与控制权](https://github.com/genglyu/weftlark-protocol/blob/main/guides/flow.md) · [有回执为什么还不能验收](docs/reference.md) |
 | 开发自己的控制系统 | [最小构建](#运行推荐框架) · [运行中更换设备](examples/hotplug/README.md) · [输入与执行维度](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md) |
 | 让智能体查协议 | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [离线查询和导出](docs/reference.md) · [只读 OpenAPI](docs/openapi.json) |
-| 核对具体保证 | [协议数学表达与证明](https://github.com/genglyu/weftlark-protocol/blob/554076a8ddf0fd4f42623dcfdc43a0a80baaa114/FORMAL.md) · [Rust 验证与适用范围](docs/verification.md#怎样复核一次控制权交接) |
+| 核对具体保证 | [协议数学表达与证明](https://github.com/genglyu/weftlark-protocol/blob/3952ac5617453327c721b8f9e3850f5140efd67e/FORMAL.md) · [Rust 验证与适用范围](docs/verification.md#怎样复核一次控制权交接) |
 
 取回协议后，试运行 `python3 -B protocol/reference.py --case C4-01`。最后一条答复的 `code` 指出了验收还缺哪份证据。查询只读案例，无需设备。
 
-复现时请使用[框架锁定的协议提交](https://github.com/genglyu/weftlark-protocol/tree/554076a8ddf0fd4f42623dcfdc43a0a80baaa114)。克隆后用 `git submodule update --init --recursive` 取回，在 `protocol/` 中查阅对应文件。网页中指向协议主分支的通用链接可能展示更新版本。
+复现时请使用[框架锁定的协议提交](https://github.com/genglyu/weftlark-protocol/tree/3952ac5617453327c721b8f9e3850f5140efd67e)。克隆后用 `git submodule update --init --recursive` 取回，在 `protocol/` 中查阅对应文件。网页中指向协议主分支的通用链接可能展示更新版本。
 
 维护时先看[现行方针与待验设想](docs/decisions.zh-CN.md)。日常回归用 `tools/check.sh current`，见[验证分组与记录索引](docs/validation.zh-CN.md)。[历次实验](https://github.com/genglyu/weftlark/blob/main/reports/validation-history.zh-CN.md)按各自版本和条件解释。
 
@@ -101,10 +102,10 @@
 | [帮对方重新看见](https://github.com/genglyu/weftlark-protocol/blob/main/examples/cooperation/visibility.md) | [主动互助接入](docs/visibility.zh-CN.md)区分建议、领单、停稳、退出和原机复采。[合成归档](https://github.com/genglyu/weftlark/blob/main/reports/validation/visibility/README.md)复核删点副本的用途与连续条件起点 |
 | [版本锁 Lock 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/runtime/lock-v1.md) | [离线装载检查](crates/wire/src/lock.rs)和[运行入口](src/binding.rs)分开。可用 [Python 归档](https://github.com/genglyu/weftlark-python/blob/main/weftlark/lock.py)保留旧行为、独立核对安装内容和准备回滚 |
 | [连续控制与技能切换 Transition 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/execution/transition-v1.md) | [Rust 写入端](src/transition/guard.rs)在同一委托内维持局部反馈，等待建议、预留恢复时间并确认接手。见[双引擎对照和三个项目的反例](https://github.com/genglyu/weftlark/blob/main/reports/validation/transition/README.md) |
-| [思考时间与任务进展 Deliberation 1](https://github.com/genglyu/weftlark-protocol/blob/554076a8ddf0fd4f42623dcfdc43a0a80baaa114/profiles/planning/deliberation-v1.md) | [限时求解和求助对照](crates/supervision/src/deliberation.rs)分别检查跟踪和进展，为后续行动、验收和保全预留时间 |
-| [工况假说 Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/554076a8ddf0fd4f42623dcfdc43a0a80baaa114/profiles/planning/hypothesis-v1.md) | [条件判断与多版复核](crates/supervision/src/hypothesis.rs)按工况核对同一程序是否有支持，保留矛盾、未知和旧版成功并集 |
-| [内部模型修订 Model Revision 1](https://github.com/genglyu/weftlark-protocol/blob/554076a8ddf0fd4f42623dcfdc43a0a80baaa114/profiles/learning/model-revision-v1.md) | [只读窗口与三组对照](crates/supervision/src/model_revision.rs)限定模型能查阅的历史，按起点保留挽回、退步和未触发求助 |
-| [仿真传感器视图 Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/554076a8ddf0fd4f42623dcfdc43a0a80baaa114/profiles/planning/sensor-view-v1.md) | [无分配接收器](src/sensor_view.rs)和[逐行适配器](crates/wire/src/bin/weftlark-sensor-view.rs)核对来源、代次、时间和通道，只放出已声明的读数 |
+| [思考时间与任务进展 Deliberation 1](https://github.com/genglyu/weftlark-protocol/blob/3952ac5617453327c721b8f9e3850f5140efd67e/profiles/planning/deliberation-v1.md) | [限时求解和求助对照](crates/supervision/src/deliberation.rs)分别检查跟踪和进展，为后续行动、验收和保全预留时间 |
+| [工况假说 Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/3952ac5617453327c721b8f9e3850f5140efd67e/profiles/planning/hypothesis-v1.md) | [条件判断与多版复核](crates/supervision/src/hypothesis.rs)按工况核对同一程序是否有支持，保留矛盾、未知和旧版成功并集 |
+| [内部模型修订 Model Revision 1](https://github.com/genglyu/weftlark-protocol/blob/3952ac5617453327c721b8f9e3850f5140efd67e/profiles/learning/model-revision-v1.md) | [只读窗口与三组对照](crates/supervision/src/model_revision.rs)限定模型能查阅的历史，按起点保留挽回、退步和未触发求助 |
+| [仿真传感器视图 Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/3952ac5617453327c721b8f9e3850f5140efd67e/profiles/planning/sensor-view-v1.md) | [无分配接收器](src/sensor_view.rs)和[逐行适配器](crates/wire/src/bin/weftlark-sensor-view.rs)核对来源、代次、时间和通道，只放出已声明的读数 |
 | [脑内推演 Forecast 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/planning/forecast-v1.md) | [Rust 接收器](crates/wire/src/forecast.rs)与[Python 编排](https://github.com/genglyu/weftlark-python/blob/main/weftlark/forecast.py)核对分支、当前请求与时限。预测只能供选择和复核 |
 | [工作区交付 Authoring 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/authoring-v1.md) | [工作区与归档](https://github.com/genglyu/weftlark-python/blob/main/weftlark/authoring.py)按需共享工具、知识和方案。[Rust 检查器](crates/wire/src/authoring.rs)只确认交付，不改变默认行为 |
 | [学习记录 Learning 1](https://github.com/genglyu/weftlark-protocol/blob/main/profiles/learning/learning-v1.md) | [版本选择和回退](https://github.com/genglyu/weftlark-python/blob/main/weftlark/learning.py)将练习、独立复测和装载分开，可把选择历史导出到 Git |

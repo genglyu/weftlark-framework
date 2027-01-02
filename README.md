@@ -12,6 +12,7 @@
 
 | Goal | Start here |
 | --- | --- |
+| Run forecasts during a task and call a robot as one capability | [Worker and call guide](docs/parallel.zh-CN.md) · [Cell example](examples/rust/component/parallel_cell.rs) · [Partner changes](examples/rust/grove/partner_scope.rs) |
 | Verify a batch when the action queue is empty | [Completion 1](examples/feedback/README.md#没有下一件可抓是否可以验收) · [Five offline cases](examples/feedback/examples/completion.rs) |
 | Know when to revisit an unproductive method | [Receiver example](examples/feedback/README.md#reconsideration) · [Shared experience and missed opportunities](https://github.com/genglyu/weftlark/blob/main/reports/validation/tray/README.md) |
 | Check whether an extra measurement resolves an unknown | [Evidence Window 1](examples/feedback/README.md#evidence-window) · [Paired sensor study](https://github.com/genglyu/weftlark/blob/main/reports/validation/docking/station.md) |
@@ -20,13 +21,13 @@
 | Follow one action | [Control and evidence flow](https://github.com/genglyu/weftlark-protocol/blob/main/guides/flow.md) · [Replay success and missing proof](docs/quickstart.md) |
 | Build an integration | [Minimal Rust build](#build-and-run) · [Replace a device](examples/hotplug/README.md) · [Inputs and outputs](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md) |
 | Query a case with an agent | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [Local lookup and HTTP export](docs/reference.md) · [OpenAPI](docs/openapi.json) |
-| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/554076a8ddf0fd4f42623dcfdc43a0a80baaa114/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
+| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/3952ac5617453327c721b8f9e3850f5140efd67e/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
 
 [Guide index](docs/README.md) · [Repository layout](CONTRIBUTING.md#文件结构与依赖方向) · [Naming extensions](docs/naming.md) · [Language roadmap](ROADMAP.md#语言支持路线)
 
 From a checkout with the protocol initialized, run `python3 -B protocol/reference.py --case C4-01`. The device acknowledged the command. Why is the outcome still unknown? Look at the last reply's `code`. This query reads fixtures only.
 
-Use the [pinned submodule](https://github.com/genglyu/weftlark-protocol/tree/554076a8ddf0fd4f42623dcfdc43a0a80baaa114) for reproduction. Run `git submodule update --init --recursive` after cloning and read the matching files under `protocol/`. General links to the protocol’s main branch may lead to a newer version.
+Use the [pinned submodule](https://github.com/genglyu/weftlark-protocol/tree/3952ac5617453327c721b8f9e3850f5140efd67e) for reproduction. Run `git submodule update --init --recursive` after cloning and read the matching files under `protocol/`. General links to the protocol’s main branch may lead to a newer version.
 
 Use `tools/check.sh current` for routine development. See the [maintenance decisions](docs/decisions.zh-CN.md) and [check groups and record index](docs/validation.zh-CN.md) in Chinese. [Past measurements](https://github.com/genglyu/weftlark/blob/main/reports/validation-history.zh-CN.md) apply to the versions and conditions in each study.
 
@@ -67,7 +68,7 @@ The [language-independent protocol](https://github.com/genglyu/weftlark-protocol
 
 [Revising an internal model](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/model-revision.md) traces an agent's diagnosis, sensor requests and changes to contact dynamics. The optional [Rust supervisor](crates/supervision/src/model_revision.rs) limits history queries and compares three runs per start. The revised program gained 14 confirmations and lost one on 30 held-out simulation records.
 
-[Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/554076a8ddf0fd4f42623dcfdc43a0a80baaa114/profiles/planning/sensor-view-v1.md) limits synchronous simulation inputs. [Seven rail trials](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/sensor-view.md) put the physical world in Omniverse Kit and a separate prediction model in MuJoCo. Removing a position reading left motion unchanged and the target unconfirmed.
+[Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/3952ac5617453327c721b8f9e3850f5140efd67e/profiles/planning/sensor-view-v1.md) limits synchronous simulation inputs. [Seven rail trials](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/sensor-view.md) put the physical world in Omniverse Kit and a separate prediction model in MuJoCo. Removing a position reading left motion unchanged and the target unconfirmed.
 
 [Internal simulation](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/README.md) uses existing MuJoCo and Omniverse Kit / PhysX environments in separate execution and prediction roles. The same example covers a wrong prior, repeated assistance, abstention and local memory with a reviewable rollback.
 

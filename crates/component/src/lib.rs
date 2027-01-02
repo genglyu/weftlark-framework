@@ -6,6 +6,9 @@
 //! Keep one owner. Dropping the host also loses its in-memory obligations.
 #![forbid(unsafe_code)]
 
+pub mod composition;
+pub mod parallel;
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 use weftlark::Id;

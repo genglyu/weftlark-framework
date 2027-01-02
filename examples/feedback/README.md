@@ -21,7 +21,7 @@ Expect a header and 14 tab-separated data rows on stdout. Each row describes a n
 | `bias` | 42 | 5 | closed / failure | 控制读到 47 mm，独立量尺发现偏差 |
 | `same` | 42 | 5 | closed / unknown | 验收重新读到 47 mm，仍来自同一只编码器。独立停稳与清场见证支持交还 |
 
-`mm` 是评测者看到的模拟真值。只有工位量尺能绕过控制编码器读取位置。`held` 的位置达标但还不能交还，`missing` 连效果证明也没有。对照[协议里的 14 个应用场景](https://github.com/genglyu/weftlark-protocol/blob/554076a8ddf0fd4f42623dcfdc43a0a80baaa114/examples/decisions/feedback.md)。这里每拍结束就停，不模拟惯性或消息队列。
+`mm` 是评测者看到的模拟真值。只有工位量尺能绕过控制编码器读取位置。`held` 的位置达标但还不能交还，`missing` 连效果证明也没有。对照[协议里的 14 个应用场景](https://github.com/genglyu/weftlark-protocol/blob/3952ac5617453327c721b8f9e3850f5140efd67e/examples/decisions/feedback.md)。这里每拍结束就停，不模拟惯性或消息队列。
 
 ## 自己改一个控制器
 
@@ -69,7 +69,7 @@ cargo test --locked --offline --manifest-path examples/feedback/Cargo.toml --tes
 
 ### 与语言无关的预期对读
 
-有协议子模块和 Python 3.10+ 时可以运行下面的命令。第一组是 [Completion 1](https://github.com/genglyu/weftlark-protocol/blob/554076a8ddf0fd4f42623dcfdc43a0a80baaa114/profiles/execution/completion-v1.md) 的 17 个具名反例与对照，随后是 4,399 个零至三件的组合。两组有重合。输入不包含预期答案。
+有协议子模块和 Python 3.10+ 时可以运行下面的命令。第一组是 [Completion 1](https://github.com/genglyu/weftlark-protocol/blob/3952ac5617453327c721b8f9e3850f5140efd67e/profiles/execution/completion-v1.md) 的 17 个具名反例与对照，随后是 4,399 个零至三件的组合。两组有重合。输入不包含预期答案。
 
 ```sh
 python3 -B protocol/checks/test_completion.py -- cargo run --quiet --locked --offline --manifest-path examples/feedback/Cargo.toml --example completion -- --check
@@ -118,7 +118,7 @@ gain gain both
 
 本节和下一节最后的 Python 命令可选。它们需要在相邻位置检出总入口 `weftlark` 的历史表和脚本。
 
-[`hypothesis`](examples/hypothesis.rs) 对照 [Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/554076a8ddf0fd4f42623dcfdc43a0a80baaa114/profiles/planning/hypothesis-v1.md) 的测试投影。第一行的两个工况分别有一种合格方法支持同一动作。第二行的同一工况内存在相反结论。第三行中第一版确认成功、第二版明确失败、第三版只恢复物理效果，仍失去一次确认。
+[`hypothesis`](examples/hypothesis.rs) 对照 [Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/3952ac5617453327c721b8f9e3850f5140efd67e/profiles/planning/hypothesis-v1.md) 的测试投影。第一行的两个工况分别有一种合格方法支持同一动作。第二行的同一工况内存在相反结论。第三行中第一版确认成功、第二版明确失败、第三版只恢复物理效果，仍失去一次确认。
 
 ```sh
 cargo build --offline --locked --release --manifest-path examples/feedback/Cargo.toml --target-dir target --example hypothesis
@@ -130,7 +130,7 @@ python3 -B ../weftlark/tools/history/hypothesis.py target/release/examples/hypot
 
 ## 内部模型修订
 
-[`model_revision`](examples/model_revision.rs) 可在没有模拟器时复核[同一起点的三次闭环](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/model-revision.md)。`W` 和 `T` 是[协议测试投影](https://github.com/genglyu/weftlark-protocol/blob/554076a8ddf0fd4f42623dcfdc43a0a80baaa114/profiles/learning/model-revision-v1.md)。本例的 `R` 另从[逐场表](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/model-revision.csv)读出每个起点的调用次数、查询次数、非空答复次数和路径等价类，顺序为原版、屏蔽版、完整新版。各字段用冒号接在六个判定字符之后。输出在 50 项统计后追加未触发求助的起点数。输入必须由宿主预先核对版本、起点、前缀和路径。
+[`model_revision`](examples/model_revision.rs) 可在没有模拟器时复核[同一起点的三次闭环](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/model-revision.md)。`W` 和 `T` 是[协议测试投影](https://github.com/genglyu/weftlark-protocol/blob/3952ac5617453327c721b8f9e3850f5140efd67e/profiles/learning/model-revision-v1.md)。本例的 `R` 另从[逐场表](https://github.com/genglyu/weftlark/blob/main/reports/validation/rehearsal/model-revision.csv)读出每个起点的调用次数、查询次数、非空答复次数和路径等价类，顺序为原版、屏蔽版、完整新版。各字段用冒号接在六个判定字符之后。输出在 50 项统计后追加未触发求助的起点数。输入必须由宿主预先核对版本、起点、前缀和路径。
 
 ```sh
 cargo build --offline --locked --release --manifest-path examples/feedback/Cargo.toml --target-dir target --example model_revision

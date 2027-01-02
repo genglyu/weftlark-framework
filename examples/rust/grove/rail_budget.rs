@@ -69,7 +69,9 @@ fn counts(t: Tally) -> [usize; 3] {
 
 fn main() -> Result<(), String> {
     let mut args = std::env::args_os().skip(1);
-    let dir = args.next().ok_or("expected path to the rail manifest and trial table")?;
+    let dir = args
+        .next()
+        .ok_or("expected path to the rail manifest and trial table")?;
     if args.next().is_some() {
         return Err("expected a single archive directory".into());
     }

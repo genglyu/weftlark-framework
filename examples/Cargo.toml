@@ -39,6 +39,11 @@ grove = ["dep:weftlark", "dep:weftlark-grove", "dep:weftlark-wire", "dep:serde_j
 wire = ["dep:weftlark", "dep:weftlark-wire", "dep:serde_json"]
 
 [[example]]
+name = "parallel_cell"
+path = "rust/component/parallel_cell.rs"
+required-features = ["component", "core"]
+
+[[example]]
 name = "wrist_components"
 path = "rust/component/wrist.rs"
 required-features = ["component"]
@@ -76,6 +81,11 @@ required-features = ["grove"]
 [[example]]
 name = "depot"
 path = "rust/grove/depot.rs"
+required-features = ["grove"]
+
+[[example]]
+name = "partner_scope"
+path = "rust/grove/partner_scope.rs"
 required-features = ["grove"]
 
 [[example]]

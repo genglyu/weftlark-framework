@@ -20,6 +20,7 @@
 
 | 你要判断什么 | 相关指南 |
 | --- | --- |
+| 怎样并行感知、推演和执行，把机器人封装成能力 | [并行接入与嵌套调用](parallel.zh-CN.md) · [工位例](../examples/rust/component/parallel_cell.rs) · [同伴观测的适用条件](../examples/rust/grove/partner_scope.rs) |
 | 哪一层负责建议、决定、写入和验收 | [体系设计](architecture.zh-CN.md) · [Architecture](architecture.md) · [维护方针](decisions.zh-CN.md) |
 | 想按名称查询协议或核对保证 | [本地目录与 OpenAPI](reference.md) · [只读接口](openapi.json) · [形式化验证与边界](verification.md) |
 | 局部程序独立执行到哪一步 | [基本动作与组合](routines.zh-CN.md) · [Use 2 的持续保护](use2.zh-CN.md) · [失败后继续原任务](task-recovery.zh-CN.md) |

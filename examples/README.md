@@ -27,8 +27,10 @@ build/demo/bin/skills
 | 特性 | 示例名 | 用途 |
 | --- | --- | --- |
 | `core` | `skills`、`benchmark`、`periodic` | 双资源调度、内存循环、周期探针 |
+| `core,component` | [`parallel_cell`](rust/component/parallel_cell.rs) | [并行采集与推演](../docs/parallel.zh-CN.md)，工位调用机器人，机器人内部调用手臂 |
 | `component` | [`wrist_components`](rust/component/wrist.rs) | 换相机时封闭旧预览、保留失败清理并重新绑定 |
 | `view` | [`inspect`](rust/view/inspect.rs) | 取景面板与一次性请求，不用枝境 |
+| `grove` | [`partner_scope`](rust/grove/partner_scope.rs) | 用枝境复核对同伴动作的预测，保留未看到结果的分母，换搭档或标定后拒绝沿用 |
 | `grove` | `roost`、`abstraction`、`depot`、[`rail_budget`](https://github.com/genglyu/weftlark/blob/main/reports/validation/grove/rail.md) | [枝境](../docs/grove.zh-CN.md)的策略比较、世界模型和物理仿真参数复用。演示程序另外用到 JSON 与 Wire |
 | `wire` | `branch_selection`、`discriminate`、`identify_slide`、`method_choice`、`plan_review`、`recover_evidence`、`recover_pick`、`robo_harness`、`routine_pick`、`self_model`、`share_catalog`、`slide_memory`、`transition_lab` | [协议与应用对照](rust/wire)。全组编译前初始化协议子模块，`share_catalog` 会读取协议夹具 |
 

@@ -87,7 +87,9 @@ check_current() {
     cargo build --manifest-path examples/crossing/Cargo.toml --locked --release \
         --target-dir "$CARGO_TARGET_DIR/crossing-view" --features view
     "$bin/examples/skills"
+    cargo run --manifest-path examples/Cargo.toml --locked --release --features core,component --example parallel_cell
     "$bin/examples/wrist_components"
+    "$bin/examples/partner_scope"
     "$bin/examples/routine_pick"
     "$bin/examples/share_catalog"
 
