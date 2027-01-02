@@ -19,7 +19,7 @@
 工位测量 ──► Effect ──► 独立验收人提交 Verify       平台另查退出依据 ──► Exit
 ```
 
-图中为同一个 `Resource`。下面是可放进 `fn main()` 的配置。输入是绝对位置，输出是一个周期内的位移增量，都用 mm。两个向量分别按声明顺序编码。平台必须能按约定一起接收两轴指令。若只能分端下发，需要分别保存实际写入和未退出状态。参见[协议维度](https://github.com/genglyu/weftlark-protocol/blob/bc4e9cfd59c083f514df44e26d4e246ca81a99a7/base/dimensions.md)。
+图中为同一个 `Resource`。下面是可放进 `fn main()` 的配置。输入是绝对位置，输出是一个周期内的位移增量，都用 mm。两个向量分别按声明顺序编码。平台必须能按约定一起接收两轴指令。若只能分端下发，需要分别保存实际写入和未退出状态。参见[协议维度](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/base/dimensions.md)。
 
 <!-- two-axis-profile -->
 ```rust
@@ -206,7 +206,7 @@ fn request_review(frame: &Frame<'_>, reason: Id, until_ns: u64) -> Choice {
 
 ### 向控制端提供仿真读数
 
-按 [Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/bc4e9cfd59c083f514df44e26d4e246ca81a99a7/profiles/planning/sensor-view-v1.md) 冻结接收端角色、单位与仪器。外部世界的驱动器持有场景和隐藏参数，只能经仪器适配器向受信宿主提供测量。上层无需依赖 USD、引擎对象或物理状态接口。
+按 [Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/planning/sensor-view-v1.md) 冻结接收端角色、单位与仪器。外部世界的驱动器持有场景和隐藏参数，只能经仪器适配器向受信宿主提供测量。上层无需依赖 USD、引擎对象或物理状态接口。
 
 1. 用 [`sensor_view::View::open`](../src/sensor_view.rs) 绑定 `Plan`。宿主在同一张名称表内解析标识，保证通道切片在整个连接期间有效。安装时成对检查重名，每帧按序扫描一次。核心不分配堆内存。
 2. 从本地时钟读取 `now_ns`，将经来源核验的 `Frame` 交给 `accept`。仅转送 `Sample` 的 `seq`、`sampled_ns` 和 `values()`。错误会封闭该流，不能用同一帧中已通过的部分拼接输出。传输、解码或身份核验失败时也应关闭并走监督路径。
@@ -219,9 +219,20 @@ python3 -B protocol/checks/test_sensor_view.py -- target/release/weftlark-sensor
 
 [双引擎实验](validation/rehearsal/sensor-view.md)给出了受信宿主向局部控制、独立验收和内部推演分别分发读数的例子。接收成功本身没有写入或验收效力。
 
+### 按用途选模型，按工况查同一动作
+
+选用 `weftlark-supervision` 的 [`hypothesis`](../crates/supervision/src/hypothesis.rs) 时，先核实 [Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/planning/hypothesis-v1.md) 的来源、时刻和适用范围。以下步骤不需要改变控制核心。
+
+1. 把问题、可见快照、阶段及名册绑定成 `Key`。同一工件的碰撞峰值和后续停止距离是两个问题。`Plan` 的三个编号表按本地编号严格递增，分别列出可能工况、方法和可选动作。清单完整性要有独立依据。
+2. 在每个 `Case` 中逐一提交 `Claim`。`scope`、`fit` 和 `prediction` 分别复核适用域、当下解释和独立预测。未算方法也要填未知和原因。整个工况的排除另附 `excluded_by`。不能靠删除一行解除疑虑。
+3. 用 `Plan::review(current, now_ns, rows, action)` 核实完整表，包括未选列。读取 `findings()` 定位分歧，再用 `summarize()` 汇总。过期、换代或重新起算后重做检查。`Supported` 只能建议一个共同动作。`Open` 可考虑补测。`Conflict` 须查同一工况内的矛盾。
+4. 离线用 `History::compare` 逐起点交付所有旧版及末列新版。旧版中任一个成功都纳入比较，旧胜转未知和转失败分开。见[使用示例](../examples/feedback/README.md#工况假说与版本保留)。
+
+若要检测动作是否带来进展，可以在符合单次脉冲假设的任务里用 [`Watch`](../crates/supervision/src/progress.rs)。选用任务对象到目标的距离，另查执行器跟踪误差。连续推送要定义自己的采样、支撑和截止，不能直接套用脉冲判据。
+
 ### 允许内部模型按需查阅旧帧
 
-可选包 `weftlark-supervision` 的 [`model_revision`](../crates/supervision/src/model_revision.rs) 实现 [Model Revision 1](https://github.com/genglyu/weftlark-protocol/blob/bc4e9cfd59c083f514df44e26d4e246ca81a99a7/profiles/learning/model-revision-v1.md)。宿主保管快照、时钟和全部访问记录，顾问只拿到一个绑定当前问题的读取回调。缓存与对照组身份都留在回调另一侧。默认控制核心没有新增依赖。
+可选包 `weftlark-supervision` 的 [`model_revision`](../crates/supervision/src/model_revision.rs) 实现 [Model Revision 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/learning/model-revision-v1.md)。宿主保管快照、时钟和全部访问记录，顾问只拿到一个绑定当前问题的读取回调。缓存与对照组身份都留在回调另一侧。默认控制核心没有新增依赖。
 
 1. 在发问时冻结 `Key` 和 `Plan`。`History` 只含当时就绪、授权给这个用途的测量。用 `Window::open` 一次核对完整序列。仪表原序号与控制拍可能相差一，例如第 1 拍对应含初态的第 2 帧。
 2. 每次 `Window::read` 向当前宿主重新取得绑定和时间。`Ok(Some(0))` 是测得零，`Ok(None)` 是缺测或试验屏蔽，两者都花一次查询。任何拒绝都关闭本窗口。交付建议前必须 `finish`，包括一次也没读的情况。重读相同原件不增加独立信息。宿主按问题唯一登记窗口，禁止用重建实例续期、重置预算或把已读记录转授其他程序。撤销后丢弃旧建议。

@@ -1,6 +1,6 @@
 # 只凭传感器推演，能否发现真实负载和预期不同
 
-[Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/bc4e9cfd59c083f514df44e26d4e246ca81a99a7/profiles/planning/sensor-view-v1.md) · [Rust 接收器](../../../src/sensor_view.rs) · [试验入口](https://github.com/genglyu/weftlark-python/blob/main/examples/sensor_rail.py) · [控制与推演](https://github.com/genglyu/weftlark-python/blob/main/examples/sensor_controller.py) · [复现步骤](https://github.com/genglyu/weftlark-python/blob/main/docs/simulation.zh-CN.md#sensor-view-1)
+[Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/planning/sensor-view-v1.md) · [Rust 接收器](../../../src/sensor_view.rs) · [试验入口](https://github.com/genglyu/weftlark-python/blob/main/examples/sensor_rail.py) · [控制与推演](https://github.com/genglyu/weftlark-python/blob/main/examples/sensor_controller.py) · [复现步骤](https://github.com/genglyu/weftlark-python/blob/main/docs/simulation.zh-CN.md#sensor-view-1)
 
 **2027-01-02 · 离线单轴推送**　Omniverse Kit 里的 PhysX 只推进一次实际采用的动作。织翎内部的 MuJoCo 可以对同一段可见历史尝试多种解释，再预测不同程序的后果。验收器自己看仪器。对本批 7 个固定条件，事后外场评分通过 4 场，在线验收确认 3 场。差的一场恰好撤掉了工位位置读数。
 

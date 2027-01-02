@@ -18,13 +18,13 @@
 | Follow one action | [Control and evidence flow](https://github.com/genglyu/weftlark-protocol/blob/main/guides/flow.md) · [Replay success and missing proof](docs/quickstart.md) |
 | Build an integration | [Minimal Rust build](#build-and-run) · [Replace a device](examples/hotplug/README.md) · [Inputs and outputs](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md) |
 | Query a case with an agent | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [Local lookup and HTTP export](docs/reference.md) · [OpenAPI](docs/openapi.json) |
-| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/bc4e9cfd59c083f514df44e26d4e246ca81a99a7/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
+| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
 
 [Guide index](docs/README.md) · [Repository layout](CONTRIBUTING.md#文件结构与依赖方向) · [Naming extensions](docs/naming.md) · [Language roadmap](ROADMAP.md#语言支持路线)
 
 From a checkout with the protocol initialized, run `python3 -B protocol/reference.py --case C4-01`. The device acknowledged the command. Why is the outcome still unknown? Look at the last reply's `code`. This query reads fixtures only.
 
-Use the [pinned submodule](https://github.com/genglyu/weftlark-protocol/tree/bc4e9cfd59c083f514df44e26d4e246ca81a99a7) for reproduction. Run `git submodule update --init --recursive` after cloning and read the matching files under `protocol/`. General links to the protocol’s main branch may lead to a newer version.
+Use the [pinned submodule](https://github.com/genglyu/weftlark-protocol/tree/115ec73cf31844a7dc696153c4cb581e4d82170b) for reproduction. Run `git submodule update --init --recursive` after cloning and read the matching files under `protocol/`. General links to the protocol’s main branch may lead to a newer version.
 
 Use `tools/check.sh current` for routine development. See the [maintenance decisions](docs/decisions.zh-CN.md) and [check groups and record index](docs/validation.zh-CN.md) in Chinese. [Past measurements](docs/validation-history.zh-CN.md) apply to the versions and conditions in each study.
 
@@ -59,9 +59,11 @@ The [language-independent protocol](https://github.com/genglyu/weftlark-protocol
 
 **Protocol 0.2** derives the size and order of observations and actions from independent [input and output tables](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md). A single signal can drive a whole hand. Multiple sensors can guide one joint. Drivers must admit the complete resource before execution. Old 0.1 traces require the corresponding historical checkout.
 
+[When to trust a model](docs/validation/rehearsal/hypothesis.md) compares three programs on 133 matched starts. The revised program started from a later observation and recovered two lost physical outcomes. Only one had the measurements needed to confirm success. The optional [review API](crates/supervision/src/hypothesis.rs) checks a fixed action across plausible cases.
+
 [Revising an internal model](docs/validation/rehearsal/model-revision.md) traces an agent's diagnosis, sensor requests and changes to contact dynamics. The optional [Rust supervisor](crates/supervision/src/model_revision.rs) limits history queries and compares three runs per start. The revised program gained 14 confirmations and lost one on 30 held-out simulation records.
 
-[Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/bc4e9cfd59c083f514df44e26d4e246ca81a99a7/profiles/planning/sensor-view-v1.md) limits synchronous simulation inputs. [Seven rail trials](docs/validation/rehearsal/sensor-view.md) put the physical world in Omniverse Kit and a separate prediction model in MuJoCo. Removing a position reading left motion unchanged and the target unconfirmed.
+[Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/planning/sensor-view-v1.md) limits synchronous simulation inputs. [Seven rail trials](docs/validation/rehearsal/sensor-view.md) put the physical world in Omniverse Kit and a separate prediction model in MuJoCo. Removing a position reading left motion unchanged and the target unconfirmed.
 
 [Internal simulation](docs/validation/rehearsal/README.md) uses existing MuJoCo and Omniverse Kit / PhysX environments in separate execution and prediction roles. The same example covers a wrong prior, repeated assistance, abstention and local memory with a reviewable rollback.
 

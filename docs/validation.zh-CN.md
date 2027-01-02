@@ -6,6 +6,8 @@
 
 ## 从干净检出开始
 
+[工况假说与推演起点](validation/rehearsal/hypothesis.md)用 399 行结果复核三版各自的成功、共同保留和三档步长。`current` 运行表格复核和独立投影，不启动物理外场。
+
 [自动改写内部模型](validation/rehearsal/model-revision.md)复核原 7 场和 30 条留出。常规回归检查历史窗口和 111 行逐场表。另有外场归档时可重建 56 个查询窗口。
 
 [外部仿真与内部推演](validation/rehearsal/sensor-view.md)区分传感器读数、模型估计和事后评分。常规回归只检查接收器，双引擎试验按文内链接另行运行。
