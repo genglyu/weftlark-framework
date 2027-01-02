@@ -19,7 +19,7 @@
 工位测量 ──► Effect ──► 独立验收人提交 Verify       平台另查退出依据 ──► Exit
 ```
 
-图中为同一个 `Resource`。下面是可放进 `fn main()` 的配置。输入是绝对位置，输出是一个周期内的位移增量，都用 mm。两个向量分别按声明顺序编码。平台必须能按约定一起接收两轴指令。若只能分端下发，需要分别保存实际写入和未退出状态。参见[协议维度](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/base/dimensions.md)。
+图中为同一个 `Resource`。下面是可放进 `fn main()` 的配置。输入是绝对位置，输出是一个周期内的位移增量，都用 mm。两个向量分别按声明顺序编码。平台必须能按约定一起接收两轴指令。若只能分端下发，需要分别保存实际写入和未退出状态。参见[协议维度](https://github.com/genglyu/weftlark-protocol/blob/c17d14a694f7807d2f6c344cc73c24e4889718fb/base/dimensions.md)。
 
 <!-- two-axis-profile -->
 ```rust
@@ -73,6 +73,8 @@ assert!(profile.valid());
 ### 怎样区分动作改进和验收变化
 
 同时修改动作与验收时，可在运行结束后用 [Cross Review 1](../crates/supervision/src/cross_review.rs) 将每次动作的原始观测交给两版只读验收程序，另取独立真值。参见[停靠示例和接入步骤](../examples/feedback/README.md#cross-review)。验收如果会影响下一拍，还须另测两个完整闭环。
+
+评估主动观察时，先在旧轨迹上调用 `decisions(Baseline, truth, Unknown, truth)`，分别取 `Pass` 与 `Fail`。再用 `actual(Pass, Fail)` 查所有真退步。对原来未决、两次真值相同且候选答对的部分，`resolved(truth, verifier_only, action_only)` 同时保留只换验收与只换动作的结果。两项都未知时，这对程序需要一起改变才答对。详见[主动观察示例](../examples/feedback/README.md#active-observation)。
 
 ### 怎样复用一套取证方法
 

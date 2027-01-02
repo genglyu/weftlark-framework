@@ -37,7 +37,7 @@ pub fn trace(plan: &Plan<'_>, start: Id, side: usize) -> Trace {
     }
 }
 
-fn projection(report: &Report) -> String {
+pub fn projection(report: &Report) -> String {
     let mut counts = Vec::with_capacity(135);
     for action in [Version::Baseline, Version::Candidate] {
         for truth in GRADES {
@@ -57,7 +57,19 @@ fn projection(report: &Report) -> String {
     counts.join(" ")
 }
 
-pub fn check() -> io::Result<()> {
+pub fn observation(report: &Report) -> String {
+    let mut cells = Vec::with_capacity(18);
+    for truth in [Grade::Pass, Grade::Fail] {
+        for verifier in GRADES {
+            for action in GRADES {
+                cells.push(report.resolved(truth, verifier, action).to_string());
+            }
+        }
+    }
+    cells.join(" ")
+}
+
+pub fn check(project: fn(&Report) -> String) -> io::Result<()> {
     for line in io::stdin().lock().lines() {
         let line = line?;
         let rows = line.split_ascii_whitespace().collect::<Vec<_>>();
@@ -92,7 +104,7 @@ pub fn check() -> io::Result<()> {
         let report = plan
             .compare(pairs)
             .map_err(|e| io::Error::other(format!("{e:?}")))?;
-        println!("{}", projection(&report));
+        println!("{}", project(&report));
     }
     Ok(())
 }

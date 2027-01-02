@@ -1,6 +1,8 @@
 # 车停稳了吗？让程序设计者自己寻找缺失的证据
 
-[原停靠挑战](README.md) · [在应用里接入](../../../examples/feedback/README.md#evidence-window) · [分层计数](station-counts.csv) · [逐类转变](station-transitions.csv) · [Evidence Window 1](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/profiles/execution/evidence-window-v1.md)
+[原停靠挑战](README.md) · [在应用里接入](../../../examples/feedback/README.md#evidence-window) · [分层计数](station-counts.csv) · [逐类转变](station-transitions.csv) · [Evidence Window 1](https://github.com/genglyu/weftlark-protocol/blob/c17d14a694f7807d2f6c344cc73c24e4889718fb/profiles/execution/evidence-window-v1.md)
+
+后续研究另问[沿用原车硬件能否判清](probe.md)，区分原输入、同帧增加参照和改变观察期限。
 
 **原档没有这五次读数。** 只重算旧记录，3,072 次停靠中原先未决的 1,907 次仍然未决。按原初态和扰动重跑，仿真工位加装读头，能正确判清其中 **1,904 次**。保持原先的 36 条指令和 43 帧观测，全部 1,602 次实际成功、49 次已有成功确认和 1,116 次正确拒绝均保留。没有修复上一轮从初版变为 v2 时损失的动作能力。
 

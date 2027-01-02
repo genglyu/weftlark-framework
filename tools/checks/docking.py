@@ -233,7 +233,38 @@ def sweep(executable):
         raise ValueError(f"station error sweep differs ({digest.hexdigest()})")
 
 
+def audit_probe(executable):
+    """Recreate the independent referee's records in original launch order."""
+    strict, extended, queue = sha256(), sha256(), sha256()
+    for mode in (*GROUPS, "fresh", "native"):
+        data = stream(mode) if mode in STREAMS else b""
+        for option, digest in (("--cases", strict), ("--extended", extended), ("--queue", queue)):
+            result = subprocess.check_output([executable, "--probe", mode, option],
+                                             input=data, timeout=300)
+            digest.update(result if mode == "practice" else result.partition(b"\n")[2])
+    focus = subprocess.check_output([executable, "--probe", "focused", "--cases"], timeout=300)
+    for name, got, expected in (
+        ("original interface", strict, "3de0799825dca860323b26104d32d002cc62aef591aa40e682c8e91766f1b913"),
+        ("extra inputs", extended, "c7cdde0beaacd62834a0e9f93660a64b48252495ffe2f59006a85b22831f2117"),
+        ("delayed arrivals", queue, "ced727c8d2b44b00454bbcdc605296a2611168547a27a9b6f762788452e4e189"),
+        ("focused", sha256(focus), "609d9eb0adf45b09f6e1b33ca3ce28b6e8845423032662aaed24513768981f8f"),
+    ):
+        if got.hexdigest() != expected:
+            raise ValueError(f"{name} differs ({got.hexdigest()}), compare CSV and toolchains")
+    path = Path(__file__).resolve().parents[2] / "docs/validation/docking/probe-twins.csv"
+    report = subprocess.check_output([executable, "--probe", "holdout", "--twins"],
+                                     input=path.read_bytes(), text=False, timeout=300)
+    if report.splitlines() != [b"strict same_seed=1899 bounded_only=8",
+                               b"combined same_seed=23 bounded_only=13"]:
+        raise ValueError(f"opposite outcomes differ: {report!r}")
+    print("Matched 11,776 pairs, 471,040 conditional answers, 82,432 delivery prefixes, "
+          "3,072 stress pairs and 1,943 opposite outcomes.")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--audit-probe":
+        audit_probe(sys.argv[2])
+        sys.exit(0)
     if len(sys.argv) == 3 and sys.argv[1] == "--audit-sweep":
         sweep(sys.argv[2])
         sys.exit(0)
@@ -244,5 +275,5 @@ if __name__ == "__main__":
         audit(sys.argv[2])
         sys.exit(0)
     if len(sys.argv) != 2 or sys.argv[1] not in STREAMS:
-        sys.exit("usage: python3 -B tools/checks/docking.py round1|round2|(--audit|--audit-station|--audit-sweep) EXECUTABLE")
+        sys.exit("usage: python3 -B tools/checks/docking.py round1|round2|(--audit|--audit-station|--audit-sweep|--audit-probe) EXECUTABLE")
     sys.stdout.buffer.write(stream(sys.argv[1]))

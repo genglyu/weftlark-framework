@@ -2,6 +2,7 @@
 //! then compare each pair of releases. The verifier never drives the car.
 #![forbid(unsafe_code)]
 mod policies;
+mod probe;
 mod review;
 mod sim;
 mod station;
@@ -247,8 +248,14 @@ fn main() -> io::Result<()> {
     if mode == "--station" {
         return station::run(&args[1..]);
     }
+    if mode == "--probe" {
+        return probe::run(&args[1..]);
+    }
     if mode == "--check-window" && args.len() == 1 {
         return review::check_window();
+    }
+    if mode == "--check-observation" && args.len() == 1 {
+        return review::check(review::observation);
     }
     let raw = args.get(1).is_some_and(|s| s == "--cases");
     if args.len() > 1
@@ -262,7 +269,7 @@ fn main() -> io::Result<()> {
         );
     }
     match mode {
-        "--check" => return review::check(),
+        "--check" => return review::check(review::projection),
         "--calibration" => calibration(),
         "--witnesses" => witness_table(),
         "--demo" => {
@@ -292,7 +299,7 @@ fn main() -> io::Result<()> {
         }
         _ => {
             return Err(io::Error::other(
-                "expected --demo, --practice, --round1, --round2, --holdout, --calibration, --witnesses, --station, --check-window or --check",
+                "expected --demo, --practice, --round1, --round2, --holdout, --calibration, --witnesses, --station, --probe, --check-window, --check-observation or --check",
             ));
         }
     }

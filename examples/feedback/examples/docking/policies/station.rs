@@ -38,7 +38,7 @@ pub fn judge(history: &[Frame], station: [Option<i16>; 5]) -> Result<Verdict, Co
         {
             return;
         }
-        if let Some(pass) = compatible_finish(history, &station, s, drag, start) {
+        if let Some(pass) = compatible_finish(history, &station, s, drag, start, &[]) {
             votes.include(if pass { Verdict::Pass } else { Verdict::Fail });
         }
     });
@@ -54,7 +54,7 @@ pub fn recheck(history: &[Frame]) -> Result<Verdict, Conflict> {
             if votes.result() == Ok(Verdict::Unknown) {
                 return;
             }
-            if let Some(pass) = compatible_finish(history, &[None; 5], s, drag, start) {
+            if let Some(pass) = compatible_finish(history, &[None; 5], s, drag, start, &[]) {
                 votes.include(if pass { Verdict::Pass } else { Verdict::Fail });
             }
         }
@@ -62,12 +62,13 @@ pub fn recheck(history: &[Frame]) -> Result<Verdict, Conflict> {
     votes.result()
 }
 
-fn compatible_finish(
+pub(super) fn compatible_finish(
     history: &[Frame],
     station: &[Option<i16>; 5],
     s: State,
     drag: f64,
     start: i16,
+    arrivals: &[Option<(usize, i16)>],
 ) -> Option<bool> {
     let (mut x, mut v) = (f64::from(start), 0.0);
     let mut positions = [0.0; END + 1];
@@ -101,6 +102,7 @@ fn compatible_finish(
         history
             .iter()
             .filter_map(|f| f.camera)
+            .chain(arrivals.iter().flatten().copied())
             .all(|(t, c)| ((positions[t] + f64::from(b)).round() - f64::from(c)).abs() <= 1.0)
     });
     fits.then_some(pass)

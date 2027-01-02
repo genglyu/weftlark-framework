@@ -1,6 +1,8 @@
 # 停靠挑战 · 动作程序与验收程序共同演进
 
-[两条相同观测的例子](../../../examples/feedback/README.md#cross-review) · [模拟器](../../../examples/feedback/examples/docking/sim.rs) · [三版程序](../../../examples/feedback/examples/docking/policies.rs) · [协议](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/profiles/learning/cross-review-v1.md) · [全交叉结果](matrix.csv) · [逐起点转变计数](transitions.csv)
+[两条相同观测的例子](../../../examples/feedback/README.md#cross-review) · [模拟器](../../../examples/feedback/examples/docking/sim.rs) · [三版程序](../../../examples/feedback/examples/docking/policies.rs) · [协议](https://github.com/genglyu/weftlark-protocol/blob/c17d14a694f7807d2f6c344cc73c24e4889718fb/profiles/learning/cross-review-v1.md) · [全交叉结果](matrix.csv) · [逐起点转变计数](transitions.csv)
+
+[不增设读头的复测](probe.md)比较主动改变制动、读取画面内的参照和等待后续证据。可用 [1,943 个替代输入](probe-twins.csv)复核为什么原记录或加测后仍会有未知。
 
 **后续复核**　[让程序作者自己设计取证方法](station.md)沿用 v2 动作与独立真值，比较原始记录、单独重算和加装被动读头后的重跑。
 

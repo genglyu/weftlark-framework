@@ -103,6 +103,9 @@ pub struct Report {
     decisions: [[[[usize; 3]; 3]; 3]; 2],
     // Both axes use (truth, verdict) in pass / fail / unknown order.
     transitions: [[usize; 9]; 9],
+    // Old unknown, same known truth, new correct. Keep both cross-readings
+    // together before the two projections above discard their intersection.
+    resolved: [[[usize; 3]; 3]; 2],
 }
 
 impl Report {
@@ -134,6 +137,17 @@ impl Report {
     /// Compare the two complete systems at the same start.
     pub fn transitions(&self, old: Outcome, new: Outcome) -> usize {
         self.transitions[old.index()][new.index()]
+    }
+
+    /// Active observation example. Among old unknowns with the same known
+    /// truth on both runs and a correct new verdict, count each joint result
+    /// of changing only the verifier (V01) and only the action (V10).
+    /// An unknown truth cannot qualify. Use `actual` for gains and losses,
+    /// and `decisions` on the baseline for re-reading archived records.
+    pub fn resolved(&self, truth: Grade, verifier_only: Grade, action_only: Grade) -> usize {
+        self.resolved
+            .get(index(truth))
+            .map_or(0, |table| table[index(verifier_only)][index(action_only)])
     }
 
     /// Change in actual task result, irrespective of what either program said.
@@ -171,6 +185,7 @@ impl Plan<'_> {
             starts: self.starts.len(),
             decisions: [[[[0; 3]; 3]; 3]; 2],
             transitions: [[0; 9]; 9],
+            resolved: [[[0; 3]; 3]; 2],
         };
         for &start in self.starts {
             let pair = pairs.next().ok_or(Error::MissingPair(start))?;
@@ -207,7 +222,17 @@ impl Plan<'_> {
                 truth: pair[i].truth,
                 verdict: pair[i].decisions[i].verdict,
             };
-            report.transitions[system(0).index()][system(1).index()] += 1;
+            let [old, new] = [0, 1].map(system);
+            report.transitions[old.index()][new.index()] += 1;
+            if old.verdict == Grade::Unknown
+                && old.truth != Grade::Unknown
+                && old.truth == new.truth
+                && new.verdict == new.truth
+            {
+                let verifier = pair[0].decisions[1].verdict;
+                let action = pair[1].decisions[0].verdict;
+                report.resolved[index(old.truth)][index(verifier)][index(action)] += 1;
+            }
         }
         if pairs.next().is_some() {
             return Err(Error::ExtraPair);

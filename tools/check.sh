@@ -68,6 +68,7 @@ check_current() {
     cargo test --manifest-path examples/feedback/Cargo.toml --offline --locked --release --test completion
     cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example docking
     "$PYTHON" -B protocol/checks/test_cross_review.py -- "$bin/examples/docking" --check
+    "$PYTHON" -B protocol/checks/test_active_observation.py -- "$bin/examples/docking" --check-observation
     "$PYTHON" -B protocol/checks/test_evidence_window.py -- "$bin/examples/docking" --check-window
     cargo test --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example docking
     for batch in round1 round2; do

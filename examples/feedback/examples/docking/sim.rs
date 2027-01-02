@@ -15,6 +15,12 @@ pub type Scene = [i32; 12];
 const LOW: Scene = [-150, 20, 65, 50, -6, 90, 0, 16, 0, 10, -6, 1];
 const HIGH: Scene = [-60, 75, 120, 95, 6, 110, 3, 42, 9, 42, 6, 10_000_000];
 
+pub(super) fn admissible(s: Scene) -> bool {
+    s.into_iter()
+        .enumerate()
+        .all(|(i, v)| (LOW[i]..=HIGH[i]).contains(&v))
+}
+
 pub fn parse(row: &str) -> Scene {
     let mut fields = row.split(',');
     let scene = std::array::from_fn(|i| {
@@ -55,11 +61,26 @@ pub struct Trial {
     pub last_drive: usize,
     pub final_x: f64,
     pub final_v: f64,
+    final_encoder: f64,
+    // Already exposed. The host reveals each slot only on its arrival tick.
+    pub in_flight: [Option<(usize, i16)>; 3],
 }
 
 impl Trial {
     pub fn success(&self) -> bool {
         self.max_x <= 5.0 && self.max_v <= 0.5
+    }
+
+    /// A conditional extension of the observation period. Continued coast,
+    /// same counter and no further disturbance. Do not extend the goal interval.
+    pub fn coast(&self, scene: Scene) -> [i16; 6] {
+        let [drag, scale] = [scene[3], scene[5]].map(|p| f64::from(p) / 100.0);
+        let (mut v, mut encoder) = (self.final_v, self.final_encoder);
+        std::array::from_fn(|_| {
+            v *= drag;
+            encoder += scale * v;
+            encoder.round() as i16
+        })
     }
 }
 
@@ -123,7 +144,14 @@ pub fn run(scene: Scene, act: impl Fn(&[Frame]) -> i16) -> Trial {
             command,
         });
     }
+    let in_flight = std::array::from_fn(|i| {
+        let arrival = END + 1 + i;
+        let sample = arrival - delay as usize;
+        (sample <= END && !(blackout..blackout + length).contains(&(arrival as i32)))
+            .then(|| (sample, samples[sample]))
+    });
     Trial {
+        in_flight,
         station_positions,
         frames,
         max_x,
@@ -132,6 +160,7 @@ pub fn run(scene: Scene, act: impl Fn(&[Frame]) -> i16) -> Trial {
         last_drive,
         final_x: x,
         final_v: v,
+        final_encoder: encoder,
     }
 }
 
@@ -161,6 +190,26 @@ pub fn benchmark(holdout: bool) -> Vec<Scene> {
 
 pub fn fresh() -> Vec<Scene> {
     generate(3, 1024, 0xef73_95d5_b729_ff6c)
+}
+
+pub fn native() -> Vec<Scene> {
+    generate(3, 1024, 0x6ceb_b313_ab2e_5180)
+}
+
+/// Post-study sensitivity test of the specific conditions targeted by the
+/// new approach. Keep all starts, including any that retained old commands.
+pub fn focused() -> Vec<Scene> {
+    let mut scenes = generate(3, 1024, 0xeb49_8075_c142_1997);
+    for (i, s) in scenes.iter_mut().enumerate() {
+        let (base, apparent) = if i % 2 == 0 { (-150, -146) } else { (-70, -64) };
+        s[0] = base + (s[0] + 150) % 11;
+        s[4] = apparent - s[0];
+        s[1] = 50;
+        s[2] = 100;
+        s[9] = 10 + (i % 33) as i32;
+        s[10] = -6 + (i / 33 % 13) as i32;
+    }
+    scenes
 }
 
 fn generate(families: usize, n: usize, seed: u64) -> Vec<Scene> {

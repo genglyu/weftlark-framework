@@ -1,5 +1,7 @@
 # 织翎框架文档 · Framework guides
 
+[主动观察与动作变化](../examples/feedback/README.md#active-observation) · [不增加硬件的停靠对照](validation/docking/probe.md) · [逐起点反例](validation/docking/probe-twins.csv)
+
 [组合多拍测量](../examples/feedback/README.md#evidence-window) · [自主设计取证方案](validation/docking/station.md) · [证据窗口 API](../crates/supervision/src/evidence_window.rs)
 
 [动作与验收的交叉复核](../examples/feedback/README.md#cross-review) · [两轮对抗与旧任务退步](validation/docking/README.md) · [离线复核 API](../crates/supervision/src/cross_review.rs)

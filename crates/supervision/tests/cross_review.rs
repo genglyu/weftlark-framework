@@ -175,3 +175,39 @@ fn unchanged_versions_cannot_disagree_with_themselves() {
     repeated.decisions[1] = repeated.decisions[0];
     assert!(p.compare([[repeated; 2]]).is_ok());
 }
+
+#[test]
+fn resolution_requires_both_cross_readings_on_the_same_start() {
+    let starts = [id("a"), id("b"), id("c"), id("d")];
+    let plan = plan(&starts);
+    let compare = |action_only: usize| {
+        let mut rows = starts.map(sample);
+        for row in &mut rows {
+            row[0].truth = Pass;
+            row[0].decisions[0].verdict = Unknown;
+        }
+        rows[0][0].decisions[1].verdict = Pass;
+        rows[action_only][1].decisions[0].verdict = Pass;
+        rows[1 - action_only][1].decisions[0].verdict = Unknown;
+        // A true regression, correctly rejected, and ungradable truth.
+        rows[2][1].truth = Fail;
+        rows[2][1].decisions[1].verdict = Fail;
+        rows[3][0].truth = Unknown;
+        rows[3][1].truth = Unknown;
+        rows[3][1].decisions[1].verdict = Unknown;
+        plan.compare(rows).unwrap()
+    };
+    let (a, b) = (compare(0usize), compare(1));
+    for r in [&a, &b] {
+        assert_eq!(r.decisions(Baseline, Pass, Unknown, Pass), 1);
+        assert_eq!(r.decisions(Candidate, Pass, Unknown, Pass), 1);
+        assert_eq!(r.actual(Pass, Fail), 1);
+        assert_eq!(r.resolved(Unknown, Unknown, Fail), 0);
+        assert_eq!(r.resolved(Fail, Unknown, Fail), 0);
+    }
+    assert_eq!(a.resolved(Pass, Unknown, Unknown), 1);
+    assert_eq!(a.resolved(Pass, Pass, Pass), 1);
+    assert_eq!(b.resolved(Pass, Unknown, Unknown), 0);
+    assert_eq!(b.resolved(Pass, Pass, Unknown), 1);
+    assert_eq!(b.resolved(Pass, Unknown, Pass), 1);
+}

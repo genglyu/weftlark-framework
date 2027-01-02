@@ -21,7 +21,7 @@ Expect a header and 14 tab-separated data rows on stdout. Each row describes a n
 | `bias` | 42 | 5 | closed / failure | 控制读到 47 mm，独立量尺发现偏差 |
 | `same` | 42 | 5 | closed / unknown | 验收重新读到 47 mm，仍来自同一只编码器。独立停稳与清场见证支持交还 |
 
-`mm` 是评测者看到的模拟真值。只有工位量尺能绕过控制编码器读取位置。`held` 的位置达标但还不能交还，`missing` 连效果证明也没有。对照[协议里的 14 个应用场景](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/examples/decisions/feedback.md)。这里每拍结束就停，不模拟惯性或消息队列。
+`mm` 是评测者看到的模拟真值。只有工位量尺能绕过控制编码器读取位置。`held` 的位置达标但还不能交还，`missing` 连效果证明也没有。对照[协议里的 14 个应用场景](https://github.com/genglyu/weftlark-protocol/blob/c17d14a694f7807d2f6c344cc73c24e4889718fb/examples/decisions/feedback.md)。这里每拍结束就停，不模拟惯性或消息队列。
 
 ## 自己改一个控制器
 
@@ -69,7 +69,7 @@ cargo test --locked --offline --manifest-path examples/feedback/Cargo.toml --tes
 
 ### 与语言无关的预期对读
 
-有协议子模块和 Python 3.10+ 时可以运行下面的命令。第一组是 [Completion 1](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/profiles/execution/completion-v1.md) 的 17 个具名反例与对照，随后是 4,399 个零至三件的组合。两组有重合。输入不包含预期答案。
+有协议子模块和 Python 3.10+ 时可以运行下面的命令。第一组是 [Completion 1](https://github.com/genglyu/weftlark-protocol/blob/c17d14a694f7807d2f6c344cc73c24e4889718fb/profiles/execution/completion-v1.md) 的 17 个具名反例与对照，随后是 4,399 个零至三件的组合。两组有重合。输入不包含预期答案。
 
 ```sh
 python3 -B protocol/checks/test_completion.py -- cargo run --quiet --locked --offline --manifest-path examples/feedback/Cargo.toml --example completion -- --check
@@ -98,7 +98,7 @@ cargo run --locked --offline --release --manifest-path examples/feedback/Cargo.t
 
 ### 接入自己的复测
 
-使用 [Cross Review 1](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/profiles/learning/cross-review-v1.md) 和可选的 [weftlark_supervision::cross_review](../../crates/supervision/src/cross_review.rs)。这是离线诊断，控制循环和默认安装都不需要它。
+使用 [Cross Review 1](https://github.com/genglyu/weftlark-protocol/blob/c17d14a694f7807d2f6c344cc73c24e4889718fb/profiles/learning/cross-review-v1.md) 和可选的 [weftlark_supervision::cross_review](../../crates/supervision/src/cross_review.rs)。这是离线诊断，控制循环和默认安装都不需要它。
 
 1. 独立固定条件层、判据、预算、版本和起点。每组一个 `Plan`，开发、挑战、留出分开。起点按本地 `Id` 严格递增。已有顺序可预先建立[固定宽度的序号映射](examples/docking/review.rs)，不要在收到结果后重排。符号表句柄的字典序可能不同于数字大小顺序。
 2. 每个起点按计划顺序提交两份 `Trial`。接收端从裁判取得每次运行的真值，两位验收者各自引用原始 `Trace`。验收程序只看允许的历史。跨进程时从原件核对各自的键、可见输入与来源。不能用本机计划给未绑定的外来记录补填身份。
@@ -106,6 +106,28 @@ cargo run --locked --offline --release --manifest-path examples/feedback/Cargo.t
 4. 这一步不接管 C4 或换版审批。验收程序会改变动作时，先按同一历史做只读诊断，再将两个完整闭环各自重新运行。此处同一条轨迹的两份读数不能冒充两次独立执行。
 
 [复现两轮挑战、三版留出结果和标定假设](../../docs/validation/docking/README.md)给出全部命令与分母。公开过的题目可以回归使用，下一轮需另留未见起点。
+
+<a id="active-observation"></a>
+
+## 能否沿用原设备，主动把结果看清
+
+从 Rust 仓根运行。第一条只改进制动和验收，第二条固定旧动作，第三条复核专门挑选的动作适用条件。
+
+```sh
+cargo build --release --locked --offline --manifest-path examples/feedback/Cargo.toml --example docking --target-dir target
+target/release/examples/docking --probe holdout
+target/release/examples/docking --probe holdout --conditions
+target/release/examples/docking --probe focused
+```
+
+第一组各层 `regraded=0`。第二组查 `none,6` 与 `independent,0`。前者多等六拍，在旧未知中判清 188 次。后者要求原相机另能读出已有的可信零点，判清 1,394 次。两种情况都没有给旧档新增信息。第三组 `recovered=109`、`regressed=88`，说明定向测试找到了原来成功、改动作后却失败的起点。
+
+接入自己的 [Cross Review](../../crates/supervision/src/cross_review.rs) 时，对固定接口、截止和判据的配对结果调用 `report.resolved(truth, verifier_only, action_only)`。它只数原来回答未知、两次真值相同且已知、新版判断正确的起点。例如 `resolved(Pass, Unknown, Pass)` 表示新验收单读旧轨迹仍然不知道，原验收看新轨迹已经能确认成功。对所有起点另查 `actual(Pass, Fail)`。真值缺失、错误和退步不计入上述成功。完整解释见[协议例](https://github.com/genglyu/weftlark-protocol/blob/c17d14a694f7807d2f6c344cc73c24e4889718fb/examples/learning/active-observation.md)及[对照、同读数反例和复现](../../docs/validation/docking/probe.md)。
+
+```sh
+python3 -B protocol/checks/test_active_observation.py -- target/release/examples/docking --check-observation
+target/release/examples/docking --probe holdout --twins < docs/validation/docking/probe-twins.csv
+```
 
 <a id="evidence-window"></a>
 
@@ -126,7 +148,7 @@ cargo run --locked --offline --release --manifest-path examples/feedback/Cargo.t
 2. [工位示例](examples/docking/station.rs)为每个槽位提供 `Report::Skip`、`Miss` 或 `Sample`。调用 `Window::review` 一次核对整组。出错时保留记录用于调查。`Checked::values()` 保留空位，`attempts` 和 `valid` 分开计数。实现无堆分配，检查成本与槽位数成正比，原件由调用方持有。
 3. 将有效读数同时作用于同一个候选解释。按[领域模型](examples/docking/policies/station.rs)逐项调用 `Consensus::include`，覆盖不足保留 `Unknown`。`result()` 返回 `Err(Conflict)` 时检查原件或模型。只有独立验收方能把有依据的结果用于原命题。既往违规和未解占用仍然保留。
 
-本例用仿真时钟，程序在运行结束后评分。动作和判据不变，原档不会凭空多出读数。接入规则见 [Evidence Window 1](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/profiles/execution/evidence-window-v1.md)。
+本例用仿真时钟，程序在运行结束后评分。动作和判据不变，原档不会凭空多出读数。接入规则见 [Evidence Window 1](https://github.com/genglyu/weftlark-protocol/blob/c17d14a694f7807d2f6c344cc73c24e4889718fb/profiles/execution/evidence-window-v1.md)。
 
 ## 对照协议预期
 

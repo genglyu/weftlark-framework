@@ -1,5 +1,6 @@
-//! Shared implementation of three frozen programs. The actor sees only
+//! Shared implementation of frozen docking programs. The actor sees only
 //! the prefix of a trajectory. Each grader reads the full visible history.
+pub mod probe;
 pub mod station;
 
 use crate::sim::{DRIVE, END, Frame};
@@ -160,22 +161,23 @@ fn infer(revision: Revision, history: &[Frame], mut visit: impl FnMut(State, f64
 }
 
 pub fn act0(history: &[Frame]) -> i16 {
-    drive(Initial, history)
+    drive(Initial, history, false)
 }
 pub fn act1(history: &[Frame]) -> i16 {
-    drive(Conservative, history)
+    drive(Conservative, history, false)
 }
 pub fn act2(history: &[Frame]) -> i16 {
-    drive(Boundary, history)
+    drive(Boundary, history, false)
 }
 
-fn drive(revision: Revision, history: &[Frame]) -> i16 {
+fn drive(revision: Revision, history: &[Frame], probing: bool) -> i16 {
     let t = history.len() - 1;
     // Keep 7 command units of speed exact for the half-response plant
     // after 8, 8, 8. Six initial commands cannot overshoot any start.
     if t < 6 {
         return if revision != Boundary || t < 3 { 8 } else { 7 };
     }
+    let mut lattice = None;
     let (mut exact, mut direct, mut narrow) = (0., 0., 0.);
     let (mut weight, mut x, mut v, mut a, mut g) = (0., 0., 0., 0., 0.);
     infer(revision, history, |s, _| {
@@ -208,6 +210,9 @@ fn drive(revision: Revision, history: &[Frame]) -> i16 {
                 let next = (d / 2.)
                     .round()
                     .clamp(((speed - 8.) / 2.).ceil(), ((speed + 8.) / 2.).floor());
+                if probing && s.g == 1. {
+                    probe::consider(&mut lattice, s, t, d, speed);
+                }
                 exact += p;
                 direct += p * (2. * next - speed);
             }
@@ -245,6 +250,9 @@ fn drive(revision: Revision, history: &[Frame]) -> i16 {
     });
     if weight == 0.0 {
         return 0;
+    }
+    if let Some((_, u)) = lattice {
+        return u;
     }
     if exact > 0.4 * weight {
         return (direct / exact).round() as i16;
