@@ -18,6 +18,10 @@ tools/check.sh core
 
 The [independent feedback app](../examples/feedback/README.md) prints 14 cases. In `slip` the sixth write compensates for lost motion. In `jam` the issuer revokes after three writes with no progress. In `same` a second reading shares the original sensor bias and leaves the outcome unknown. No protocol checkout or registry cache is needed. The app uses the optional [supervision library](../crates/supervision/src/lib.rs).
 
+For a fixed device, start with [a two-axis Profile](framework.zh-CN.md#固定接线的双轴模拟设备) and the core alone. Each vector follows its own declaration order. If the last command was +5 and `max_step` is 5, proposing −1 fails with `StepLimit` because the difference is 6. Check workspace geometry separately.
+
+After `Resource::step` inspect the phase and candidate. A successful step can leave no candidate or an older one. Keep driving the clock when waiting. A 100 ms pulse committed at 100 ms with a sample valid until 200 ms fails with `StaleSample` because the entire pulse must finish strictly before expiry. Check the remaining grant before resampling and advancing the sequence. See the [call-by-call recovery table](framework.zh-CN.md#这一拍没有写入怎么办).
+
 The root is a library. A root build alone leaves no application to launch. The default `no_std` package has no third-party dependencies. Choose `Inline` storage when the application knows its capacities and `alloc` when it needs dynamic storage. Deployment limits belong to the application. The protocol has separate input and output dimensions.
 
 For a sibling Cargo project, add the following to its manifest. Use a checkout at a known commit and record `git rev-parse HEAD` with the application.

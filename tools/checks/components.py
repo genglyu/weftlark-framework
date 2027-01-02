@@ -65,7 +65,12 @@ def standalone(work, env):
         (lib,) = [r for r in records if r["reason"] == "compiler-artifact"]
         assert lib["target"]["name"] == "weftlark" and lib["target"]["kind"] == ["lib"]
         assert lib["executable"] is None and ("alloc" in lib["features"]) == bool(features)
-    consumer(work, cold, "weftlark", "framework", 'assert!(weftlark::Id::is_token("probe"));')
+    guide = (ROOT / "docs/framework.zh-CN.md").read_text(encoding="utf-8")
+    _, snippet = guide.split("<!-- two-axis-profile -->\n```rust\n")
+    profile, end, _ = snippet.partition("\n```")
+    assert end and "assert!(profile.valid());" in profile
+    consumer(work, cold, "weftlark", "framework", 'assert!(weftlark::Id::is_token("probe"));\n' + profile)
+    print("The two-axis profile in the integration guide compiled and passed validation.")
 
     # A complete checkout must not auto-discover commands in examples/.
     full = cargo(ROOT, cold, "metadata", "--locked", "--no-deps", "--format-version=1")

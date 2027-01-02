@@ -8,7 +8,9 @@ cd weftlark-rust
 cargo run --locked --offline --manifest-path examples/feedback/Cargo.toml
 ```
 
-Expect 14 tab-separated rows on stdout. Each starts a new simulated job. Warnings on stderr explain why a position reading could not establish the target. Start with `slip` for feedback, `jam` for revocation, and `bias` versus `same` for sensor independence. The optional exporter has its own manifest and requires additional packages.
+Expect a header and 14 tab-separated data rows on stdout. Each row describes a new simulated job. Warnings on stderr explain why a position reading could not establish the target. Start with `slip` for feedback, `jam` for revocation, and `bias` versus `same` for sensor independence. The optional exporter has its own manifest and requires additional packages.
+
+[从滑台到双轴设备](../../docs/framework.zh-CN.md#固定接线的双轴模拟设备) · [按调用查找候选状态与重试条件](../../docs/framework.zh-CN.md#这一拍没有写入怎么办)
 
 ## 先读四行结果
 

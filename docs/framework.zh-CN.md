@@ -2,6 +2,72 @@
 
 **第一台单轴设备**　直接运行[独立滑台应用](../examples/feedback/README.md)。按[工程依赖](#在其他工程里使用)、[模拟设备](#接入一个设备)、[局部技能](#接入一个技能)阅读。建议先改一拍运动量，检查下一拍实际读到了什么。
 
+## 固定接线的双轴模拟设备
+
+已知设备、端口和技能时，应用只依赖 `weftlark` 就能运行。需要检查进展和验收来源时再加 [`weftlark-supervision`](../crates/supervision/src/lib.rs)。可以跳过下面的能力发现、热插拔、Wire、版本管理、学习和推演。
+
+```text
+委托方 ──目标、范围、期限──► Resource ◄── Observe(x, y) ── 编码器
+                                │ Frame
+                                ▼
+                         LocalSkill::decide
+                                │ Propose(dx, dy) / Ask / Finish / …
+                                ▼
+写入方 ────── Commit(seq) ──► Resource ──► Platform::try_write ──► 模拟设备
+                                ▲                                   │
+                                └──────────── Ack(seq) ─────────────┘
+工位测量 ──► Effect ──► 独立验收人提交 Verify       平台另查退出依据 ──► Exit
+```
+
+图中为同一个 `Resource`。下面是可放进 `fn main()` 的配置。输入是绝对位置，输出是一个周期内的位移增量，都用 mm。两个向量分别按声明顺序编码。平台必须能按约定一起接收两轴指令。若只能分端下发，需要分别保存实际写入和未退出状态。参见[协议维度](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/base/dimensions.md)。
+
+<!-- two-axis-profile -->
+```rust
+use weftlark::{Axes, Axis, Buffer, Id, Profile, Signal, Skill};
+
+let id = |s: &str| Id::new(s).unwrap();
+let input = |name| Signal { name: id(name), unit: id("mm") };
+let output = |name| Axis {
+    name: id(name), unit: id("mm"), min: -8, max: 8, max_step: 5, initial: 0,
+};
+let profile: Profile = Profile {
+    resource: id("gantry"), profile: id("xy.v1"), epoch: 1, floor: 0,
+    clock: id("sim"), frame: id("table"), context: id("table.v1"),
+    tick_ns: 100_000_000, ttl_ns: 200_000_000,
+    inputs: Axes::from_slice(&[input("x"), input("y")]).unwrap(),
+    axes: Axes::from_slice(&[output("dx"), output("dy")]).unwrap(),
+    skill: Skill {
+        name: id("detour"), revision: id("v1"),
+        mode: id("delta"), criterion: id("dock"),
+    },
+};
+assert!(profile.valid());
+```
+
+`max_step` 比较同一轴本次指令和上次成功写入值，首次以 `initial` 为准。假定本次授权允许 ±5，上次 `dx=5`，下一次 `dx=-1` 在授权内，但变化量是 6，提案会被 `StepLimit` 拒绝。坐标范围、禁区和在途轨迹还要由应用核实。比如实际位置 `(5,8)`，移动 `(5,0)` 会穿入 `8 ≤ x ≤ 16, y ≤ 8` 的禁区。执行前要考虑位置误差和整段运动，事后复算只能发现已经发生的越界。
+
+若独立证据已经证明违反了全程要求，验收人可用当前有效的 `Effect` 证明提交 `Violation`，让本代保留失败结论。阻止后续动作另由平台否决或委托方撤销。只撤销时，结果仍可能为 `unknown`。有无否决的差异见[控制与验收测试](../tests/execution.rs)。
+
+### 这一拍没有写入怎么办
+
+读 [`Resource::step` 与 `receive`](../src/runtime.rs) 的结果时，同时看 `status().phase`、`pending()` 和 `deadline()`。下表假定直接使用基础资源接口。事件通过结构和资源检查后先推进时钟，再核对角色和代次。此时资源可能已进入退出阶段。外层适配器也可能收紧条件。
+
+| 调用与现象 | 候选状态 | 宿主怎样继续 |
+| --- | --- | --- |
+| `step` 返回成功，技能选 `Choice::None` | 这次没有新候选。旧候选可能仍在。已接受的新观测会清空旧候选 | 不自动提交旧动作。保持计时，按期重采、求助或撤销。`pending() == None` 本身不表示设备故障 |
+| `Ask` 被接受或已有 `Advise` | 等待与复核期间没有普通候选 | 无回复也要 `tick`。收到建议后，用采样下界晚于建议的清楚新观测 `Resume` |
+| `Propose` 返回 `Blocked` | 新观测已清掉旧候选，`clear=false` 使本次提案被拒绝 | 获取新观测或求助。不能继续时由授权方撤销 |
+| `Propose` 返回 `OutOfScope` 或 `StepLimit` | 提案未受理，不能据此推断旧候选已取消 | 核对授权范围和上次写入值，调整方案或撤销 |
+| `Commit` 返回 `Overlap` | 匹配候选尚未消费 | 前一拍结束后重查窗口和许可 |
+| `Commit` 返回 `StaleSample` 或 `InvalidWindow` | 匹配候选仍在，但原时限不能靠重试延长 | 时间足够才重采并用更大序号再提。连下一拍都放不下时结束本轮或撤销，继续核实退出 |
+| `Commit` 返回 `WriteFailed` | 候选已消费，资源进入 `Retiring` | 核实已发动作、屏障和退出。送达情况不明时先隔离并查明，禁止盲目重发 |
+
+例中最早采样为 0 ms，候选到 300 ms，委托更长。100 ms 时提交的脉冲预计于 200 ms 结束，恰好碰到观测的 200 ms 截止，返回 `StaleSample`。若委托只到 3,000 ms，2,900 ms 才提出一拍 100 ms 的动作，`Propose` 就会返回 `InvalidWindow`。此时应用直接返回错误会漏掉仍然活跃的委托。
+
+**有变化也可能没有进展。** 卡住的轴若在 0 与 1 mm 间跳动，每帧都不同。可以按剩余路线长度累计改善量，给噪声留出余量，另设总写入预算。用[滑台的监督循环](../examples/feedback/src/lib.rs)对照。每个已提交脉冲只用一次合格的拍后反馈结算，回执、等待和重复帧都不能重置预算。
+
+## 按需选择扩展
+
 > 下列命令在 Rust 仓运行。独立 Python 读端与跨语言对照分别在 [Python 仓](https://github.com/genglyu/weftlark-python)运行 `tools/check.sh current` 和 `tools/check.sh integration`，详见[版本选择](repositories.md)。
 
 [项目入口](../README.zh-CN.md) · [协议 0.2](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [Rust 接口](../src/lib.rs) · [C++ 对照](https://github.com/genglyu/weftlark-cpp/blob/main/docs/cpp.zh-CN.md) · [完整示例](../examples/rust/core/skills.rs) · [验证记录](validation.zh-CN.md)
