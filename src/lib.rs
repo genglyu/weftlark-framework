@@ -14,6 +14,9 @@
 //! [`usage::GuardedAttempt`] also checks the observation history and the
 //! protection up to the irreversible point for every installed Use 2 guard.
 //!
+//! [`device::Ledger`] binds a serial device call to its original SDK
+//! callback across timeouts and replacement. It never supplies a grant.
+//!
 //! The default uses caller-sized [`Inline`] buffers and no allocator. The
 //! optional `alloc` feature adds shared vectors and a growable registry.
 //! Neither configuration supplies I/O, background tasks or device drivers.
@@ -35,6 +38,7 @@ pub use registry::*;
 pub mod achievement;
 pub mod capability;
 pub mod coverage;
+pub mod device;
 pub mod inquiry;
 pub mod recovery;
 pub mod rehearsal;
