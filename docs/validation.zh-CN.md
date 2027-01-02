@@ -6,6 +6,8 @@
 
 ## 从干净检出开始
 
+[任务进度与求助](validation/rehearsal/deliberation.md)比较局部程序、强制求助和可选求助。`current` 核对时间边界和逐场配对，物理外场由 Python 示例单独运行。
+
 [工况假说与推演起点](validation/rehearsal/hypothesis.md)用 399 行结果复核三版各自的成功、共同保留和三档步长。`current` 运行表格复核和独立投影，不启动物理外场。
 
 [自动改写内部模型](validation/rehearsal/model-revision.md)复核原 7 场和 30 条留出。常规回归检查历史窗口和 111 行逐场表。另有外场归档时可重建 56 个查询窗口。

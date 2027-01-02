@@ -1,6 +1,6 @@
 # 只看旧程序和仪表历史，能否自己改写内部动力学模型
 
-[原七场](sensor-view.md) · [Model Revision 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/learning/model-revision-v1.md) · [冻结的候选](https://github.com/genglyu/weftlark-python/blob/main/examples/model_revision/candidate.py) · [实验程序](https://github.com/genglyu/weftlark-python/tree/main/examples/model_revision) · [逐场表](model-revision.csv) · [Rust 接收端](../../../crates/supervision/src/model_revision.rs)
+[原七场](sensor-view.md) · [Model Revision 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/learning/model-revision-v1.md) · [冻结的候选](https://github.com/genglyu/weftlark-python/blob/main/examples/model_revision/candidate.py) · [实验程序](https://github.com/genglyu/weftlark-python/tree/main/examples/model_revision) · [逐场表](model-revision.csv) · [Rust 接收端](../../../crates/supervision/src/model_revision.rs)
 
 **2027-01-02 · 同步单轴仿真。** 让一个独立的编码智能体读旧代码与七场匿名历史。它发现接触发生得比旧模型预期晚，自行申请调阅历史仪表，写出了联合估计间隙、质量、黏性阻力的程序，并换掉求助时的推演方法。旧七场原有的三次确认都保住了。另三十条留出中确认从 6 增至 19，新增 14，丢失 1。候选仍保留为可复核分支。
 

@@ -1,8 +1,10 @@
 # 同一个接触模型，应该从哪一拍开始用
 
-[上一轮推演](model-revision.md) · [三版逐场对照](hypothesis.csv) · [Python 仿真入口](https://github.com/genglyu/weftlark-python/blob/main/examples/rail_models/README.md) · [Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/planning/hypothesis-v1.md) · [Rust 复核](../../../crates/supervision/src/hypothesis.rs)
+[上一轮推演](model-revision.md) · [三版逐场对照](hypothesis.csv) · [Python 仿真入口](https://github.com/genglyu/weftlark-python/blob/main/examples/rail_models/README.md) · [Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/planning/hypothesis-v1.md) · [Rust 复核](../../../crates/supervision/src/hypothesis.rs)
 
 **2027-01-02 · 单轴推送仿真。** 上一版把工件刚动时的速度差当作持续变形的证据。独立建模者改从后续完整观测起算，挽回了旧档中退步的两条物理结果。两条来自同一物理起点，其中一条缺工位仪表，机器人仍然无法确认成功。新增 24 个物理起点里，完整仪表下三档积分步长均获确认的从 18 增至 21。没有任何一次求助用到新程序的柔性分支，这批结果尚不能验证它在两种接触规律间的选择能力。
+
+[后续复核](deliberation.md)沿用本轮 R 和全部 133 个起点，检查任务对象的进展能否帮助挽回失败，并单独禁用新增求助。
 
 ## 谁可以看到什么
 
@@ -54,7 +56,7 @@ R 从工件首次运动后的下一拍和末拍往前十拍中取较晚者。用
 
 两种接触公式都能留在资产库里。使用时先说明要算哪一段、哪一个量、需要多准、最晚何时有用。工件刚动时的速度差，可以触发对接触阶段的检查。它单独不足以判定整段接触。若材料形变、温度或回差仍影响后段，必须把这种记忆纳入状态，或保留缺口。
 
-[Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/planning/hypothesis-v1.md) 用工况、方法与动作分开表达这些判断。方法没算完不能排除它试图解释的世界。对同一工况，合格方法互相矛盾时应保留分歧。当名册覆盖充分、剩余工况非空、每个工况对同一程序都有合格支持且无合格反对时，即使真实工况尚未确定，也可以把该程序交给下一步审查。执行权限、监督和验收各自独立。
+[Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/planning/hypothesis-v1.md) 用工况、方法与动作分开表达这些判断。方法没算完不能排除它试图解释的世界。对同一工况，合格方法互相矛盾时应保留分歧。当名册覆盖充分、剩余工况非空、每个工况对同一程序都有合格支持且无合格反对时，即使真实工况尚未确定，也可以把该程序交给下一步审查。执行权限、监督和验收各自独立。
 
 正式试验只部署了冻结的单选程序。新增 Rust 的 `History` 事后对照本表，`Plan` 的多模型判断使用独立构造的测试数据。两者都没有改变本次控制，也未给 R 授予替换资格。要判定真正能选模型，还须让不同规律在相同可见前缀之后产生可区分的后果，并增加始终用同一近似的对照。
 

@@ -6,17 +6,18 @@
 
 ## Start
 
-- [Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/planning/hypothesis-v1.md) checks the same action across possible cases. [Rust API](crates/supervision/src/hypothesis.rs) and [three versions](docs/validation/rehearsal/hypothesis.md) distinguish conditional support from measured success and retention.
-- [Model Revision 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/learning/model-revision-v1.md) limits adaptive queries to a frozen measurement prefix. [Rust supervisor](crates/supervision/src/model_revision.rs) and [paired trials](docs/validation/rehearsal/model-revision.md) separate advice, independent outcomes and lost confirmations.
-- [Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/planning/sensor-view-v1.md) · [Receiver](src/sensor_view.rs) · [Kit outside, MuJoCo inside](docs/validation/rehearsal/sensor-view.md). Compare the same measurement prefixes and replay the released samples without Kit.
-- [Reconsideration 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/planning/reconsideration-v1.md) · [Receiver](crates/supervision/src/reconsideration.rs) · [Local use](examples/feedback/README.md#reconsideration) · [Lost opportunities and costs](docs/validation/tray/README.md)
-- [Active observation](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/examples/learning/active-observation.md) separates verification, control and resource changes. [Rust example](examples/feedback/README.md#active-observation) · [Paired results and regressions](docs/validation/docking/probe.md). Query `python3 -B protocol/reference.py --topic active-observation`.
-- [Evidence Window 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/execution/evidence-window-v1.md) · [Host API](crates/supervision/src/evidence_window.rs) · [Run the five-sample comparison](examples/feedback/README.md#evidence-window) · [Costs, errors and remaining ambiguity](docs/validation/docking/station.md). A missing sample adds no constraint.
-- [Cross Review 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/learning/cross-review-v1.md) · [Docking walkthrough](examples/feedback/README.md#cross-review) · [Paired results and reproduction](docs/validation/docking/README.md). Compare read-only grades on the same traces. Preserve both regression and abstention counts.
+- [Deliberation 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/planning/deliberation-v1.md) protects the time needed after thinking. [Host API](crates/supervision/src/deliberation.rs), [examples](examples/feedback/README.md#思考时间与任务进展) and [matched runs](docs/validation/rehearsal/deliberation.md) separate progress, optional help and confirmed outcomes.
+- [Hypothesis 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/planning/hypothesis-v1.md) checks the same action across possible cases. [Rust API](crates/supervision/src/hypothesis.rs) and [three versions](docs/validation/rehearsal/hypothesis.md) distinguish conditional support from measured success and retention.
+- [Model Revision 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/learning/model-revision-v1.md) limits adaptive queries to a frozen measurement prefix. [Rust supervisor](crates/supervision/src/model_revision.rs) and [paired trials](docs/validation/rehearsal/model-revision.md) separate advice, independent outcomes and lost confirmations.
+- [Sensor View 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/planning/sensor-view-v1.md) · [Receiver](src/sensor_view.rs) · [Kit outside, MuJoCo inside](docs/validation/rehearsal/sensor-view.md). Compare the same measurement prefixes and replay the released samples without Kit.
+- [Reconsideration 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/planning/reconsideration-v1.md) · [Receiver](crates/supervision/src/reconsideration.rs) · [Local use](examples/feedback/README.md#reconsideration) · [Lost opportunities and costs](docs/validation/tray/README.md)
+- [Active observation](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/examples/learning/active-observation.md) separates verification, control and resource changes. [Rust example](examples/feedback/README.md#active-observation) · [Paired results and regressions](docs/validation/docking/probe.md). Query `python3 -B protocol/reference.py --topic active-observation`.
+- [Evidence Window 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/execution/evidence-window-v1.md) · [Host API](crates/supervision/src/evidence_window.rs) · [Run the five-sample comparison](examples/feedback/README.md#evidence-window) · [Costs, errors and remaining ambiguity](docs/validation/docking/station.md). A missing sample adds no constraint.
+- [Cross Review 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/learning/cross-review-v1.md) · [Docking walkthrough](examples/feedback/README.md#cross-review) · [Paired results and reproduction](docs/validation/docking/README.md). Compare read-only grades on the same traces. Preserve both regression and abstention counts.
 
 - [First feedback loop](examples/feedback/README.md) uses an isolated Cargo manifest, a simulated slide, a progress monitor and separate verification.
 - [Supervision](crates/supervision/src/lib.rs) provides optional host checks. [Audit export](crates/wire/src/audit.rs) runs after the control loop.
-- [Completion 1](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/profiles/execution/completion-v1.md) · [Rust verifier](crates/supervision/src/completion.rs) · [C4 tests](examples/feedback/tests/completion.rs). Recheck the original order at actual verification time.
+- [Completion 1](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/profiles/execution/completion-v1.md) · [Rust verifier](crates/supervision/src/completion.rs) · [C4 tests](examples/feedback/tests/completion.rs). Recheck the original order at actual verification time.
 
 - [Repositories and migration](docs/repositories.md) for independent languages, compatible pins and archived studies.
 - [Agent instructions](AGENTS.md): Locate code, query one case and select checks.
@@ -30,15 +31,15 @@
 
 ## Pinned interfaces
 
-- [Topic index](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/reference/topics.json): Read one topic with `python3 -B protocol/reference.py --topic use-v2`.
-- [Protocol naming rules](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/CONTRIBUTING.md): Behavior changes and versioning.
-- [Base specification](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/SPEC.md): Delegation, execution and evidence.
-- [Formal semantics](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/FORMAL.md): Mathematical statements, assumptions and Lean proofs.
-- [Operation table](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/reference/OPERATIONS.md): Required fields, roles and one-based example locations.
-- [Catalog](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/reference/catalog.json): Operation names and case IDs.
-- [Lookup tool](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/reference.py): Field types, original lines and independent replies.
-- [Event schema](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/reference/event.schema.json): Parsed input structure.
-- [Reply schema](https://github.com/genglyu/weftlark-protocol/blob/115ec73cf31844a7dc696153c4cb581e4d82170b/reference/reply.schema.json): Parsed output structure.
+- [Topic index](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/reference/topics.json): Read one topic with `python3 -B protocol/reference.py --topic use-v2`.
+- [Protocol naming rules](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/CONTRIBUTING.md): Behavior changes and versioning.
+- [Base specification](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/SPEC.md): Delegation, execution and evidence.
+- [Formal semantics](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/FORMAL.md): Mathematical statements, assumptions and Lean proofs.
+- [Operation table](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/reference/OPERATIONS.md): Required fields, roles and one-based example locations.
+- [Catalog](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/reference/catalog.json): Operation names and case IDs.
+- [Lookup tool](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/reference.py): Field types, original lines and independent replies.
+- [Event schema](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/reference/event.schema.json): Parsed input structure.
+- [Reply schema](https://github.com/genglyu/weftlark-protocol/blob/fe5ce5c258dce6708ee9472f87571ab7e6eb54d4/reference/reply.schema.json): Parsed output structure.
 
 ## Implementation
 

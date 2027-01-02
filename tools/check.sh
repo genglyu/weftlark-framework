@@ -67,6 +67,9 @@ check_current() {
     "$PYTHON" -B protocol/checks/test_completion.py -- "$bin/examples/completion" --check
     cargo test --manifest-path examples/feedback/Cargo.toml --offline --locked --release --test completion
     cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example tray
+    cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example deliberation
+    "$PYTHON" -B protocol/checks/test_deliberation.py -- "$bin/examples/deliberation"
+    "$PYTHON" -B tools/checks/deliberation.py "$bin/examples/deliberation"
     cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example hypothesis
     "$PYTHON" -B protocol/checks/test_hypothesis.py -- "$bin/examples/hypothesis"
     "$PYTHON" -B tools/checks/hypothesis.py "$bin/examples/hypothesis"

@@ -5,6 +5,7 @@
 
 mod completion;
 pub mod cross_review;
+pub mod deliberation;
 mod evidence;
 pub mod evidence_window;
 pub mod hypothesis;
