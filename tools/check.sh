@@ -66,6 +66,10 @@ check_current() {
     cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example completion
     "$PYTHON" -B protocol/checks/test_completion.py -- "$bin/examples/completion" --check
     cargo test --manifest-path examples/feedback/Cargo.toml --offline --locked --release --test completion
+    cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example tray
+    "$PYTHON" -B protocol/checks/test_reconsideration.py -- "$bin/examples/tray" --check
+    cargo test --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example tray
+    "$PYTHON" -B tools/checks/tray.py "$bin/examples/tray"
     cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release --example docking
     "$PYTHON" -B protocol/checks/test_cross_review.py -- "$bin/examples/docking" --check
     "$PYTHON" -B protocol/checks/test_active_observation.py -- "$bin/examples/docking" --check-observation

@@ -11,17 +11,18 @@
 | 目的 | 推荐入口 |
 | --- | --- |
 | 没有候选时，怎样验收整批对象 | [逐件复核与时效](examples/feedback/README.md#没有下一件可抓是否可以验收) · [五个离线场景](examples/feedback/examples/completion.rs) |
+| 同伴说这个办法没用，何时再试 | [接收端示例](examples/feedback/README.md#reconsideration) · [换设备与工装的配对复测](docs/validation/tray/README.md) |
 | 结果未知，补哪几拍有用 | [多拍补证](examples/feedback/README.md#evidence-window) · [取证成本和剩余反例](docs/validation/docking/station.md) |
 | 误放少了，车停得更准还是验收变严了 | [运行停靠挑战](examples/feedback/README.md#cross-review) · [三版对照](docs/validation/docking/README.md) · [交叉复核接口](crates/supervision/src/cross_review.rs) |
 | 跑通第一个闭环 | [独立滑台应用](examples/feedback/README.md) · `cargo run --locked --offline --manifest-path examples/feedback/Cargo.toml`。14 场，无须拉取协议或其他包 |
 | 理解一次动作 | [信息流与控制权](https://github.com/genglyu/weftlark-protocol/blob/main/guides/flow.md) · [有回执为什么还不能验收](docs/reference.md) |
 | 开发自己的控制系统 | [最小构建](#运行推荐框架) · [运行中更换设备](examples/hotplug/README.md) · [输入与执行维度](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md) |
 | 让智能体查协议 | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [离线查询和导出](docs/reference.md) · [只读 OpenAPI](docs/openapi.json) |
-| 核对具体保证 | [协议数学表达与证明](https://github.com/genglyu/weftlark-protocol/blob/c17d14a694f7807d2f6c344cc73c24e4889718fb/FORMAL.md) · [Rust 验证与适用范围](docs/verification.md#怎样复核一次控制权交接) |
+| 核对具体保证 | [协议数学表达与证明](https://github.com/genglyu/weftlark-protocol/blob/a4d4c7020d699a03e3ca6c9b59f43796c9d7efd1/FORMAL.md) · [Rust 验证与适用范围](docs/verification.md#怎样复核一次控制权交接) |
 
 取回协议后，试运行 `python3 -B protocol/reference.py --case C4-01`。最后一条答复的 `code` 指出了验收还缺哪份证据。查询只读案例，无需设备。
 
-复现时请使用[框架锁定的协议提交](https://github.com/genglyu/weftlark-protocol/tree/c17d14a694f7807d2f6c344cc73c24e4889718fb)。克隆后用 `git submodule update --init --recursive` 取回，在 `protocol/` 中查阅对应文件。网页中指向协议主分支的通用链接可能展示更新版本。
+复现时请使用[框架锁定的协议提交](https://github.com/genglyu/weftlark-protocol/tree/a4d4c7020d699a03e3ca6c9b59f43796c9d7efd1)。克隆后用 `git submodule update --init --recursive` 取回，在 `protocol/` 中查阅对应文件。网页中指向协议主分支的通用链接可能展示更新版本。
 
 维护时先看[现行方针与待验设想](docs/decisions.zh-CN.md)。日常回归用 `tools/check.sh current`，见[验证分组与记录索引](docs/validation.zh-CN.md)。[历次实验](docs/validation-history.zh-CN.md)按各自版本和条件解释。
 

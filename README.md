@@ -11,19 +11,20 @@
 | Goal | Start here |
 | --- | --- |
 | Verify a batch when the action queue is empty | [Completion 1](examples/feedback/README.md#没有下一件可抓是否可以验收) · [Five offline cases](examples/feedback/examples/completion.rs) |
+| Know when to revisit an unproductive method | [Receiver example](examples/feedback/README.md#reconsideration) · [Shared experience and missed opportunities](docs/validation/tray/README.md) |
 | Check whether an extra measurement resolves an unknown | [Evidence Window 1](examples/feedback/README.md#evidence-window) · [Paired sensor study](docs/validation/docking/station.md) |
 | Separate improved control from better verification | [Docking challenge](examples/feedback/README.md#cross-review) · [Paired results](docs/validation/docking/README.md) · [Cross Review 1](crates/supervision/src/cross_review.rs) |
 | Build your first feedback loop | [Standalone slide controller](examples/feedback/README.md) · `cargo run --locked --offline --manifest-path examples/feedback/Cargo.toml` · 14 scenarios, no registry or protocol checkout |
 | Follow one action | [Control and evidence flow](https://github.com/genglyu/weftlark-protocol/blob/main/guides/flow.md) · [Replay success and missing proof](docs/quickstart.md) |
 | Build an integration | [Minimal Rust build](#build-and-run) · [Replace a device](examples/hotplug/README.md) · [Inputs and outputs](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md) |
 | Query a case with an agent | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [Local lookup and HTTP export](docs/reference.md) · [OpenAPI](docs/openapi.json) |
-| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/c17d14a694f7807d2f6c344cc73c24e4889718fb/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
+| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/a4d4c7020d699a03e3ca6c9b59f43796c9d7efd1/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
 
 [Guide index](docs/README.md) · [Repository layout](CONTRIBUTING.md#文件结构与依赖方向) · [Naming extensions](docs/naming.md) · [Language roadmap](ROADMAP.md#语言支持路线)
 
 From a checkout with the protocol initialized, run `python3 -B protocol/reference.py --case C4-01`. The device acknowledged the command. Why is the outcome still unknown? Look at the last reply's `code`. This query reads fixtures only.
 
-Use the [pinned submodule](https://github.com/genglyu/weftlark-protocol/tree/c17d14a694f7807d2f6c344cc73c24e4889718fb) for reproduction. Run `git submodule update --init --recursive` after cloning and read the matching files under `protocol/`. General links to the protocol’s main branch may lead to a newer version.
+Use the [pinned submodule](https://github.com/genglyu/weftlark-protocol/tree/a4d4c7020d699a03e3ca6c9b59f43796c9d7efd1) for reproduction. Run `git submodule update --init --recursive` after cloning and read the matching files under `protocol/`. General links to the protocol’s main branch may lead to a newer version.
 
 Use `tools/check.sh current` for routine development. See the [maintenance decisions](docs/decisions.zh-CN.md) and [check groups and record index](docs/validation.zh-CN.md) in Chinese. [Past measurements](docs/validation-history.zh-CN.md) apply to the versions and conditions in each study.
 

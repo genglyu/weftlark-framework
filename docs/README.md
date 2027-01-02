@@ -1,5 +1,7 @@
 # 织翎框架文档 · Framework guides
 
+[何时重新尝试](../examples/feedback/README.md#reconsideration) · [共享经验的收益和漏做](validation/tray/README.md) · [接收端 API](../crates/supervision/src/reconsideration.rs)
+
 [主动观察与动作变化](../examples/feedback/README.md#active-observation) · [不增加硬件的停靠对照](validation/docking/probe.md) · [逐起点反例](validation/docking/probe-twins.csv)
 
 [组合多拍测量](../examples/feedback/README.md#evidence-window) · [自主设计取证方案](validation/docking/station.md) · [证据窗口 API](../crates/supervision/src/evidence_window.rs)
