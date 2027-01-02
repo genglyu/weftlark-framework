@@ -1,5 +1,7 @@
 //! Shared implementation of three frozen programs. The actor sees only
 //! the prefix of a trajectory. Each grader reads the full visible history.
+pub mod station;
+
 use crate::sim::{DRIVE, END, Frame};
 use weftlark::Grade as Verdict;
 

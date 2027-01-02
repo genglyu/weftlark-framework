@@ -19,7 +19,7 @@
 工位测量 ──► Effect ──► 独立验收人提交 Verify       平台另查退出依据 ──► Exit
 ```
 
-图中为同一个 `Resource`。下面是可放进 `fn main()` 的配置。输入是绝对位置，输出是一个周期内的位移增量，都用 mm。两个向量分别按声明顺序编码。平台必须能按约定一起接收两轴指令。若只能分端下发，需要分别保存实际写入和未退出状态。参见[协议维度](https://github.com/genglyu/weftlark-protocol/blob/00c4234fd308546a75f2f915bfcd0d851eae0649/base/dimensions.md)。
+图中为同一个 `Resource`。下面是可放进 `fn main()` 的配置。输入是绝对位置，输出是一个周期内的位移增量，都用 mm。两个向量分别按声明顺序编码。平台必须能按约定一起接收两轴指令。若只能分端下发，需要分别保存实际写入和未退出状态。参见[协议维度](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/base/dimensions.md)。
 
 <!-- two-axis-profile -->
 ```rust
@@ -73,6 +73,10 @@ assert!(profile.valid());
 ### 怎样区分动作改进和验收变化
 
 同时修改动作与验收时，可在运行结束后用 [Cross Review 1](../crates/supervision/src/cross_review.rs) 将每次动作的原始观测交给两版只读验收程序，另取独立真值。参见[停靠示例和接入步骤](../examples/feedback/README.md#cross-review)。验收如果会影响下一拍，还须另测两个完整闭环。
+
+### 怎样复用一套取证方法
+
+把需要回答的问题、测量对象、采样相位、误差界和失败处置随方法一起版本化。接收者独立匹配本地传感器，确认它在所需时刻有能力观测。用 [Evidence Window 1](../crates/supervision/src/evidence_window.rs) 顺序核对原件，再将有效值按槽位交给领域程序。挂载、标定、时钟连续性或用途不符时，不能仅靠重放同一代码确认旧动作。参见[应用步骤](../examples/feedback/README.md#evidence-window)。
 
 ## 按需选择扩展
 

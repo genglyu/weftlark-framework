@@ -1,4 +1,4 @@
-//! Discrete, single-axis docking. Only Frame is visible to either program.
+//! Discrete, single-axis docking. The actor sees only Frame.
 //! Position is mm, velocity mm per 50 ms tick. Independent scoring uses
 //! unrounded position AND velocity throughout ticks 39 through 42.
 pub const DRIVE: usize = 36;
@@ -46,6 +46,8 @@ impl Rng {
 }
 
 pub struct Trial {
+    // For the simulated station sensor only. Never pass this to a policy.
+    pub station_positions: [f64; 5],
     pub frames: Vec<Frame>,
     pub max_x: f64,
     pub max_v: f64,
@@ -81,6 +83,7 @@ pub fn run(scene: Scene, act: impl Fn(&[Frame]) -> i16) -> Trial {
     let (mut max_x, mut max_v) = (0.0_f64, 0.0_f64);
     let (mut effort, mut last_drive) = (0, 0);
     let mut frames = Vec::with_capacity(END + 1);
+    let mut station_positions = [0.0; 5];
     let mut samples = [0_i16; END + 1];
     let mut noise = Rng(seed as u64);
     for tick in 0..=END {
@@ -100,6 +103,10 @@ pub fn run(scene: Scene, act: impl Fn(&[Frame]) -> i16) -> Trial {
             v += f64::from(kick);
         }
         x += v;
+        // Post-motion phase, including any impulse AFTER encoder integration.
+        if tick >= END - 4 {
+            station_positions[tick - (END - 4)] = x;
+        }
         if tick >= 39 {
             max_x = max_x.max(x.abs());
             max_v = max_v.max(v.abs());
@@ -117,6 +124,7 @@ pub fn run(scene: Scene, act: impl Fn(&[Frame]) -> i16) -> Trial {
         });
     }
     Trial {
+        station_positions,
         frames,
         max_x,
         max_v,
@@ -148,6 +156,14 @@ pub fn benchmark(holdout: bool) -> Vec<Scene> {
     } else {
         (2, 256, 0x205846a)
     };
+    generate(families, n, seed)
+}
+
+pub fn fresh() -> Vec<Scene> {
+    generate(3, 1024, 0xef73_95d5_b729_ff6c)
+}
+
+fn generate(families: usize, n: usize, seed: u64) -> Vec<Scene> {
     let mut rng = Rng(seed);
     let mut scenes = Vec::with_capacity(families * n);
     for (low, high) in RANGES.iter().take(families) {

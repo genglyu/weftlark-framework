@@ -96,3 +96,84 @@ pub fn check() -> io::Result<()> {
     }
     Ok(())
 }
+
+/// Compact independent test projection only. A real receiver must establish
+/// these bindings, relative phases and surviving explanations from originals.
+pub fn check_window() -> io::Result<()> {
+    use weftlark_supervision::evidence_window::{Binding, Consensus, Report, Slot, Window};
+    let binding = |run: &str| Binding {
+        plan: id("fixture"),
+        run: id(run),
+        source: id("sensor"),
+        calibration: id("zero"),
+        clock: id("clock"),
+    };
+    let slots = [10, 20].map(|from_ns| Slot {
+        from_ns,
+        through_ns: from_ns + 2,
+        phase: id("after"),
+    });
+    let plan = Window {
+        binding: binding("ok"),
+        slots: &slots,
+        deadline_ns: 25,
+    };
+    let invalid = || io::Error::other("invalid window projection");
+    let number = |s: &str| s.parse::<u64>().map_err(|_| invalid());
+    let stale = binding("old");
+    let report = |s: &str| -> io::Result<Report<'_, ()>> {
+        match s.split(',').collect::<Vec<_>>().as_slice() {
+            ["miss"] => Ok(Report::Miss),
+            ["skip"] => Ok(Report::Skip),
+            [key, seq, phase, low, high, ready] => Ok(Report::Sample {
+                binding: match *key {
+                    "ok" => &plan.binding,
+                    "old" => &stale,
+                    _ => return Err(invalid()),
+                },
+                seq: number(seq)?,
+                phase: id(phase),
+                low_ns: number(low)?,
+                high_ns: number(high)?,
+                ready_ns: number(ready)?,
+                value: (),
+            }),
+            _ => Err(invalid()),
+        }
+    };
+    for line in io::stdin().lock().lines() {
+        let line = line?;
+        let fields = line.split_ascii_whitespace().collect::<Vec<_>>();
+        let [key, now, a, b, grades] = fields.as_slice() else {
+            return Err(invalid());
+        };
+        let current = (*key != "none").then(|| binding(key));
+        let reports = [report(a)?, report(b)?];
+        let checked = match plan.review(current, number(now)?, &reports) {
+            Ok(checked) => checked,
+            Err(e) => {
+                println!("{}", format!("{e:?}").to_ascii_lowercase());
+                continue;
+            }
+        };
+        let mut votes = Consensus::default();
+        if *grades != "-" {
+            for c in grades.bytes() {
+                votes.include(match c {
+                    b'p' => Grade::Pass,
+                    b'f' => Grade::Fail,
+                    b'u' => Grade::Unknown,
+                    _ => return Err(invalid()),
+                });
+            }
+        }
+        let result = match votes.result() {
+            Ok(Grade::Pass) => "pass",
+            Ok(Grade::Fail) => "fail",
+            Ok(Grade::Unknown) => "unknown",
+            Err(_) => "conflict",
+        };
+        println!("{} {} {result}", checked.attempts, checked.valid);
+    }
+    Ok(())
+}

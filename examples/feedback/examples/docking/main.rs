@@ -4,6 +4,7 @@
 mod policies;
 mod review;
 mod sim;
+mod station;
 
 use sim::{Frame, Scene};
 use std::io::{self, BufRead};
@@ -222,9 +223,33 @@ fn calibration() {
     }
 }
 
+fn challenge() -> io::Result<Vec<Scene>> {
+    let scenes = io::stdin()
+        .lock()
+        .lines()
+        .map(|line| line.map(|s| sim::parse(&s)))
+        .collect::<io::Result<Vec<_>>>()?;
+    if scenes.len() != 1024
+        || scenes
+            .iter()
+            .collect::<std::collections::HashSet<_>>()
+            .len()
+            != 1024
+    {
+        return Err(io::Error::other("expected 1024 distinct challenge inputs"));
+    }
+    Ok(scenes)
+}
+
 fn main() -> io::Result<()> {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
     let mode = args.first().map_or("--demo", String::as_str);
+    if mode == "--station" {
+        return station::run(&args[1..]);
+    }
+    if mode == "--check-window" && args.len() == 1 {
+        return review::check_window();
+    }
     let raw = args.get(1).is_some_and(|s| s == "--cases");
     if args.len() > 1
         && (args.len() != 2 || !raw || matches!(mode, "--check" | "--calibration" | "--witnesses"))
@@ -262,25 +287,12 @@ fn main() -> io::Result<()> {
             }
         }
         "--round1" | "--round2" => {
-            let scenes = io::stdin()
-                .lock()
-                .lines()
-                .map(|line| line.map(|s| sim::parse(&s)))
-                .collect::<io::Result<Vec<_>>>()?;
-            if scenes.len() != 1024
-                || scenes
-                    .iter()
-                    .collect::<std::collections::HashSet<_>>()
-                    .len()
-                    != 1024
-            {
-                return Err(io::Error::other("expected 1024 distinct challenge inputs"));
-            }
+            let scenes = challenge()?;
             run(&mode[2..], Split::Challenge, &scenes, raw);
         }
         _ => {
             return Err(io::Error::other(
-                "expected --demo, --practice, --round1, --round2, --holdout, --calibration, --witnesses or --check",
+                "expected --demo, --practice, --round1, --round2, --holdout, --calibration, --witnesses, --station, --check-window or --check",
             ));
         }
     }

@@ -1,6 +1,8 @@
 # 停靠挑战 · 动作程序与验收程序共同演进
 
-[两条相同观测的例子](../../../examples/feedback/README.md#cross-review) · [模拟器](../../../examples/feedback/examples/docking/sim.rs) · [三版程序](../../../examples/feedback/examples/docking/policies.rs) · [协议](https://github.com/genglyu/weftlark-protocol/blob/00c4234fd308546a75f2f915bfcd0d851eae0649/profiles/learning/cross-review-v1.md) · [全交叉结果](matrix.csv) · [逐起点转变计数](transitions.csv)
+[两条相同观测的例子](../../../examples/feedback/README.md#cross-review) · [模拟器](../../../examples/feedback/examples/docking/sim.rs) · [三版程序](../../../examples/feedback/examples/docking/policies.rs) · [协议](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/profiles/learning/cross-review-v1.md) · [全交叉结果](matrix.csv) · [逐起点转变计数](transitions.csv)
+
+**后续复核**　[让程序作者自己设计取证方法](station.md)沿用 v2 动作与独立真值，比较原始记录、单独重算和加装被动读头后的重跑。
 
 **2027-01-02，单轴离散仿真。** 第一轮找到了 1,022 个被初版误放的失败。后来两版在这批原轨迹上把它们全部改判为未知。按事前封存的规则和种子生成的 3,072 个留出起点上，三版都没出现误放或误拒，无法据此宣称一般误判率下降。以继续确认旧任务为要求，后两版都不应直接替换初版。初版也有已知反例。
 

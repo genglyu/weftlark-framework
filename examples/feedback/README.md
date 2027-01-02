@@ -21,7 +21,7 @@ Expect a header and 14 tab-separated data rows on stdout. Each row describes a n
 | `bias` | 42 | 5 | closed / failure | 控制读到 47 mm，独立量尺发现偏差 |
 | `same` | 42 | 5 | closed / unknown | 验收重新读到 47 mm，仍来自同一只编码器。独立停稳与清场见证支持交还 |
 
-`mm` 是评测者看到的模拟真值。只有工位量尺能绕过控制编码器读取位置。`held` 的位置达标但还不能交还，`missing` 连效果证明也没有。对照[协议里的 14 个应用场景](https://github.com/genglyu/weftlark-protocol/blob/00c4234fd308546a75f2f915bfcd0d851eae0649/examples/decisions/feedback.md)。这里每拍结束就停，不模拟惯性或消息队列。
+`mm` 是评测者看到的模拟真值。只有工位量尺能绕过控制编码器读取位置。`held` 的位置达标但还不能交还，`missing` 连效果证明也没有。对照[协议里的 14 个应用场景](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/examples/decisions/feedback.md)。这里每拍结束就停，不模拟惯性或消息队列。
 
 ## 自己改一个控制器
 
@@ -69,7 +69,7 @@ cargo test --locked --offline --manifest-path examples/feedback/Cargo.toml --tes
 
 ### 与语言无关的预期对读
 
-有协议子模块和 Python 3.10+ 时可以运行下面的命令。第一组是 [Completion 1](https://github.com/genglyu/weftlark-protocol/blob/00c4234fd308546a75f2f915bfcd0d851eae0649/profiles/execution/completion-v1.md) 的 17 个具名反例与对照，随后是 4,399 个零至三件的组合。两组有重合。输入不包含预期答案。
+有协议子模块和 Python 3.10+ 时可以运行下面的命令。第一组是 [Completion 1](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/profiles/execution/completion-v1.md) 的 17 个具名反例与对照，随后是 4,399 个零至三件的组合。两组有重合。输入不包含预期答案。
 
 ```sh
 python3 -B protocol/checks/test_completion.py -- cargo run --quiet --locked --offline --manifest-path examples/feedback/Cargo.toml --example completion -- --check
@@ -98,7 +98,7 @@ cargo run --locked --offline --release --manifest-path examples/feedback/Cargo.t
 
 ### 接入自己的复测
 
-使用 [Cross Review 1](https://github.com/genglyu/weftlark-protocol/blob/00c4234fd308546a75f2f915bfcd0d851eae0649/profiles/learning/cross-review-v1.md) 和可选的 [weftlark_supervision::cross_review](../../crates/supervision/src/cross_review.rs)。这是离线诊断，控制循环和默认安装都不需要它。
+使用 [Cross Review 1](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/profiles/learning/cross-review-v1.md) 和可选的 [weftlark_supervision::cross_review](../../crates/supervision/src/cross_review.rs)。这是离线诊断，控制循环和默认安装都不需要它。
 
 1. 独立固定条件层、判据、预算、版本和起点。每组一个 `Plan`，开发、挑战、留出分开。起点按本地 `Id` 严格递增。已有顺序可预先建立[固定宽度的序号映射](examples/docking/review.rs)，不要在收到结果后重排。符号表句柄的字典序可能不同于数字大小顺序。
 2. 每个起点按计划顺序提交两份 `Trial`。接收端从裁判取得每次运行的真值，两位验收者各自引用原始 `Trace`。验收程序只看允许的历史。跨进程时从原件核对各自的键、可见输入与来源。不能用本机计划给未绑定的外来记录补填身份。
@@ -106,6 +106,27 @@ cargo run --locked --offline --release --manifest-path examples/feedback/Cargo.t
 4. 这一步不接管 C4 或换版审批。验收程序会改变动作时，先按同一历史做只读诊断，再将两个完整闭环各自重新运行。此处同一条轨迹的两份读数不能冒充两次独立执行。
 
 [复现两轮挑战、三版留出结果和标定假设](../../docs/validation/docking/README.md)给出全部命令与分母。公开过的题目可以回归使用，下一轮需另留未见起点。
+
+<a id="evidence-window"></a>
+
+## 结果未知，应当多看哪几拍
+
+让同一辆车按相同的指令重跑。工位独立读头在运动和外力更新后锁存第 38 至 42 拍。只有验收程序能读它。先在 Rust 仓根运行原组，再换一批起点。
+
+```sh
+cargo run --locked --offline --release --manifest-path examples/feedback/Cargo.toml --example docking -- --station holdout
+cargo run --locked --offline --release --manifest-path examples/feedback/Cargo.toml --example docking -- --station fresh
+```
+
+先比较 `archive`、`last2`、`random` 三行。原组的 `unknown` 依次为 1,907、12、3。`random` 使用全部五个槽位和有界误差。`outage` 和 `archive` 的判定一致，前者支付了 15,360 次采集成本。`plus10` 和 `minus10` 故意违反误差约定，展示错误判断。完整对照见[取证研究](../../docs/validation/docking/station.md)。
+
+### 在自己的验收器中使用
+
+1. 通过可选监督库的 [`evidence_window`](../../crates/supervision/src/evidence_window.rs) 定义 `Binding` 和 `Window`。每个槽位约定采样区间和相位。先确认能力、来源根、作用对象与标定。接收方在使用时独立取得 `current`。同一模拟器可直接核对事件顺序，外部读数要打开原件，不可用计划反填实测身份。
+2. [工位示例](examples/docking/station.rs)为每个槽位提供 `Report::Skip`、`Miss` 或 `Sample`。调用 `Window::review` 一次核对整组。出错时保留记录用于调查。`Checked::values()` 保留空位，`attempts` 和 `valid` 分开计数。实现无堆分配，检查成本与槽位数成正比，原件由调用方持有。
+3. 将有效读数同时作用于同一个候选解释。按[领域模型](examples/docking/policies/station.rs)逐项调用 `Consensus::include`，覆盖不足保留 `Unknown`。`result()` 返回 `Err(Conflict)` 时检查原件或模型。只有独立验收方能把有依据的结果用于原命题。既往违规和未解占用仍然保留。
+
+本例用仿真时钟，程序在运行结束后评分。动作和判据不变，原档不会凭空多出读数。接入规则见 [Evidence Window 1](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/profiles/execution/evidence-window-v1.md)。
 
 ## 对照协议预期
 

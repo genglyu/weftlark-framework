@@ -1,5 +1,7 @@
 # 织翎框架文档 · Framework guides
 
+[组合多拍测量](../examples/feedback/README.md#evidence-window) · [自主设计取证方案](validation/docking/station.md) · [证据窗口 API](../crates/supervision/src/evidence_window.rs)
+
 [动作与验收的交叉复核](../examples/feedback/README.md#cross-review) · [两轮对抗与旧任务退步](validation/docking/README.md) · [离线复核 API](../crates/supervision/src/cross_review.rs)
 
 [从空目录搭建首个闭环](../examples/feedback/README.md) · [观察进展](../crates/supervision/src/progress.rs) · [验收来源](../crates/supervision/src/evidence.rs) · [逐件目标验收](../crates/supervision/src/completion.rs) · [可选审计导出](../crates/wire/src/audit.rs)

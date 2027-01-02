@@ -6,6 +6,7 @@
 mod completion;
 pub mod cross_review;
 mod evidence;
+pub mod evidence_window;
 mod progress;
 
 pub use completion::*;

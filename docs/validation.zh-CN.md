@@ -6,6 +6,8 @@
 
 ## 从干净检出开始
 
+[自主设计的停靠取证方案](validation/docking/station.md)给出额外读头的成本、误差穷举、异常对照和仍无法判定的九对场景。
+
 [停靠挑战与交叉复核](validation/docking/README.md)单独记录开发、定向挑战和留出。当前回归核对统计与边界，整批复现另按该页执行。
 
 在框架根目录运行。只检查[最小核心](installation.zh-CN.md)用 `tools/check.sh core`，仅需 Rust 和 Cargo。完整检查还需要 Python 3.10+。锁定的组件依赖中，`sha2` 0.11.3 要求 Rust 1.88+。本次没有测最低可用版本。本机已有项目工具链时可先执行 `. ./build/rust/env`。

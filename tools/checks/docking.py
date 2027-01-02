@@ -172,10 +172,77 @@ def audit(executable):
     print(f"Cases SHA-256 {raw.hexdigest()}")
 
 
+def audit_station(executable):
+    """Check the frozen per-start decisions, cost, transitions and no-sensor control."""
+    directory = Path(__file__).resolve().parents[2] / "docs/validation/docking"
+    decisions, control = sha256(), sha256()
+    cells, changes = {}, Counter()
+    for mode in (*GROUPS, "fresh"):
+        data = stream(mode) if mode in STREAMS else b""
+        for option, digest in (("--cases", decisions), ("--recheck", control)):
+            result = subprocess.check_output([executable, "--station", mode, option],
+                                             input=data, timeout=300)
+            digest.update(result if mode == "practice" else result.partition(b"\n")[2])
+            if option == "--recheck":
+                continue
+            for row in csv.DictReader(result.decode("ascii").splitlines()):
+                key = row["group"], row["mode"]
+                truth, old, new = row["truth"], row["old"], row["new"]
+                valid = sum(bool(row[f"s{tick}"]) for tick in range(38, 43))
+                grade = ("ok_" if truth == "1" else "bad_") + new.lower()
+                counts = cells.setdefault(key, Counter())
+                counts.update({"n": 1, "attempts": int(row["attempts"]), "valid": valid, grade: 1})
+                changes[(*key, truth, old, new)] += 1
+    with (directory / "station-counts.csv").open(encoding="ascii") as handle:
+        for row in csv.DictReader(handle):
+            key = row.pop("group"), row.pop("mode")
+            if cells.pop(key) != Counter({k: int(v) for k, v in row.items()}):
+                raise ValueError(f"station counts differ for {key}")
+    with (directory / "station-transitions.csv").open(encoding="ascii") as handle:
+        for row in csv.DictReader(handle):
+            key = tuple(row[k] for k in ("group", "mode", "truth", "old", "new"))
+            if changes.pop(key) != int(row["n"]):
+                raise ValueError(f"station transition differs for {key}")
+    if cells or changes:
+        raise ValueError("unexpected station groups or transitions")
+    if decisions.hexdigest() != "367f31d686e9851c5607fbe60d4eab02bd6cf42ad6aeacc068b48855adffe5d1":
+        raise ValueError(f"station decisions differ ({decisions.hexdigest()})")
+    if control.hexdigest() != "7fcb1ccdcf290ec66ff8181e781073995b2cd041559a2ae7eff49fa1ae490799":
+        raise ValueError(f"camera-only control differs ({control.hexdigest()})")
+    print("Matched 87,040 station decisions, both tables and 8,704 camera-only controls.")
+
+
+def sweep(executable):
+    """Report robust coverage per start, without pooling correlated error variants."""
+    digest = sha256()
+    for cohort in ("holdout", "fresh"):
+        data = subprocess.check_output([executable, "--station", cohort, "--sweep"], timeout=300)
+        digest.update(data if cohort == "holdout" else data.partition(b"\n")[2])
+        robust = mixed = unresolved = 0
+        for row in csv.DictReader(data.decode("ascii").splitlines()):
+            p, f, u = (int(row[k]) for k in ("pass", "fail", "unknown"))
+            if (p + f + u != 243 or (p if row["truth"] == "0" else f)
+                    or (row["old"] != "Unknown" and u)):
+                raise ValueError(f"unexpected error sweep result {row}")
+            if row["old"] == "Unknown":
+                robust += u == 0
+                mixed += 0 < u < 243
+                unresolved += u == 243
+        print(f"{cohort} prior unknowns: all resolved {robust}, mixed {mixed}, none {unresolved}")
+    if digest.hexdigest() != "2d34fef0fa8a34f1465a6bee9b7801320999cc1b9bd2d454480d708b61088ec9":
+        raise ValueError(f"station error sweep differs ({digest.hexdigest()})")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--audit-sweep":
+        sweep(sys.argv[2])
+        sys.exit(0)
+    if len(sys.argv) == 3 and sys.argv[1] == "--audit-station":
+        audit_station(sys.argv[2])
+        sys.exit(0)
     if len(sys.argv) == 3 and sys.argv[1] == "--audit":
         audit(sys.argv[2])
         sys.exit(0)
     if len(sys.argv) != 2 or sys.argv[1] not in STREAMS:
-        sys.exit("usage: python3 -B tools/checks/docking.py round1|round2|--audit EXECUTABLE")
+        sys.exit("usage: python3 -B tools/checks/docking.py round1|round2|(--audit|--audit-station|--audit-sweep) EXECUTABLE")
     sys.stdout.buffer.write(stream(sys.argv[1]))

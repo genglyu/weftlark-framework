@@ -8,6 +8,8 @@ Read [repository boundaries](CONTRIBUTING.md#文件结构与依赖方向) and [e
 
 ## Find the right boundary
 
+For same-run passive evidence, query `python3 -B protocol/reference.py --topic evidence-window-v1`. Check [binding, event phase and uncertainty](crates/supervision/src/evidence_window.rs). Run `cargo run --locked --offline --release --manifest-path examples/feedback/Cargo.toml --example docking -- --station holdout`. Compare archive, missing readings and out-of-contract errors in the [paired study](docs/validation/docking/station.md). Never backfill absent historical readings.
+
 For independent comparisons of actions and verifiers, query `python3 -B protocol/reference.py --topic cross-review-v1`. Run `cargo run --locked --release --offline --manifest-path examples/feedback/Cargo.toml --example docking`. Inspect the [paired study](docs/validation/docking/README.md) and [host API](crates/supervision/src/cross_review.rs). Preserve per-start outcomes, the independent truth and the original split. Replaying a published benchmark does not create a fresh holdout.
 
 For multi-item targets query `python3 -B protocol/reference.py --topic completion-v1`. Run `cargo run --locked --offline --manifest-path examples/feedback/Cargo.toml --example completion`. Inspect [the verifier integration](examples/feedback/tests/completion.rs) before mapping an empty candidate queue to a result. Keep the original roster and regrade at submission.
@@ -15,9 +17,9 @@ For multi-item targets query `python3 -B protocol/reference.py --topic completio
 For a first downstream controller, run `cargo run --locked --offline --manifest-path examples/feedback/Cargo.toml`. The [standalone app](examples/feedback/README.md) uses two path dependencies. Compare `bias`, `same` and `held`. For the independent expectations query `python3 -B protocol/reference.py --topic feedback`. The [audit exporter](examples/feedback/export/Cargo.toml) is optional and has a separate lock.
 
 - Local skills propose. The [resource and platform](src/runtime.rs) serialize the final write. Acknowledgement, measured effect, task outcome and exit are independent facts. A missing reply cannot prove that an action never reached the platform.
-- [Components](crates/component/src/lib.rs) manage calls and cleanup. Device replacement also needs [membership](https://github.com/genglyu/weftlark-protocol/blob/00c4234fd308546a75f2f915bfcd0d851eae0649/profiles/runtime/membership-v1.md) and [use checks](https://github.com/genglyu/weftlark-protocol/blob/00c4234fd308546a75f2f915bfcd0d851eae0649/profiles/execution/use-v2.md). A new instance cannot inherit an earlier instance's authorization.
+- [Components](crates/component/src/lib.rs) manage calls and cleanup. Device replacement also needs [membership](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/profiles/runtime/membership-v1.md) and [use checks](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/profiles/execution/use-v2.md). A new instance cannot inherit an earlier instance's authorization.
 - Keep blocking I/O, allocating helpers and model calls outside control callbacks. The default crate stays dependency-free and `no_std`. Tools, simulations, examples and UI have separate manifests.
-- For interface questions, inspect [the pinned specification](https://github.com/genglyu/weftlark-protocol/blob/00c4234fd308546a75f2f915bfcd0d851eae0649/SPEC.md) and [protocol instructions](https://github.com/genglyu/weftlark-protocol/blob/00c4234fd308546a75f2f915bfcd0d851eae0649/AGENTS.md). Change shared semantics and independent fixtures there first. Check the exact submodule diff before committing a framework update.
+- For interface questions, inspect [the pinned specification](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/SPEC.md) and [protocol instructions](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/AGENTS.md). Change shared semantics and independent fixtures there first. Check the exact submodule diff before committing a framework update.
 
 ## Get just enough context
 
@@ -37,7 +39,7 @@ Look at `steps[].line` and `steps[].expected`. T-09 shows a structurally valid m
 | Area | Run from the root |
 | --- | --- |
 | Core only | `tools/check.sh core` |
-| Control or evidence guarantees | Read [the model](https://github.com/genglyu/weftlark-protocol/blob/00c4234fd308546a75f2f915bfcd0d851eae0649/FORMAL.md) and [verification bounds](docs/verification.md). With the optional tools installed, run `python3 -B protocol/formal/mutations.py` and `tools/check.sh proofs` |
+| Control or evidence guarantees | Read [the model](https://github.com/genglyu/weftlark-protocol/blob/7d88f6c1b2d2ac8dc462430978567d2b1a14e725/FORMAL.md) and [verification bounds](docs/verification.md). With the optional tools installed, run `python3 -B protocol/formal/mutations.py` and `tools/check.sh proofs` |
 | Reference and agent docs | `tools/check.sh docs`. For full validator checks see [the guide](docs/reference.md) |
 | File names, local links, package names and example features | `python3 -B -m unittest tools.checks.layout` with Cargo and the protocol checkout |
 | Package separation and optional installs | `tools/check.sh components` |
