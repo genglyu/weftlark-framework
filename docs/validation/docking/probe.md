@@ -1,6 +1,6 @@
 # 沿用原车硬件，能否把停靠结果看清
 
-[接入步骤](../../../examples/feedback/README.md#active-observation) · [独立反例输入](probe-twins.csv) · [模拟器](../../../examples/feedback/examples/docking/sim.rs) · [候选程序](../../../examples/feedback/examples/docking/policies/probe.rs) · [协议案例](https://github.com/genglyu/weftlark-protocol/blob/33888c47537c5714ccc84435bb06d267668deba9/examples/learning/active-observation.md)
+[接入步骤](../../../examples/feedback/README.md#active-observation) · [独立反例输入](probe-twins.csv) · [模拟器](../../../examples/feedback/examples/docking/sim.rs) · [候选程序](../../../examples/feedback/examples/docking/policies/probe.rs) · [协议案例](https://github.com/genglyu/weftlark-protocol/blob/bc4e9cfd59c083f514df44e26d4e246ca81a99a7/examples/learning/active-observation.md)
 
 **原来 1,907 个未知只靠旧档没有判清任何一个。** 在同样的 3,072 个起点上，按原接口和截止重跑，改制动的候选也没改变结果。若等原相机在途图像并多读六拍原编码器，可判清 190 个。若同一画面中另有可信的工位零点，配合六拍编码器，可判清 1,871 个。只有第一项是旧档重读。原档只有距离数值，未保存图像或零点。所有结果都来自单轴离散仿真。
 
@@ -72,7 +72,7 @@
 - **同一种子**。原未知中 1,899 个有 43 帧完全相同而真值相反的另一组输入，至少 865 个仍在原分层内。组合后 36 个中有 23 个连零点和后六拍也相同。原组第 91 号只把阻尼从 51% 换到 81%，六拍计数仍都是 76 mm。位置峰值从 5.10744 到 4.99665 mm，结果刚好相反。
 - **每拍误差在界内**。其余 8 个与组合的其余 13 个也有相反解释。复核器按原采样拍反算每次需要的相机误差，逐个检查它属于 −1、0、1 mm。未证明有生成器种子能产生这组误差。组合时固定同一零点读数，这条结论只适用于两路误差可分别变化的模型。
 
-这些是固定动作策略下的反例。若要求对所述域内每个相容情形都避免两种错误，这些观测只能保留未知。它们没有证明所有其他动作也无法取得信息。只有当一种关系保持观测相等，且对所有共同动作封闭时，才适用 [Lean 的因果反馈结论](https://github.com/genglyu/weftlark-protocol/blob/33888c47537c5714ccc84435bb06d267668deba9/FORMAL.md)。
+这些是固定动作策略下的反例。若要求对所述域内每个相容情形都避免两种错误，这些观测只能保留未知。它们没有证明所有其他动作也无法取得信息。只有当一种关系保持观测相等，且对所有共同动作封闭时，才适用 [Lean 的因果反馈结论](https://github.com/genglyu/weftlark-protocol/blob/bc4e9cfd59c083f514df44e26d4e246ca81a99a7/FORMAL.md)。
 
 ## 复现
 

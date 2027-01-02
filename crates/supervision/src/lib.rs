@@ -7,6 +7,7 @@ mod completion;
 pub mod cross_review;
 mod evidence;
 pub mod evidence_window;
+pub mod model_revision;
 mod progress;
 pub mod reconsideration;
 

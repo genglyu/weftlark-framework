@@ -1,6 +1,6 @@
 # 共享“这个办法没用”之后，谁会再试
 
-[接入示例](../../../examples/feedback/README.md#reconsideration) · [可选规划约定](https://github.com/genglyu/weftlark-protocol/blob/33888c47537c5714ccc84435bb06d267668deba9/profiles/planning/reconsideration-v1.md) · [接收端实现](../../../crates/supervision/src/reconsideration.rs) · [选择次数](compute.csv) · [独立逐案文件摘要](runs.sha256)
+[接入示例](../../../examples/feedback/README.md#reconsideration) · [可选规划约定](https://github.com/genglyu/weftlark-protocol/blob/bc4e9cfd59c083f514df44e26d4e246ca81a99a7/profiles/planning/reconsideration-v1.md) · [接收端实现](../../../crates/supervision/src/reconsideration.rs) · [选择次数](compute.csv) · [独立逐案文件摘要](runs.sha256)
 
 **Offline simulation.** Two independent coding agents designed deterministic tray locators. Both learned which checks could distinguish slots and transferred that knowledge. Both missed every newly feasible job in the first unannounced restoration test. An optional host intervention later recovered some of them at a cost. This exercise measures decisions under a small finite model. It supplies no hardware evidence, model latency or deployment approval.
 

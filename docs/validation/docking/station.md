@@ -1,6 +1,6 @@
 # 车停稳了吗？让程序设计者自己寻找缺失的证据
 
-[原停靠挑战](README.md) · [在应用里接入](../../../examples/feedback/README.md#evidence-window) · [分层计数](station-counts.csv) · [逐类转变](station-transitions.csv) · [Evidence Window 1](https://github.com/genglyu/weftlark-protocol/blob/33888c47537c5714ccc84435bb06d267668deba9/profiles/execution/evidence-window-v1.md)
+[原停靠挑战](README.md) · [在应用里接入](../../../examples/feedback/README.md#evidence-window) · [分层计数](station-counts.csv) · [逐类转变](station-transitions.csv) · [Evidence Window 1](https://github.com/genglyu/weftlark-protocol/blob/bc4e9cfd59c083f514df44e26d4e246ca81a99a7/profiles/execution/evidence-window-v1.md)
 
 后续研究另问[沿用原车硬件能否判清](probe.md)，区分原输入、同帧增加参照和改变观察期限。
 
