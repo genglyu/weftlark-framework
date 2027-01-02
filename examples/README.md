@@ -1,5 +1,7 @@
 # 织翎可选示例
 
+**第一次接入**　[单轴反馈应用](feedback/README.md)有独立清单和锁文件，运行 `cargo run --locked --offline --manifest-path examples/feedback/Cargo.toml` 即可。它和下述示例工作区分开构建，无须注册表缓存。
+
 示例是框架的下游应用。核心和组件均可在没有本目录时构建。这里的命令从**仓库根目录**运行。示例工作区需要本机组件清单和 Cargo 索引，准备方法见[安装说明](../docs/installation.zh-CN.md)。
 
 Rust 核心示例放在 [rust/core](rust/core)，对照的 [C++ 示例](https://github.com/genglyu/weftlark-cpp/blob/main/examples/skills.cpp) 在独立仓库通过 CMake 构建。原有的 Cargo 目标名和命令保持不变。新项目可参考[扩展命名](../docs/naming.md)与[贡献规范](../CONTRIBUTING.md)。

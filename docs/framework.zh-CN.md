@@ -1,5 +1,7 @@
 # 从本地技能接入织翎
 
+**第一台单轴设备**　直接运行[独立滑台应用](../examples/feedback/README.md)。按[工程依赖](#在其他工程里使用)、[模拟设备](#接入一个设备)、[局部技能](#接入一个技能)阅读。建议先改一拍运动量，检查下一拍实际读到了什么。
+
 > 下列命令在 Rust 仓运行。独立 Python 读端与跨语言对照分别在 [Python 仓](https://github.com/genglyu/weftlark-python)运行 `tools/check.sh current` 和 `tools/check.sh integration`，详见[版本选择](repositories.md)。
 
 [项目入口](../README.zh-CN.md) · [协议 0.2](https://github.com/genglyu/weftlark-protocol/blob/main/SPEC.md) · [Rust 接口](../src/lib.rs) · [C++ 对照](https://github.com/genglyu/weftlark-cpp/blob/main/docs/cpp.zh-CN.md) · [完整示例](../examples/rust/core/skills.rs) · [验证记录](validation.zh-CN.md)
@@ -241,7 +243,7 @@ cargo test --locked --test execution
 3. **实现 [Platform](../src/runtime.rs)。** `try_write` 成功才算模拟或实际提交。返回 `false` 必须保证完全未写入，此时进入 `write_failed` 和退出流程。设备可能在失联前已接单时，适配器需先解决在途命令的互锁和不确定状态。`barrier` 在等待或退出时触发平台特有的处置。回调结束本身不能证明停稳。
 4. **注册。** 单资源调用 `Resource::bind(profile, driver)`。使用 `Resource::bind_with_audit` 可加入同步 `Audit`。多资源用 `Registry::<Driver, N>::default()`、`register` 和 `lane(index)`，同表拒绝重复资源名和时钟域混用。异构驱动可使用 `Registry::<&mut dyn Platform, N>`，见[两种驱动与独立审计](../tests/execution.rs)。注册时移交驱动或借出其独占引用，平台回调不可重入。
 5. **驱动时钟。** 在接收端按顺序调用 `receive(now, role, key, &event)`。时间随执行端推进，不能照抄远端声明的接收时刻。角色由已授权通道绑定。即使无输入，也要按 `deadline()` 和平台需要驱动 `tick(now)`。运行时不创建线程和超时定时器。
-6. **保留证据。** `Audit::record` 可取得送达的 `Input`、事件、处理后状态及包含拒绝原因或写入的结果。包括内部 tick，解析前拒绝、来源检查和技能内部推理另记。同步回调要有界、无阻塞、无 panic。可写入预分配缓冲区，报告溢出，把慢速存储移到控制循环之外。
+6. **保留证据。** `Audit::configured` 是默认空实现的可选回调，成功绑定后收到初始配置。`Audit::record` 可取得送达的 `Input`、事件、处理后状态及包含拒绝原因或写入的结果。包括内部 tick，解析前拒绝、来源检查和技能内部推理另记。同步回调要有界、无阻塞、无 panic。可写入预分配缓冲区，报告溢出，把慢速存储移到控制循环之外。
 
 ### 在接收端绑定来源
 
@@ -264,6 +266,8 @@ cargo test --manifest-path crates/Cargo.toml --locked -p weftlark-wire --test in
 ```
 
 ## 接入一个技能
+
+第一次接入请先看[求助、卡死和提交被拒时的阶段处理](../examples/feedback/README.md#遇到意外时的宿主责任)。`step` 先执行 `tick`。`pending()` 中的候选可能已经过期，提交前仍要由唯一写入方重读时钟。即使拒绝发生在写入之前，新提议也必须超过此前已受理的最高序号。
 
 实现 `LocalSkill::identity` 和 `decide`。`Frame` 提供当前委托、最近提交的值、最后提议序号、求助编号、可用观测和复核建议。缺测或过期时 `observation` 为 `None`，有观测也要检查 `clear`。技能可返回候选、求助、恢复、结束或本次无动作。`Choice::None` 保留原有待提交候选，若需要中止，应明确发出相应事件。
 

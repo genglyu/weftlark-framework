@@ -61,6 +61,10 @@ check_current() {
     echo '== Current framework and protocol =='
     cargo build --manifest-path crates/Cargo.toml --locked --workspace --release
     cargo test --manifest-path crates/Cargo.toml --locked --workspace --release
+    cargo build --manifest-path examples/feedback/Cargo.toml --offline --locked --release
+    "$PYTHON" -B protocol/checks/test_feedback.py -- "$bin/example-feedback"
+    cargo build --manifest-path examples/feedback/export/Cargo.toml --locked --release
+    "$PYTHON" -B tools/checks/feedback.py "$bin/export-feedback" "$bin/weftlark-replay"
     # Compile each group alone so feature unification cannot hide a missing dependency.
     for group in core component view grove wire; do
         cargo build --manifest-path examples/Cargo.toml --locked --release --features "$group" --examples

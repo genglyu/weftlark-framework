@@ -27,6 +27,7 @@ panel = ["dep:weftlark-view"]
 | 用途 | 选择 | 引入的依赖与限制 |
 | --- | --- | --- |
 | 按拍运行技能、处理委托和写入前检查 | [weftlark](../Cargo.toml) | `no_std`，默认固定存储，无第三方依赖。动态存储显式开启 `alloc` |
+| 检查串行任务进展和测量依赖 | [weftlark-supervision](../crates/supervision/Cargo.toml) | 可选 `no_std` 库，只依赖核心。无分配器路径见[滑台示例](../examples/feedback/README.md)中的监督工具。示例应用使用标准库 |
 | 运行时装配和撤下服务 | [weftlark-component](../crates/component/Cargo.toml) | 标准库与核心。只在协议对照测试中用到 JSON。可单独接入，无异步运行时依赖 |
 | 做策略推演 | [weftlark-grove](../crates/grove/Cargo.toml) | 标准库与核心。没有渲染器、协议解析器或物理引擎。MuJoCo 与 Omniverse 的接入另见[仿真说明](https://github.com/genglyu/weftlark-python/blob/main/docs/engines.zh-CN.md) |
 | 产生面板、核对一次性请求 | [weftlark-view](../crates/view/Cargo.toml) | 标准库、核心、[JSON 解析](../crates/json/src/lib.rs)与 `serde_json`。不依赖枝境、Wire、`sha2`、Node 或浏览器 |

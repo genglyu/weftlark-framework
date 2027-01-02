@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 pub mod assistance;
+pub mod audit;
 pub mod authoring;
 pub mod capability;
 pub mod collective;

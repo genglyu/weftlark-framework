@@ -1,0 +1,16 @@
+[package]
+name = "example-feedback"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+# Standalone consumer. Neither the examples workspace nor a registry is needed.
+[workspace]
+
+[profile.release]
+overflow-checks = true
+
+[dependencies]
+weftlark = { path = "../.." }
+weftlark-supervision = { path = "../../crates/supervision" }

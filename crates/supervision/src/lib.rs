@@ -1,0 +1,10 @@
+//! Optional, allocation-free host checks. The caller owns the domain metric,
+//! provenance records, clock and response. No check grants a write or an exit.
+#![no_std]
+#![forbid(unsafe_code)]
+
+mod evidence;
+mod progress;
+
+pub use evidence::*;
+pub use progress::*;

@@ -1,0 +1,10 @@
+[package]
+name = "weftlark-supervision"
+description = "Optional progress and evidence checks for Weftlark applications"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+weftlark = { path = "../.." }

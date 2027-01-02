@@ -8,10 +8,12 @@ Read [repository boundaries](CONTRIBUTING.md#文件结构与依赖方向) and [e
 
 ## Find the right boundary
 
+For a first downstream controller, run `cargo run --locked --offline --manifest-path examples/feedback/Cargo.toml`. The [standalone app](examples/feedback/README.md) uses two path dependencies. Compare `bias`, `same` and `held`. For the independent expectations query `python3 -B protocol/reference.py --topic feedback`. The [audit exporter](examples/feedback/export/Cargo.toml) is optional and has a separate lock.
+
 - Local skills propose. The [resource and platform](src/runtime.rs) serialize the final write. Acknowledgement, measured effect, task outcome and exit are independent facts. A missing reply cannot prove that an action never reached the platform.
-- [Components](crates/component/src/lib.rs) manage calls and cleanup. Device replacement also needs [membership](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/profiles/runtime/membership-v1.md) and [use checks](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/profiles/execution/use-v2.md). A new instance cannot inherit an earlier instance's authorization.
+- [Components](crates/component/src/lib.rs) manage calls and cleanup. Device replacement also needs [membership](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/profiles/runtime/membership-v1.md) and [use checks](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/profiles/execution/use-v2.md). A new instance cannot inherit an earlier instance's authorization.
 - Keep blocking I/O, allocating helpers and model calls outside control callbacks. The default crate stays dependency-free and `no_std`. Tools, simulations, examples and UI have separate manifests.
-- For interface questions, inspect [the pinned specification](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/SPEC.md) and [protocol instructions](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/AGENTS.md). Change shared semantics and independent fixtures there first. Check the exact submodule diff before committing a framework update.
+- For interface questions, inspect [the pinned specification](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/SPEC.md) and [protocol instructions](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/AGENTS.md). Change shared semantics and independent fixtures there first. Check the exact submodule diff before committing a framework update.
 
 ## Get just enough context
 
@@ -31,7 +33,7 @@ Look at `steps[].line` and `steps[].expected`. T-09 shows a structurally valid m
 | Area | Run from the root |
 | --- | --- |
 | Core only | `tools/check.sh core` |
-| Control or evidence guarantees | Read [the model](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/FORMAL.md) and [verification bounds](docs/verification.md). With the optional tools installed, run `python3 -B protocol/formal/mutations.py` and `tools/check.sh proofs` |
+| Control or evidence guarantees | Read [the model](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/FORMAL.md) and [verification bounds](docs/verification.md). With the optional tools installed, run `python3 -B protocol/formal/mutations.py` and `tools/check.sh proofs` |
 | Reference and agent docs | `tools/check.sh docs`. For full validator checks see [the guide](docs/reference.md) |
 | File names, local links, package names and example features | `python3 -B -m unittest tools.checks.layout` with Cargo and the protocol checkout |
 | Package separation and optional installs | `tools/check.sh components` |

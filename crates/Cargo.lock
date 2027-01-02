@@ -210,6 +210,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "weftlark-supervision"
+version = "0.2.0"
+dependencies = [
+ "weftlark",
+]
+
+[[package]]
 name = "weftlark-view"
 version = "0.2.0"
 dependencies = [

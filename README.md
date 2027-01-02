@@ -10,16 +10,17 @@
 
 | Goal | Start here |
 | --- | --- |
+| Build your first feedback loop | [Standalone slide controller](examples/feedback/README.md) · `cargo run --locked --offline --manifest-path examples/feedback/Cargo.toml` · 14 scenarios, no registry or protocol checkout |
 | Follow one action | [Control and evidence flow](https://github.com/genglyu/weftlark-protocol/blob/main/guides/flow.md) · [Replay success and missing proof](docs/quickstart.md) |
 | Build an integration | [Minimal Rust build](#build-and-run) · [Replace a device](examples/hotplug/README.md) · [Inputs and outputs](https://github.com/genglyu/weftlark-protocol/blob/main/base/dimensions.md) |
 | Query a case with an agent | [AGENTS.md](AGENTS.md) · [llms.txt](llms.txt) · [Local lookup and HTTP export](docs/reference.md) · [OpenAPI](docs/openapi.json) |
-| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
+| Check a guarantee | [Protocol mathematics](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/FORMAL.md) · [Rust verification, bounds and examples](docs/verification.md) |
 
 [Guide index](docs/README.md) · [Repository layout](CONTRIBUTING.md#文件结构与依赖方向) · [Naming extensions](docs/naming.md) · [Language roadmap](ROADMAP.md#语言支持路线)
 
 From a checkout with the protocol initialized, run `python3 -B protocol/reference.py --case C4-01`. The device acknowledged the command. Why is the outcome still unknown? Look at the last reply's `code`. This query reads fixtures only.
 
-Use the [pinned submodule](https://github.com/genglyu/weftlark-protocol/tree/355dd81dc7b7f007090b29dfea4184999d649262) for reproduction. Run `git submodule update --init --recursive` after cloning and read the matching files under `protocol/`. General links to the protocol’s main branch may lead to a newer version.
+Use the [pinned submodule](https://github.com/genglyu/weftlark-protocol/tree/898ea59701850098437a194ad999782d19ea10eb) for reproduction. Run `git submodule update --init --recursive` after cloning and read the matching files under `protocol/`. General links to the protocol’s main branch may lead to a newer version.
 
 Use `tools/check.sh current` for routine development. See the [maintenance decisions](docs/decisions.zh-CN.md) and [check groups and record index](docs/validation.zh-CN.md) in Chinese. [Past measurements](docs/validation-history.zh-CN.md) apply to the versions and conditions in each study.
 

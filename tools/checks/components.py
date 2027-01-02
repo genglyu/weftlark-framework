@@ -77,6 +77,7 @@ def standalone(work, env):
     for name, probe in (
         ("grove", "let _ = weftlark_grove::Limits { through: 1, events: 1, pending: 1 };"),
         ("component", "let _ = weftlark_component::Host::<()>::new();"),
+        ("supervision", "let _ = weftlark_supervision::Progress::Ready;"),
     ):
         isolated = work / f"only-{name}"
         copy_crate(isolated, ".")
@@ -84,7 +85,13 @@ def standalone(work, env):
         shutil.copyfile(ROOT / "crates/Cargo.toml", isolated / "crates/Cargo.toml")
         consumer(work, cold, f"weftlark-{name}", f"{isolated.name}/crates/{name}", probe)
     assert not (home / "registry").exists()
-    print("Core built with and without alloc. Core, Grove and Component used no registry.")
+    feedback = work / "only-supervision"
+    copy_crate(feedback, "examples/feedback")
+    app = feedback / "examples/feedback"
+    shutil.copyfile(ROOT / "examples/feedback/Cargo.lock", app / "Cargo.lock")
+    cargo(app, cold, "run", "--locked")
+    assert not (home / "registry").exists()
+    print("Core, Grove, Component, Supervision and the feedback app used no registry.")
 
 
 def components(work, env):

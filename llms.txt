@@ -6,6 +6,9 @@
 
 ## Start
 
+- [First feedback loop](examples/feedback/README.md) uses an isolated Cargo manifest, a simulated slide, a progress monitor and separate verification.
+- [Supervision](crates/supervision/src/lib.rs) provides optional host checks. [Audit export](crates/wire/src/audit.rs) runs after the control loop.
+
 - [Repositories and migration](docs/repositories.md) for independent languages, compatible pins and archived studies.
 - [Agent instructions](AGENTS.md): Locate code, query one case and select checks.
 - [Human quickstart](docs/quickstart.md): Library, simulated writer and device replacement.
@@ -18,15 +21,15 @@
 
 ## Pinned interfaces
 
-- [Topic index](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/reference/topics.json): Read one topic with `python3 -B protocol/reference.py --topic use-v2`.
-- [Protocol naming rules](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/CONTRIBUTING.md): Behavior changes and versioning.
-- [Base specification](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/SPEC.md): Delegation, execution and evidence.
-- [Formal semantics](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/FORMAL.md): Mathematical statements, assumptions and Lean proofs.
-- [Operation table](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/reference/OPERATIONS.md): Required fields, roles and one-based example locations.
-- [Catalog](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/reference/catalog.json): Operation names and case IDs.
-- [Lookup tool](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/reference.py): Field types, original lines and independent replies.
-- [Event schema](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/reference/event.schema.json): Parsed input structure.
-- [Reply schema](https://github.com/genglyu/weftlark-protocol/blob/355dd81dc7b7f007090b29dfea4184999d649262/reference/reply.schema.json): Parsed output structure.
+- [Topic index](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/reference/topics.json): Read one topic with `python3 -B protocol/reference.py --topic use-v2`.
+- [Protocol naming rules](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/CONTRIBUTING.md): Behavior changes and versioning.
+- [Base specification](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/SPEC.md): Delegation, execution and evidence.
+- [Formal semantics](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/FORMAL.md): Mathematical statements, assumptions and Lean proofs.
+- [Operation table](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/reference/OPERATIONS.md): Required fields, roles and one-based example locations.
+- [Catalog](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/reference/catalog.json): Operation names and case IDs.
+- [Lookup tool](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/reference.py): Field types, original lines and independent replies.
+- [Event schema](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/reference/event.schema.json): Parsed input structure.
+- [Reply schema](https://github.com/genglyu/weftlark-protocol/blob/898ea59701850098437a194ad999782d19ea10eb/reference/reply.schema.json): Parsed output structure.
 
 ## Implementation
 

@@ -1,5 +1,7 @@
 # 织翎框架文档 · Framework guides
 
+[从空目录搭建首个闭环](../examples/feedback/README.md) · [观察进展](../crates/supervision/src/progress.rs) · [验收来源](../crates/supervision/src/evidence.rs) · [可选审计导出](../crates/wire/src/audit.rs)
+
 [织翎总入口](https://github.com/genglyu/weftlark) · [项目首页](../README.zh-CN.md) · [Quickstart](quickstart.md) · [Agent entry](../AGENTS.md) · [目录与贡献规则](../CONTRIBUTING.md) · [开发路线图](../ROADMAP.md)
 
 **第一次接入**　从[按需安装](installation.zh-CN.md)选择最小构建，再看[本地技能](framework.zh-CN.md)和[可运行示例](../examples/README.md)。要写自己的扩展，先看[命名与接口规则](naming.md)，再接入[组件宿主](components.zh-CN.md)。

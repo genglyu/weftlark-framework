@@ -11,11 +11,14 @@ The examples below use a simulated writer. They need no robot, model account, RO
 ```sh
 git clone https://github.com/genglyu/weftlark-rust.git
 cd weftlark-rust
+cargo run --locked --offline --manifest-path examples/feedback/Cargo.toml
 cargo build --offline --locked --release
 tools/check.sh core
 ```
 
-The root is a library. A successful build leaves no application to launch. The default `no_std` package has no third-party dependencies. Choose `Inline` storage when the application knows its capacities and `alloc` when it needs dynamic storage. Deployment limits belong to the application. The protocol has separate input and output dimensions.
+The [independent feedback app](../examples/feedback/README.md) prints 14 cases. In `slip` the sixth write compensates for lost motion. In `jam` the issuer revokes after three writes with no progress. In `same` a second reading shares the original sensor bias and leaves the outcome unknown. No protocol checkout or registry cache is needed. The app uses the optional [supervision library](../crates/supervision/src/lib.rs).
+
+The root is a library. A root build alone leaves no application to launch. The default `no_std` package has no third-party dependencies. Choose `Inline` storage when the application knows its capacities and `alloc` when it needs dynamic storage. Deployment limits belong to the application. The protocol has separate input and output dimensions.
 
 For a sibling Cargo project, add the following to its manifest. Use a checkout at a known commit and record `git rev-parse HEAD` with the application.
 

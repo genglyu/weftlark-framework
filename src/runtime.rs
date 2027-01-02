@@ -24,6 +24,10 @@ impl<S: Storage, T: Platform<S> + ?Sized> Platform<S> for &mut T {
 /// events, produces one record with the post-event status. The adapter is
 /// responsible for raw input, origin, parse errors and dropped records.
 pub trait Audit<S: Storage = Inline> {
+    /// Called once on successful binding, after validation and before any
+    /// events. Capture the initial profile before reconnects can change it.
+    fn configured(&mut self, _profile: &Profile<S>) {}
+
     fn record(
         &mut self,
         input: Input,
@@ -36,6 +40,10 @@ impl<S: Storage> Audit<S> for () {
     fn record(&mut self, _: Input, _: &Event<S>, _: Status, _: &Check<Option<Write<S>>>) {}
 }
 impl<S: Storage, T: Audit<S> + ?Sized> Audit<S> for &mut T {
+    fn configured(&mut self, profile: &Profile<S>) {
+        (**self).configured(profile)
+    }
+
     fn record(
         &mut self,
         input: Input,
@@ -173,9 +181,10 @@ impl<S: Storage, P: Platform<S>> Resource<P, (), S> {
     }
 }
 impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
-    pub fn bind_with_audit(profile: Profile<S>, sink: P, audit: A) -> Check<Self> {
+    pub fn bind_with_audit(profile: Profile<S>, sink: P, mut audit: A) -> Check<Self> {
         require(profile.valid(), Error::InvalidProfile)?;
         let initial = S::Array::<i32>::collect(profile.axes.as_slice().iter().map(|a| a.initial))?;
+        audit.configured(&profile);
         Ok(Self {
             sink,
             audit,
@@ -197,6 +206,10 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
     pub fn status(&self) -> Status {
         self.s.status
     }
+    /// The unconsumed candidate, possibly stale. After a rejected commit
+    /// inspect its cause. A new observation clears the candidate. A new
+    /// proposal must advance the sequence even if its predecessor never ran.
+    /// Only a successful Commit can return a Write.
     pub fn pending(&self) -> Option<&Proposal<S>> {
         self.s.pending.as_ref()
     }
@@ -388,6 +401,9 @@ impl<S: Storage, P: Platform<S>, A: Audit<S>> Resource<P, A, S> {
         require(key.task == self.key.task, Error::WrongTask)
     }
     /// Tick first. A skill decision can raise a request or propose a command, never write it.
+    /// Inspect the phase after stepping. Waiting needs a reply or timeout.
+    /// Review needs a new local observation after advice. A successful step
+    /// need not produce a candidate, and Choice::None can leave an old one.
     pub fn step(&mut self, now: u64, key: Key, skill: &mut (impl LocalSkill<S> + ?Sized)) -> Check {
         self.tick(now)?;
         require(self.key.resource == key.resource, Error::WrongResource)?;
